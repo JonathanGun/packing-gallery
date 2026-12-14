@@ -178,14 +178,16 @@ class Pruned(Prob):
         return super().viol(z, S) if self.far_ok(z[:self.m], z[self.m:2 * self.m]) else 1.0
 
     def far_lines(self, z):
-        """Centre bisectors for pairs whose circumcircles are apart (they separate); the solver's lines for the rest."""
+        """For pairs whose circumcircles are apart, the line across the centres through the middle of the gap between the
+        circles (it separates them, whatever the two radii); the solver's lines for the rest."""
         m, q = self.m, self.q
         z = z.copy()
-        for p in np.where(self.gaps(z[:m], z[m:2 * m]) > 1e-6)[0]:
+        gap = self.gaps(z[:m], z[m:2 * m])
+        for p in np.where(gap > 1e-6)[0]:
             i, j = self.pairs[p]
             phi = math.atan2(z[m + j] - z[m + i], z[j] - z[i])
             z[3 * m + p] = phi
-            z[3 * m + q + p] = math.cos(phi) * (z[i] + z[j]) / 2 + math.sin(phi) * (z[m + i] + z[m + j]) / 2
+            z[3 * m + q + p] = math.cos(phi) * z[i] + math.sin(phi) * z[m + i] + self.rho[i] + gap[p] / 2
         return z
 
 
