@@ -209,7 +209,7 @@ def torus_category():
 # ---------- consecutive polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
 NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon",
         10: "decagon", 11: "hendecagon", 12: "dodecagon"}
-MIXED_THUMB = {"circle": 7, "square": 7}  # k drawn on the category index
+MIXED_THUMB = {"circle": 10, "square": 10}  # k drawn on the category index
 
 
 def draw_mixed(rec, px=480):
