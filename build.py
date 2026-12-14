@@ -313,11 +313,52 @@ def flowers_category():
     }
 
 
-CATEGORIES = [torus_category, mixed_category, flowers_category]
+# ---------- ring: n regular k-gons of side 1 in the annulus of least area, both radii free ----------
+def draw_ring(rec, px=480):
+    """SVG of one ring: the annulus shaded between its circles (a disk when r = 0) and the pieces in it."""
+    k, r, R = rec["k"], rec["r"], rec["R"]
+    half = R * 1.04
+    s = px / (2 * half)
+    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
+    sw = max(0.6, min(1.6, 0.03 * s))
+    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
+                    for _, x, y, t in rec["pieces"])
+    c = round(px / 2, 2)
+    ring = (f'<circle cx="{c}" cy="{c}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>'
+            + (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#fff" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else ""))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>{ring}'
+            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+
+
+def ring_figure(pg, r, name):
+    area = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
+    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} in a ring">'
+            f'<figcaption><b>n = {r["n"]}</b><span>area = {area:.6f}</span><span>r = {r["r"]:.4f}, R = {r["R"]:.4f}</span></figcaption></figure>')
+
+
+def ring_category():
+    pages = []
+    for k in range(3, 9):
+        recs = [r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "ring").glob(f"ring-{k}-*.json")) if r.get("verified")]
+        recs.sort(key=lambda r: r["n"])
+        if not recs: continue
+        pages.append({"slug": f"ring/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a ring", "short": SHAPE[k].capitalize(),
+                      "shape": SHAPE[k], "records": recs, "thumb": max(recs, key=lambda r: r["r"])})  # the widest hole
+    return {
+        "key": "ring", "title": "Polygons in a ring",
+        "blurb": "Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.",
+        "pages": pages, "draw": draw_ring, "num": lambda r: r["n"], "figure": ring_figure,
+        "desc": lambda pg: f"Smallest known ring holding n {pg['shape']} of side 1.",
+        "lede": lambda pg: f"My smallest rings, or disks, holding n {pg['shape']} of side 1.",
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
 NEXT = [
-    ("ring.svg", "Polygons in a ring"),
     ("consecutive.svg", "Triangles of sides 1 to n"),
 ]
 

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/ring/hexagons.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/ring/hexagons.html">
+<meta property="og:title" content="Hexagons in a ring">
+<meta property="og:description" content="Smallest known ring holding n hexagons of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/ring/img/hexagons-13.svg?v=b82ecdfc">
+<meta name="theme-color" content="#151515">
+<title>Hexagons in a ring</title>
+<meta name="description" content="Smallest known ring holding n hexagons of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Packing gallery</a>
+  <h1>Hexagons in a ring</h1>
+  <p class="lede">My smallest rings, or disks, holding n hexagons of side 1.</p>
+  <div class="grid big">
+<figure id="n1"><img src="img/hexagons-1.svg?v=5930219e" loading="lazy" alt="1 hexagons in a ring"><figcaption><b>n = 1</b><span>area = 3.141593</span><span>r = 0.0000, R = 1.0000</span></figcaption></figure>
+<figure id="n2"><img src="img/hexagons-2.svg?v=79303b26" loading="lazy" alt="2 hexagons in a ring"><figcaption><b>n = 2</b><span>area = 10.210177</span><span>r = 0.0000, R = 1.8028</span></figcaption></figure>
+<figure id="n3"><img src="img/hexagons-3.svg?v=7d68d9f7" loading="lazy" alt="3 hexagons in a ring"><figcaption><b>n = 3</b><span>area = 12.566372</span><span>r = 0.0000, R = 2.0000</span></figcaption></figure>
+<figure id="n4"><img src="img/hexagons-4.svg?v=f93dbc93" loading="lazy" alt="4 hexagons in a ring"><figcaption><b>n = 4</b><span>area = 15.577292</span><span>r = 0.2396, R = 2.2396</span></figcaption></figure>
+<figure id="n5"><img src="img/hexagons-5.svg?v=95a7e485" loading="lazy" alt="5 hexagons in a ring"><figcaption><b>n = 5</b><span>area = 17.699620</span><span>r = 0.6882, R = 2.4713</span></figcaption></figure>
+<figure id="n6"><img src="img/hexagons-6.svg?v=a98feb5c" loading="lazy" alt="6 hexagons in a ring"><figcaption><b>n = 6</b><span>area = 19.634956</span><span>r = 0.8660, R = 2.6458</span></figcaption></figure>
+<figure id="n7"><img src="img/hexagons-7.svg?v=e8e6097c" loading="lazy" alt="7 hexagons in a ring"><figcaption><b>n = 7</b><span>area = 21.991152</span><span>r = 0.0000, R = 2.6458</span></figcaption></figure>
+<figure id="n8"><img src="img/hexagons-8.svg?v=c69524d4" loading="lazy" alt="8 hexagons in a ring"><figcaption><b>n = 8</b><span>area = 27.058794</span><span>r = 1.5482, R = 3.3181</span></figcaption></figure>
+<figure id="n9"><img src="img/hexagons-9.svg?v=9bd292c2" loading="lazy" alt="9 hexagons in a ring"><figcaption><b>n = 9</b><span>area = 34.279204</span><span>r = 2.2117, R = 3.9753</span></figcaption></figure>
+<figure id="n10"><img src="img/hexagons-10.svg?v=d8deb084" loading="lazy" alt="10 hexagons in a ring"><figcaption><b>n = 10</b><span>area = 34.279204</span><span>r = 2.2117, R = 3.9753</span></figcaption></figure>
+<figure id="n11"><img src="img/hexagons-11.svg?v=3e622265" loading="lazy" alt="11 hexagons in a ring"><figcaption><b>n = 11</b><span>area = 37.848801</span><span>r = 2.5397, R = 4.3009</span></figcaption></figure>
+<figure id="n12"><img src="img/hexagons-12.svg?v=dad243d5" loading="lazy" alt="12 hexagons in a ring"><figcaption><b>n = 12</b><span>area = 40.887239</span><span>r = 0.0079, R = 3.6076</span></figcaption></figure>
+<figure id="n13"><img src="img/hexagons-13.svg?v=b82ecdfc" loading="lazy" alt="13 hexagons in a ring"><figcaption><b>n = 13</b><span>area = 44.938641</span><span>r = 3.1911, R = 4.9485</span></figcaption></figure>
+<figure id="n14"><img src="img/hexagons-14.svg?v=b415ec00" loading="lazy" alt="14 hexagons in a ring"><figcaption><b>n = 14</b><span>area = 47.187182</span><span>r = 0.2783, R = 3.8856</span></figcaption></figure>
+<figure id="n15"><img src="img/hexagons-15.svg?v=99c36be8" loading="lazy" alt="15 hexagons in a ring"><figcaption><b>n = 15</b><span>area = 52.775196</span><span>r = 0.6566, R = 4.1509</span></figcaption></figure>
+<figure id="n16"><img src="img/hexagons-16.svg?v=0fb8b4eb" loading="lazy" alt="16 hexagons in a ring"><figcaption><b>n = 16</b><span>area = 55.480376</span><span>r = 0.7632, R = 4.2711</span></figcaption></figure>
+<figure id="n17"><img src="img/hexagons-17.svg?v=8a9b9b65" loading="lazy" alt="17 hexagons in a ring"><figcaption><b>n = 17</b><span>area = 57.334074</span><span>r = 0.8660, R = 4.3589</span></figcaption></figure>
+<figure id="n18"><img src="img/hexagons-18.svg?v=63befc40" loading="lazy" alt="18 hexagons in a ring"><figcaption><b>n = 18</b><span>area = 57.334074</span><span>r = 0.8660, R = 4.3589</span></figcaption></figure>
+<figure id="n19"><img src="img/hexagons-19.svg?v=23d769e1" loading="lazy" alt="19 hexagons in a ring"><figcaption><b>n = 19</b><span>area = 59.690270</span><span>r = 0.0000, R = 4.3589</span></figcaption></figure>
+<figure id="n20"><img src="img/hexagons-20.svg?v=007012c4" loading="lazy" alt="20 hexagons in a ring"><figcaption><b>n = 20</b><span>area = 67.446911</span><span>r = 0.0000, R = 4.6335</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/ring/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/ring">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

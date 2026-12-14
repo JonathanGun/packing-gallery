@@ -22,43 +22,10 @@ EPS = 1e-11  # trivial cases: each shared vertex sits this far out from the cent
 def trivial(k, n): return n * (k - 2) <= 2 * k  # n interior angles pi (k - 2) / k fit in 2 pi
 
 
-class Pruned(mixed.Prob):
-    """Equal pieces: a pair whose centres are more than two circumradii apart cannot overlap, so only near pairs get hinges.
-    Each repair picks the near pairs from its start; viol then also asks every far pair to stay far."""
-    REACH = 0.6  # slack over two circumradii for picking near pairs
-
-    def setup(self):
-        self.P0, self.V0, self.S0 = self.P, self.V, self.S
-        self.pi, self.pj = np.array([p[0] for p in self.pairs], int), np.array([p[1] for p in self.pairs], int)
-        self.far = np.zeros(0, int)
-
-    def gaps(self, cx, cy): return np.hypot(cx[self.pi] - cx[self.pj], cy[self.pi] - cy[self.pj]) - 2 * self.rho[0]
-
-    def activate(self, cx, cy):
-        near = self.gaps(cx, cy) < self.REACH
-        rows = near[self.P0]
-        self.P, self.V, self.S = self.P0[rows], self.V0[rows], self.S0[rows]
-        self.far = np.where(~near)[0]
-
-    def far_ok(self, cx, cy): return bool((self.gaps(cx, cy)[self.far] > DELTA).all())
-
-    def far_lines(self, zm):
-        """Centre bisectors for pairs whose circumcircles are apart (they separate); the solver's lines for the rest."""
-        m, q = self.m, self.q
-        zm = zm.copy()
-        for p in np.where(self.gaps(zm[:m], zm[m:2 * m]) > 1e-6)[0]:
-            i, j = self.pairs[p]
-            phi = math.atan2(zm[m + j] - zm[m + i], zm[j] - zm[i])
-            zm[3 * m + p] = phi
-            zm[3 * m + q + p] = math.cos(phi) * (zm[i] + zm[j]) / 2 + math.sin(phi) * (zm[m + i] + zm[m + j]) / 2
-        return zm
-
-
-class Flower(Pruned):
+class Flower(mixed.Pruned):
     def __init__(self, k, n):
         super().__init__([k] * n, "square")  # the container check is switched off by passing size = inf
         self.k = k
-        self.setup()
         rho = 1 / (2 * math.sin(math.pi / k))
         a = math.pi / 2 + 2 * math.pi * np.arange(k + 1) / k
         self.LV = np.stack([rho * np.cos(a), rho * np.sin(a)], 1)  # LV[k] = LV[0]
@@ -101,12 +68,12 @@ class Flower(Pruned):
 
     def viol(self, z, r):
         zm = self.full(z, r)[0]
-        return super().viol(zm, math.inf) if self.far_ok(zm[:self.m], zm[self.m:2 * self.m]) else 1.0
+        return mixed.Prob.viol(self, zm, math.inf) if self.far_ok(zm[:self.m], zm[self.m:2 * self.m]) else 1.0
 
     def repair(self, z, r, iters=1500):
         x, y, _, _ = self.pose(z, r)
         self.activate(x, y)
-        return super().repair(z, r, iters)
+        return mixed.Prob.repair(self, z, r, iters)
 
     def lines(self, z, r, only=None):
         m = self.m
