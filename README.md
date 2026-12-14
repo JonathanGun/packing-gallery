@@ -110,11 +110,13 @@ All numbers are JSON floats. A pose `[x, y, theta]` places a regular N-gon of si
     problems/<problem>/      README.md (problem, score, data source), verify.py, and a solver if there is one
     data/<problem>/*.json    the packings
     docs/                    the generated site (do not edit by hand)
+    next/                    sketches for the "Coming next" cards on the index (the NEXT list in build.py)
 
 To add a problem `<key>`: put its README and checker in `problems/<key>/` and its packings in `data/<key>/`, then write
 a `<key>_category()` function in `build.py` and add it to `CATEGORIES`. Its pages get slugs `<key>/<name>`, so they land
 in `docs/<key>/` with their pictures in `docs/<key>/img/`, and each page links to `problems/<key>/verify.py` and
-`data/<key>/`. `torus_category` and `mixed_category` are the two examples.
+`data/<key>/`. `torus_category` and `mixed_category` are the two examples. If the problem has a placeholder card in
+`NEXT`, delete that entry and its sketch in `next/`.
 
 ## Contributing
 

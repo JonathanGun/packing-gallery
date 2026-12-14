@@ -35,9 +35,9 @@
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   a.card { text-decoration: none; }
-  a.card figure { position: relative; }
-  a.card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
-  a.card .at:empty { display: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -77,6 +77,13 @@
   <div class="grid">
 <a class="card" href="mixed/one-each-circle.html"><figure><img src="mixed/img/one-each-circle-10.svg" loading="lazy" alt="One of each in a circle" data-frames="mixed/img/one-each-circle-1.svg,mixed/img/one-each-circle-2.svg,mixed/img/one-each-circle-3.svg,mixed/img/one-each-circle-4.svg,mixed/img/one-each-circle-5.svg,mixed/img/one-each-circle-6.svg,mixed/img/one-each-circle-7.svg,mixed/img/one-each-circle-8.svg,mixed/img/one-each-circle-9.svg,mixed/img/one-each-circle-10.svg" data-ns="1,2,3,4,5,6,7,8,9,10" data-k="k"><span class="at"></span><figcaption><b>In a circle</b></figcaption></figure></a>
 <a class="card" href="mixed/one-each-square.html"><figure><img src="mixed/img/one-each-square-10.svg" loading="lazy" alt="One of each in a square" data-frames="mixed/img/one-each-square-1.svg,mixed/img/one-each-square-2.svg,mixed/img/one-each-square-3.svg,mixed/img/one-each-square-4.svg,mixed/img/one-each-square-5.svg,mixed/img/one-each-square-6.svg,mixed/img/one-each-square-7.svg,mixed/img/one-each-square-8.svg,mixed/img/one-each-square-9.svg,mixed/img/one-each-square-10.svg" data-ns="1,2,3,4,5,6,7,8,9,10" data-k="k"><span class="at"></span><figcaption><b>In a square</b></figcaption></figure></a>
+  </div>
+  <h2>Coming next</h2>
+  <div class="grid">
+<div class="card"><figure><img src="next/flowers.svg" loading="lazy" alt="Polygons around a circle"><span class="at">soon</span><figcaption><b>Polygons around a circle</b><span>Equal polygons, each touching a central circle. The smallest circle wins.</span></figcaption></figure></div>
+<div class="card"><figure><img src="next/ring.svg" loading="lazy" alt="Polygons in a ring"><span class="at">soon</span><figcaption><b>Polygons in a ring</b><span>Equal polygons inside a ring whose radii are both free. The smallest ring area wins.</span></figcaption></figure></div>
+<div class="card"><figure><img src="next/consecutive.svg" loading="lazy" alt="Triangles of sides 1 to n"><span class="at">soon</span><figcaption><b>Triangles of sides 1 to n</b><span>One triangle of each size in the smallest triangle. Pictured: n = 4 in side 7, a first try.</span></figcaption></figure></div>
+<div class="card"><figure><img src="next/covering.svg" loading="lazy" alt="Covering a square with disks"><span class="at">soon</span><figcaption><b>Covering a square with disks</b><span>Equal disks covering a square, as small as they can be. Pictured: n = 3, r = √65/16, the known best.</span></figcaption></figure></div>
   </div>
   <script>
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)

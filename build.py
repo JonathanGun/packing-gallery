@@ -4,7 +4,7 @@
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
 # pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links and after. Every page links to
 # problems/<key>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
-import html, json, math, os, sys
+import html, json, math, os, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -270,6 +270,14 @@ def mixed_category():
 
 CATEGORIES = [torus_category, mixed_category]
 
+# "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
+NEXT = [
+    ("flowers.svg", "Polygons around a circle", "Equal polygons, each touching a central circle. The smallest circle wins."),
+    ("ring.svg", "Polygons in a ring", "Equal polygons inside a ring whose radii are both free. The smallest ring area wins."),
+    ("consecutive.svg", "Triangles of sides 1 to n", "One triangle of each size in the smallest triangle. Pictured: n = 4 in side 7, a first try."),
+    ("covering.svg", "Covering a square with disks", "Equal disks covering a square, as small as they can be. Pictured: n = 3, r = √65/16, the known best."),
+]
+
 
 # ---------- pages ----------
 CSS = """
@@ -294,9 +302,9 @@ CSS = """
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   a.card { text-decoration: none; }
-  a.card figure { position: relative; }
-  a.card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
-  a.card .at:empty { display: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -383,8 +391,15 @@ def build():
                 f'<span class="at"></span><figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
+    soon = ""
+    if NEXT:
+        (DOCS / "next").mkdir(exist_ok=True)
+        for f, _, _ in NEXT: shutil.copy(ROOT / "next" / f, DOCS / "next" / f)
+        soon = '  <h2>Coming next</h2>\n  <div class="grid">\n' + "\n".join(
+            f'<div class="card"><figure><img src="next/{f}" loading="lazy" alt="{html.escape(t)}"><span class="at">soon</span>'
+            f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(c)}</span></figcaption></figure></div>' for f, t, c in NEXT) + "\n  </div>\n"
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
-            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + GROW)
+            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + soon + GROW)
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
