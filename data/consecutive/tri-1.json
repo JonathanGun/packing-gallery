@@ -1,0 +1,19 @@
+{
+ "problem": "equilateral triangles of sides 1..1 in an equilateral triangle",
+ "n": 1,
+ "pieces": [
+  [
+   1,
+   1.030466813895188e-16,
+   9.804820674814476e-17,
+   2.861310796765907e-16
+  ]
+ ],
+ "container": {
+  "shape": "triangle",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}
