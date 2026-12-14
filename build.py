@@ -226,14 +226,14 @@ def build():
                             f'<figcaption><b>n = {r["P"]}</b><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
             ps = [r["P"] for r in recs]
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["intro"].get(pg["slug"].split("/")[1].split("-")[0], "")} '
-                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>, n = {min(ps)} to {max(ps)}.</p>\n'
+                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>.</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n")
             thumb = f"img/{Path(pg['slug']).name}-{pg['thumb']['P']}.svg"
-            out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}, n = {min(ps)} to {max(ps)}.",
+            out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}.",
                                                      pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
             groups.setdefault(pg.get("group", ""), []).append(
                 f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}">'
-                f'<figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b><span>n = {min(ps)}–{max(ps)}</span></figcaption></figure></a>')
+                f'<figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
