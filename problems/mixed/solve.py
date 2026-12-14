@@ -17,11 +17,22 @@ OUT = Path(__file__).resolve().parents[2] / "data" / "mixed"
 def circumradius(n, unit="side"): return 1.0 if unit == "r1" else 1 / (2 * math.sin(math.pi / n))
 
 
+SQ3 = math.sqrt(3)
+TRI = [(math.cos(a), math.sin(a)) for a in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)]  # outward normals of the triangle container
+
+
+def tri_reach(wx, wy):
+    """Side of the smallest upright equilateral triangle, centroid at the origin, holding each point."""
+    return 2 * SQ3 * np.max([ux * wx + uy * wy for ux, uy in TRI], axis=0)
+
+
 def area(n, unit="side"): return n * circumradius(n, unit) ** 2 * math.sin(2 * math.pi / n) / 2
 
 
 class Prob:
     kind = "one"  # piece set, see ns_for
+    delta = DELTA  # hinge margin: every constraint is met with this much to spare
+    W = 4.0  # width of the "box" container
 
     def __init__(self, ns, shape, unit="side"):
         self.ns, self.shape, self.m, self.unit = list(ns), shape, len(ns), unit
@@ -55,7 +66,7 @@ class Prob:
         phi, cc = z[3 * m:3 * m + q], z[3 * m + q:]
         ux, uy = np.cos(phi), np.sin(phi)
         P, V = self.P, self.V
-        g = np.maximum(self.S * (ux[P] * wx[V] + uy[P] * wy[V] - cc[P]) + DELTA, 0)
+        g = np.maximum(self.S * (ux[P] * wx[V] + uy[P] * wy[V] - cc[P]) + self.delta, 0)
         f = g @ g
         coef = 2 * g * self.S
         gwx = np.bincount(V, coef * ux[P], self.nv).astype(float)
@@ -66,6 +77,14 @@ class Prob:
             r = np.sqrt(wx * wx + wy * wy) + 1e-300
             h = np.maximum(r - S + DELTA, 0); f += h @ h
             gwx += 2 * h * wx / r; gwy += 2 * h * wy / r
+        elif self.shape == "box":  # open-topped box 0 <= x <= W, 0 <= y, with a lid at y = S
+            for hv, gx, gy in ((-wx, -1, 0), (wx - self.W, 1, 0), (-wy, 0, -1), (wy - S, 0, 1)):
+                h = np.maximum(hv + self.delta, 0); f += h @ h
+                gwx += 2 * h * gx; gwy += 2 * h * gy
+        elif self.shape == "triangle":  # upright equilateral triangle of side S, centroid at the origin: u_k.w <= S / (2 sqrt 3)
+            for ux_, uy_ in TRI:
+                h = np.maximum(ux_ * wx + uy_ * wy - S / (2 * SQ3) + DELTA, 0); f += h @ h
+                gwx += 2 * h * ux_; gwy += 2 * h * uy_
         else:
             hx = np.maximum(np.abs(wx) - S / 2 + DELTA, 0); hy = np.maximum(np.abs(wy) - S / 2 + DELTA, 0)
             f += hx @ hx + hy @ hy
@@ -80,12 +99,16 @@ class Prob:
         m, q = self.m, self.q
         wx, wy, _, _ = self.verts(z)
         phi, cc = z[3 * m:3 * m + q], z[3 * m + q:]
-        g = self.S * (np.cos(phi)[self.P] * wx[self.V] + np.sin(phi)[self.P] * wy[self.V] - cc[self.P]) + DELTA
-        cont = (np.sqrt(wx * wx + wy * wy) - S if self.shape == "circle" else np.maximum(np.abs(wx), np.abs(wy)) - S / 2) + DELTA
+        g = self.S * (np.cos(phi)[self.P] * wx[self.V] + np.sin(phi)[self.P] * wy[self.V] - cc[self.P]) + self.delta
+        if self.shape == "box": return max(g.max(initial=-1), (np.maximum(np.maximum(-wx, wx - self.W), np.maximum(-wy, wy - S)) + self.delta).max())
+        cont = (np.sqrt(wx * wx + wy * wy) - S if self.shape == "circle" else tri_reach(wx, wy) - S if self.shape == "triangle"
+                else np.maximum(np.abs(wx), np.abs(wy)) - S / 2) + DELTA
         return max(g.max(initial=-1), cont.max())
 
     def size(self, z):
         wx, wy, _, _ = self.verts(z)
+        if self.shape == "triangle": return float(tri_reach(wx, wy).max())
+        if self.shape == "box": return float(wy.max())
         return float(np.sqrt(wx * wx + wy * wy).max()) if self.shape == "circle" else float(2 * np.maximum(np.abs(wx), np.abs(wy)).max())
 
     def lines(self, z, only=None):

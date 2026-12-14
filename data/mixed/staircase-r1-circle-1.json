@@ -1,0 +1,20 @@
+{
+ "problem": "staircase, n = 3..3, counts [1], circumradius 1",
+ "pieces": [
+  [
+   3,
+   -5.788913071655182e-17,
+   4.938323848642957e-17,
+   1.226230104811555
+  ]
+ ],
+ "container": {
+  "shape": "circle",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true,
+ "unit": "r1",
+ "set": "staircase"
+}

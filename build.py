@@ -279,15 +279,14 @@ def mixed_category():
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Consecutive polygons",
-        "blurb": "Pack one regular polygon of each size, from a triangle up, into the smallest circle or square: all with side 1, or all with circumradius 1.",
+        "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
         "desc": lambda pg: {"one": f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
                             "staircase": f"Smallest known {pg['shape']} holding k triangles, k - 1 squares, down to one (k + 2)-gon, all with circumradius 1.",
                             "halving": f"Smallest known {pg['shape']} holding 2^(k-1) triangles, half as many squares, down to one (k + 2)-gon, all with circumradius 1."}[pg["set"]],
         "lede": lambda pg: {"one": f"Pack one regular polygon of each {'side count' if pg['unit'] == 'r1' else 'size'}, from a triangle up, "
                                    f"all with {size(pg)}, into the smallest {pg['shape']}.",
-                            "staircase": f"<i>k</i> triangles, <i>k</i> − 1 squares, down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}: "
-                                         "the small ones fill the gaps round a few near-round big pieces.",
+                            "staircase": f"<i>k</i> triangles, <i>k</i> − 1 squares, and so on down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}.",
                             "halving": f"2<sup><i>k</i>−1</sup> triangles, half as many squares, and so on down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}."}[pg["set"]],
         "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
@@ -384,9 +383,8 @@ CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
 NEXT = [
-    ("staircase.svg", "Decreasing counts"),
-    ("halving.svg", "Halving counts"),
     ("consecutive.svg", "Triangles of sides 1 to n"),
+    ("gravity.svg", "Gravity piles"),
 ]
 
 
