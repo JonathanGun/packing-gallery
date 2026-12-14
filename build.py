@@ -230,7 +230,8 @@ def build():
             ps = [r["P"] for r in recs]
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["intro"].get(pg["slug"].split("/")[1].split("-")[0], "")} '
                     f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Click one to open its board and try to beat it.</p>\n'
-                    f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n")
+                    f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
+                    f'  <p><a href="https://polypack.fly.dev/records.html#space={cat["key"]}" target="_blank" rel="noopener">Full list on PolyPack</a></p>\n')
             thumb = f"img/{Path(pg['slug']).name}-{pg['thumb']['P']}.svg"
             out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}.",
                                                      pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
