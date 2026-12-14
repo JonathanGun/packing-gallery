@@ -1,6 +1,6 @@
 # Prove a stored packing with interval arithmetic, using its separating lines as the certificate.
-#   uv run -q --with mpmath python3 mixed/verify.py data/mixed/*.json      # check, then set score + verified
-#   uv run -q --with mpmath python3 mixed/verify.py --check data/mixed/*.json  # check only, change nothing
+#   uv run -q --with mpmath python3 problems/mixed/verify.py data/mixed/*.json      # check, then set score + verified
+#   uv run -q --with mpmath python3 problems/mixed/verify.py --check data/mixed/*.json  # check only, change nothing
 # Pieces are convex, the container is convex, so it is enough that:
 #   - for each pair (i, j) with line (phi, c), u = (cos phi, sin phi): every vertex w of i has u.w <= c, every vertex of j u.w >= c;
 #   - every vertex is inside the container (circle |w|^2 <= S^2 about the origin; square |x|, |y| <= S/2).

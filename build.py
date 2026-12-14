@@ -1,4 +1,4 @@
-# Build the gallery: python3 build.py [DETAIL_DIR]
+# Build the gallery into docs/: python3 build.py [DETAIL_DIR]
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
 # A category is one entry of CATEGORIES: a title, a blurb, its pages, and draw / figure / lede hooks. Add a category by adding one.
@@ -6,6 +6,7 @@ import html, json, math, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+DOCS = ROOT / "docs"  # GitHub Pages serves this folder
 SITE = "https://jonathangun.github.io/packing-gallery/"
 SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons",
          9: "nonagons", 10: "decagons", 11: "hendecagons", 12: "dodecagons"}
@@ -359,7 +360,7 @@ def build():
         groups = {}
         for pg in cat["pages"]:
             recs = pg["records"]; total += len(recs)
-            out = ROOT / pg["slug"]
+            out = DOCS / pg["slug"]
             (out.parent / "img").mkdir(parents=True, exist_ok=True)
             figs = []
             for r in recs:
@@ -381,9 +382,9 @@ def build():
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
             '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + GROW)
-    (ROOT / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
+    (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
-    (ROOT / ".nojekyll").write_text("")
+    (DOCS / ".nojekyll").write_text("")
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
 
 

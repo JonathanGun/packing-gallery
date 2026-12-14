@@ -1,16 +1,16 @@
 # Pack one regular polygon of each side count 3..k+2 (side 1) into the smallest circle or square.
-#   uv run -q --with numpy --with scipy python3 mixed/solve.py circle 5 --minutes 6 [--seed data/mixed/x.json]
-#   uv run -q --with numpy --with scipy python3 mixed/solve.py --selftest
+#   uv run -q --with numpy --with scipy python3 problems/mixed/solve.py circle 5 --minutes 6 [--seed data/mixed/x.json]
+#   uv run -q --with numpy --with scipy python3 problems/mixed/solve.py --selftest
 # Variables: per piece (x, y, theta); per pair a separating line (phi, c): vertices of i have u.w <= c, of j u.w >= c.
 # Penalty = squared hinges with margin DELTA; L-BFGS-B repairs at fixed size, then shrink-and-repair plus basin hopping.
-# Writes data/mixed/one-each-<shape>-<k>.json only when it beats what is there. mixed/verify.py proves and finalizes it.
+# Writes data/mixed/one-each-<shape>-<k>.json only when it beats what is there. problems/mixed/verify.py proves and finalizes it.
 import argparse, json, math, sys, time
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
 
 DELTA = 1e-7
-OUT = Path(__file__).resolve().parent.parent / "data" / "mixed"
+OUT = Path(__file__).resolve().parents[2] / "data" / "mixed"
 
 
 class Prob:
