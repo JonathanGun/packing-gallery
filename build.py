@@ -2,7 +2,7 @@
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
-# pages, and the hooks draw, num, figure, desc, lede, with optional links and after. Every page links to
+# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links and after. Every page links to
 # problems/<key>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
 import html, json, math, os, sys
 from pathlib import Path
@@ -244,7 +244,7 @@ def mixed_figure(pg, r, name):
     score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
     return (f'<figure id="k{k}"><img src="{name}" loading="lazy" alt="{mixed_range(k).capitalize()} in a {shape}">'
             f'<figcaption><b>k = {k}</b><span>{"r" if shape == "circle" else "s"} = {score:.6f}</span>'
-            f'<span>{mixed_range(k)}</span></figcaption></figure>')
+            f'<span>{mixed_range(k)}</span>' + (f'<span>{html.escape(r["holder"])}</span>' if r.get("holder") else "") + '</figcaption></figure>')
 
 
 def mixed_category():
@@ -261,7 +261,7 @@ def mixed_category():
     return {
         "key": "mixed", "title": "Consecutive polygons",
         "blurb": "Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest circle or square.",
-        "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "figure": mixed_figure,
+        "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
         "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up.",
         "lede": lambda pg: f"Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest {pg['shape']}.",
         "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
@@ -379,7 +379,7 @@ def build():
             ns = ",".join(str(cat["num"](r)) for r in recs)
             groups.setdefault(pg.get("group", ""), []).append(
                 f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}" '
-                f'data-frames="{frames}" data-ns="{ns}" data-k="{"k" if cat["key"] == "mixed" else "n"}">'
+                f'data-frames="{frames}" data-ns="{ns}" data-k="{cat.get("label", "n")}">'
                 f'<span class="at"></span><figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
