@@ -1,0 +1,18 @@
+{
+ "problem": "flower, 1 regular 4-gons",
+ "k": 4,
+ "n": 1,
+ "pieces": [
+  [
+   4,
+   0.7071067811965476,
+   0.0,
+   1.5707963267948966
+  ]
+ ],
+ "lines": [],
+ "r": 0.0,
+ "score": 0.0,
+ "trivial": true,
+ "verified": true
+}

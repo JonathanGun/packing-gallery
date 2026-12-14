@@ -4,7 +4,7 @@
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
 # pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links and after. Every page links to
 # problems/<key>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
-import html, json, math, os, shutil, sys
+import hashlib, html, json, math, os, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -268,11 +268,55 @@ def mixed_category():
     }
 
 
-CATEGORIES = [torus_category, mixed_category]
+# ---------- flowers: n regular k-gons of side 1 around a circle, each touching it ----------
+FLOWER_THUMB = 12  # n drawn on the category index
+
+
+def draw_flower(rec, px=480):
+    """SVG of one flower: the central circle (a dot when r = 0) and the pieces round it, coloured by side count."""
+    k, r = rec["k"], rec["r"]
+    half = max(math.hypot(a, b) for _, x, y, t in rec["pieces"] for a, b in piece(k, x, y, t)) * 1.04
+    s = px / (2 * half)
+    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
+    sw = max(0.6, min(1.6, 0.03 * s))
+    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
+                    for _, x, y, t in rec["pieces"])
+    c = round(px / 2, 2)
+    hub = (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else
+           f'<circle cx="{c}" cy="{c}" r="{1.6 * sw:.2f}" fill="#222"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>{hub}'
+            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+
+
+def flower_figure(pg, r, name):
+    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
+    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} around a circle">'
+            f'<figcaption><b>n = {r["n"]}</b><span>r = {"0" if r.get("trivial") else f"{score:.6f}"}</span></figcaption></figure>')
+
+
+def flowers_category():
+    pages = []
+    for k in range(3, 9):
+        recs = [r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "flowers").glob(f"flower-{k}-*.json")) if r.get("verified")]
+        recs.sort(key=lambda r: r["n"])
+        if not recs: continue
+        pages.append({"slug": f"flowers/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around a circle", "short": SHAPE[k].capitalize(),
+                      "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == FLOWER_THUMB), recs[-1])})
+    return {
+        "key": "flowers", "title": "Polygons around a circle",
+        "blurb": "Equal polygons of side 1, each touching a central circle from outside. The smallest circle wins.",
+        "pages": pages, "draw": draw_flower, "num": lambda r: r["n"], "figure": flower_figure,
+        "desc": lambda pg: f"Smallest known circle that n {pg['shape']} of side 1 all touch from outside.",
+        "lede": lambda pg: f"My smallest circles that n {pg['shape']} of side 1 all touch from outside.",
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+CATEGORIES = [torus_category, mixed_category, flowers_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
 NEXT = [
-    ("flowers.svg", "Polygons around a circle"),
     ("ring.svg", "Polygons in a ring"),
     ("consecutive.svg", "Triangles of sides 1 to n"),
 ]
@@ -370,19 +414,21 @@ def build():
             recs = pg["records"]; total += len(recs)
             out = DOCS / pg["slug"]
             (out.parent / "img").mkdir(parents=True, exist_ok=True)
-            figs = []
+            figs, ver = [], {}  # ver: picture name -> name?v=<content hash>, so Pages' cache never pairs a new caption with an old picture
             for r in recs:
                 name = f"img/{Path(pg['slug']).name}-{cat['num'](r)}.svg"
-                (out.parent / name).write_text(cat["draw"](r))
-                figs.append(cat["figure"](pg, r, name))
+                svg = cat["draw"](r)
+                (out.parent / name).write_text(svg)
+                ver[name] = f"{name}?v={hashlib.sha1(svg.encode()).hexdigest()[:8]}"
+                figs.append(cat["figure"](pg, r, ver[name]))
             links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat["key"]}/verify.py">My proof checker</a>',
                                                                         f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
                     f'  <p>{links}</p>\n' + (f'  <p>{cat["after"](pg)}</p>\n' if "after" in cat else ""))
-            thumb = f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"
+            thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
             out.with_suffix(".html").write_text(page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
-            frames = ",".join(f"{cat['key']}/img/{Path(pg['slug']).name}-{cat['num'](r)}.svg" for r in recs)
+            frames = ",".join(f"{cat['key']}/{v}" for v in ver.values())  # in record order
             ns = ",".join(str(cat["num"](r)) for r in recs)
             groups.setdefault(pg.get("group", ""), []).append(
                 f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}" '
