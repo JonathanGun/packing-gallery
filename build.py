@@ -1,13 +1,16 @@
 # Build the gallery into docs/: python3 build.py [DETAIL_DIR]
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
-# A category is one entry of CATEGORIES: a title, a blurb, its pages, and draw / figure / lede hooks. Add a category by adding one.
+# A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
+# pages, and the hooks draw, num, figure, desc, lede, with optional links and after. Every page links to
+# problems/<key>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
 import html, json, math, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DOCS = ROOT / "docs"  # GitHub Pages serves this folder
 SITE = "https://jonathangun.github.io/packing-gallery/"
+REPO = "https://github.com/JonathanGun/packing-gallery"
 SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons",
          9: "nonagons", 10: "decagons", 11: "hendecagons", 12: "dodecagons"}
 FAMILY = {"sq": "square torus", "hex": "hexagonal torus", "free": "free torus"}
@@ -203,7 +206,7 @@ def torus_category():
         "lede": lambda pg: (f'{TORUS_INTRO[pg["slug"].split("/")[1].split("-")[0]]} Best known packings from '
                             '<a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Darker pieces touch more neighbours; '
                             'grey ones touch none. Click one to open its board and try to beat it.'),
-        "after": lambda pg: '<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>',
+        "links": lambda pg: ['<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>'],
     }
 
 
@@ -255,15 +258,13 @@ def mixed_category():
         if not recs: continue
         pages.append({"slug": f"mixed/one-each-{shape}", "title": f"One of each in a {shape}", "short": f"In a {shape}", "shape": shape,
                       "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_THUMB[shape]), recs[-1])})
-    data = "https://github.com/JonathanGun/packing-gallery/tree/main/data/mixed"
     return {
         "key": "mixed", "title": "Consecutive polygons",
         "blurb": "Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest circle or square.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "figure": mixed_figure,
         "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up.",
         "lede": lambda pg: f"Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest {pg['shape']}.",
-        "after": lambda pg: (f'<a href="{data}">Download the packings and proofs</a></p>\n'
-                             '  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a>'),
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
 
@@ -346,7 +347,7 @@ def page(title, desc, path, body, image=None, back=("../", "← Packing gallery"
 <main>
   <a class="back" href="{back[0]}">{back[1]}</a>
 {body}
-  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="{REPO}">Source</a></footer>
 </main>
 </body>
 </html>
@@ -367,9 +368,11 @@ def build():
                 name = f"img/{Path(pg['slug']).name}-{cat['num'](r)}.svg"
                 (out.parent / name).write_text(cat["draw"](r))
                 figs.append(cat["figure"](pg, r, name))
+            links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat["key"]}/verify.py">My proof checker</a>',
+                                                                        f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
-                    f'  <p>{cat["after"](pg)}</p>\n')
+                    f'  <p>{links}</p>\n' + (f'  <p>{cat["after"](pg)}</p>\n' if "after" in cat else ""))
             thumb = f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"
             out.with_suffix(".html").write_text(page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
             frames = ",".join(f"{cat['key']}/img/{Path(pg['slug']).name}-{cat['num'](r)}.svg" for r in recs)
