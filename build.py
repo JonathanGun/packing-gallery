@@ -1,17 +1,17 @@
 # Build the gallery: python3 build.py [DETAIL_DIR]
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
-# A category is one entry of CATEGORIES: a title, a blurb, its pages, and a draw function. Add a category by adding one.
+# A category is one entry of CATEGORIES: a title, a blurb, its pages, and draw / figure / lede hooks. Add a category by adding one.
 import html, json, math, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = "https://jonathangun.github.io/packing-gallery/"
 SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons",
-         9: "nonagons", 10: "decagons", 12: "dodecagons"}
+         9: "nonagons", 10: "decagons", 11: "hendecagons", 12: "dodecagons"}
 FAMILY = {"sq": "square torus", "hex": "hexagonal torus", "free": "free torus"}
 COLOR = {0: "#3d7cc9", 3: "#d0553f", 4: "#3f9b6b", 5: "#8a5cc2", 6: "#d39a2c", 7: "#c2477e", 8: "#2f8f9d",
-         9: "#7a8c2e", 10: "#b0653a", 12: "#5466b8"}
+         9: "#7a8c2e", 10: "#b0653a", 11: "#7d7468", 12: "#5466b8"}
 
 
 # ---------- torus geometry ----------
@@ -50,10 +50,56 @@ def voronoi(b1, b2):
     return poly
 
 
+def poly_gap(A, B):
+    """Distance between two separated convex polygons (vertex to edge, both ways); about 0 when they touch."""
+    def seg(p, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+        return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+    return min(min(seg(p, Q[k], Q[(k + 1) % len(Q)]) for p in P for k in range(len(Q))) for P, Q in ((A, B), (B, A)))
+
+
+TOUCH = 1e-5  # pieces closer than this count as touching
+
+
+def contacts(rec, b1, b2):
+    """How many neighbours each piece touches, across the glued edges too."""
+    N, det = rec["N"], b1[0] * b2[1] - b1[1] * b2[0]
+    poses = []
+    for x, y, t in rec["config"]["poses"]:  # fold each centre into the base cell, so the 3 x 3 neighbouring cells are enough
+        u = (x * b2[1] - y * b2[0]) / det; v = (b1[0] * y - b1[1] * x) / det
+        u, v = u - math.floor(u), v - math.floor(v)
+        poses.append((u * b1[0] + v * b2[0], u * b1[1] + v * b2[1], t))
+    reach = 1.0 if N == 0 else 1 / math.sin(math.pi / N)  # two circumradii
+    count = [0] * len(poses)
+    for i, (xi, yi, ti) in enumerate(poses):
+        for j in range(i, len(poses)):
+            xj, yj, tj = poses[j]
+            for a in (-1, 0, 1):
+                for b in (-1, 0, 1):
+                    if i == j and (a, b) <= (0, 0): continue  # a piece meets its own copies once per pair of offsets
+                    ox, oy = xj + a * b1[0] + b * b2[0], yj + a * b1[1] + b * b2[1]
+                    d = math.hypot(ox - xi, oy - yi)
+                    if d > reach + TOUCH: continue
+                    gap = d - 1 if N == 0 else poly_gap(piece(N, xi, yi, ti), piece(N, ox, oy, tj))
+                    if gap < TOUCH:
+                        count[i] += 1; count[j] += 1
+    return count
+
+
+def shade(base, c, top=6):
+    """Light to dark in the page's colour as a piece touches more neighbours; grey when it touches none."""
+    if c == 0: return "#c4c4c4"
+    t = 0.3 + 0.7 * min(c, top) / top
+    r, g, b = (int(base[k:k + 2], 16) for k in (1, 3, 5))
+    return "#%02x%02x%02x" % tuple(round(255 + (v - 255) * t) for v in (r, g, b))
+
+
 def draw_torus(rec, px=480):
-    """SVG of one torus packing: one period in full colour inside its dashed cell, the neighbouring copies faded."""
+    """SVG of one torus packing: one period inside its dashed cell, the neighbouring copies faded; darker pieces touch more."""
     fam, N = rec["family"], rec["N"]
     b1, b2 = lattice(fam, rec["config"], rec["score"])
+    fills = [shade(COLOR.get(N, "#555555"), c) for c in contacts(rec, b1, b2)]
     det = b1[0] * b2[1] - b1[1] * b2[0]
     cell = voronoi(b1, b2)
     xs, ys = [p[0] for p in cell], [p[1] for p in cell]
@@ -62,7 +108,8 @@ def draw_torus(rec, px=480):
     s = px / (2 * half)
     T = lambda x, y: (round((x - x0) * s, 2), round((y1 - y) * s, 2))  # y up
     shapes = []
-    for (x, y, t) in rec["config"]["poses"]:
+    for pi, (x, y, t) in enumerate(rec["config"]["poses"]):
+        fc = fills[pi]
         u = (x * b2[1] - y * b2[0]) / det; v = (b1[0] * y - b1[1] * x) / det  # lattice coordinates
         u, v = u - math.floor(u), v - math.floor(v)
         cands = [((u + i) * b1[0] + (v + j) * b2[0], (u + i) * b1[1] + (v + j) * b2[1]) for i in (-2, -1, 0, 1) for j in (-2, -1, 0, 1)]
@@ -72,11 +119,11 @@ def draw_torus(rec, px=480):
                 ox, oy = cx + i * b1[0] + j * b2[0], cy + i * b1[1] + j * b2[1]
                 if N == 0:
                     if x0 - 1 < ox < x1 + 1 and y0 - 1 < oy < y1 + 1:
-                        X, Y = T(ox, oy); shapes.append(f'<circle cx="{X}" cy="{Y}" r="{round(0.5 * s, 2)}"/>')
+                        X, Y = T(ox, oy); shapes.append(f'<circle fill="{fc}" cx="{X}" cy="{Y}" r="{round(0.5 * s, 2)}"/>')
                 else:
                     P = piece(N, ox, oy, t)
                     if max(p[0] for p in P) > x0 and min(p[0] for p in P) < x1 and max(p[1] for p in P) > y0 and min(p[1] for p in P) < y1:
-                        shapes.append('<polygon points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in P)) + '"/>')
+                        shapes.append(f'<polygon fill="{fc}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in P)) + '"/>')
     body = "".join(shapes)
     cellpts = " ".join(f"{a},{b}" for a, b in (T(*p) for p in cell))
     sw = max(0.6, min(1.6, 0.03 * s))
@@ -84,8 +131,8 @@ def draw_torus(rec, px=480):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
             f'<defs><clipPath id="c"><polygon points="{cellpts}"/></clipPath></defs>'
             f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<g fill="{c}" fill-opacity=".16" stroke="{c}" stroke-opacity=".35" stroke-width="{sw:.2f}">{body}</g>'
-            f'<g clip-path="url(#c)" fill="{c}" fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}">{body}</g>'
+            f'<g fill-opacity=".16" stroke="{c}" stroke-opacity=".35" stroke-width="{sw:.2f}">{body}</g>'
+            f'<g clip-path="url(#c)" fill-opacity=".92" stroke="#fff" stroke-width="{sw:.2f}">{body}</g>'
             f'<polygon points="{cellpts}" fill="none" stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/></svg>')
 
 
@@ -126,6 +173,17 @@ def load_torus():
 TORUS_THUMB = {}  # (family, N) -> P drawn on the category index; filled in thumbs.json
 
 
+def torus_figure(pg, r, name):
+    a, b = torus_caption(r)
+    who = html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")
+    board = f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
+    return (f'<figure id="n{r["P"]}"><a {board}><img src="{name}" loading="lazy" alt="{r["P"]} {html.escape(pg["title"].lower())}"></a>'
+            f'<figcaption><a class="t" {board}>n = {r["P"]}</a><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
+
+
+TORUS_INTRO = {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."}
+
+
 def torus_category():
     thumbs = json.loads((ROOT / "data" / "torus-thumbs.json").read_text()) if (ROOT / "data" / "torus-thumbs.json").exists() else {}
     pages = []
@@ -139,12 +197,76 @@ def torus_category():
         "key": "torus", "title": "Packing on a torus",
         "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
                   "leaving one side comes back on the other. The dashed line marks one period."),
-        "pages": pages, "draw": draw_torus, "caption": torus_caption,
-        "intro": {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."},
+        "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "figure": torus_figure,
+        "desc": lambda pg: f"Best known packings of {pg['title'].lower()}.",
+        "lede": lambda pg: (f'{TORUS_INTRO[pg["slug"].split("/")[1].split("-")[0]]} Best known packings from '
+                            '<a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Darker pieces touch more neighbours; '
+                            'grey ones touch none. Click one to open its board and try to beat it.'),
+        "after": lambda pg: '<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>',
     }
 
 
-CATEGORIES = [torus_category]
+# ---------- consecutive polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
+NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon",
+        10: "decagon", 11: "hendecagon", 12: "dodecagon"}
+MIXED_THUMB = {"circle": 7, "square": 7}  # k drawn on the category index
+
+
+def draw_mixed(rec, px=480):
+    """SVG of one packing: the container outline and the pieces, each coloured by its side count."""
+    S, shape = rec["container"]["size"], rec["container"]["shape"]
+    half = (S if shape == "circle" else S / 2) * 1.04
+    s = px / (2 * half)
+    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
+    sw = max(0.6, min(1.6, 0.03 * s))
+    polys = "".join(f'<polygon fill="{COLOR[n]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(n, x, y, t))) + '"/>'
+                    for n, x, y, t in rec["pieces"])
+    c = round(px / 2, 2)
+    box = (f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}"/>' if shape == "circle" else
+           f'<rect x="{round((half - S / 2) * s, 2)}" y="{round((half - S / 2) * s, 2)}" width="{round(S * s, 2)}" height="{round(S * s, 2)}"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>'
+            f'<g fill="none" stroke="#222" stroke-width="{sw:.2f}">{box}</g>'
+            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+
+
+def mixed_range(k):
+    top = NAME[k + 2]
+    return "triangle" if k == 1 else f"triangle and {top}" if k == 2 else f"triangle to {top}"
+
+
+def mixed_figure(pg, r, name):
+    k, shape = r["k"], r["container"]["shape"]
+    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
+    return (f'<figure id="k{k}"><img src="{name}" loading="lazy" alt="{mixed_range(k).capitalize()} in a {shape}">'
+            f'<figcaption><b>k = {k}</b><span>{"r" if shape == "circle" else "s"} = {score:.6f}</span>'
+            f'<span>{mixed_range(k)}</span></figcaption></figure>')
+
+
+def mixed_category():
+    pages = []
+    for shape in ("circle", "square"):
+        recs = []
+        for f in (ROOT / "data" / "mixed").glob(f"one-each-{shape}-*.json"):
+            r = json.loads(f.read_text())
+            if r.get("verified"): recs.append(dict(r, k=len(r["pieces"])))
+        recs.sort(key=lambda r: r["k"])
+        if not recs: continue
+        pages.append({"slug": f"mixed/one-each-{shape}", "title": f"One of each in a {shape}", "short": f"In a {shape}", "shape": shape,
+                      "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_THUMB[shape]), recs[-1])})
+    data = "https://github.com/JonathanGun/packing-gallery/tree/main/data/mixed"
+    return {
+        "key": "mixed", "title": "Consecutive polygons",
+        "blurb": "Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest circle or square.",
+        "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "figure": mixed_figure,
+        "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up.",
+        "lede": lambda pg: f"Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest {pg['shape']}.",
+        "after": lambda pg: (f'<a href="{data}">Download the packings and proofs</a></p>\n'
+                             '  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a>'),
+    }
+
+
+CATEGORIES = [torus_category, mixed_category]
 
 
 # ---------- pages ----------
@@ -170,11 +292,30 @@ CSS = """
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   a.card { text-decoration: none; }
+  a.card .at { color: var(--muted); font-variant-numeric: tabular-nums; }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { margin-right: 1rem; }
+"""
+
+
+# Hovering a card on the index plays its page's packings in order, then it returns to its thumbnail.
+GROW = """  <script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    for (const img of document.querySelectorAll("img[data-frames]")) {
+      const card = img.closest("a"), at = card.querySelector(".at"), still = img.getAttribute("src");
+      const frames = img.dataset.frames.split(","), ns = img.dataset.ns.split(",");
+      let timer = null, i = 0, loaded = false;
+      const show = () => { img.src = frames[i]; at.textContent = img.dataset.k + " = " + ns[i]; };
+      card.addEventListener("mouseenter", () => {
+        if (!loaded) { frames.forEach((f) => { new Image().src = f; }); loaded = true; }
+        i = 0; show(); timer = setInterval(() => { i = (i + 1) % frames.length; show(); }, 200);
+      });
+      card.addEventListener("mouseleave", () => { clearInterval(timer); img.src = still; at.textContent = ""; });
+    }
+  </script>
 """
 
 
@@ -210,7 +351,7 @@ def page(title, desc, path, body, image=None, back=("../", "← Packing gallery"
 
 
 def build():
-    cats = [c() for c in CATEGORIES]
+    cats = [c for c in (f() for f in CATEGORIES) if c["pages"]]
     sections, total = [], 0
     for cat in cats:
         groups = {}
@@ -220,28 +361,24 @@ def build():
             (out.parent / "img").mkdir(parents=True, exist_ok=True)
             figs = []
             for r in recs:
-                name = f"img/{Path(pg['slug']).name}-{r['P']}.svg"
+                name = f"img/{Path(pg['slug']).name}-{cat['num'](r)}.svg"
                 (out.parent / name).write_text(cat["draw"](r))
-                a, b = cat["caption"](r)
-                who = html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")
-                board = f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
-                figs.append(f'<figure id="n{r["P"]}"><a {board}><img src="{name}" loading="lazy" alt="{r["P"]} {html.escape(pg["title"].lower())}"></a>'
-                            f'<figcaption><a class="t" {board}>n = {r["P"]}</a><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
-            ps = [r["P"] for r in recs]
-            body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["intro"].get(pg["slug"].split("/")[1].split("-")[0], "")} '
-                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Click one to open its board and try to beat it.</p>\n'
+                figs.append(cat["figure"](pg, r, name))
+            body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
-                    f'  <p><a href="https://polypack.fly.dev/records.html#space={cat["key"]}" target="_blank" rel="noopener">Full list on PolyPack</a></p>\n')
-            thumb = f"img/{Path(pg['slug']).name}-{pg['thumb']['P']}.svg"
-            out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}.",
-                                                     pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
+                    f'  <p>{cat["after"](pg)}</p>\n')
+            thumb = f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"
+            out.with_suffix(".html").write_text(page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
+            frames = ",".join(f"{cat['key']}/img/{Path(pg['slug']).name}-{cat['num'](r)}.svg" for r in recs)
+            ns = ",".join(str(cat["num"](r)) for r in recs)
             groups.setdefault(pg.get("group", ""), []).append(
-                f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}">'
-                f'<figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
+                f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}" '
+                f'data-frames="{frames}" data-ns="{ns}" data-k="{"k" if cat["key"] == "mixed" else "n"}">'
+                f'<figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b> <span class="at"></span></figcaption></figure></a>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
-            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections))
+            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + GROW)
     (ROOT / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (ROOT / ".nojekyll").write_text("")

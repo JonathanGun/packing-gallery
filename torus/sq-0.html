@@ -35,6 +35,7 @@
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   a.card { text-decoration: none; }
+  a.card .at { color: var(--muted); font-variant-numeric: tabular-nums; }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -46,7 +47,7 @@
 <main>
   <a class="back" href="../">← Packing gallery</a>
   <h1>Disks on a square torus</h1>
-  <p class="lede">Square torus of side L. Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Click one to open its board and try to beat it.</p>
+  <p class="lede">Square torus of side L. Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Darker pieces touch more neighbours; grey ones touch none. Click one to open its board and try to beat it.</p>
   <div class="grid big">
 <figure id="n1"><a href="https://polypack.fly.dev/#space=torus/sq/0/1" target="_blank" rel="noopener"><img src="img/sq-0-1.svg" loading="lazy" alt="1 disks on a square torus"></a><figcaption><a class="t" href="https://polypack.fly.dev/#space=torus/sq/0/1" target="_blank" rel="noopener">n = 1</a><span>L = 1.000000</span><span>density 0.7854</span><span>PolyPack research record</span></figcaption></figure>
 <figure id="n2"><a href="https://polypack.fly.dev/#space=torus/sq/0/2" target="_blank" rel="noopener"><img src="img/sq-0-2.svg" loading="lazy" alt="2 disks on a square torus"></a><figcaption><a class="t" href="https://polypack.fly.dev/#space=torus/sq/0/2" target="_blank" rel="noopener">n = 2</a><span>L = 1.414214</span><span>density 0.7854</span><span>PolyPack research record</span></figcaption></figure>
