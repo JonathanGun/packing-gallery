@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/">
+<meta property="og:title" content="Packing gallery">
+<meta property="og:description" content="Best known packings of equal pieces on a torus and other spaces, one page per shape.">
+
+<meta name="theme-color" content="#151515">
+<title>Packing gallery</title>
+<meta name="description" content="Best known packings of equal pieces on a torus and other spaces, one page per shape.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  a.card:hover figcaption b { text-decoration: underline; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="https://jonathangun.github.io/">← Jonathan Yudi Gunawan</a>
+  <h1>Packing gallery</h1>
+  <p class="lede">Pictures of the best known packings of equal pieces, one page per shape, in the spirit of <a href="https://erich-friedman.github.io/packing/">Erich Friedman's Packing Center</a>, for problems his pages do not cover. 420 packings so far, most of them found on <a href="https://polypack.fly.dev">PolyPack</a>.</p>
+  <h2>Packing on a torus</h2>
+  <p>A flat torus is a square, or a hexagon, whose opposite edges are glued: a piece that leaves on one side comes back on the other. How small can the torus be and still hold n pieces? There are no walls to waste space against, so the question is how well the shape itself packs. Each picture shows one period in colour, inside the dashed cell, and its neighbouring copies faded around it.</p>
+  <h3>Square torus</h3>
+  <div class="grid">
+<a class="card" href="torus/sq-0.html"><figure><img src="torus/img/sq-0-15.svg" loading="lazy" alt="Disks on a square torus"><figcaption><b>Disks</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-3.html"><figure><img src="torus/img/sq-3-14.svg" loading="lazy" alt="Triangles on a square torus"><figcaption><b>Triangles</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-4.html"><figure><img src="torus/img/sq-4-21.svg" loading="lazy" alt="Squares on a square torus"><figcaption><b>Squares</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-5.html"><figure><img src="torus/img/sq-5-30.svg" loading="lazy" alt="Pentagons on a square torus"><figcaption><b>Pentagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-6.html"><figure><img src="torus/img/sq-6-30.svg" loading="lazy" alt="Hexagons on a square torus"><figcaption><b>Hexagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-7.html"><figure><img src="torus/img/sq-7-19.svg" loading="lazy" alt="Heptagons on a square torus"><figcaption><b>Heptagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/sq-8.html"><figure><img src="torus/img/sq-8-8.svg" loading="lazy" alt="Octagons on a square torus"><figcaption><b>Octagons</b><span>n = 1–30</span></figcaption></figure></a>
+  </div>
+  <h3>Hexagonal torus</h3>
+  <div class="grid">
+<a class="card" href="torus/hex-0.html"><figure><img src="torus/img/hex-0-7.svg" loading="lazy" alt="Disks on a hexagonal torus"><figcaption><b>Disks</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-3.html"><figure><img src="torus/img/hex-3-7.svg" loading="lazy" alt="Triangles on a hexagonal torus"><figcaption><b>Triangles</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-4.html"><figure><img src="torus/img/hex-4-18.svg" loading="lazy" alt="Squares on a hexagonal torus"><figcaption><b>Squares</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-5.html"><figure><img src="torus/img/hex-5-27.svg" loading="lazy" alt="Pentagons on a hexagonal torus"><figcaption><b>Pentagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-6.html"><figure><img src="torus/img/hex-6-29.svg" loading="lazy" alt="Hexagons on a hexagonal torus"><figcaption><b>Hexagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-7.html"><figure><img src="torus/img/hex-7-13.svg" loading="lazy" alt="Heptagons on a hexagonal torus"><figcaption><b>Heptagons</b><span>n = 1–30</span></figcaption></figure></a>
+<a class="card" href="torus/hex-8.html"><figure><img src="torus/img/hex-8-30.svg" loading="lazy" alt="Octagons on a hexagonal torus"><figcaption><b>Octagons</b><span>n = 1–30</span></figcaption></figure></a>
+  </div>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>
