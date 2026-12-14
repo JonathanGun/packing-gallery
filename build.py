@@ -170,7 +170,9 @@ CSS = """
   a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
   a:hover { text-decoration-color: currentColor; }
   a.card { text-decoration: none; }
-  a.card:hover figcaption b { text-decoration: underline; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { margin-right: 1rem; }
 """
@@ -222,11 +224,12 @@ def build():
                 (out.parent / name).write_text(cat["draw"](r))
                 a, b = cat["caption"](r)
                 who = html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")
-                figs.append(f'<figure id="n{r["P"]}"><img src="{name}" loading="lazy" alt="{r["P"]} {html.escape(pg["title"].lower())}">'
-                            f'<figcaption><b>n = {r["P"]}</b><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
+                board = f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
+                figs.append(f'<figure id="n{r["P"]}"><a {board}><img src="{name}" loading="lazy" alt="{r["P"]} {html.escape(pg["title"].lower())}"></a>'
+                            f'<figcaption><a class="t" {board}>n = {r["P"]}</a><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
             ps = [r["P"] for r in recs]
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["intro"].get(pg["slug"].split("/")[1].split("-")[0], "")} '
-                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>.</p>\n'
+                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Click one to open its board and try to beat it.</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n")
             thumb = f"img/{Path(pg['slug']).name}-{pg['thumb']['P']}.svg"
             out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}.",
