@@ -272,9 +272,9 @@ CATEGORIES = [torus_category, mixed_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
 NEXT = [
-    ("flowers.svg", "Polygons around a circle", "Equal polygons, each touching a central circle. The smallest circle wins."),
-    ("ring.svg", "Polygons in a ring", "Equal polygons inside a ring whose radii are both free. The smallest ring area wins."),
-    ("consecutive.svg", "Triangles of sides 1 to n", "One triangle of each size in the smallest triangle. Pictured: n = 4 in side 7, a first try."),
+    ("flowers.svg", "Polygons around a circle"),
+    ("ring.svg", "Polygons in a ring"),
+    ("consecutive.svg", "Triangles of sides 1 to n"),
 ]
 
 
@@ -393,10 +393,10 @@ def build():
     soon = ""
     if NEXT:
         (DOCS / "next").mkdir(exist_ok=True)
-        for f, _, _ in NEXT: shutil.copy(ROOT / "next" / f, DOCS / "next" / f)
+        for f, _ in NEXT: shutil.copy(ROOT / "next" / f, DOCS / "next" / f)
         soon = '  <h2>Coming next</h2>\n  <div class="grid">\n' + "\n".join(
             f'<div class="card"><figure><img src="next/{f}" loading="lazy" alt="{html.escape(t)}"><span class="at">soon</span>'
-            f'<figcaption><b>{html.escape(t)}</b><span>{html.escape(c)}</span></figcaption></figure></div>' for f, t, c in NEXT) + "\n  </div>\n"
+            f'<figcaption><b>{html.escape(t)}</b></figcaption></figure></div>' for f, t in NEXT) + "\n  </div>\n"
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
             '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + soon + GROW)
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
