@@ -275,7 +275,6 @@ NEXT = [
     ("flowers.svg", "Polygons around a circle", "Equal polygons, each touching a central circle. The smallest circle wins."),
     ("ring.svg", "Polygons in a ring", "Equal polygons inside a ring whose radii are both free. The smallest ring area wins."),
     ("consecutive.svg", "Triangles of sides 1 to n", "One triangle of each size in the smallest triangle. Pictured: n = 4 in side 7, a first try."),
-    ("covering.svg", "Covering a square with disks", "Equal disks covering a square, as small as they can be. Pictured: n = 3, r = √65/16, the known best."),
 ]
 
 
