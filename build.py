@@ -137,14 +137,10 @@ def torus_category():
                       "records": recs, "thumb": thumb})
     return {
         "key": "torus", "title": "Packing on a torus",
-        "blurb": ("A flat torus is a square, or a hexagon, whose opposite edges are glued: a piece that leaves on one "
-                  "side comes back on the other. How small can the torus be and still hold n pieces? There are no walls "
-                  "to waste space against, so the question is how well the shape itself packs. Each picture shows one "
-                  "period in colour, inside the dashed cell, and its neighbouring copies faded around it."),
+        "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
+                  "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "caption": torus_caption,
-        "intro": {"sq": "The square torus: each period is a square of side L.",
-                  "hex": "The hexagonal torus: the honeycomb lattice, its copies L apart; each period is drawn as a regular hexagon.",
-                  "free": "The free torus: any lattice, scored by the square root of its cell area."},
+        "intro": {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."},
     }
 
 
@@ -230,8 +226,7 @@ def build():
                             f'<figcaption><b>n = {r["P"]}</b><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
             ps = [r["P"] for r in recs]
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["intro"].get(pg["slug"].split("/")[1].split("-")[0], "")} '
-                    f'The best known packings of n = {min(ps)} to {max(ps)}, from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. '
-                    f'Smaller is better; density is the share of the cell the pieces cover.</p>\n'
+                    f'Best known packings from <a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>, n = {min(ps)} to {max(ps)}.</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n")
             thumb = f"img/{Path(pg['slug']).name}-{pg['thumb']['P']}.svg"
             out.with_suffix(".html").write_text(page(pg["title"], f"Best known packings of {pg['title'].lower()}, n = {min(ps)} to {max(ps)}.",
@@ -241,10 +236,9 @@ def build():
                 f'<figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b><span>n = {min(ps)}–{max(ps)}</span></figcaption></figure></a>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
-    body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Pictures of the best known packings of equal pieces, one page per shape, in the '
-            'spirit of <a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>, for problems his pages '
-            f'do not cover. {total} packings so far, most of them found on <a href="https://polypack.fly.dev">PolyPack</a>.</p>\n' + "".join(sections))
-    (ROOT / "index.html").write_text(page("Packing gallery", "Best known packings of equal pieces on a torus and other spaces, one page per shape.",
+    body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
+            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections))
+    (ROOT / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (ROOT / ".nojekyll").write_text("")
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
