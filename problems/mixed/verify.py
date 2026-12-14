@@ -50,7 +50,7 @@ def check(d, contain=True):
 def finalize(path):
     """Round the tight size up at 1e-9, store it as container size and score, and prove the packing at that size."""
     d = json.loads(path.read_text())
-    ub = check(d, contain=False)
+    ub = check(d, contain=False) + mpf(10) ** -12  # slack: a vertex exactly on the container must still prove
     score = float(ceil(ub * 10 ** 9) / 10 ** 9)
     if score < ub: score = float((ceil(ub * 10 ** 9) + 1) / 10 ** 9)
     d["container"]["size"], d["score"], d["verified"] = score, score, True

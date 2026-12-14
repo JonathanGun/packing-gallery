@@ -1,0 +1,19 @@
+{
+ "problem": "one of each, n = 3..3, circumradius 1",
+ "pieces": [
+  [
+   3,
+   0.12940952255126018,
+   0.12940952255126065,
+   1.3089969389957476
+  ]
+ ],
+ "container": {
+  "shape": "square",
+  "size": 1.673032608
+ },
+ "lines": [],
+ "score": 1.673032608,
+ "verified": true,
+ "unit": "r1"
+}

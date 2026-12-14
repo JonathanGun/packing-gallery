@@ -25,9 +25,10 @@ def lattice(fam, cfg, score):
     return tuple(cfg["lattice"]["b1"]), tuple(cfg["lattice"]["b2"])
 
 
-def piece(N, x, y, t):
+def piece(N, x, y, t, unit="side"):
+    """Vertices of a regular N-gon of side 1, or of circumradius 1 when unit is "r1"."""
     if N == 0: return None
-    R = 1 / (2 * math.sin(math.pi / N))
+    R = 1.0 if unit == "r1" else 1 / (2 * math.sin(math.pi / N))
     return [(x + R * math.cos(t + math.pi / 2 + 2 * math.pi * k / N), y + R * math.sin(t + math.pi / 2 + 2 * math.pi * k / N)) for k in range(N)]
 
 
@@ -223,7 +224,8 @@ def draw_mixed(rec, px=480):
     s = px / (2 * half)
     T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
     sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[n]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(n, x, y, t))) + '"/>'
+    unit = rec.get("unit", "side")
+    polys = "".join(f'<polygon fill="{COLOR[n]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(n, x, y, t, unit))) + '"/>'
                     for n, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
     box = (f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}"/>' if shape == "circle" else
@@ -244,26 +246,37 @@ def mixed_figure(pg, r, name):
     score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
     return (f'<figure id="k{k}"><img src="{name}" loading="lazy" alt="{mixed_range(k).capitalize()} in a {shape}">'
             f'<figcaption><b>k = {k}</b><span>{"r" if shape == "circle" else "s"} = {score:.6f}</span>'
-            f'<span>{mixed_range(k)}</span>' + (f'<span>{html.escape(r["holder"])}</span>' if r.get("holder") else "") + '</figcaption></figure>')
+            f'<span>{mixed_range(k)}</span>' + (f'<span>{html.escape(r["holder"])}</span>' if r.get("holder") else "")
+            + (f'<span>circles: {CIRCLES[shape][k - 1]:.6f}</span>' if r.get("unit") == "r1" else "") + '</figcaption></figure>')
+
+
+# Circumradius-1 pieces each fit in a unit disk, so k unit circles packed in the container bound the problem from above.
+# Packomania (packomania.com, cci and csq tables): circle radius for k unit circles; square side for k unit circles.
+CIRCLES = {"circle": [1 / r for r in (1, 0.5, 0.464101615138, 0.414213562373, 0.370191908159, 1 / 3, 1 / 3, 0.302593388349, 0.276768653914, 0.262258924190)],
+           "square": [2, 3.4142135624, 3.9318516526, 4, 4.8284271247, 5.3282011774, 5.7320508076, 5.8637033052, 6, 6.7474415232]}
 
 
 def mixed_category():
     pages = []
-    for shape in ("circle", "square"):
+    for unit, shape in (("side", "circle"), ("side", "square"), ("r1", "circle"), ("r1", "square")):
+        stem = f"one-each-{'r1-' if unit == 'r1' else ''}{shape}"
         recs = []
-        for f in (ROOT / "data" / "mixed").glob(f"one-each-{shape}-*.json"):
+        for f in (ROOT / "data" / "mixed").glob(f"{stem}-*.json"):
             r = json.loads(f.read_text())
-            if r.get("verified"): recs.append(dict(r, k=len(r["pieces"])))
+            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=len(r["pieces"])))
         recs.sort(key=lambda r: r["k"])
         if not recs: continue
-        pages.append({"slug": f"mixed/one-each-{shape}", "title": f"One of each in a {shape}", "short": f"In a {shape}", "shape": shape,
+        pages.append({"slug": f"mixed/{stem}", "title": f"One of each in a {shape}" + (", circumradius 1" if unit == "r1" else ""),
+                      "short": f"In a {shape}", "shape": shape, "unit": unit, "group": "Circumradius 1" if unit == "r1" else "",
                       "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_THUMB[shape]), recs[-1])})
+    size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Consecutive polygons",
-        "blurb": "Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest circle or square.",
+        "blurb": "Pack one regular polygon of each size, from a triangle up, into the smallest circle or square: all with side 1, or all with circumradius 1.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
-        "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up.",
-        "lede": lambda pg: f"Pack one regular polygon of each size, from a triangle up, all with side 1, into the smallest {pg['shape']}.",
+        "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
+        "lede": lambda pg: (f"Pack one regular polygon of each {'side count' if pg['unit'] == 'r1' else 'size'}, from a triangle up, "
+                            f"all with {size(pg)}, into the smallest {pg['shape']}."),
         "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
