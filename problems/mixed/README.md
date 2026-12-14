@@ -7,6 +7,12 @@ the smallest square, with no overlaps. Pieces may touch.
 unit disk, so the best packing of k unit circles in the container (Packomania) is an upper bound; the pages show it
 under each picture as "circles". Files are `one-each-r1-<shape>-<k>.json` and say `"unit": "r1"`.
 
+**Variants: decreasing and halving counts.** Circumradius 1 again, but with more of the small pieces. Decreasing counts
+(`--set staircase`, k = 1 to 10): k triangles, k - 1 squares, ..., one (k + 2)-gon, k(k + 1)/2 pieces. Halving counts
+(`--set halving`, k = 1 to 6): 2^(k-1) triangles, 2^(k-2) squares, ..., one (k + 2)-gon, 2^k - 1 pieces. Files are
+`staircase-r1-<shape>-<k>.json` and `halving-r1-<shape>-<k>.json` and say `"set"`; the checker asks for exactly those
+counts. Above 12 pieces the solver only puts hinges on pairs whose circumcircles come near.
+
 **Score.** The radius r of the circle, or the side s of the square; lower is better.
 
 **Data.** [`data/mixed/`](../../data/mixed/): my own packings, found with `solve.py`. Each file stores a separating line
@@ -18,6 +24,7 @@ when it beats the one there.
 
     uv run -q --with numpy --with scipy python3 problems/mixed/solve.py circle 5 --minutes 6
     uv run -q --with numpy --with scipy python3 problems/mixed/solve.py circle 5 --minutes 6 --unit r1
+    uv run -q --with numpy --with scipy python3 problems/mixed/solve.py square 6 --minutes 7 --unit r1 --set staircase
     uv run -q --with numpy --with scipy python3 problems/mixed/solve.py --selftest
 
 **Checker.** `verify.py` proves, in mpmath interval arithmetic, that each line separates its pair and that every vertex

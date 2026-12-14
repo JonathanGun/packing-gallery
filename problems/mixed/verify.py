@@ -1,7 +1,8 @@
 # Prove a stored packing with interval arithmetic, using its separating lines as the certificate.
 #   uv run -q --with mpmath python3 problems/mixed/verify.py data/mixed/*.json      # check, then set score + verified
 #   uv run -q --with mpmath python3 problems/mixed/verify.py --check data/mixed/*.json  # check only, change nothing
-# Pieces have side 1, or circumradius 1 when the file says "unit": "r1". Pieces and container are convex, so it is enough that:
+# Pieces have side 1, or circumradius 1 when the file says "unit": "r1". "set" names the piece counts (default one each).
+# Pieces and container are convex, so it is enough that:
 #   - for each pair (i, j) with line (phi, c), u = (cos phi, sin phi): every vertex w of i has u.w <= c, every vertex of j u.w >= c;
 #   - every vertex is inside the container (circle |w|^2 <= S^2 about the origin; square |x|, |y| <= S/2).
 # All JSON numbers are binary floats, read exactly; sin, cos and pi are enclosed by mpmath.iv at 30 digits.
@@ -18,10 +19,17 @@ def vertices(n, x, y, t, unit="side"):
              iv.mpf(y) + rho * iv.sin(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * k / n)) for k in range(n)]
 
 
+# how many pieces of the i-th side count (3 + i) problem k holds
+COUNT = {"one": lambda k, i: 1, "staircase": lambda k, i: k - i, "halving": lambda k, i: 2 ** (k - 1 - i)}
+
+
 def check(d, contain=True):
     """Raise unless the certificate holds at the stored container size; return a proven upper bound on the tight size."""
     ns = [p[0] for p in d["pieces"]]
-    assert ns == list(range(3, len(ns) + 3)), f"pieces must be one each of 3..{len(ns) + 2}: {ns}"
+    kind = d.get("set", "one")
+    assert kind in COUNT and ns and ns[-1] >= 3, (kind, ns)
+    want = [n for i, n in enumerate(range(3, ns[-1] + 1)) for _ in range(COUNT[kind](ns[-1] - 2, i))]
+    assert ns == want, f"pieces must be the {kind} set {want}: {ns}"
     unit = d.get("unit", "side")
     assert unit in ("side", "r1"), unit
     W = [vertices(*p, unit=unit) for p in d["pieces"]]

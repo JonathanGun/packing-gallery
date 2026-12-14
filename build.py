@@ -214,7 +214,9 @@ def torus_category():
 # ---------- consecutive polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
 NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon",
         10: "decagon", 11: "hendecagon", 12: "dodecagon"}
-MIXED_THUMB = {"circle": 10, "square": 10}  # k drawn on the category index
+# piece set: file stem and the k drawn on the category index per container
+MIXED_SETS = {"one": ("one-each", {"circle": 10, "square": 10}), "staircase": ("staircase", {"circle": 6, "square": 6}),
+              "halving": ("halving", {"circle": 5, "square": 5})}
 
 
 def draw_mixed(rec, px=480):
@@ -247,7 +249,8 @@ def mixed_figure(pg, r, name):
     return (f'<figure id="k{k}"><img src="{name}" loading="lazy" alt="{mixed_range(k).capitalize()} in a {shape}">'
             f'<figcaption><b>k = {k}</b><span>{"r" if shape == "circle" else "s"} = {score:.6f}</span>'
             f'<span>{mixed_range(k)}</span>' + (f'<span>{html.escape(r["holder"])}</span>' if r.get("holder") else "")
-            + (f'<span>circles: {CIRCLES[shape][k - 1]:.6f}</span>' if r.get("unit") == "r1" else "") + '</figcaption></figure>')
+            + (f'<span>circles: {CIRCLES[shape][k - 1]:.6f}</span>' if r.get("unit") == "r1" and pg["set"] == "one" else "")
+            + (f'<span>one each: {math.ceil(pg["one"][k] * 1e6) / 1e6:.6f}</span>' if k in pg.get("one", {}) else "") + '</figcaption></figure>')
 
 
 # Circumradius-1 pieces each fit in a unit disk, so k unit circles packed in the container bound the problem from above.
@@ -258,25 +261,34 @@ CIRCLES = {"circle": [1 / r for r in (1, 0.5, 0.464101615138, 0.414213562373, 0.
 
 def mixed_category():
     pages = []
-    for unit, shape in (("side", "circle"), ("side", "square"), ("r1", "circle"), ("r1", "square")):
-        stem = f"one-each-{'r1-' if unit == 'r1' else ''}{shape}"
+    for unit, shape, kind in [(u, s, "one") for u in ("side", "r1") for s in ("circle", "square")] + \
+                             [("r1", s, kind) for kind in ("staircase", "halving") for s in ("circle", "square")]:
+        stem = f"{MIXED_SETS[kind][0]}-{'r1-' if unit == 'r1' else ''}{shape}"
         recs = []
         for f in (ROOT / "data" / "mixed").glob(f"{stem}-*.json"):
             r = json.loads(f.read_text())
-            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=len(r["pieces"])))
+            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=r["pieces"][-1][0] - 2))
         recs.sort(key=lambda r: r["k"])
         if not recs: continue
-        pages.append({"slug": f"mixed/{stem}", "title": f"One of each in a {shape}" + (", circumradius 1" if unit == "r1" else ""),
-                      "short": f"In a {shape}", "shape": shape, "unit": unit, "group": "Circumradius 1" if unit == "r1" else "",
-                      "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_THUMB[shape]), recs[-1])})
+        one = {} if kind == "one" else {r["k"]: r["score"] for p in pages if p["slug"] == f"mixed/one-each-r1-{shape}" for r in p["records"]}
+        title = {"one": "One of each", "staircase": "Decreasing counts", "halving": "Halving counts"}[kind]
+        pages.append({"slug": f"mixed/{stem}", "title": f"{title} in a {shape}" + (", circumradius 1" if unit == "r1" and kind == "one" else ""),
+                      "short": f"In a {shape}", "shape": shape, "unit": unit, "set": kind, "one": one,
+                      "group": "Circumradius 1" if kind == "one" and unit == "r1" else title if kind != "one" else "",
+                      "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_SETS[kind][1].get(shape)), recs[-1])})
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Consecutive polygons",
         "blurb": "Pack one regular polygon of each size, from a triangle up, into the smallest circle or square: all with side 1, or all with circumradius 1.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
-        "desc": lambda pg: f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
-        "lede": lambda pg: (f"Pack one regular polygon of each {'side count' if pg['unit'] == 'r1' else 'size'}, from a triangle up, "
-                            f"all with {size(pg)}, into the smallest {pg['shape']}."),
+        "desc": lambda pg: {"one": f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
+                            "staircase": f"Smallest known {pg['shape']} holding k triangles, k - 1 squares, down to one (k + 2)-gon, all with circumradius 1.",
+                            "halving": f"Smallest known {pg['shape']} holding 2^(k-1) triangles, half as many squares, down to one (k + 2)-gon, all with circumradius 1."}[pg["set"]],
+        "lede": lambda pg: {"one": f"Pack one regular polygon of each {'side count' if pg['unit'] == 'r1' else 'size'}, from a triangle up, "
+                                   f"all with {size(pg)}, into the smallest {pg['shape']}.",
+                            "staircase": f"<i>k</i> triangles, <i>k</i> − 1 squares, down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}: "
+                                         "the small ones fill the gaps round a few near-round big pieces.",
+                            "halving": f"2<sup><i>k</i>−1</sup> triangles, half as many squares, and so on down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}."}[pg["set"]],
         "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
@@ -372,6 +384,8 @@ CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
 NEXT = [
+    ("staircase.svg", "Decreasing counts"),
+    ("halving.svg", "Halving counts"),
     ("consecutive.svg", "Triangles of sides 1 to n"),
 ]
 

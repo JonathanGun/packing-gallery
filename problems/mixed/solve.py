@@ -1,10 +1,10 @@
 # Pack one regular polygon of each side count 3..k+2 into the smallest circle or square; every piece has side 1, or
-# with --unit r1 circumradius 1.
+# with --unit r1 circumradius 1. --set staircase packs k, k-1, ..., 1 of them, --set halving 2^(k-1), ..., 2, 1.
 #   uv run -q --with numpy --with scipy python3 problems/mixed/solve.py circle 5 --minutes 6 [--seed data/mixed/x.json] [--unit r1]
 #   uv run -q --with numpy --with scipy python3 problems/mixed/solve.py --selftest
 # Variables: per piece (x, y, theta); per pair a separating line (phi, c): vertices of i have u.w <= c, of j u.w >= c.
 # Penalty = squared hinges with margin DELTA; L-BFGS-B repairs at fixed size, then shrink-and-repair plus basin hopping.
-# Writes data/mixed/one-each-<shape>-<k>.json (one-each-r1-<shape>-<k>.json for r1) only when it beats what is there. problems/mixed/verify.py proves and finalizes it.
+# Writes data/mixed/one-each-<shape>-<k>.json (one-each-r1-, staircase-r1-, halving-r1-<shape>-<k>.json) only when it beats what is there. problems/mixed/verify.py proves and finalizes it.
 import argparse, json, math, sys, time
 from pathlib import Path
 import numpy as np
@@ -21,6 +21,8 @@ def area(n, unit="side"): return n * circumradius(n, unit) ** 2 * math.sin(2 * m
 
 
 class Prob:
+    kind = "one"  # piece set, see ns_for
+
     def __init__(self, ns, shape, unit="side"):
         self.ns, self.shape, self.m, self.unit = list(ns), shape, len(ns), unit
         own, off = [], []
@@ -164,7 +166,13 @@ class Pruned(Prob):
         return z
 
 
-def ns_for(k): return list(range(3, k + 3))
+SETS = {"one": "one-each", "staircase": "staircase", "halving": "halving"}
+
+
+def ns_for(k, kind="one"):
+    """Side counts 3..k+2: one each; staircase k, k-1, ..., 1 of them; halving 2^(k-1), ..., 2, 1."""
+    count = {"one": lambda i: 1, "staircase": lambda i: k - i, "halving": lambda i: 2 ** (k - 1 - i)}[kind]
+    return [n for i, n in enumerate(range(3, k + 3)) for _ in range(count(i))]
 
 
 def load(path, prob, rng):
@@ -172,19 +180,22 @@ def load(path, prob, rng):
     d = json.loads(Path(path).read_text())
     m = prob.m
     z, Sz = prob.random(rng)
-    have = {p[0]: p[1:] for p in d["pieces"]}
+    have = {}
+    for p in d["pieces"]: have.setdefault(p[0], []).append(p[1:])
     for i, n in enumerate(prob.ns):
-        if n in have: z[i], z[m + i], z[2 * m + i] = have[n]
+        if have.get(n): z[i], z[m + i], z[2 * m + i] = have[n].pop(0)
     return prob.lines(z), max(d["container"]["size"] * 1.15, prob.size(prob.lines(z)) * 0.5)
 
 
 def save(prob, z, path):
     m = prob.m
-    out = {"problem": f"one of each, n = 3..{prob.ns[-1]}", "pieces": [[n, z[i], z[m + i], z[2 * m + i] % (2 * math.pi)] for i, n in enumerate(prob.ns)],
+    if isinstance(prob, Pruned): z = prob.far_lines(z)
+    out = {"problem": f"one of each, n = 3..{prob.ns[-1]}" if prob.kind == "one" else f"{prob.kind}, n = 3..{prob.ns[-1]}, counts {[prob.ns.count(n) for n in range(3, prob.ns[-1] + 1)]}", "pieces": [[n, z[i], z[m + i], z[2 * m + i] % (2 * math.pi)] for i, n in enumerate(prob.ns)],
            "container": {"shape": prob.shape, "size": prob.size(z)},
            "lines": [[i, j, z[3 * m + p], z[3 * m + prob.q + p]] for p, (i, j) in enumerate(prob.pairs)],
            "score": prob.size(z), "verified": False}
     if prob.unit == "r1": out = dict(out, problem=out["problem"] + ", circumradius 1", unit="r1")
+    if prob.kind != "one": out["set"] = prob.kind
     path.write_text(json.dumps(out, indent=1))
 
 
@@ -193,10 +204,12 @@ def existing(path):
     except (OSError, ValueError, KeyError): return math.inf
 
 
-def run(shape, k, minutes, seeds=(), rngseed=None, path=None, quiet=False, unit="side"):
+def run(shape, k, minutes, seeds=(), rngseed=None, path=None, quiet=False, unit="side", kind="one"):
     rng = np.random.default_rng(rngseed)
-    prob = Prob(ns_for(k), shape, unit)
-    path = path or OUT / f"one-each-{'r1-' if unit == 'r1' else ''}{shape}-{k}.json"
+    ns = ns_for(k, kind)
+    prob = (Pruned if len(ns) > 12 else Prob)(ns, shape, unit)
+    prob.kind = kind
+    path = path or OUT / f"{SETS[kind]}-{'r1-' if unit == 'r1' else ''}{shape}-{k}.json"
     t0, best, bz, tries = time.time(), math.inf, None, 0
     starts = [load(s, prob, rng) for s in seeds]
     while time.time() - t0 < minutes * 60:
@@ -223,6 +236,38 @@ def run(shape, k, minutes, seeds=(), rngseed=None, path=None, quiet=False, unit=
     return best, bz, prob
 
 
+def trim(shape, kind, unit="r1", out=None):
+    """Monotonicity fix: where k + 1 scores below k, drop pieces from the k + 1 packing until it holds the k set (for each
+    side count the outermost pieces go first) and keep its lines; the container shrinks to the pieces left. Runs from the
+    top k down, so a trimmed packing can feed the next one. The checker then proves the result."""
+    out = out or OUT
+    stem = f"{SETS[kind]}-{'r1-' if unit == 'r1' else ''}{shape}"
+    files = {int(f.stem.rsplit("-", 1)[1]): f for f in out.glob(f"{stem}-*.json")}
+    for k in sorted(files, reverse=True):
+        if k + 1 not in files: continue
+        big, small = json.loads(files[k + 1].read_text()), json.loads(files[k].read_text())
+        if big["score"] >= small["score"]: continue
+        def reach(pc):
+            n, x, y, t = pc
+            w = [(x + circumradius(n, unit) * math.cos(t + math.pi / 2 + 2 * math.pi * j / n),
+                  y + circumradius(n, unit) * math.sin(t + math.pi / 2 + 2 * math.pi * j / n)) for j in range(n)]
+            return max(math.hypot(*v) if shape == "circle" else 2 * max(abs(v[0]), abs(v[1])) for v in w)
+        want = ns_for(k, kind)
+        keep = []
+        for n in sorted(set(want)):
+            idx = sorted((i for i, pc in enumerate(big["pieces"]) if pc[0] == n), key=lambda i: reach(big["pieces"][i]))
+            keep += idx[:want.count(n)]
+        keep.sort()
+        new = {o: i for i, o in enumerate(keep)}
+        pieces = [big["pieces"][o] for o in keep]
+        size = max(reach(pc) for pc in pieces)
+        if size >= small["score"]: continue
+        d = dict(big, pieces=pieces, lines=[[new[i], new[j], phi, c] for i, j, phi, c in big["lines"] if i in new and j in new],
+                 container={"shape": shape, "size": size}, score=size, verified=False, problem=small["problem"], trimmed=f"from k = {k + 1}")
+        files[k].write_text(json.dumps(d, indent=1))
+        print(f"{stem}-{k}: {small['score']:.6f} -> {size:.6f} from k = {k + 1}")
+
+
 def selftest():
     import tempfile
     tmp = Path(tempfile.mkdtemp())
@@ -238,6 +283,9 @@ def selftest():
     assert abs(b - math.cos(math.pi / 12)) < 1e-6, b
     b, _, _ = run("circle", 1, 0.15, rngseed=0, path=tmp / "c1.json", quiet=True, unit="r1")  # a triangle of circumradius 1
     assert abs(b - 1) < 1e-6, b
+    assert ns_for(3, "staircase") == [3, 3, 3, 4, 4, 5] and ns_for(3, "halving") == [3, 3, 3, 3, 4, 4, 5]
+    b, _, _ = run("circle", 2, 0.3, rngseed=0, path=tmp / "st.json", quiet=True, unit="r1", kind="staircase")  # 2 triangles + 1 square
+    assert json.loads((tmp / "st.json").read_text())["set"] == "staircase" and b < 2.5, b
     print("selftest ok")
 
 
@@ -249,8 +297,11 @@ if __name__ == "__main__":
     ap.add_argument("--seed", action="append", default=[])
     ap.add_argument("--rng", type=int)
     ap.add_argument("--unit", choices=["side", "r1"], default="side")
+    ap.add_argument("--set", choices=list(SETS), default="one", dest="kind")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--trim", action="store_true", help="derive k from k + 1 where that scores lower (needs shape and --set)")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
+    if a.trim: trim(a.shape, a.kind, a.unit); sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
-    run(a.shape, a.k, a.minutes, a.seed, a.rng, unit=a.unit)
+    run(a.shape, a.k, a.minutes, a.seed, a.rng, unit=a.unit, kind=a.kind)
