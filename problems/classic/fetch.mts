@@ -96,8 +96,9 @@ for (const N of SHAPES) for (const M of SHAPES) {
     writeFileSync(`${OUT}/${key}-${n}.json`, JSON.stringify(r));
     have.add(n); bySource[t.source] = (bySource[t.source] ?? 0) + 1;
   }
-  const gaps = [];
-  for (let n = 1; n <= NMAX; n++) if (!have.has(n)) gaps.push(n);
+  const gaps: { n: number; score: number | null; holder: string | null; status: string | null }[] = [];
+  // a gap is a problem with nothing to draw: closed, with a published value but no coordinates
+  for (let n = 1; n <= NMAX; n++) if (!have.has(n)) { const l = lit.get(n); gaps.push({ n, score: l?.value ?? null, holder: l?.source_name ?? null, status: l?.status ?? null }); }
   const fl = rec.literature.find((l: any) => String(l.source_name).startsWith("Erich Friedman"));
   const friedman = fl ? { title: fl.source_name.split(": ").pop(), url: fl.source_url } : FRIEDMAN_EXTRA[key] ?? null;
   const sources = [...new Map(rec.literature.map((l: any) => [l.source_name, { name: l.source_name, url: l.source_url }])).values()];
@@ -110,7 +111,7 @@ for (const N of SHAPES) for (const M of SHAPES) {
   if (i >= 0) pairs[i] = entry; else pairs.push(entry);
   pairs.sort((a, b) => a.N - b.N || a.M - b.M);
   writeFileSync(pairsFile, JSON.stringify(pairs, null, 1) + "\n");
-  console.log(`${key}: ${have.size} records ${JSON.stringify(bySource)}${gaps.length ? `, gaps ${gaps.join(",")}` : ""}`);
+  console.log(`${key}: ${have.size} records ${JSON.stringify(bySource)}${gaps.length ? `, gaps ${gaps.map((g) => g.n).join(",")}` : ""}`);
 }
 for (const o of odd) console.log("odd:", o);
 console.log(`${gets} GETs, ${((Date.now() - t0) / 1000).toFixed(0)} s`);

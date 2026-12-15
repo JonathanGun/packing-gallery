@@ -400,7 +400,12 @@
    "site": 94
   },
   "gaps": [
-   25
+   {
+    "n": 25,
+    "score": 3.4641,
+    "holder": "Erich Friedman, Packing Center: Squares in Hexagons",
+    "status": "proven"
+   }
   ],
   "fetched_at": "2026-12-15T08:37:58.807Z"
  },
@@ -536,7 +541,12 @@
    "site": 98
   },
   "gaps": [
-   3
+   {
+    "n": 3,
+    "score": 1.7324,
+    "holder": "Erich Friedman, Packing Center: Pentagons in Hexagons",
+    "status": "proven"
+   }
   ],
   "fetched_at": "2026-12-15T08:38:11.382Z"
  },

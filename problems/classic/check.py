@@ -10,7 +10,8 @@ assert len(pairs) == 25
 for p in pairs:
     N, M = p["N"], p["M"]
     have = {n for (a, b, n) in recs if (a, b) == (N, M)}
-    assert have == set(range(1, 101)) - set(p["gaps"]) and p["fetched"] == len(have), (N, M)
+    assert all(g["score"] and g["holder"] and g["status"] for g in p["gaps"]), (N, M)
+    assert have == set(range(1, 101)) - {g["n"] for g in p["gaps"]} and p["fetched"] == len(have), (N, M)
 for (N, M, n), d in recs.items():
     dens = n * area(N) / area(M, d["container"]["size"])
     assert abs(dens - d["density"]) < 1e-12 and d["density"] <= 1 + 1e-9, (N, M, n, d["density"])
