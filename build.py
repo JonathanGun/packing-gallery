@@ -1169,15 +1169,19 @@ NEW_CSS = """
 """
 
 
-# The grouped site's one script: card previews loop only while on screen (static under reduced motion), and one shared
+# The grouped site's one script: a card's preview loops only while that card is hovered or focused (never on touch screens
+# or under reduced motion), and one shared
 # tooltip for every [data-tip] element: 0.3 s delay, above or below to stay in view, hover and keyboard focus, Esc closes.
 # Touch screens get no tooltip; their cards show a fact line instead (CSS).
 TIP_JS = """  <script>
   (() => {
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
-      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
-    }
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
     if (matchMedia("(hover: none)").matches) return;
     const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
     let timer = null, cur = null;
