@@ -390,7 +390,7 @@ def torus_category():
     board = lambda r: f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
     cat = {
         "key": "torus", "title": "Packing on a torus", "better": None,
-        "planned": [("Square torus", "9- to 20-gons"), ("Hexagonal torus", "9- to 20-gons")],
+        "planned": [("Square torus", "9- to 20-gons", "square", 9), ("Hexagonal torus", "9- to 20-gons", "hexagon", 9)],
         "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
                   "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "href": board,
@@ -465,7 +465,7 @@ def mixed_category():
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Mixed polygons",
-        "planned": [("Decreasing counts", "In a hexagon"), ("Halving counts", "In a hexagon")],
+        "planned": [("Decreasing counts", "In a hexagon", "hexagon", [3, 4, 5]), ("Halving counts", "In a hexagon", "hexagon", [3, 3, 4])],
         "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k",
         "value": lambda r: r["score"], "vname": lambda r: "r" if r["container"]["shape"] == "circle" else "s",
@@ -583,7 +583,8 @@ def consecutive_category():
               "records": recs, "thumb": pick(recs, lambda r: r["n"], CONSEC_THUMB)}] if recs else []
     return {
         "key": "consecutive", "title": "Consecutive polygons",
-        "planned": [(None, "Squares"), (None, "Pentagons"), (None, "Hexagons")],
+        "planned": [(None, "Squares", "square", 4, (1, .7, .45)), (None, "Pentagons", "pentagon", 5, (1, .7, .45)),
+                    (None, "Hexagons", "hexagon", 6, (1, .7, .45)), (None, "Shrinking polygons", "triangle", 3, (1, .78, .6))],
         "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "s",
@@ -633,7 +634,7 @@ def gravity_category(cup=False):
     return dict(cat, **{
         "title": "Gravity piles", "better": "lower",
         "chart": [("value", lambda recs: [([r["n"] * IN1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")])],
-        "planned": [(None, "Lowest centre of mass"), (None, "V-shaped hopper")],
+        "planned": [(None, "Lowest centre of mass", "box", 5), (None, "V-shaped hopper", "V", 6)],
         "blurb": f"Equal polygons of inradius 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
         "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}.",
         "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
@@ -714,7 +715,8 @@ def star_category(free=False):
                           "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
     cat = dict(curved_metrics(free, "R"), **{
         "key": key, "problem": "star", "title": "Dented polygons" if free else "Stars",
-        "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}"), ("{n/3} stars", "Octagram {8/3}"), ("Free sizes", "Pieces of any size")],
+        "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}", "star 7 3", 3), ("{n/3} stars", "Octagram {8/3}", "star 8 3", 4),
+                                    ("Free sizes", "Pieces of any size", "star 5 2", 0, (1.5, .7, .45))],
         "blurb": ("Equal pieces in the polygon of least area whose sides are pushed inward, from a plain polygon to a spiky star." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest regular star with 5 to 8 points."),
         "pages": pages,
@@ -741,7 +743,7 @@ def reuleaux_category(free=False):
                       "shape": SHAPE[k], "box": box, "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
     cat = dict(curved_metrics(free, "s"), **{
         "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles",
-        "planned": [(None, "Inward-bending arcs")] if free else [(None, "Reuleaux pentagon")],
+        "planned": [(None, "Curved polygons", "dented 5", 4)] if free else [(None, "Reuleaux polygons", "reuleaux 5", 0)],
         "blurb": ("The same pieces in a triangle whose sides are arcs of any curvature, from flat to a circle. The least area wins." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux triangle."),
         "pages": pages,
@@ -787,8 +789,11 @@ CSS = """
   .card figure { position: relative; }
   .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
   .card .at:empty { display: none; }
-  .card.planned { opacity: .45; cursor: default; }
+  .card.upcoming { opacity: .8; cursor: default; }
   .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -890,9 +895,44 @@ def card(href, img, alt, frames, ns, label, title):
             f'<span class="at"></span><figcaption><b>{html.escape(title)}</b></figcaption></figure></a>')
 
 
-def planned_card(title):
-    return (f'<div class="card planned" aria-disabled="true"><figure><div class="ph"></div><span class="at">planned</span>'
-            f'<figcaption><b>{html.escape(title)}</b></figcaption></figure></div>')
+# Rough sketch for an upcoming card: the container outline and a few ghost pieces, dashed, in a 2 x 2 box about 0 (y up).
+# It only hints at the problem; the pieces need not fit. Slots: (x, y) and base radius per container kind.
+SKETCH_SLOTS = {"star": ([(0, .32), (-.3, -.12), (.3, -.12)], .17), "box": ([(-.38, -.6), (.3, -.6), (-.05, -.05)], .3),
+                "V": ([(0, -.42), (-.28, .05), (.28, .05)], .24), "dented": ([(0, .2), (-.2, -.15), (.2, -.15)], .15)}
+
+
+def ngon(k, r, cx=0, cy=0, t=0):
+    return [(cx + r * math.cos(t + math.pi / 2 + 2 * math.pi * j / k), cy + r * math.sin(t + math.pi / 2 + 2 * math.pi * j / k)) for j in range(k)]
+
+
+def sketch(container, piece, sizes=(1, 1, 1)):
+    """container: square, triangle, pentagon, hexagon, box, V, "star n q", "reuleaux k" or "dented k"; piece: k (0 a disk)
+    or a list of k, one per ghost; sizes scale the ghosts."""
+    P = lambda V: "M" + " L".join(f"{x:.3f},{-y:.3f}" for x, y in V) + "Z"
+    kind, *arg = container.split()
+    if kind in ("square", "triangle", "pentagon", "hexagon"):
+        k = {"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}[kind]
+        out = P(ngon(k, .92, 0, -.08 if k == 3 else 0, math.pi / k if k == 4 else 0))
+    elif kind == "star":
+        n, q = int(arg[0]), int(arg[1]); r = .92 * math.cos(math.pi * q / n) / math.cos(math.pi * (q - 1) / n)
+        out = P([((.92 if j % 2 == 0 else r) * math.cos(math.pi / 2 + j * math.pi / n), (.92 if j % 2 == 0 else r) * math.sin(math.pi / 2 + j * math.pi / n)) for j in range(2 * n)])
+    elif kind in ("reuleaux", "dented"):  # arcs between the corners of a k-gon, bulging out or in
+        k = int(arg[0]); V = ngon(k, .86 if kind == "reuleaux" else .95, 0, -.06 if k == 3 else 0)
+        rad = math.dist(V[0], V[k // 2]) if kind == "reuleaux" else 2.2
+        out = f"M{V[0][0]:.3f},{-V[0][1]:.3f}" + "".join(f" A{rad:.3f},{rad:.3f} 0 0 {0 if kind == 'reuleaux' else 1} {x:.3f},{-y:.3f}" for x, y in V[1:] + V[:1])
+    elif kind == "box": out = "M-.8,-.75 L-.8,.95 L.8,.95 L.8,-.75"
+    else: out = "M-.9,-.8 L0,.9 L.9,-.8"  # V
+    slots, r0 = SKETCH_SLOTS.get(kind, ([(-.33, -.28), (.33, -.28), (0, .3)], .28))
+    ks = piece if isinstance(piece, list) else [piece] * len(slots)
+    ghosts = "".join(f'<circle class="gp" cx="{x:.3f}" cy="{-y:.3f}" r="{r0 * z:.3f}"/>' if k == 0 else
+                     f'<path class="gp" d="{P(ngon(k, r0 * z, x, y, math.pi / k if k % 2 == 0 else 0))}"/>'
+                     for (x, y), k, z in zip(slots, ks, sizes))
+    return f'<svg class="sk" viewBox="-1 -1 2 2" aria-hidden="true"><path d="{out}"/>{ghosts}</svg>'
+
+
+def upcoming_card(title, container, piece, sizes=(1, 1, 1)):
+    return (f'<div class="card upcoming" aria-disabled="true"><figure><div class="ph">{sketch(container, piece, sizes)}</div>'
+            f'<span class="at">upcoming</span><figcaption><b>{html.escape(title)}</b></figcaption></figure></div>')
 
 
 def section(title, blurb, groups):
@@ -955,8 +995,8 @@ def build():
             groups.setdefault(pg.get("group", ""), []).append(card(
                 f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', pg["title"], ",".join(f"{cat['key']}/{v}" for v in ver.values()),
                 ",".join(str(cat["num"](r)) for r in pg["records"]), cat.get("label", "n"), pg.get("short", pg["title"])))
-        for g, t in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
-            groups.setdefault(g if g is not None else list(groups)[-1], []).append(planned_card(t))
+        for g, *card_ in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
+            groups.setdefault(g if g is not None else list(groups)[-1], []).append(upcoming_card(*card_))
         sections.append(section(cat["title"], cat["blurb"], groups))
     body = header("Packing gallery", 'Best known packings, one page per shape, like '
                   '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
