@@ -38,6 +38,8 @@
   .card figure { position: relative; }
   .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
   .card .at:empty { display: none; }
+  .card.planned { opacity: .45; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -66,6 +68,34 @@
   <a class="back" href="../">← Packing gallery</a>
   <h1>Triangles piled in a box</h1>
   <p class="lede">My lowest piles of n triangles of side 1 in an open box of width 4, each piece balanced under gravity with no friction.</p>
+  <div class="viz" data-pts='[[1,["0.866025"],52.0,[80.99]],[2,["0.866025"],104.0,[80.99]],[3,["0.866025"],156.0,[80.99]],[4,["0.866025"],208.0,[80.99]],[5,["0.866025"],260.0,[80.99]],[6,["0.866025"],312.0,[80.99]],[7,["0.866025"],364.0,[80.99]],[8,["1.366025"],416.0,[53.38]],[9,["1.500000"],468.0,[45.98]],[10,["1.732051"],520.0,[33.17]],[11,["1.732051"],572.0,[33.17]],[12,["1.732051"],624.0,[33.17]]]' data-names='["height"]'><svg viewBox="0 0 640 170" role="img" aria-label="height for each n"><text x="52" y="16" class="vt">height</text><line x1="52" x2="624" y1="128.8" y2="128.8" class="vg"/><text x="46" y="132.8" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="101.2" y2="101.2" class="vg"/><text x="46" y="105.2" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="73.59" y2="73.59" class="vg"/><text x="46" y="77.59" class="vk" text-anchor="end">1</text><line x1="52" x2="624" y1="45.98" y2="45.98" class="vg"/><text x="46" y="49.98" class="vk" text-anchor="end">1.5</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vr" points="52.0,122.83 104.0,116.85 156.0,110.87 208.0,104.9 260.0,98.92 312.0,92.94 364.0,86.97 416.0,80.99 468.0,75.01 520.0,69.03 572.0,63.06 624.0,57.08"/><text x="620.0" y="71.08" class="vk" text-anchor="end">area / 4</text><polyline class="vl" points="52.0,80.99 104.0,80.99 156.0,80.99 208.0,80.99 260.0,80.99 312.0,80.99 364.0,80.99 416.0,53.38 468.0,45.98 520.0,33.17 572.0,33.17 624.0,33.17"/><circle cx="52.0" cy="80.99" r="4" class="vd"/><circle cx="104.0" cy="80.99" r="4" class="vd"/><circle cx="156.0" cy="80.99" r="4" class="vd"/><circle cx="208.0" cy="80.99" r="4" class="vd"/><circle cx="260.0" cy="80.99" r="4" class="vd"/><circle cx="312.0" cy="80.99" r="4" class="vd"/><circle cx="364.0" cy="80.99" r="4" class="vd"/><circle cx="416.0" cy="53.38" r="4" class="vd"/><circle cx="468.0" cy="45.98" r="4" class="vd"/><circle cx="520.0" cy="33.17" r="4" class="vd"/><circle cx="572.0" cy="33.17" r="4" class="vd"/><circle cx="624.0" cy="33.17" r="4" class="vd"/><text x="104.0" y="146" class="vk" text-anchor="middle">2</text><text x="208.0" y="146" class="vk" text-anchor="middle">4</text><text x="312.0" y="146" class="vk" text-anchor="middle">6</text><text x="416.0" y="146" class="vk" text-anchor="middle">8</text><text x="520.0" y="146" class="vk" text-anchor="middle">10</text><text x="624.0" y="146" class="vk" text-anchor="middle">12</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, height 0.866025"><rect x="26.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, height 0.866025"><rect x="78.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, height 0.866025"><rect x="130.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, height 0.866025"><rect x="182.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, height 0.866025"><rect x="234.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, height 0.866025"><rect x="286.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, height 0.866025"><rect x="338.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, height 1.366025"><rect x="390.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, height 1.500000"><rect x="442.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, height 1.732051"><rect x="494.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, height 1.732051"><rect x="546.00" y="16" width="52.00" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, height 1.732051"><rect x="598.00" y="16" width="52.00" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
   <div class="grid big">
 <figure id="n1"><img src="img/triangles-1.svg?v=641c6727" loading="lazy" alt="1 triangles piled in a box"><figcaption><b>n = 1</b><span>height = 0.866026</span></figcaption></figure>
 <figure id="n2"><img src="img/triangles-2.svg?v=a063e6ea" loading="lazy" alt="2 triangles piled in a box"><figcaption><b>n = 2</b><span>height = 0.866026</span></figcaption></figure>

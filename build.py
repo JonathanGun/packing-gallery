@@ -3,7 +3,7 @@
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
 # pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links, after, top (HTML above
-# the pictures) and problem (the
+# the pictures), planned ([(group or None for the last, title)]: dimmed cards for what is not built yet) and problem (the
 # problems/ folder, default key). Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
 import hashlib, html, json, math, os, shutil, sys
 from pathlib import Path
@@ -205,54 +205,130 @@ def nice_ticks(lo, hi, k=4):
     return [round(first + i * step, 10) for i in range(int((hi - first) / step + 1e-9) + 1)]
 
 
-def torus_charts(pg):
-    """L and density against n, two panels on one n axis. Hover or focus a column for its values; click to jump to it."""
-    recs = pg["records"]
-    if recs[0]["family"] not in ("sq", "hex"): return ""
-    N = recs[0]["N"]
-    ref, refname = PLANE_DENSITY.get(N, (None, ""))
-    ns, Ls, ds = [r["P"] for r in recs], [r["score"] for r in recs], [torus_density(r) for r in recs]
-    W, left, right, H = 640, 52, 16, 104
-    panels = [("L", Ls, 26), ("density", ds + ([ref] if ref else []), 172)]
+def viz(ns, panels):
+    """Charts stacked on one n axis, one series each. A panel is a dict: name, vals, fmt (value -> tooltip text) and
+    optional refs [(value, or one value per n, label)] drawn dashed; log puts it on a log scale, where values at or above
+    cap (or infinite) sit on the top edge labelled top. Hover or focus a column for its values; click to jump to it."""
+    W, left, right, H, gap = 640, 52, 16, 104, 46
     lo_n, hi_n = min(ns), max(ns)
-    X = lambda n: left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5)
+    X = lambda n: round(left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5), 2)
     out, ys = [], []
-    for name, vals, top in panels:
-        lo, hi = min(vals), max(vals)
-        pad = (hi - lo) * 0.08 or abs(hi) * 0.05 or 1
-        ticks = nice_ticks(lo - pad, hi + pad)
-        y0, y1 = min(ticks[0], lo - pad), max(ticks[-1], hi + pad)
-        Y = lambda v, y0=y0, y1=y1, top=top: round(top + H * (y1 - v) / (y1 - y0), 2)
+    for k, pn in enumerate(panels):
+        top = 26 + k * (H + gap)
+        log, cap = pn.get("log", False), pn.get("cap", math.inf)
+        f = math.log10 if log else (lambda v: v)
+        refs = pn.get("refs", [])
+        vals = pn["vals"] + [w for v, _ in refs for w in (v if isinstance(v, list) else [v])]
+        over = any(v >= cap for v in pn["vals"])
+        fin = [f(v) for v in vals if v < cap]
+        lo, hi = min(fin), max(fin)
+        pad = (hi - lo) * 0.08 or abs(hi) * 0.05 or 0.1
+        if log: ticks = [math.log10(t) for t in (0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if lo - pad <= math.log10(t) <= hi + pad]
+        else: ticks = nice_ticks(lo - pad, hi + pad)
+        y0, y1 = min(ticks + [lo - pad]), max(ticks + [hi + pad])
+        t0 = top + (16 if over else 0)  # the top band holds values off the scale
+        Y = lambda v, y0=y0, y1=y1, t0=t0, top=top, f=f, cap=cap: top if v >= cap else round(t0 + (top + H - t0) * (y1 - f(v)) / (y1 - y0), 2)
         ys.append(Y)
-        out.append(f'<text x="{left}" y="{top - 10}" class="vt">{name}</text>')
+        out.append(f'<text x="{left}" y="{top - 10}" class="vt">{pn["name"]}</text>')
         for t in ticks:
-            out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(t)}" y2="{Y(t)}" class="vg"/>'
-                       f'<text x="{left - 6}" y="{Y(t) + 4}" class="vk" text-anchor="end">{t:g}</text>')
+            v = 10 ** t if log else t
+            out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(v)}" y2="{Y(v)}" class="vg"/>'
+                       f'<text x="{left - 6}" y="{Y(v) + 4}" class="vk" text-anchor="end">{round(v, 6):g}</text>')
+        if over: out.append(f'<text x="{left - 6}" y="{top + 4}" class="vk" text-anchor="end">{pn.get("top", "∞")}</text>')
         out.append(f'<line x1="{left}" x2="{W - right}" y1="{top + H}" y2="{top + H}" class="va"/>')
-    if ref:
-        y = ys[1](ref)
-        out.append(f'<line x1="{left}" x2="{W - right}" y1="{y}" y2="{y}" class="vr"/>'
-                   f'<text x="{W - right}" y="{y - 5}" class="vk" text-anchor="end">{refname if ref == 1 else f"{refname} {ref:.4f}"}</text>')
-    for t in nice_ticks(lo_n, hi_n, 5):
-        if lo_n <= t <= hi_n: out.append(f'<text x="{X(t):.2f}" y="{172 + H + 16}" class="vk" text-anchor="middle">{t:g}</text>')
-    out.append(f'<text x="{W - right}" y="{172 + H + 32}" class="vt" text-anchor="end">n</text>')
-    for vals, Y in zip((Ls, ds), ys):
-        pts = [(round(X(n), 2), Y(v)) for n, v in zip(ns, vals)]
+        for v, label in refs:
+            if isinstance(v, list):
+                out.append('<polyline class="vr" points="' + " ".join(f"{X(n)},{Y(w)}" for n, w in zip(ns, v)) + '"/>'
+                           f'<text x="{X(ns[-1]) - 4}" y="{Y(v[-1]) + 14}" class="vk" text-anchor="end">{label}</text>')
+            else:
+                out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(v)}" y2="{Y(v)}" class="vr"/>'
+                           f'<text x="{W - right}" y="{Y(v) - 5}" class="vk" text-anchor="end">{label}</text>')
+        pts = [(X(n), Y(v)) for n, v in zip(ns, pn["vals"])]
         out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
                    + "".join(f'<circle cx="{a}" cy="{b}" r="4" class="vd"/>' for a, b in pts))
-    out.append('<line class="vx" y1="20" y2="276"/><circle class="vh" r="6"/><circle class="vh" r="6"/>')
-    step = (W - left - right) / max(len(ns) - 1, 1)
-    for i, n in enumerate(ns):  # one column per n: the hit target spans both panels, wider than the dot
-        out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, L = {Ls[i]:.6f}, density {ds[i]:.4f}">'
-                   f'<rect x="{X(n) - max(step, 12) / 2:.2f}" y="16" width="{max(step, 12):.2f}" height="264" fill="transparent"/></a>')
-    data = json.dumps([[n, f"{L:.6f}", f"{d:.4f}", round(X(n), 2), ys[0](L), ys[1](d)] for n, L, d in zip(ns, Ls, ds)], separators=(",", ":"))
-    return (f'  <div class="viz" data-pts=\'{data}\'><svg viewBox="0 0 {W} {172 + H + 40}" role="img" '
-            f'aria-label="L and density for each n">{"".join(out)}</svg><div class="vtip" hidden></div></div>\n' + VIZ_JS)
+    bottom = 26 + (len(panels) - 1) * (H + gap) + H
+    for t in nice_ticks(lo_n, hi_n, 5):
+        if lo_n <= t <= hi_n: out.append(f'<text x="{X(t)}" y="{bottom + 16}" class="vk" text-anchor="middle">{t:g}</text>')
+    out.append(f'<text x="{W - right}" y="{bottom + 32}" class="vt" text-anchor="end">n</text>')
+    out.append(f'<line class="vx" y1="20" y2="{bottom}"/>' + '<circle class="vh" r="6"/>' * len(panels))
+    step = max((W - left - right) / max(len(ns) - 1, 1), 12)
+    rows = [[pn["fmt"](v) for pn in panels for v in [pn["vals"][i]]] for i in range(len(ns))]
+    for i, n in enumerate(ns):  # one column per n: the hit target spans every panel, wider than the dot
+        label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i]))
+        out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, {html.escape(label)}">'
+                   f'<rect x="{X(n) - step / 2:.2f}" y="16" width="{step:.2f}" height="{bottom - 12}" fill="transparent"/></a>')
+    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] for i, n in enumerate(ns)], separators=(",", ":"))
+    names = json.dumps([pn["name"] for pn in panels])
+    return (f"  <div class=\"viz\" data-pts='{html.escape(data, quote=False)}' data-names='{html.escape(names, quote=False)}'>"
+            f'<svg viewBox="0 0 {W} {bottom + 40}" role="img" aria-label="{" and ".join(pn["name"] for pn in panels)} for each n">'
+            f'{"".join(out)}</svg><div class="vtip" hidden></div></div>\n' + VIZ_JS)
+
+
+def full(ds): return [(1.0, "full")] if max(ds) > 0.999 else []  # a dashed line at density 1 only where a packing reaches it
+
+
+def torus_charts(pg):
+    recs = pg["records"]
+    if recs[0]["family"] not in ("sq", "hex"): return ""
+    ref, name = PLANE_DENSITY.get(recs[0]["N"], (None, ""))
+    return viz([r["P"] for r in recs], [
+        {"name": "L", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}"},
+        {"name": "density", "vals": [torus_density(r) for r in recs], "fmt": lambda v: f"{v:.4f}",
+         "refs": [(ref, name if ref == 1 else f"{name} {ref:.4f}")] if ref else []}])
+
+
+def dens_panel(ds, refs=None):
+    return {"name": "density", "vals": ds, "fmt": lambda v: f"{v:.4f}", "refs": full(ds) if refs is None else refs}
+
+
+def curved_area(C):
+    if C["shape"] == "star": return C["n"] * C["R"] * C["r"] * math.sin(math.pi / C["n"])
+    tau = C["tau"]; th = 2 * math.asin(tau / 2)
+    return C["s"] ** 2 * (math.sqrt(3) / 4 + (0 if tau == 0 else 3 * (th - math.sin(th)) / (2 * tau * tau)))
+
+
+def curved_charts(pg):
+    recs = pg["records"]
+    ns, C = [r["count"] for r in recs], recs[0]["container"]
+    ds = [r["count"] * piece_area(PIECE[r["piece"]]) / curved_area(r["container"]) for r in recs]
+    if not C["free"]: return viz(ns, [dens_panel(ds)])
+    if C["shape"] == "star":
+        n = C["n"]
+        shape = {"name": "r/R", "vals": [r["container"]["r"] / r["container"]["R"] for r in recs], "fmt": lambda v: f"{v:.4f}",
+                 "refs": [(math.cos(math.pi / n), f"{n}-gon"), (math.cos(2 * math.pi / n) / math.cos(math.pi / n), "regular star")]}
+    else:
+        shape = {"name": "ρ/s", "vals": [math.inf if r["container"]["tau"] == 0 else 1 / r["container"]["tau"] for r in recs],
+                 "fmt": lambda v: "∞" if v == math.inf else f"{v:.4f}" if v < 1000 else f"{v:.0f}",
+                 "log": True, "cap": 100, "top": "flat", "refs": [(1.0, "Reuleaux"), (1 / math.sqrt(3), "circle")]}
+    return viz(ns, [shape, dens_panel(ds)])
+
+
+def consecutive_charts(pg):
+    recs = pg["records"]
+    return viz([r["n"] for r in recs], [dens_panel([sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2 for r in recs])])
+
+
+def ring_charts(pg):
+    recs = pg["records"]
+    return viz([r["n"] for r in recs], [dens_panel([r["n"] * piece_area(r["k"]) / r["score"] for r in recs])])
+
+
+def flower_charts(pg):
+    """Density in the circle about the hub that holds every piece."""
+    recs = pg["records"]
+    out = lambda r: max(math.hypot(a, b) for _, x, y, t in r["pieces"] for a, b in piece(r["k"], x, y, t))
+    return viz([r["n"] for r in recs], [dens_panel([r["n"] * piece_area(r["k"]) / (math.pi * out(r) ** 2) for r in recs])])
+
+
+def gravity_charts(pg):
+    recs = pg["records"]
+    return viz([r["n"] for r in recs], [{"name": "height", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}",
+                                         "refs": [([r["n"] * piece_area(r["k"]) / 4 for r in recs], "area / 4")]}])
 
 
 VIZ_JS = """  <script>
   document.querySelectorAll('.viz').forEach(function (v) {
-    var d = JSON.parse(v.dataset.pts), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
     var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
     function row(label, value) {
       var p = document.createElement('div'), b = document.createElement('b');
@@ -260,17 +336,15 @@ VIZ_JS = """  <script>
     }
     function show(i) {
       var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-      cross.setAttribute('x1', p[3]); cross.setAttribute('x2', p[3]); cross.style.display = 'block';
-      hi[0].setAttribute('cx', p[3]); hi[0].setAttribute('cy', p[4]); hi[1].setAttribute('cx', p[3]); hi[1].setAttribute('cy', p[5]);
-      hi[0].style.display = hi[1].style.display = 'block';
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
-      tip.replaceChildren(n, row('L', p[1]), row('density', p[2]));
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
       tip.hidden = false;
-      var x = p[3] * k, w = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(x + 12, 0), svg.clientWidth - w) + 'px';
-      if (x + 12 + w > svg.clientWidth) tip.style.left = Math.max(x - 12 - w, 0) + 'px';
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
     }
-    function hide() { tip.hidden = true; cross.style.display = 'none'; hi[0].style.display = hi[1].style.display = 'none'; }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
     v.querySelectorAll('a[data-i]').forEach(function (a) {
       a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
       a.addEventListener('focus', function () { show(+a.dataset.i); });
@@ -296,6 +370,7 @@ def torus_category():
                       "records": recs, "thumb": thumb})
     return {
         "key": "torus", "title": "Packing on a torus",
+        "planned": [("Square torus", "9- to 20-gons"), ("Hexagonal torus", "9- to 20-gons")],
         "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
                   "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "figure": torus_figure,
@@ -376,6 +451,7 @@ def mixed_category():
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Consecutive polygons",
+        "planned": [("Decreasing counts", "In a hexagon"), ("Halving counts", "In a hexagon")],
         "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
         "desc": lambda pg: {"one": f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
@@ -425,7 +501,7 @@ def flowers_category():
         pages.append({"slug": f"flowers/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around a circle", "short": SHAPE[k].capitalize(),
                       "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == FLOWER_THUMB), recs[-1])})
     return {
-        "key": "flowers", "title": "Polygons around a circle",
+        "key": "flowers", "title": "Polygons around a circle", "top": flower_charts,
         "blurb": "Equal polygons of side 1, each touching a central circle from outside. The smallest circle wins.",
         "pages": pages, "draw": draw_flower, "num": lambda r: r["n"], "figure": flower_figure,
         "desc": lambda pg: f"Smallest known circle that n {pg['shape']} of side 1 all touch from outside.",
@@ -467,7 +543,7 @@ def ring_category():
         pages.append({"slug": f"ring/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a ring", "short": SHAPE[k].capitalize(),
                       "shape": SHAPE[k], "records": recs, "thumb": max(recs, key=lambda r: r["r"])})  # the widest hole
     return {
-        "key": "ring", "title": "Polygons in a ring",
+        "key": "ring", "title": "Polygons in a ring", "top": ring_charts,
         "blurb": "Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.",
         "pages": pages, "draw": draw_ring, "num": lambda r: r["n"], "figure": ring_figure,
         "desc": lambda pg: f"Smallest known ring holding n {pg['shape']} of side 1.",
@@ -505,10 +581,11 @@ def consecutive_figure(pg, r, name):
 def consecutive_category():
     recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "consecutive").glob("tri-*.json")) if r.get("verified")),
                   key=lambda r: r["n"])
-    pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "In a triangle",
+    pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "Triangles",
               "records": recs, "thumb": next((r for r in recs if r["n"] == CONSEC_THUMB), recs[-1])}] if recs else []
     return {
-        "key": "consecutive", "title": "Consecutive triangles",
+        "key": "consecutive", "title": "Consecutive triangles", "top": consecutive_charts,
+        "planned": [(None, "Squares"), (None, "Pentagons"), (None, "Hexagons")],
         "blurb": "Equilateral triangles of sides 1, 2, ..., n in the smallest equilateral triangle.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"], "figure": consecutive_figure,
         "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
@@ -554,7 +631,8 @@ def gravity_category():
         pages.append({"slug": f"gravity/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} piled in a box", "short": SHAPE[k].capitalize(),
                       "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == GRAVITY_THUMB), recs[-1])})
     return {
-        "key": "gravity", "title": "Gravity piles",
+        "key": "gravity", "title": "Gravity piles", "top": gravity_charts,
+        "planned": [(None, "Lowest centre of mass"), (None, "V-shaped hopper")],
         "blurb": "Equal polygons of side 1 in an open box of width 4, each one balanced under gravity with no friction. The lowest pile wins.",
         "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
         "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of side 1 in an open box of width 4.",
@@ -642,7 +720,8 @@ def star_category(free=False):
                           "group": f"{n} points" if free else f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": box, "n": n,
                           "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
     return {
-        "key": key, "problem": "star", "title": "Stars, free inner radius" if free else "Stars",
+        "key": key, "problem": "star", "title": "Stars, free inner radius" if free else "Stars", "top": curved_charts,
+        "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}"), ("{n/3} stars", "Octagram {8/3}")],
         "blurb": ("The same pieces in the star of least area with its inner radius free; at the top end it is a plain polygon." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest regular star with 5 to 8 points."),
         "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
@@ -663,7 +742,8 @@ def reuleaux_category(free=False):
         pages.append({"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
                       "shape": SHAPE[k], "box": box, "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
     return {
-        "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles",
+        "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles", "top": curved_charts,
+        "planned": [(None, "Inward-bending arcs")] if free else [(None, "Reuleaux pentagon")],
         "blurb": ("The same pieces in a triangle whose sides are arcs of any curvature, from flat to a circle. The least area wins." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux triangle."),
         "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
@@ -677,8 +757,6 @@ def reuleaux_category(free=False):
 CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category,
               star_category, lambda: star_category(True), reuleaux_category, lambda: reuleaux_category(True)]
 
-# "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
-NEXT = []
 
 
 # ---------- pages ----------
@@ -707,6 +785,8 @@ CSS = """
   .card figure { position: relative; }
   .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
   .card .at:empty { display: none; }
+  .card.planned { opacity: .45; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -809,17 +889,14 @@ def build():
                 f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}" '
                 f'data-frames="{frames}" data-ns="{ns}" data-k="{cat.get("label", "n")}">'
                 f'<span class="at"></span><figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
+        for g, t in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
+            groups.setdefault(g if g is not None else list(groups)[-1], []).append(
+                f'<div class="card planned" aria-disabled="true"><figure><div class="ph"></div><span class="at">planned</span>'
+                f'<figcaption><b>{html.escape(t)}</b></figcaption></figure></div>')
         sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
             (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
-    soon = ""
-    if NEXT:
-        (DOCS / "next").mkdir(exist_ok=True)
-        for f, _ in NEXT: shutil.copy(ROOT / "next" / f, DOCS / "next" / f)
-        soon = '  <h2>Coming next</h2>\n  <div class="grid">\n' + "\n".join(
-            f'<div class="card"><figure><img src="next/{f}" loading="lazy" alt="{html.escape(t)}"><span class="at">soon</span>'
-            f'<figcaption><b>{html.escape(t)}</b></figcaption></figure></div>' for f, t in NEXT) + "\n  </div>\n"
     body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
-            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + soon + GROW)
+            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + GROW)
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")

@@ -21,3 +21,6 @@ as the score and marks the file verified.
     uv run -q --with mpmath python3 problems/consecutive/verify.py data/consecutive/tri-8.json          # prove and finalise
     uv run -q --with mpmath python3 problems/consecutive/verify.py --check data/consecutive/*.json      # check only
     uv run -q --with mpmath python3 problems/consecutive/verify.py --selftest data/consecutive/tri-8.json  # broken copies fail
+
+Squares are planned next. Friedman's Packing Center has no page for consecutive squares in a square;
+the integer-side version (smallest integer square holding squares of sides 1 to n) is OEIS A005842.

@@ -38,6 +38,8 @@
   .card figure { position: relative; }
   .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
   .card .at:empty { display: none; }
+  .card.planned { opacity: .45; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -66,6 +68,34 @@
   <a class="back" href="../">← Packing gallery</a>
   <h1>Squares in a hexagram</h1>
   <p class="lede">My smallest hexagrams holding n squares of side 1.</p>
+  <div class="viz" data-pts='[[1,["0.5774"],52.0,[74.45]],[2,["0.3849"],82.11,[122.83]],[3,["0.5415"],112.21,[83.48]],[4,["0.5774"],142.32,[74.45]],[5,["0.5728"],172.42,[75.59]],[6,["0.6188"],202.53,[64.03]],[7,["0.6770"],232.63,[49.41]],[8,["0.5635"],262.74,[77.94]],[9,["0.6217"],292.84,[63.3]],[10,["0.6415"],322.95,[58.33]],[11,["0.6740"],353.05,[50.16]],[12,["0.7046"],383.16,[42.47]],[13,["0.7416"],413.26,[33.17]],[14,["0.6736"],443.37,[50.26]],[15,["0.6728"],473.47,[50.46]],[16,["0.6903"],503.58,[46.05]],[17,["0.6860"],533.68,[47.15]],[18,["0.7060"],563.79,[42.1]],[19,["0.7035"],593.89,[42.73]],[20,["0.7253"],624.0,[37.26]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="119.03" y2="119.03" class="vg"/><text x="46" y="123.03" class="vk" text-anchor="end">0.4</text><line x1="52" x2="624" y1="93.89" y2="93.89" class="vg"/><text x="46" y="97.89" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="68.76" y2="68.76" class="vg"/><text x="46" y="72.76" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="43.62" y2="43.62" class="vg"/><text x="46" y="47.62" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,74.45 82.11,122.83 112.21,83.48 142.32,74.45 172.42,75.59 202.53,64.03 232.63,49.41 262.74,77.94 292.84,63.3 322.95,58.33 353.05,50.16 383.16,42.47 413.26,33.17 443.37,50.26 473.47,50.46 503.58,46.05 533.68,47.15 563.79,42.1 593.89,42.73 624.0,37.26"/><circle cx="52.0" cy="74.45" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="83.48" r="4" class="vd"/><circle cx="142.32" cy="74.45" r="4" class="vd"/><circle cx="172.42" cy="75.59" r="4" class="vd"/><circle cx="202.53" cy="64.03" r="4" class="vd"/><circle cx="232.63" cy="49.41" r="4" class="vd"/><circle cx="262.74" cy="77.94" r="4" class="vd"/><circle cx="292.84" cy="63.3" r="4" class="vd"/><circle cx="322.95" cy="58.33" r="4" class="vd"/><circle cx="353.05" cy="50.16" r="4" class="vd"/><circle cx="383.16" cy="42.47" r="4" class="vd"/><circle cx="413.26" cy="33.17" r="4" class="vd"/><circle cx="443.37" cy="50.26" r="4" class="vd"/><circle cx="473.47" cy="50.46" r="4" class="vd"/><circle cx="503.58" cy="46.05" r="4" class="vd"/><circle cx="533.68" cy="47.15" r="4" class="vd"/><circle cx="563.79" cy="42.1" r="4" class="vd"/><circle cx="593.89" cy="42.73" r="4" class="vd"/><circle cx="624.0" cy="37.26" r="4" class="vd"/><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.5774"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.3849"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.5415"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.5774"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.5728"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.6188"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.6770"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.5635"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.6217"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.6415"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.6740"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 0.7046"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.7416"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.6736"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.6728"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.6903"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.6860"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.7060"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.7035"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7253"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
   <div class="grid big">
 <figure id="n1"><img src="img/squares-6-1.svg?v=5adf472d" loading="lazy" alt="1 squares in a hexagram"><figcaption><b>n = 1</b><span>R = 1.000001</span></figcaption></figure>
 <figure id="n2"><img src="img/squares-6-2.svg?v=6664ecf8" loading="lazy" alt="2 squares in a hexagram"><figcaption><b>n = 2</b><span>R = 1.732052</span></figcaption></figure>

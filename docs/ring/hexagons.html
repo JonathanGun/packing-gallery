@@ -38,6 +38,8 @@
   .card figure { position: relative; }
   .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
   .card .at:empty { display: none; }
+  .card.planned { opacity: .45; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
   a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
   a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
@@ -66,6 +68,34 @@
   <a class="back" href="../">← Packing gallery</a>
   <h1>Hexagons in a ring</h1>
   <p class="lede">My smallest rings, or disks, holding n hexagons of side 1.</p>
+  <div class="viz" data-pts='[[1,["0.8270"],52.0,[33.17]],[2,["0.5089"],82.11,[122.83]],[3,["0.6202"],112.21,[91.45]],[4,["0.6671"],142.32,[78.23]],[5,["0.7339"],172.42,[59.4]],[6,["0.7939"],202.53,[42.5]],[7,["0.8270"],232.63,[33.17]],[8,["0.7681"],262.74,[49.76]],[9,["0.6821"],292.84,[74.01]],[10,["0.7579"],322.95,[52.64]],[11,["0.7551"],353.05,[53.44]],[12,["0.7625"],383.16,[51.35]],[13,["0.7516"],413.26,[54.43]],[14,["0.7708"],443.37,[49.0]],[15,["0.7384"],473.47,[58.13]],[16,["0.7493"],503.58,[55.08]],[17,["0.7703"],533.68,[49.14]],[18,["0.8157"],563.79,[36.37]],[19,["0.8270"],593.89,[33.17]],[20,["0.7704"],624.0,[49.12]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="125.34" y2="125.34" class="vg"/><text x="46" y="129.34" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="97.15" y2="97.15" class="vg"/><text x="46" y="101.15" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="68.97" y2="68.97" class="vg"/><text x="46" y="72.97" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="40.78" y2="40.78" class="vg"/><text x="46" y="44.78" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,33.17 82.11,122.83 112.21,91.45 142.32,78.23 172.42,59.4 202.53,42.5 232.63,33.17 262.74,49.76 292.84,74.01 322.95,52.64 353.05,53.44 383.16,51.35 413.26,54.43 443.37,49.0 473.47,58.13 503.58,55.08 533.68,49.14 563.79,36.37 593.89,33.17 624.0,49.12"/><circle cx="52.0" cy="33.17" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="91.45" r="4" class="vd"/><circle cx="142.32" cy="78.23" r="4" class="vd"/><circle cx="172.42" cy="59.4" r="4" class="vd"/><circle cx="202.53" cy="42.5" r="4" class="vd"/><circle cx="232.63" cy="33.17" r="4" class="vd"/><circle cx="262.74" cy="49.76" r="4" class="vd"/><circle cx="292.84" cy="74.01" r="4" class="vd"/><circle cx="322.95" cy="52.64" r="4" class="vd"/><circle cx="353.05" cy="53.44" r="4" class="vd"/><circle cx="383.16" cy="51.35" r="4" class="vd"/><circle cx="413.26" cy="54.43" r="4" class="vd"/><circle cx="443.37" cy="49.0" r="4" class="vd"/><circle cx="473.47" cy="58.13" r="4" class="vd"/><circle cx="503.58" cy="55.08" r="4" class="vd"/><circle cx="533.68" cy="49.14" r="4" class="vd"/><circle cx="563.79" cy="36.37" r="4" class="vd"/><circle cx="593.89" cy="33.17" r="4" class="vd"/><circle cx="624.0" cy="49.12" r="4" class="vd"/><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.8270"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.5089"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.6202"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.6671"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.7339"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.7939"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.8270"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.7681"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.6821"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.7579"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.7551"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 0.7625"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.7516"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.7708"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.7384"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.7493"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.7703"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.8157"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.8270"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7704"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
   <div class="grid big">
 <figure id="n1"><img src="img/hexagons-1.svg?v=5930219e" loading="lazy" alt="1 hexagons in a ring"><figcaption><b>n = 1</b><span>area = 3.141593</span><span>r = 0.0000, R = 1.0000</span></figcaption></figure>
 <figure id="n2"><img src="img/hexagons-2.svg?v=79303b26" loading="lazy" alt="2 hexagons in a ring"><figcaption><b>n = 2</b><span>area = 10.210177</span><span>r = 0.0000, R = 1.8028</span></figcaption></figure>
