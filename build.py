@@ -651,6 +651,37 @@ def consecutive_category():
     }
 
 
+# ---------- shrinking: k-gons of sides 0.9^i, i < n, in the smallest k-gon (problems/shrinking) ----------
+def draw_shrinking(rec, px=480):
+    """SVG of one packing: the container k-gon (flat base) and the pieces, larger pieces more opaque."""
+    k, S, n = rec["k"], rec["container"]["size"], rec["n"]
+    box = [(S * x, S * y) for x, y in piece(k, 0, 0, math.pi / k - math.pi)]
+    lo, hi = min(y for _, y in box), max(y for _, y in box)
+    s = px / (1.08 * max(max(x for x, _ in box) - min(x for x, _ in box), hi - lo))
+    T = lambda x, y: (round(px / 2 + x * s, 2), round(px / 2 - (y - (lo + hi) / 2) * s, 2))
+    gon = lambda side, x, y, t: [(x + side * (a - x), y + side * (b - y)) for a, b in piece(k, x, y, t)]  # piece() has side 1
+    sw = stroke(s)
+    polys = "".join(f'<polygon fill="{COLOR[k]}" fill-opacity="{0.95 - 0.6 * i / max(n - 1, 1):.2f}" points="{pts(T, gon(0.9 ** i, x, y, t))}"/>'
+                    for i, (_, x, y, t) in enumerate(rec["pieces"]))
+    return frame(px, f'<polygon points="{pts(T, box)}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
+                     f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>')
+
+
+def shrinking_category():
+    dens = lambda r: sum(0.81 ** i for i in range(r["n"])) / r["container"]["size"] ** 2
+    pages = [{"slug": f"shrinking/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} of sides 0.9ⁱ", "short": SHAPE[k].capitalize(),
+              "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], 10)} for k, recs in per_k("shrinking", "{k}-*.json")]
+    return {
+        "key": "shrinking", "title": "Shrinking polygons", "draft": True,
+        "blurb": "Regular polygons of sides 1, 0.9, 0.81, ... in the smallest polygon of the same kind.",
+        "pages": pages, "draw": draw_shrinking, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "s", "density": dens, "optimal": fills(dens), "chart": [("density", None)],
+        "alt": lambda pg, r: f'{pg["shape"].capitalize()} of sides 0.9^i, i < {r["n"]}, in one',
+        "desc": lambda pg: f"Smallest known regular polygon holding {pg['shape']} of sides 1, 0.9, 0.81, ...",
+        "lede": lambda pg: f"My smallest regular polygons holding n {pg['shape']} of sides 1, 0.9, 0.81, ..., 0.9<sup>n−1</sup>.",
+    }
+
+
 # ---------- gravity: n regular k-gons of inradius 1 piled in an open box of width 5, or in an open square cup ----------
 GRAVITY_THUMB = 8  # n drawn on the category index
 GRAVITY_W = 5
@@ -841,7 +872,7 @@ def curved_category(reuleaux=False):
 
 
 CATEGORIES = [torus_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
-              consecutive_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
+              consecutive_category, shrinking_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
 # ---------- pages ----------
