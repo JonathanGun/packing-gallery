@@ -1007,6 +1007,58 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
               consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
+# ---------- groups: the index shows one card per group; each group has a page of its categories ----------
+NEW = bool(os.environ.get("REDESIGN"))  # the grouped site, in preview until approved
+GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
+    ("torus", "On a torus", "Pieces wrap around the edges.", ["torus"], []),
+    ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
+    ("odd", "Odd containers", "Familiar pieces, unusual containers.", ["star", "star-free", "curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
+    ("sizes", "Many sizes", "Pieces of different sizes in one container.", ["mixed", "consecutive", "shrinking", "malfatti"],
+     [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
+    ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup"],
+     [("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6))]),
+    ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "ring"], []),
+]
+RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup"}  # category titles on the grouped site
+LOOP_FRAMES, LOOP_PX, LOOP_KB = 8, 200, 60
+
+
+def last_dates():
+    """data file (repo path) -> date of the last commit that touched it, from one git log."""
+    import subprocess
+    out, date = {}, None
+    try: log = subprocess.run(["git", "log", "--format=%x00%as", "--name-only", "--", "data"], cwd=ROOT, capture_output=True, text=True).stdout
+    except OSError: return out
+    for line in log.splitlines():
+        if line.startswith("\0"): date = line[1:]
+        elif line and line not in out: out[line] = date
+    return out
+
+
+def loop_svg(cat, pg):
+    """The page's first packings (n = 1, 2, ...) as one small SVG that shows each in turn (CSS keyframes), at most LOOP_KB."""
+    recs = pg["records"][:LOOP_FRAMES]
+    while True:
+        k, d = len(recs), 0.6
+        frames = []
+        for i, r in enumerate(recs):
+            body = re.sub(r'^<svg[^>]*>|</svg>$', "", cat["draw"](r, LOOP_PX)).replace('id="c"', f'id="c{i}"').replace("url(#c)", f"url(#c{i})")
+            frames.append(f'<g class="f" style="animation-delay:-{((k - i) % k) * d:.1f}s">{body}</g>')
+        css = (f"<style>.f{{visibility:hidden;animation:s {k * d:.1f}s step-end infinite}}@keyframes s{{0%{{visibility:visible}}{100 / k:.3f}%{{visibility:hidden}}}}"
+               "@media (prefers-reduced-motion:reduce){.f{animation:none}.f:first-of-type{visibility:visible}}</style>")
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LOOP_PX} {LOOP_PX}" width="{LOOP_PX}" height="{LOOP_PX}">{css}{"".join(frames)}</svg>'
+        if len(svg) <= LOOP_KB * 1024 or len(recs) <= 2: break
+        recs = recs[:-1]
+    name = f"img/{Path(pg['slug']).name}-loop.svg"
+    (DOCS / pg["slug"]).parent.joinpath(name).write_text(svg)
+    return f"{name}?v={hashlib.sha1(svg.encode()).hexdigest()[:8]}"
+
+
+def tipattr(lines, bar=None):
+    """The shared tooltip's data: lines (the first in bold), and optionally a strength bar (0..1)."""
+    return f' data-tip="{html.escape("|".join(lines))}"' + (f' data-bar="{bar:.3f}"' if bar is not None else "")
+
+
 # ---------- pages ----------
 CSS = """
   :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
@@ -1075,6 +1127,70 @@ CSS = """
 """
 
 
+NEW_CSS = """
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+"""
+
+
+# The grouped site's one script: card previews loop only while on screen (static under reduced motion), and one shared
+# tooltip for every [data-tip] element: 0.3 s delay, above or below to stay in view, hover and keyboard focus, Esc closes.
+# Touch screens get no tooltip; their cards show a fact line instead (CSS).
+TIP_JS = """  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
+"""
+
+
 # Hovering a card on the index plays its page's packings in order, then it returns to its thumbnail.
 GROW = """  <script>
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -1111,7 +1227,7 @@ def head(title, desc, path, image=None):
 <meta name="theme-color" content="#151515">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<style>{CSS}</style>
+<style>{CSS}{NEW_CSS if NEW else ""}</style>
 </head>"""
 
 
@@ -1132,11 +1248,11 @@ def para(text): return f'  <p>{text}</p>\n'
 def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">\n' + "\n".join(items) + "\n  </div>\n"
 
 
-def figure(fid, img, alt, title, lines, href=None, tier=None):
+def figure(fid, img, alt, title, lines, href=None, tier=None, tip=""):
     """One picture on a category page with its caption; with href the picture and the title link out. A tier ("optimal" or
-    "likely") is a chip in the picture's top-right corner."""
-    pic = f'<img src="{img}" loading="lazy" alt="{alt}">' + (f'<span class="chip {tier}">{tier}</span>' if tier else "")
-    title = f'<a {href}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'{pic}<figcaption><b>{title}</b>'
+    "likely") is a chip in the picture's top-right corner. tip: the shared tooltip's attributes (tipattr)."""
+    pic = f'<img src="{img}" loading="lazy" width="480" height="480" alt="{alt}">' + (f'<span class="chip {tier}">{tier}</span>' if tier else "")
+    title = f'<a {href}{tip}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'<div{tip}{" tabindex=\"0\"" if tip else ""}>{pic}</div><figcaption><b>{title}</b>'
     return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
 
 
@@ -1192,13 +1308,27 @@ def section(title, blurb, groups):
         (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + grid(cs) for g, cs in groups.items())
 
 
-def page(title, desc, path, body, image=None, back=("../", "← Packing gallery")):
+def pcard(href, still, loop, alt, title, tip, fact, cls="card", vt=None, line=None):
+    """A card on the grouped site: a still picture that loops (TIP_JS) while on screen, a tooltip, and a fact line for touch
+    screens. vt names the picture and title for the view transition into the group page."""
+    v = lambda part: f' style="view-transition-name: {vt}-{part}"' if vt else ""
+    return (f'<a class="{cls}" href="{href}"{tip}><figure><img src="{still}" data-loop="{loop}" loading="lazy" width="480" height="480" '
+            f'alt="{html.escape(alt)}"{v("pic")}><figcaption><b{v("title")}>{html.escape(title)}</b>'
+            + (f'<span>{html.escape(line)}</span>' if line else "") + f'<span class="fact">{html.escape(fact)}</span></figcaption></figure></a>')
+
+
+def crumbs(*parts):
+    """Breadcrumbs: (text, href or None) pairs."""
+    return '  <nav class="crumbs" aria-label="Breadcrumbs">' + " › ".join(f'<a href="{h}">{html.escape(t)}</a>' if h else html.escape(t) for t, h in parts) + "</nav>"
+
+
+def page(title, desc, path, body, image=None, back=("../", "← Packing gallery"), nav=None):
     return f"""<!DOCTYPE html>
 <html lang="en">
 {head(title, desc, path, image)}
 <body>
 <main>
-{back_link(*back)}
+{nav or back_link(*back)}
 {body}
 {footer()}
 </main>
@@ -1220,12 +1350,28 @@ def pictures(cat, pg):
     return ver
 
 
-def category_page(cat, pg, ver):
+def record_tip(cat, pg, r, mark, dates):
+    """A packing's tooltip: n, the value, density, tier, holder and date (and where a click goes)."""
+    label, sp = cat.get("label", "n"), cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r)
+    t = tier(cat, r)
+    lines = [f"{label} = {cat['num'](r)}", re.sub(r"<[^>]+>", "", sp[0])]
+    if "density" in cat and cat["key"] != "malfatti": lines.append(f"density {dens_fmt(cat['density'](r))}")
+    lines.append({"optimal": "proven optimal", "likely": "likely optimal (found again by 3 or more of 8 restarts)"}.get(t, "weak: at most 1 of 8 restarts found it" if mark == "weak" else "best known"))
+    who = classic_holder(r["holder"]) if "holder" in r else "Jonathan Yudi Gunawan"
+    when = r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json")
+    lines.append(who + (f", {str(when)[:10]}" if when else ""))
+    if cat["key"] == "classic": lines.append("opens on PolyPack")
+    elif "href" in cat: lines.append("opens its PolyPack board")
+    return tipattr(lines)
+
+
+def category_page(cat, pg, ver, dates=None):
     label = cat.get("label", "n")
+    mk = marks(cat, pg) if NEW else [None] * len(pg["records"])
     figs = [figure(f"{label}{cat['num'](r)}", ver[name], cat["alt"](pg, r), f"{label} = {cat['num'](r)}",
                    cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
-                   tier(cat, r))
-            for name, r in zip(ver, pg["records"])]
+                   tier(cat, r), record_tip(cat, pg, r, m, dates or {}) if NEW else "")
+            for (name, r), m in zip(zip(ver, pg["records"]), mk)]
     for g in pg.get("gaps", []):  # a value with no published coordinates: a caption, no picture
         n = g["n"]; at = next((i for i, r in enumerate(pg["records"]) if cat["num"](r) > n), len(figs))
         figs.insert(at, f'<figure id="{label}{n}" class="gap"><div class="nopic">no coordinates published</div>'
@@ -1235,12 +1381,63 @@ def category_page(cat, pg, ver):
                        + [f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
     better = cat.get("better", "smaller")
     return (header(pg["title"], cat["lede"](pg)) + chart(cat, pg) + grid(figs, big=True) + para(links)
-            + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else ""))
+            + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else "") + (TIP_JS if NEW else ""))
+
+
+def page_card(cat, pg, thumb, loop, dates):
+    """A category page's card on its group page: tooltip with the problem, the n range, the tiers and the last change."""
+    label, recs, mk = cat.get("label", "n"), pg["records"], marks(cat, pg)
+    ns = [cat["num"](r) for r in recs]
+    tiers = [tier(cat, r) for r in recs]
+    opt, lik, weak = tiers.count("optimal"), tiers.count("likely"), mk.count("weak")
+    when = max((str(r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json") or "")[:10] for r in recs), default="")
+    counts = " · ".join(f"{c} {w}" for c, w in ((opt, "optimal"), (lik, "likely"), (weak, "weak")) if c) or "no tier yet"
+    tip = tipattr([pg["title"], cat["desc"](pg), f"{label} = {min(ns)} to {max(ns)}", counts] + ([f"last improved {when}"] if when else []))
+    fact = f"{label} = {min(ns)}–{max(ns)}" + (f" · {opt} optimal" if opt else "") + (f" · {lik} likely" if lik else "")
+    return pcard(f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', f'{cat["key"]}/{loop}', pg["title"], pg.get("short", pg["title"]), tip, fact)
+
+
+def group_pages(info, status):
+    """The index (one card per group) and one page per group with its categories, breadcrumbs and a jump bar."""
+    groups = [(g, [k for k in keys if k in info], up) for g, *_, keys, up in [(x[0], x[3], x[4]) for x in GROUPS]]
+    meta = {x[0]: x for x in GROUPS}
+    gcards = []
+    for slug, keys, up in groups:
+        if not keys: continue
+        _, title, line, *_ = meta[slug]
+        live = {RENAME.get(k, info[k][0]["title"]) for k in keys}
+        up = [u for u in up if u[0] not in live]
+        n = {k: sum(len(pg["records"]) for pg in info[k][0]["pages"]) for k in keys}
+        st = [status[k] for k in keys]
+        good = sum(x["optimal"] + x["likely"] for x in st) / max(1, sum(n.values()))
+        first = info[keys[0]]
+        rated = any((ROOT / "strength" / f"{k}.json").exists() for k in keys) or good > 0  # gravity has no restart data yet: no bar
+        tip = tipattr([title, line] + [f"{RENAME.get(k, info[k][0]['title'])}: {n[k]} packings" for k in keys] + [f"{u[0]}: upcoming" for u in up]
+                      + ([f"proven or likely optimal: {good:.0%}"] if rated else []), bar=good if rated else None)
+        fact = f"{len(keys)} {'category' if len(keys) == 1 else 'categories'} · {sum(n.values())} packings"
+        gcards.append(pcard(f"g-{slug}.html", first[2], first[3], title, title, tip, fact, cls="card gcard", vt=f"g-{slug}", line=line))
+        jump = '  <nav class="jump" aria-label="Groups">' + "".join(
+            f'<a href="g-{s}.html"{" aria-current=\"page\"" if s == slug else ""}>{html.escape(meta[s][1])}</a>' for s, ks, _ in groups if ks) + "</nav>\n"
+        body = (f'  <div class="ghead"><img src="{first[2]}" data-loop="{first[3]}" width="480" height="480" alt="" style="view-transition-name: g-{slug}-pic">'
+                f'<div><h1 class="g" style="view-transition-name: g-{slug}-title">{html.escape(title)}</h1><p class="lede">{html.escape(line)}</p></div></div>\n' + jump)
+        for k in keys:
+            cat, subs = info[k][0], info[k][1]
+            body += f'  <h2 class="c" id="{k}">{html.escape(RENAME.get(k, cat["title"]))}</h2>\n' + para(cat["blurb"]) + "".join(
+                (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + grid(cs) for g, cs in subs.items())
+        if up: body += '  <h2 class="c">Upcoming</h2>\n' + grid([upcoming_card(*u) for u in up])
+        (DOCS / f"g-{slug}.html").write_text(page(title, line, f"g-{slug}.html", body + TIP_JS, nav=crumbs(("Packing gallery", "./"), (title, None))))
+    body = (header("Packing gallery", 'Best known packings, one page per shape, like '
+                   '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.')
+            + '  <div class="grid groups">\n' + "\n".join(gcards) + "\n  </div>\n" + TIP_JS)
+    (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.", "", body,
+                                          back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
 
 
 def build():
     cats = [c for c in (f() for f in CATEGORIES) if c["pages"] and (os.environ.get("PREVIEW") or not c.get("draft"))]
-    sections, total, status = [], 0, {}
+    sections, total, status, info = [], 0, {}, {}
+    dates = last_dates() if NEW else {}
+    group_of = {k: x for x in GROUPS for k in x[3]}
     for cat in cats:
         groups = {}
         for pg in cat["pages"]:
@@ -1251,21 +1448,30 @@ def build():
             st["dips"] += dips(cat, pg)
             ver = pictures(cat, pg)
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
+            g = group_of.get(cat["key"])
+            nav = crumbs(("Packing gallery", "../"), (g[1], f"../g-{g[0]}.html"), (RENAME.get(cat["key"], cat["title"]), f"../g-{g[0]}.html#{cat['key']}")) if NEW and g else None
             (DOCS / pg["slug"]).with_suffix(".html").write_text(
-                page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", category_page(cat, pg, ver), image=f"{cat['key']}/{thumb}"))
+                page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", category_page(cat, pg, ver, dates), image=f"{cat['key']}/{thumb}", nav=nav))
+            if NEW:
+                loop = loop_svg(cat, pg)
+                if cat["key"] not in info: info[cat["key"]] = [cat, groups, f"{cat['key']}/{thumb}", f"{cat['key']}/{loop}"]
+                groups.setdefault(pg.get("group", ""), []).append(page_card(cat, pg, thumb, loop, dates)); continue
             groups.setdefault(pg.get("group", ""), []).append(card(
                 f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', pg["title"], ",".join(f"{cat['key']}/{v}" for v in ver.values()),
                 ",".join(str(cat["num"](r)) for r in pg["records"]), cat.get("label", "n"), pg.get("short", pg["title"])))
         for g, *card_ in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
+            if NEW and card_[0] in ("Shrinking polygons", "Pieces of any size"): continue  # upcoming categories of their group now
             groups.setdefault(g if g is not None else list(groups)[-1], []).append(upcoming_card(*card_))
         sections.append(section(cat["title"], cat["blurb"], groups))
-    body = header("Packing gallery", 'Best known packings, one page per shape, like '
-                  '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
-    (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
-                                          "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
+    if NEW: group_pages(info, status)
+    else:
+      body = header("Packing gallery", 'Best known packings, one page per shape, like '
+                    '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
+      (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
+                                            "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
     status["gravity-cup"]["known_weak"] = [{"page": "gravity-cup/pentagons", "n": 11, "note": "7.979 while n = 12 is 7.882; dropping a piece unbalances the pile"}]
-    if not os.environ.get("PREVIEW"):  # private status of the live categories: tiers and dips, not on the site
+    if not os.environ.get("PREVIEW") and DOCS == ROOT / "docs":  # private status of the live categories: tiers and dips, not on the site
         (ROOT / "strength").mkdir(exist_ok=True)
         (ROOT / "strength" / "status.json").write_text(json.dumps(status, indent=1))
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
