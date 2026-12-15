@@ -1245,8 +1245,9 @@ def build():
         groups = {}
         for pg in cat["pages"]:
             total += len(pg["records"])
-            st = status.setdefault(cat["key"], {"optimal": 0, "likely": 0, "none": 0, "dips": []})
+            st = status.setdefault(cat["key"], {"optimal": 0, "likely": 0, "none": 0, "weak": 0, "dips": []})
             for r in pg["records"]: st[tier(cat, r) or "none"] += 1
+            st["weak"] += marks(cat, pg).count("weak")
             st["dips"] += dips(cat, pg)
             ver = pictures(cat, pg)
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
@@ -1264,8 +1265,9 @@ def build():
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
     status["gravity-cup"]["known_weak"] = [{"page": "gravity-cup/pentagons", "n": 11, "note": "7.979 while n = 12 is 7.882; dropping a piece unbalances the pile"}]
-    (ROOT / "strength").mkdir(exist_ok=True)  # private status: tiers and dips, not on the site
-    (ROOT / "strength" / "status.json").write_text(json.dumps(status, indent=1))
+    if not os.environ.get("PREVIEW"):  # private status of the live categories: tiers and dips, not on the site
+        (ROOT / "strength").mkdir(exist_ok=True)
+        (ROOT / "strength" / "status.json").write_text(json.dumps(status, indent=1))
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
 
 
