@@ -1,11 +1,14 @@
 # Build the gallery into docs/: python3 build.py [DETAIL_DIR]
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
-# A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
-# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links, after, top (HTML above
-# the pictures), planned ([(group or None for the last, title)]: dimmed cards for what is not built yet) and problem (the
-# problems/ folder, default key). Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
-import hashlib, html, json, math, os, shutil, sys
+# A category is one function in CATEGORIES returning a dict:
+#   key (its folder in data/ and docs/), problem (its folder in problems/, default key), title, blurb, pages, draw, num,
+#   label (default "n"), desc, lede, alt (picture alt text), better (the word in "Found a smaller one?", None for no line),
+#   links, planned ([(group or None for the last, title)]: dimmed cards for what is not built yet);
+#   metrics, read by both the captions and the charts: value (the score) with vname, density, and shape with sname and sfmt;
+#   spans (caption lines, default the value, the shape, then extra), chart ([(metric, refs)] panels above the pictures).
+# Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function.
+import hashlib, html, json, math, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -101,6 +104,30 @@ def shade(base, c, top=6):
     return "#%02x%02x%02x" % tuple(round(255 + (v - 255) * t) for v in (r, g, b))
 
 
+# ---------- shared drawing: every picture is a white px x px square, math coordinates (y up) mapped into it ----------
+def view(half, px, cx=0.0, cy=0.0):
+    """Scale and map that put the square of half-width half around (cx, cy) on the picture."""
+    s = px / (2 * half)
+    return s, lambda x, y: (round((x - cx + half) * s, 2), round((half - y + cy) * s, 2))
+
+
+def stroke(s): return max(0.6, min(1.6, 0.03 * s))  # outline width for a picture at scale s
+
+
+def pts(T, P): return " ".join(f"{a},{b}" for a, b in (T(*p) for p in P))
+
+
+def poly(fill, T, P): return f'<polygon fill="{fill}" points="{pts(T, P)}"/>'
+
+
+def pieces_g(sw, body): return f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{body}</g>'
+
+
+def frame(px, body, defs=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">{defs}'
+            f'<rect width="100%" height="100%" fill="#fff"/>{body}</svg>')
+
+
 def draw_torus(rec, px=480):
     """SVG of one torus packing: one period inside its dashed cell, the neighbouring copies faded; darker pieces touch more."""
     fam, N = rec["family"], rec["N"]
@@ -110,9 +137,7 @@ def draw_torus(rec, px=480):
     cell = voronoi(b1, b2)
     xs, ys = [p[0] for p in cell], [p[1] for p in cell]
     half = max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.2
-    x0, x1, y0, y1 = -half, half, -half, half
-    s = px / (2 * half)
-    T = lambda x, y: (round((x - x0) * s, 2), round((y1 - y) * s, 2))  # y up
+    s, T = view(half, px)
     shapes = []
     for pi, (x, y, t) in enumerate(rec["config"]["poses"]):
         fc = fills[pi]
@@ -120,35 +145,27 @@ def draw_torus(rec, px=480):
         u, v = u - math.floor(u), v - math.floor(v)
         cands = [((u + i) * b1[0] + (v + j) * b2[0], (u + i) * b1[1] + (v + j) * b2[1]) for i in (-2, -1, 0, 1) for j in (-2, -1, 0, 1)]
         cx, cy = min(cands, key=lambda c: c[0] ** 2 + c[1] ** 2)  # its copy in the cell
-        for i in range(-2, 3):
+        for i in range(-2, 3):  # the periodic images that reach into the picture
             for j in range(-2, 3):
                 ox, oy = cx + i * b1[0] + j * b2[0], cy + i * b1[1] + j * b2[1]
                 if N == 0:
-                    if x0 - 1 < ox < x1 + 1 and y0 - 1 < oy < y1 + 1:
+                    if -half - 1 < ox < half + 1 and -half - 1 < oy < half + 1:
                         X, Y = T(ox, oy); shapes.append(f'<circle fill="{fc}" cx="{X}" cy="{Y}" r="{round(0.5 * s, 2)}"/>')
                 else:
                     P = piece(N, ox, oy, t)
-                    if max(p[0] for p in P) > x0 and min(p[0] for p in P) < x1 and max(p[1] for p in P) > y0 and min(p[1] for p in P) < y1:
-                        shapes.append(f'<polygon fill="{fc}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in P)) + '"/>')
+                    if max(p[0] for p in P) > -half and min(p[0] for p in P) < half and max(p[1] for p in P) > -half and min(p[1] for p in P) < half:
+                        shapes.append(poly(fc, T, P))
     body = "".join(shapes)
-    cellpts = " ".join(f"{a},{b}" for a, b in (T(*p) for p in cell))
-    sw = max(0.6, min(1.6, 0.03 * s))
+    cellpts = pts(T, cell)
+    sw = stroke(s)
     c = COLOR.get(N, "#555")
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<defs><clipPath id="c"><polygon points="{cellpts}"/></clipPath></defs>'
-            f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<g fill-opacity=".16" stroke="{c}" stroke-opacity=".35" stroke-width="{sw:.2f}">{body}</g>'
-            f'<g clip-path="url(#c)" fill-opacity=".92" stroke="#fff" stroke-width="{sw:.2f}">{body}</g>'
-            f'<polygon points="{cellpts}" fill="none" stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/></svg>')
+    return frame(px, f'<g fill-opacity=".16" stroke="{c}" stroke-opacity=".35" stroke-width="{sw:.2f}">{body}</g>'
+                     f'<g clip-path="url(#c)" fill-opacity=".92" stroke="#fff" stroke-width="{sw:.2f}">{body}</g>'
+                     f'<polygon points="{cellpts}" fill="none" stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/>',
+                 defs=f'<defs><clipPath id="c"><polygon points="{cellpts}"/></clipPath></defs>')
 
 
 def torus_density(rec): return rec["P"] * piece_area(rec["N"]) / cell_area(*lattice(rec["family"], rec["config"], rec["score"]))
-
-
-def torus_caption(rec):
-    d = torus_density(rec)
-    what = "L" if rec["family"] != "free" else "√|det|"
-    return f'{what} = {rec["score"]:.6f}', f'density {d:.4f}'
 
 
 # ---------- data ----------
@@ -175,18 +192,6 @@ def load_torus():
     for f in sorted((ROOT / "data" / "torus").glob("*.json")):
         r = json.loads(f.read_text()); pages.setdefault((r["family"], r["N"]), []).append(r)
     return {k: sorted(v, key=lambda r: r["P"]) for k, v in pages.items()}
-
-
-# ---------- categories ----------
-TORUS_THUMB = {}  # (family, N) -> P drawn on the category index; filled in thumbs.json
-
-
-def torus_figure(pg, r, name):
-    a, b = torus_caption(r)
-    who = html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")
-    board = f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
-    return (f'<figure id="n{r["P"]}"><a {board}><img src="{name}" loading="lazy" alt="{r["P"]} {html.escape(pg["title"].lower())}"></a>'
-            f'<figcaption><a class="t" {board}>n = {r["P"]}</a><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
 
 
 # Densest packing of the plane by each shape, the dashed line on the density chart: the hexagonal disk lattice; triangles,
@@ -266,67 +271,6 @@ def viz(ns, panels):
 
 def full(ds): return [(1.0, "full")] if max(ds) > 0.999 else []  # a dashed line at density 1 only where a packing reaches it
 
-
-def torus_charts(pg):
-    recs = pg["records"]
-    if recs[0]["family"] not in ("sq", "hex"): return ""
-    ref, name = PLANE_DENSITY.get(recs[0]["N"], (None, ""))
-    return viz([r["P"] for r in recs], [
-        {"name": "L", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}"},
-        {"name": "density", "vals": [torus_density(r) for r in recs], "fmt": lambda v: f"{v:.4f}",
-         "refs": [(ref, name if ref == 1 else f"{name} {ref:.4f}")] if ref else []}])
-
-
-def dens_panel(ds, refs=None):
-    return {"name": "density", "vals": ds, "fmt": lambda v: f"{v:.4f}", "refs": full(ds) if refs is None else refs}
-
-
-def curved_area(C):
-    if C["shape"] == "star": return C["n"] * C["R"] * C["r"] * math.sin(math.pi / C["n"])
-    tau = C["tau"]; th = 2 * math.asin(tau / 2)
-    return C["s"] ** 2 * (math.sqrt(3) / 4 + (0 if tau == 0 else 3 * (th - math.sin(th)) / (2 * tau * tau)))
-
-
-def curved_charts(pg):
-    recs = pg["records"]
-    ns, C = [r["count"] for r in recs], recs[0]["container"]
-    ds = [r["count"] * piece_area(PIECE[r["piece"]]) / curved_area(r["container"]) for r in recs]
-    if not C["free"]: return viz(ns, [dens_panel(ds)])
-    if C["shape"] == "star":
-        n = C["n"]
-        shape = {"name": "r/R", "vals": [r["container"]["r"] / r["container"]["R"] for r in recs], "fmt": lambda v: f"{v:.4f}",
-                 "refs": [(math.cos(math.pi / n), f"{n}-gon"), (math.cos(2 * math.pi / n) / math.cos(math.pi / n), "regular star")]}
-    else:
-        shape = {"name": "ρ/s", "vals": [math.inf if r["container"]["tau"] == 0 else 1 / r["container"]["tau"] for r in recs],
-                 "fmt": lambda v: "∞" if v == math.inf else f"{v:.4f}" if v < 1000 else f"{v:.0f}",
-                 "log": True, "cap": 100, "top": "flat", "refs": [(1.0, "Reuleaux"), (1 / math.sqrt(3), "circle")]}
-    return viz(ns, [shape, dens_panel(ds)])
-
-
-def consecutive_charts(pg):
-    recs = pg["records"]
-    return viz([r["n"] for r in recs], [dens_panel([sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2 for r in recs])])
-
-
-def ring_charts(pg):
-    recs = pg["records"]
-    return viz([r["n"] for r in recs], [dens_panel([r["n"] * piece_area(r["k"]) / r["score"] for r in recs])])
-
-
-def flower_charts(pg):
-    """Density in the circle about the hub that holds every piece."""
-    recs = pg["records"]
-    out = lambda r: max(math.hypot(a, b) for _, x, y, t in r["pieces"] for a, b in piece(r["k"], x, y, t))
-    return viz([r["n"] for r in recs], [dens_panel([r["n"] * piece_area(r["k"]) / (math.pi * out(r) ** 2) for r in recs])])
-
-
-def gravity_charts(pg):
-    recs = pg["records"]
-    if recs[0].get("cup"): return viz([r["n"] for r in recs], [{"name": "s", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}"}])
-    return viz([r["n"] for r in recs], [{"name": "height", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}",
-                                         "refs": [([r["n"] * IN1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")]}])
-
-
 VIZ_JS = """  <script>
   document.querySelectorAll('.viz').forEach(function (v) {
     var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
@@ -356,35 +300,89 @@ VIZ_JS = """  <script>
   </script>
 """
 
+# ---------- shared category pieces ----------
+def records(key, pattern, num):
+    """Verified records in data/<key>/ whose file names match pattern, in order of num."""
+    return sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(pattern)) if r.get("verified")), key=num)
 
+
+def pick(recs, num, want): return next((r for r in recs if num(r) == want), recs[-1])  # the record drawn on the index
+
+
+def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # rounded up, so it never claims more than was proven
+
+
+def dens_fmt(v): return f"{v:.4f}"
+
+
+def chart(cat, pg):
+    """The category's chart panels for this page: each a metric hook (value, density or shape) plus its dashed refs."""
+    spec = cat.get("chart", [])
+    spec = spec(pg) if callable(spec) else spec
+    if not spec: return ""
+    recs, panels = pg["records"], []
+    for metric, refs in spec:
+        vals = [cat[metric](r) for r in recs]
+        if metric == "value": pn = {"name": cat["vname"](recs[0]), "fmt": lambda v: f"{v:.6f}"}
+        elif metric == "density": pn = {"name": "density", "fmt": dens_fmt}
+        else: pn = dict({"name": cat["sname"], "fmt": cat["sfmt"]}, **cat.get("saxis", {}))
+        pn.update(vals=vals, refs=full(vals) if refs is None else refs(recs))
+        panels.append(pn)
+    return viz([cat["num"](r) for r in recs], panels)
+
+
+def spans(cat, pg, r):
+    """Caption lines under a picture: the value, the shape when the category has one, then anything extra."""
+    out = [f'{cat["vname"](r)} = {up6(cat["value"](r))}']
+    if "shape" in cat: out.append(f'{cat["sname"]} = {cat["sfmt"](cat["shape"](r))}')
+    return out + cat.get("extra", lambda pg, r: [])(pg, r)
+
+
+# ---------- torus ----------
 TORUS_INTRO = {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."}
+
+
+def torus_chart(pg):
+    recs = pg["records"]
+    if recs[0]["family"] not in ("sq", "hex"): return []
+    ref, name = PLANE_DENSITY.get(recs[0]["N"], (None, ""))
+    return [("value", lambda recs: []), ("density", lambda recs: [(ref, name if ref == 1 else f"{name} {ref:.4f}")] if ref else [])]
 
 
 def torus_category():
     thumbs = json.loads((ROOT / "data" / "torus-thumbs.json").read_text()) if (ROOT / "data" / "torus-thumbs.json").exists() else {}
     pages = []
     for (fam, N), recs in sorted(load_torus().items(), key=lambda kv: (["sq", "hex", "free"].index(kv[0][0]), kv[0][1])):
-        pick = thumbs.get(f"{fam}-{N}")
-        thumb = next((r for r in recs if r["P"] == pick), recs[len(recs) // 2])
+        pick_ = thumbs.get(f"{fam}-{N}")
+        thumb = next((r for r in recs if r["P"] == pick_), recs[len(recs) // 2])
         pages.append({"slug": f"torus/{fam}-{N}", "title": f"{SHAPE.get(N, f'{N}-gons').capitalize()} on a {FAMILY[fam]}",
                       "short": SHAPE.get(N, f"{N}-gons").capitalize(), "group": FAMILY[fam].capitalize(),
                       "records": recs, "thumb": thumb})
-    return {
-        "key": "torus", "title": "Packing on a torus",
+    board = lambda r: f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
+    cat = {
+        "key": "torus", "title": "Packing on a torus", "better": None,
         "planned": [("Square torus", "9- to 20-gons"), ("Hexagonal torus", "9- to 20-gons")],
         "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
                   "leaving one side comes back on the other. The dashed line marks one period."),
-        "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "figure": torus_figure,
+        "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "href": board,
+        "value": lambda r: r["score"], "vname": lambda r: "L" if r["family"] != "free" else "√|det|", "density": torus_density,
+        "alt": lambda pg, r: f'{r["P"]} {html.escape(pg["title"].lower())}',
         "desc": lambda pg: f"Best known packings of {pg['title'].lower()}.",
         "lede": lambda pg: (f'{TORUS_INTRO[pg["slug"].split("/")[1].split("-")[0]]} Best known packings from '
                             '<a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Darker pieces touch more neighbours; '
                             'grey ones touch none. Click one to open its board and try to beat it.'),
         "links": lambda pg: ['<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>'],
-        "top": torus_charts,
+        "chart": torus_chart,
     }
+    # site scores, not my proofs: shown to the nearest 1e-6, with the holder
+    cat["spans"] = lambda pg, r: [f'{cat["vname"](r)} = {r["score"]:.6f}', f'density {dens_fmt(torus_density(r))}',
+                                  html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")]
+    return cat
 
 
-# ---------- consecutive polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
+
+
+# ---------- mixed polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
 NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon",
         10: "decagon", 11: "hendecagon", 12: "dodecagon"}
 # piece set: file stem and the k drawn on the category index per container
@@ -396,34 +394,19 @@ def draw_mixed(rec, px=480):
     """SVG of one packing: the container outline and the pieces, each coloured by its side count."""
     S, shape = rec["container"]["size"], rec["container"]["shape"]
     half = (S if shape == "circle" else S / 2) * 1.04
-    s = px / (2 * half)
-    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
-    sw = max(0.6, min(1.6, 0.03 * s))
+    s, T = view(half, px)
+    sw = stroke(s)
     unit = rec.get("unit", "side")
-    polys = "".join(f'<polygon fill="{COLOR[n]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(n, x, y, t, unit))) + '"/>'
-                    for n, x, y, t in rec["pieces"])
+    polys = "".join(poly(COLOR[n], T, piece(n, x, y, t, unit)) for n, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
     box = (f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}"/>' if shape == "circle" else
            f'<rect x="{round((half - S / 2) * s, 2)}" y="{round((half - S / 2) * s, 2)}" width="{round(S * s, 2)}" height="{round(S * s, 2)}"/>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<g fill="none" stroke="#222" stroke-width="{sw:.2f}">{box}</g>'
-            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+    return frame(px, f'<g fill="none" stroke="#222" stroke-width="{sw:.2f}">{box}</g>' + pieces_g(sw, polys))
 
 
 def mixed_range(k):
     top = NAME[k + 2]
     return "triangle" if k == 1 else f"triangle and {top}" if k == 2 else f"triangle to {top}"
-
-
-def mixed_figure(pg, r, name):
-    k, shape = r["k"], r["container"]["shape"]
-    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    return (f'<figure id="k{k}"><img src="{name}" loading="lazy" alt="{mixed_range(k).capitalize()} in a {shape}">'
-            f'<figcaption><b>k = {k}</b><span>{"r" if shape == "circle" else "s"} = {score:.6f}</span>'
-            f'<span>{mixed_range(k)}</span>' + (f'<span>{html.escape(r["holder"])}</span>' if r.get("holder") else "")
-            + (f'<span>circles: {CIRCLES[shape][k - 1]:.6f}</span>' if r.get("unit") == "r1" and pg["set"] == "one" else "")
-            + (f'<span>one each: {math.ceil(pg["one"][k] * 1e6) / 1e6:.6f}</span>' if k in pg.get("one", {}) else "") + '</figcaption></figure>')
 
 
 # Circumradius-1 pieces each fit in a unit disk, so k unit circles packed in the container bound the problem from above.
@@ -448,13 +431,18 @@ def mixed_category():
         pages.append({"slug": f"mixed/{stem}", "title": f"{title} in a {shape}" + (", circumradius 1" if unit == "r1" and kind == "one" else ""),
                       "short": f"In a {shape}", "shape": shape, "unit": unit, "set": kind, "one": one,
                       "group": "Circumradius 1" if kind == "one" and unit == "r1" else title if kind != "one" else "",
-                      "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_SETS[kind][1].get(shape)), recs[-1])})
+                      "records": recs, "thumb": pick(recs, lambda r: r["k"], MIXED_SETS[kind][1].get(shape))})
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Mixed polygons",
         "planned": [("Decreasing counts", "In a hexagon"), ("Halving counts", "In a hexagon")],
         "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
-        "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
+        "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k",
+        "value": lambda r: r["score"], "vname": lambda r: "r" if r["container"]["shape"] == "circle" else "s",
+        "alt": lambda pg, r: f'{mixed_range(r["k"]).capitalize()} in a {r["container"]["shape"]}',
+        "extra": lambda pg, r: ([mixed_range(r["k"])] + ([html.escape(r["holder"])] if r.get("holder") else [])
+                                + ([f'circles: {CIRCLES[pg["shape"]][r["k"] - 1]:.6f}'] if r.get("unit") == "r1" and pg["set"] == "one" else [])
+                                + ([f'one each: {up6(pg["one"][r["k"]])}'] if r["k"] in pg.get("one", {}) else [])),
         "desc": lambda pg: {"one": f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
                             "staircase": f"Smallest known {pg['shape']} holding k triangles, k - 1 squares, down to one (k + 2)-gon, all with circumradius 1.",
                             "halving": f"Smallest known {pg['shape']} holding 2^(k-1) triangles, half as many squares, down to one (k + 2)-gon, all with circumradius 1."}[pg["set"]],
@@ -462,7 +450,6 @@ def mixed_category():
                                    f"all with {size(pg)}, into the smallest {pg['shape']}.",
                             "staircase": f"<i>k</i> triangles, <i>k</i> − 1 squares, and so on down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}.",
                             "halving": f"2<sup><i>k</i>−1</sup> triangles, half as many squares, and so on down to one (<i>k</i> + 2)-gon, all with circumradius 1, in the smallest {pg['shape']}."}[pg["set"]],
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
 
@@ -470,44 +457,41 @@ def mixed_category():
 FLOWER_THUMB = 12  # n drawn on the category index
 
 
+def flower_reach(r): return max(math.hypot(a, b) for _, x, y, t in r["pieces"] for a, b in piece(r["k"], x, y, t))  # farthest corner from the hub
+
+
 def draw_flower(rec, px=480):
     """SVG of one flower: the central circle (a dot when r = 0) and the pieces round it, coloured by side count."""
     k, r = rec["k"], rec["r"]
-    half = max(math.hypot(a, b) for _, x, y, t in rec["pieces"] for a, b in piece(k, x, y, t)) * 1.04
-    s = px / (2 * half)
-    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
-    sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
-                    for _, x, y, t in rec["pieces"])
+    s, T = view(flower_reach(rec) * 1.04, px)
+    sw = stroke(s)
+    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for _, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
     hub = (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else
            f'<circle cx="{c}" cy="{c}" r="{1.6 * sw:.2f}" fill="#222"/>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>{hub}'
-            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+    return frame(px, hub + pieces_g(sw, polys))
 
 
-def flower_figure(pg, r, name):
-    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} around a circle">'
-            f'<figcaption><b>n = {r["n"]}</b><span>r = {"0" if r.get("trivial") else f"{score:.6f}"}</span></figcaption></figure>')
+def per_k(key, pattern, num=lambda r: r["n"]):
+    """One record list per piece k = 3..8, for the categories with a page per piece."""
+    for k in range(3, 9):
+        recs = records(key, pattern.format(k=k), num)
+        if recs: yield k, recs
 
 
 def flowers_category():
-    pages = []
-    for k in range(3, 9):
-        recs = [r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "flowers").glob(f"flower-{k}-*.json")) if r.get("verified")]
-        recs.sort(key=lambda r: r["n"])
-        if not recs: continue
-        pages.append({"slug": f"flowers/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around a circle", "short": SHAPE[k].capitalize(),
-                      "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == FLOWER_THUMB), recs[-1])})
+    pages = [{"slug": f"flowers/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around a circle", "short": SHAPE[k].capitalize(),
+              "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], FLOWER_THUMB)} for k, recs in per_k("flowers", "flower-{k}-*.json")]
     return {
-        "key": "flowers", "title": "Polygons around a circle", "top": flower_charts,
+        "key": "flowers", "title": "Polygons around a circle",
         "blurb": "Equal polygons of side 1, each touching a central circle from outside. The smallest circle wins.",
-        "pages": pages, "draw": draw_flower, "num": lambda r: r["n"], "figure": flower_figure,
+        "pages": pages, "draw": draw_flower, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "r",
+        "density": lambda r: r["n"] * piece_area(r["k"]) / (math.pi * flower_reach(r) ** 2),  # in the circle about the hub that holds every piece
+        "chart": [("density", None)],
+        "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} around a circle',
         "desc": lambda pg: f"Smallest known circle that n {pg['shape']} of side 1 all touch from outside.",
         "lede": lambda pg: f"My smallest circles that n {pg['shape']} of side 1 all touch from outside.",
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
 
@@ -515,41 +499,28 @@ def flowers_category():
 def draw_ring(rec, px=480):
     """SVG of one ring: the annulus shaded between its circles (a disk when r = 0) and the pieces in it."""
     k, r, R = rec["k"], rec["r"], rec["R"]
-    half = R * 1.04
-    s = px / (2 * half)
-    T = lambda x, y: (round((x + half) * s, 2), round((half - y) * s, 2))  # y up
-    sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
-                    for _, x, y, t in rec["pieces"])
+    s, T = view(R * 1.04, px)
+    sw = stroke(s)
+    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for _, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
     ring = (f'<circle cx="{c}" cy="{c}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>'
             + (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#fff" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else ""))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>{ring}'
-            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
-
-
-def ring_figure(pg, r, name):
-    area = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} in a ring">'
-            f'<figcaption><b>n = {r["n"]}</b><span>area = {area:.6f}</span><span>r = {r["r"]:.4f}, R = {r["R"]:.4f}</span></figcaption></figure>')
+    return frame(px, ring + pieces_g(sw, polys))
 
 
 def ring_category():
-    pages = []
-    for k in range(3, 9):
-        recs = [r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "ring").glob(f"ring-{k}-*.json")) if r.get("verified")]
-        recs.sort(key=lambda r: r["n"])
-        if not recs: continue
-        pages.append({"slug": f"ring/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a ring", "short": SHAPE[k].capitalize(),
-                      "shape": SHAPE[k], "records": recs, "thumb": max(recs, key=lambda r: r["r"])})  # the widest hole
+    pages = [{"slug": f"ring/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a ring", "short": SHAPE[k].capitalize(),
+              "shape": SHAPE[k], "records": recs, "thumb": max(recs, key=lambda r: r["r"])} for k, recs in per_k("ring", "ring-{k}-*.json")]  # the widest hole
     return {
-        "key": "ring", "title": "Polygons in a ring", "top": ring_charts,
+        "key": "ring", "title": "Polygons in a ring",
         "blurb": "Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.",
-        "pages": pages, "draw": draw_ring, "num": lambda r: r["n"], "figure": ring_figure,
+        "pages": pages, "draw": draw_ring, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "area", "density": lambda r: r["n"] * piece_area(r["k"]) / r["score"],
+        "chart": [("density", None)],
+        "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} in a ring',
+        "extra": lambda pg, r: [f'r = {r["r"]:.4f}, R = {r["R"]:.4f}'],
         "desc": lambda pg: f"Smallest known ring holding n {pg['shape']} of side 1.",
         "lede": lambda pg: f"My smallest rings, or disks, holding n {pg['shape']} of side 1.",
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
 
@@ -563,35 +534,27 @@ def draw_consecutive(rec, px=480):
     s, mid = px / (1.08 * S), S / (4 * math.sqrt(3))  # mid: halfway between the container's base and apex
     T = lambda x, y: (round(px / 2 + x * s, 2), round(px / 2 - (y - mid) * s, 2))
     tri = lambda side, x, y, t: [(x + side * (a - x), y + side * (b - y)) for a, b in piece(3, x, y, t)]  # piece() has side 1; scale about the centroid
-    pts = lambda P: " ".join(f"{a},{b}" for a, b in (T(*v) for v in P))
-    sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[3]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(tri(side, x, y, t))}"/>'
+    sw = stroke(s)
+    polys = "".join(f'<polygon fill="{COLOR[3]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(T, tri(side, x, y, t))}"/>'
                     for side, x, y, t in rec["pieces"])
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<polygon points="{pts(tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
-            f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
-
-
-def consecutive_figure(pg, r, name):
-    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="Triangles of sides 1 to {r["n"]} in a triangle">'
-            f'<figcaption><b>n = {r["n"]}</b><span>s = {score:.6f}</span></figcaption></figure>')
+    return frame(px, f'<polygon points="{pts(T, tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
+                     f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>')
 
 
 def consecutive_category():
-    recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "consecutive").glob("tri-*.json")) if r.get("verified")),
-                  key=lambda r: r["n"])
+    recs = records("consecutive", "tri-*.json", lambda r: r["n"])
     pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "Triangles",
-              "records": recs, "thumb": next((r for r in recs if r["n"] == CONSEC_THUMB), recs[-1])}] if recs else []
+              "records": recs, "thumb": pick(recs, lambda r: r["n"], CONSEC_THUMB)}] if recs else []
     return {
-        "key": "consecutive", "title": "Consecutive polygons", "top": consecutive_charts,
+        "key": "consecutive", "title": "Consecutive polygons",
         "planned": [(None, "Squares"), (None, "Pentagons"), (None, "Hexagons")],
         "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
-        "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"], "figure": consecutive_figure,
+        "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "s",
+        "density": lambda r: sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2, "chart": [("density", None)],
+        "alt": lambda pg, r: f'Triangles of sides 1 to {r["n"]} in a triangle',
         "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
         "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
 
@@ -610,51 +573,35 @@ def draw_gravity(rec, px=480):
     s = px / side
     x0, y0 = (side - W) / 2, (side - H) / 2  # pile centred in the square picture
     T = lambda x, y: (round((x + x0) * s, 2), round((side - y0 - y) * s, 2))
-    sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t, "in1"))) + '"/>'
-                    for _, x, y, t in rec["pieces"])
+    sw = stroke(s)
+    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t, "in1")) for _, x, y, t in rec["pieces"])
     top = H if cup else H + min(0.5, (side - H) / 2 * 0.8)
-    box = " ".join(f"{a},{b}" for a, b in (T(0, top), T(0, 0), T(W, 0), T(W, top)))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>'
-            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
-
-
-def gravity_figure(pg, r, name):
-    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    where = "in a cup" if r.get("cup") else "piled in a box"
-    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} {where}">'
-            f'<figcaption><b>n = {r["n"]}</b><span>{"s" if r.get("cup") else "height"} = {score:.6f}</span></figcaption></figure>')
+    box = pts(T, (( 0, top), (0, 0), (W, 0), (W, top)))
+    return frame(px, f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>' + pieces_g(sw, polys))
 
 
 def gravity_category(cup=False):
     key = "gravity-cup" if cup else "gravity"
-    pages = []
-    for k in range(3, 9):
-        recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(f"{k}-*.json")) if r.get("verified")),
-                      key=lambda r: r["n"])
-        if not recs: continue
-        pages.append({"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a cup" if cup else f"{SHAPE[k].capitalize()} piled in a box",
-                      "short": SHAPE[k].capitalize(), "shape": SHAPE[k], "records": recs,
-                      "thumb": next((r for r in recs if r["n"] == GRAVITY_THUMB), recs[-1])})
-    if cup: return {
-        "key": key, "problem": "gravity", "title": "Gravity cup", "top": gravity_charts,
+    pages = [{"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a cup" if cup else f"{SHAPE[k].capitalize()} piled in a box",
+              "short": SHAPE[k].capitalize(), "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], GRAVITY_THUMB)}
+             for k, recs in per_k(key, "{k}-*.json")]
+    cat = {"key": key, "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"],
+           "value": lambda r: r["score"], "vname": lambda r: "s" if cup else "height",
+           "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} {"in a cup" if cup else "piled in a box"}'}
+    if cup: return dict(cat, **{
+        "problem": "gravity", "title": "Gravity cup", "chart": [("value", lambda recs: [])],
         "blurb": "Equal polygons of inradius 1 in an open square cup, each one balanced under gravity with no friction and none above the rim. The smallest cup wins.",
-        "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
         "desc": lambda pg: f"Smallest known open square cup holding n {pg['shape']} of inradius 1, balanced with no friction.",
         "lede": lambda pg: f"My smallest open square cups, as wide as they are tall, holding n {pg['shape']} of inradius 1, each piece balanced under gravity with no friction.",
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
-    }
-    return {
-        "key": key, "title": "Gravity piles", "top": gravity_charts,
+    })
+    return dict(cat, **{
+        "title": "Gravity piles", "better": "lower",
+        "chart": [("value", lambda recs: [([r["n"] * IN1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")])],
         "planned": [(None, "Lowest centre of mass"), (None, "V-shaped hopper")],
         "blurb": f"Equal polygons of inradius 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
-        "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
         "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}.",
         "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
-        "after": lambda pg: f'Found a lower one? <a href="{REPO}/issues/new">Open an issue.</a>',
-    }
+    })
 
 
 # ---------- stars and curved triangles: equal pieces (side 1, or disks of diameter 1) in a star {n/2} or a curved triangle ----------
@@ -689,90 +636,92 @@ def curved_outline(C, steps=24):
     return out
 
 
+def curved_area(C):
+    if C["shape"] == "star": return C["n"] * C["R"] * C["r"] * math.sin(math.pi / C["n"])
+    tau = C["tau"]; th = 2 * math.asin(tau / 2)
+    return C["s"] ** 2 * (math.sqrt(3) / 4 + (0 if tau == 0 else 3 * (th - math.sin(th)) / (2 * tau * tau)))
+
+
 def draw_curved(rec, px=480):
     """SVG of one packing: the star or curved triangle and the pieces."""
     k, box = PIECE[rec["piece"]], curved_outline(rec["container"])
     xs, ys = [x for x, _ in box], [y for _, y in box]
-    half = max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.04
-    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    s = px / (2 * half)
-    T = lambda x, y: (round((x - cx + half) * s, 2), round((half - y + cy) * s, 2))  # y up
-    sw = max(0.6, min(1.6, 0.03 * s))
-    pts = lambda P: " ".join(f"{a},{b}" for a, b in (T(*v) for v in P))
+    s, T = view(max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.04, px, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+    sw = stroke(s)
     if k == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, _ in rec["pieces"])
-    else: pieces = "".join(f'<polygon fill="{COLOR[k]}" points="{pts(piece(k, x, y, t))}"/>' for x, y, t in rec["pieces"])
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
-            f'<rect width="100%" height="100%" fill="#fff"/>'
-            f'<polygon points="{pts(box)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
-            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{pieces}</g></svg>')
-
-
-def curved_figure(pg, r, name):
-    score, C = math.ceil(r["score"] * 1e6) / 1e6, r["container"]  # shown rounded up, so it never claims more than was proven
-    if C["shape"] == "star": val = f"area = {score:.6f}</span><span>r/R = {C['r'] / C['R']:.4f}" if C["free"] else f"R = {score:.6f}"
-    else:
-        rs = "∞" if C["tau"] == 0 else f"{1 / C['tau']:.4f}" if C["tau"] > 1e-3 else f"{1 / C['tau']:.0f}"
-        val = f"area = {score:.6f}</span><span>ρ/s = {rs}" if C["free"] else f"s = {score:.6f}"
-    return (f'<figure id="n{r["count"]}"><img src="{name}" loading="lazy" alt="{r["count"]} {pg["shape"]} in a {pg["box"]}">'
-            f'<figcaption><b>n = {r["count"]}</b><span>{val}</span></figcaption></figure>')
-
-
-def curved_records(key, stem):
-    return sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(f"{stem}-*.json")) if r.get("verified")),
-                  key=lambda r: r["count"])
+    else: pieces = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for x, y, t in rec["pieces"])
+    return frame(px, f'<polygon points="{pts(T, box)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>' + pieces_g(sw, pieces))
 
 
 def unit(shape): return "diameter 1" if shape == "disks" else "side 1"
+
+
+def curved_metrics(free, fixed_name):
+    """Shared hooks of the four star and curved-triangle categories: the score is the area when the shape is free."""
+    m = {"num": lambda r: r["count"], "draw": draw_curved, "value": lambda r: r["score"], "vname": lambda r: "area" if free else fixed_name,
+         "density": lambda r: r["count"] * piece_area(PIECE[r["piece"]]) / curved_area(r["container"]),
+         "alt": lambda pg, r: f'{r["count"]} {pg["shape"]} in a {pg["box"]}'}
+    m["chart"] = [("shape", None), ("density", None)] if free else [("density", None)]
+    return m
 
 
 def star_category(free=False):
     key, pages = ("star-free" if free else "star"), []
     for n in STAR:
         for p, k in PIECE.items():
-            recs = curved_records(key, f"{p}-{n}")
+            recs = records(key, f"{p}-{n}-*.json", lambda r: r["count"])
             if not recs: continue
             box = f"dented {NAME[n]}" if free else STAR[n]
             pages.append({"slug": f"{key}/{SHAPE[k]}-{n}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
                           "group": f"Dented {NAME[n]}" if free else f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": box, "n": n,
-                          "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
-    return {
-        "key": key, "problem": "star", "title": "Dented polygons" if free else "Stars", "top": curved_charts,
+                          "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
+    cat = dict(curved_metrics(free, "R"), **{
+        "key": key, "problem": "star", "title": "Dented polygons" if free else "Stars",
         "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}"), ("{n/3} stars", "Octagram {8/3}"), ("Free sizes", "Pieces of any size")],
         "blurb": ("Equal pieces in the polygon of least area whose sides are pushed inward, from a plain polygon to a spiky star." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest regular star with 5 to 8 points."),
-        "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
+        "pages": pages,
         "desc": lambda pg: (f"Least-area known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}." if free else
                             f"Smallest known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}."),
         "lede": lambda pg: (f"My least-area {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}, the depth of the dents free." if free else
                             f"My smallest {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}."),
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
-    }
+    })
+    if free:
+        cat.update(shape=lambda r: r["container"]["r"] / r["container"]["R"], sname="r/R", sfmt=lambda v: f"{v:.4f}")
+        n_of = lambda recs: recs[0]["container"]["n"]
+        cat["chart"] = [("shape", lambda recs: [(math.cos(math.pi / n_of(recs)), f"{n_of(recs)}-gon"),
+                                                (math.cos(2 * math.pi / n_of(recs)) / math.cos(math.pi / n_of(recs)), "regular star")]), ("density", None)]
+    return cat
 
 
 def reuleaux_category(free=False):
     key, pages = ("reuleaux-free" if free else "reuleaux"), []
     box = "curved triangle" if free else "Reuleaux triangle"
     for p, k in PIECE.items():
-        recs = curved_records(key, p)
+        recs = records(key, f"{p}-*.json", lambda r: r["count"])
         if not recs: continue
         pages.append({"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
-                      "shape": SHAPE[k], "box": box, "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
-    return {
-        "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles", "top": curved_charts,
+                      "shape": SHAPE[k], "box": box, "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
+    cat = dict(curved_metrics(free, "s"), **{
+        "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles",
         "planned": [(None, "Inward-bending arcs")] if free else [(None, "Reuleaux pentagon")],
         "blurb": ("The same pieces in a triangle whose sides are arcs of any curvature, from flat to a circle. The least area wins." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux triangle."),
-        "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
+        "pages": pages,
         "desc": lambda pg: f"{'Least-area' if free else 'Smallest'} known {box} holding n {pg['shape']} of {unit(pg['shape'])}.",
         "lede": lambda pg: (f"My least-area curved triangles holding n {pg['shape']} of {unit(pg['shape'])}, the curvature of the sides free." if free else
                             f"My smallest Reuleaux triangles holding n {pg['shape']} of {unit(pg['shape'])}."),
-        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
-    }
+    })
+    if free:  # rho/s on a log scale; a flat side (tau = 0) is infinite and sits on the top edge
+        cat.update(shape=lambda r: math.inf if r["container"]["tau"] == 0 else 1 / r["container"]["tau"], sname="ρ/s",
+                   sfmt=lambda v: "∞" if v == math.inf else f"{v:.4f}" if v < 1000 else f"{v:.0f}",
+                   saxis={"log": True, "cap": 100, "top": "flat"})
+        cat["chart"] = [("shape", lambda recs: [(1.0, "Reuleaux"), (1 / math.sqrt(3), "circle")]), ("density", None)]
+    return cat
 
 
 CATEGORIES = [torus_category, lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
               consecutive_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
-
 
 
 # ---------- pages ----------
@@ -845,12 +794,12 @@ GROW = """  <script>
 """
 
 
-def page(title, desc, path, body, image=None, back=("../", "← Packing gallery")):
+
+# ---------- page components: each returns its HTML; a page and the index are compositions of them ----------
+def head(title, desc, path, image=None):
     url = SITE + path
     og = f'<meta property="og:image" content="{SITE}{image}">' if image else ""
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
+    return f"""<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{url}">
@@ -864,16 +813,88 @@ def page(title, desc, path, body, image=None, back=("../", "← Packing gallery"
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <style>{CSS}</style>
-</head>
+</head>"""
+
+
+def back_link(href, text): return f'  <a class="back" href="{href}">{text}</a>'
+
+
+def footer():
+    return ('  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a>'
+            f'<a href="https://erich-friedman.github.io/packing/">Erich\'s Packing Center</a><a href="{REPO}">Source</a></footer>')
+
+
+def header(title, lede): return f'  <h1>{html.escape(title)}</h1>\n  <p class="lede">{lede}</p>\n'
+
+
+def para(text): return f'  <p>{text}</p>\n'
+
+
+def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">\n' + "\n".join(items) + "\n  </div>\n"
+
+
+def figure(fid, img, alt, title, lines, href=None):
+    """One picture on a category page with its caption; with href the picture and the title link out."""
+    pic = f'<img src="{img}" loading="lazy" alt="{alt}">'
+    title = f'<a {href}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'{pic}<figcaption><b>{title}</b>'
+    return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
+
+
+def card(href, img, alt, frames, ns, label, title):
+    """A page's card on the index; hovering it plays the page's pictures (GROW)."""
+    return (f'<a class="card" href="{href}"><figure><img src="{img}" loading="lazy" alt="{html.escape(alt)}" '
+            f'data-frames="{frames}" data-ns="{ns}" data-k="{label}">'
+            f'<span class="at"></span><figcaption><b>{html.escape(title)}</b></figcaption></figure></a>')
+
+
+def planned_card(title):
+    return (f'<div class="card planned" aria-disabled="true"><figure><div class="ph"></div><span class="at">planned</span>'
+            f'<figcaption><b>{html.escape(title)}</b></figcaption></figure></div>')
+
+
+def section(title, blurb, groups):
+    return f'  <h2>{html.escape(title)}</h2>\n' + para(blurb) + "".join(
+        (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + grid(cs) for g, cs in groups.items())
+
+
+def page(title, desc, path, body, image=None, back=("../", "← Packing gallery")):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+{head(title, desc, path, image)}
 <body>
 <main>
-  <a class="back" href="{back[0]}">{back[1]}</a>
+{back_link(*back)}
 {body}
-  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="{REPO}">Source</a></footer>
+{footer()}
 </main>
 </body>
 </html>
 """
+
+
+def pictures(cat, pg):
+    """Draw every record of a page into its img/ folder; return picture name -> name?v=<content hash> in record order, so
+    Pages' cache never pairs a new caption with an old picture."""
+    out, ver = DOCS / pg["slug"], {}
+    (out.parent / "img").mkdir(parents=True, exist_ok=True)
+    for r in pg["records"]:
+        name = f"img/{Path(pg['slug']).name}-{cat['num'](r)}.svg"
+        svg = cat["draw"](r)
+        (out.parent / name).write_text(svg)
+        ver[name] = f"{name}?v={hashlib.sha1(svg.encode()).hexdigest()[:8]}"
+    return ver
+
+
+def category_page(cat, pg, ver):
+    label = cat.get("label", "n")
+    figs = [figure(f"{label}{cat['num'](r)}", ver[name], cat["alt"](pg, r), f"{label} = {cat['num'](r)}",
+                   cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None)
+            for name, r in zip(ver, pg["records"])]
+    links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
+                                                                f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
+    better = cat.get("better", "smaller")
+    return (header(pg["title"], cat["lede"](pg)) + chart(cat, pg) + grid(figs, big=True) + para(links)
+            + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else ""))
 
 
 def build():
@@ -882,37 +903,19 @@ def build():
     for cat in cats:
         groups = {}
         for pg in cat["pages"]:
-            recs = pg["records"]; total += len(recs)
-            out = DOCS / pg["slug"]
-            (out.parent / "img").mkdir(parents=True, exist_ok=True)
-            figs, ver = [], {}  # ver: picture name -> name?v=<content hash>, so Pages' cache never pairs a new caption with an old picture
-            for r in recs:
-                name = f"img/{Path(pg['slug']).name}-{cat['num'](r)}.svg"
-                svg = cat["draw"](r)
-                (out.parent / name).write_text(svg)
-                ver[name] = f"{name}?v={hashlib.sha1(svg.encode()).hexdigest()[:8]}"
-                figs.append(cat["figure"](pg, r, ver[name]))
-            links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
-                                                                        f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
-            body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n' + cat.get("top", lambda pg: "")(pg) +
-                    f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
-                    f'  <p>{links}</p>\n' + (f'  <p>{cat["after"](pg)}</p>\n' if "after" in cat else ""))
+            total += len(pg["records"])
+            ver = pictures(cat, pg)
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
-            out.with_suffix(".html").write_text(page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", body, image=f"{cat['key']}/{thumb}"))
-            frames = ",".join(f"{cat['key']}/{v}" for v in ver.values())  # in record order
-            ns = ",".join(str(cat["num"](r)) for r in recs)
-            groups.setdefault(pg.get("group", ""), []).append(
-                f'<a class="card" href="{pg["slug"]}.html"><figure><img src="{cat["key"]}/{thumb}" loading="lazy" alt="{html.escape(pg["title"])}" '
-                f'data-frames="{frames}" data-ns="{ns}" data-k="{cat.get("label", "n")}">'
-                f'<span class="at"></span><figcaption><b>{html.escape(pg.get("short", pg["title"]))}</b></figcaption></figure></a>')
+            (DOCS / pg["slug"]).with_suffix(".html").write_text(
+                page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", category_page(cat, pg, ver), image=f"{cat['key']}/{thumb}"))
+            groups.setdefault(pg.get("group", ""), []).append(card(
+                f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', pg["title"], ",".join(f"{cat['key']}/{v}" for v in ver.values()),
+                ",".join(str(cat["num"](r)) for r in pg["records"]), cat.get("label", "n"), pg.get("short", pg["title"])))
         for g, t in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
-            groups.setdefault(g if g is not None else list(groups)[-1], []).append(
-                f'<div class="card planned" aria-disabled="true"><figure><div class="ph"></div><span class="at">planned</span>'
-                f'<figcaption><b>{html.escape(t)}</b></figcaption></figure></div>')
-        sections.append(f'  <h2>{html.escape(cat["title"])}</h2>\n  <p>{cat["blurb"]}</p>\n' + "".join(
-            (f'  <h3>{html.escape(g)}</h3>\n' if g else "") + '  <div class="grid">\n' + "\n".join(cs) + "\n  </div>\n" for g, cs in groups.items()))
-    body = ('  <h1>Packing gallery</h1>\n  <p class="lede">Best known packings, one page per shape, like '
-            '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.</p>\n' + "".join(sections) + GROW)
+            groups.setdefault(g if g is not None else list(groups)[-1], []).append(planned_card(t))
+        sections.append(section(cat["title"], cat["blurb"], groups))
+    body = header("Packing gallery", 'Best known packings, one page per shape, like '
+                  '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
