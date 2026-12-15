@@ -14,8 +14,8 @@
 <title>Octagons on a hexagonal torus</title>
 <meta name="description" content="Best known packings of octagons on a hexagonal torus.">
 <style>
-  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; --opt-ink: #ffffff; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; --opt-ink: #151515; } }
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
@@ -68,9 +68,14 @@
   .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
   .vtip .vot { color: var(--opt); font-weight: 600; }
   .grid.big figure { position: relative; }
-  .chip { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; }
-  .chip.optimal { font-weight: 600; background: var(--opt); color: var(--opt-ink); }
-  .chip.likely { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.optimal { font-weight: 600; }
+  .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
 </style>
 </head>
 <body>
