@@ -69,6 +69,24 @@ def snaps(v, small=False):
 def snap(v, small=False): return next(snaps(v, small), None)
 
 
+def torus_L_snaps(L):
+    """Torus size: the square root of a closed form of L^2 (sqrt 21, sqrt 12 + 6 sqrt 3, ...), else a small closed form."""
+    yield from (sp.sqrt(e) for e in snaps(L * L))
+    yield from snaps(L, small=True)
+
+
+def torus_angle_snaps(t):
+    """Torus angle: a rational multiple of pi, else atan of a closed form (a lattice turned to fit), plus pi if needed."""
+    yield from snaps_angle(t)
+    for w in snaps(math.tan(t)): yield sp.atan(w) + (sp.pi if math.cos(t) < 0 else 0)
+
+
+def cands(cat, k, v, ang):
+    """Closed forms for parameter k of value v, simplest first."""
+    if cat == "torus": return torus_L_snaps(v) if k == "L" else torus_angle_snaps(v) if k in ang else snaps(v)
+    return snaps_angle(v) if k in ang else snaps(v, small=not k.startswith("p"))
+
+
 # ---------- exact comparisons ----------
 def sign(e):
     """-1, 0 or 1, proven: 60 digits decide unless within 1e-40 of 0; then 0 only if e is exactly 0."""
@@ -101,8 +119,11 @@ class Disk:
 
 
 def regular(k, R, x, y, t):
-    """Regular k-gon of circumradius R centred at (x, y), vertex angles t + pi/2 + 2 pi j / k (counterclockwise)."""
-    return Poly([(x + R * sp.cos(t + sp.pi / 2 + 2 * sp.pi * j / k), y + R * sp.sin(t + sp.pi / 2 + 2 * sp.pi * j / k)) for j in range(k)])
+    """Regular k-gon of circumradius R centred at (x, y), vertex angles t + pi/2 + 2 pi j / k (counterclockwise). cos and
+    sin of the sum are expanded, so that t = atan(w) (cos t = 1 / sqrt(1 + w^2)) stays algebraic."""
+    ct, st = sp.cos(t), sp.sin(t)
+    return Poly([(x + R * (ct * sp.cos(a) - st * sp.sin(a)), y + R * (st * sp.cos(a) + ct * sp.sin(a)))
+                 for a in (sp.pi / 2 + 2 * sp.pi * j / k for j in range(k))])
 
 
 def side_R(k): return 1 / (2 * sp.sin(sp.pi / k))  # circumradius of side 1
@@ -245,6 +266,14 @@ def params(d, cat):
     elif cat == "flowers": P["r"] = d["r"]
     elif cat == "ring": P["r"] = d["r"]; P["R"] = d["R"]
     elif cat == "gravity-cup": P["W"] = d["width"]
+    elif cat == "torus":  # a torus turns with its lattice, but shifts freely: piece 0 to the origin; centres in lattice coordinates
+        L, poses = d["score"], d["config"]["poses"]; P["L"] = L
+        b2 = (0.0, L) if d["family"] == "sq" else (L / 2, L * math.sqrt(3) / 2)
+        for i, (x, y, t) in enumerate(poses):
+            v = (y - poses[0][1]) / b2[1]; u = (x - poses[0][0] - v * b2[0]) / L
+            P[f"p{i}x"], P[f"p{i}y"] = u, v
+            if d["N"]: P[f"p{i}t"] = t; ang.add(f"p{i}t")
+        return P, ang
     a = 0.0  # a round container turns freely: turn the packing so that piece 0 has angle 0 (exact_config is in that frame)
     if cat in ("flowers", "ring") or C.get("shape") == "circle": a = -d["pieces"][0][-1]
     ca, sa = math.cos(a), math.sin(a)
@@ -280,6 +309,7 @@ def hook(d, cat, S):
     if cat == "ring":
         r, R = S["r"], S["R"]; pieces = [regular(p[0], side_R(p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         return pieces, (lambda p: in_disc(p, (0, 0), R) and outside_disc(p, r)), [("0 <= r <= R", lambda: sign(r) >= 0 and ge(R, r))], sp.pi * (R ** 2 - r ** 2)
+    if cat == "torus": return torus_hook(d, S)
     if cat in ("gravity", "gravity-cup"):
         pieces = [regular(p[0], 1 / sp.cos(sp.pi / p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         cup = cat == "gravity-cup"
@@ -290,6 +320,34 @@ def hook(d, cat, S):
         if cup: return pieces, inside, [], W
         return pieces, inside, [("top is the highest vertex", lambda: all(ge(top, y) for P in pieces for _, y in P.V))], top
     raise KeyError(cat)
+
+
+def torus_hook(d, S):
+    """Pieces in the cell (x = u b1 + v b2), and a check that every piece is apart from every copy of every piece in the
+    neighbouring cells. Pairs whose centres are clearly farther apart than 2R (by 1e-3, in floats) are skipped."""
+    N, L = d["N"], S["L"]
+    B1, B2 = (L, sp.Integer(0)), ((sp.Integer(0), L) if d["family"] == "sq" else (L / 2, L * sp.sqrt(3) / 2))
+    R = side_R(N) if N else sp.Rational(1, 2)
+    def make(i, a=0, b=0):
+        u, v = S[f"p{i}x"] + a, S[f"p{i}y"] + b
+        x, y = u * B1[0] + v * B2[0], u * B1[1] + v * B2[1]
+        return regular(N, R, x, y, S[f"p{i}t"]) if N else Disk((x, y), R)
+    m = len(d["config"]["poses"]); pieces = [make(i) for i in range(m)]
+    f1, f2, fR = (fl(B1[0]), fl(B1[1])), (fl(B2[0]), fl(B2[1])), fl(R)
+    k = math.ceil(2 * fR / min(f1[0], abs(f2[1]))) + 1
+    def images():
+        for i in range(m):
+            ci = pieces[i].f if N == 0 else (sum(x for x, _ in pieces[i].f) / N, sum(y for _, y in pieces[i].f) / N)
+            for j in range(i, m):
+                cj = pieces[j].f if N == 0 else (sum(x for x, _ in pieces[j].f) / N, sum(y for _, y in pieces[j].f) / N)
+                for a in range(-k - 1, k + 2):
+                    for b in range(-k - 1, k + 2):
+                        if (a, b) == (0, 0) or (i == j and (a, b) < (0, 0)): continue
+                        dx, dy = cj[0] + a * f1[0] + b * f2[0] - ci[0], cj[1] + a * f1[1] + b * f2[1] - ci[1]
+                        if dx * dx + dy * dy > (2 * fR + 1e-3) ** 2: continue
+                        assert apart(pieces[i], make(j, a, b)), f"pieces {i} and {j} + ({a}, {b}) overlap"
+        return True
+    return pieces, (lambda p: True), [("periodic images apart", images)], L
 
 
 def touches_corner(p):
@@ -333,7 +391,7 @@ def snap_record(d, cat):
     P, ang = params(d, cat)
     S, loose = {}, []
     for k, v in P.items():
-        e = snap_angle(v) if k in ang else snap(v, small=not k.startswith("p"))
+        e = next(cands(cat, k, v, ang), None)
         if e is None and k.startswith("p"):
             q = Fraction(v).limit_denominator(10 ** 9); e = sp.Rational(q.numerator, q.denominator); loose.append(k)
         if e is None: return None, k
@@ -346,8 +404,8 @@ def other_snaps(d, cat, S, P, ang, i, per=3):
     and apart from every other piece. True if one fits (S is updated)."""
     import itertools
     keys = [k for k in (f"p{i}x", f"p{i}y", f"p{i}t") if k in S]
-    cands = [list(itertools.islice(snaps_angle(P[k]) if k in ang else snaps(P[k]), per)) or [S[k]] for k in keys]
-    for combo in itertools.product(*cands):
+    cands_ = [list(itertools.islice(cands(cat, k, P[k], ang), per)) or [S[k]] for k in keys]
+    for combo in itertools.product(*cands_):
         T = dict(S, **dict(zip(keys, combo)))
         pieces, inside, _, _ = hook(d, cat, T)
         try:

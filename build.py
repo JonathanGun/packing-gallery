@@ -8,11 +8,11 @@
 #   metrics, read by both the captions and the charts: value (the score) with vname, density, and shape with sname and sfmt;
 #   spans (caption lines, default the value, the shape, then extra), chart ([(metric, refs)] panels above the pictures).
 # Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function.
-import re, hashlib, html, json, math, sys
+import re, hashlib, html, json, math, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DOCS = ROOT / "docs"  # GitHub Pages serves this folder
+DOCS = Path(os.environ.get("DOCS", ROOT / "docs"))  # GitHub Pages serves docs/; PREVIEW=1 DOCS=<dir> also builds draft categories
 SITE = "https://jonathangun.github.io/packing-gallery/"
 REPO = "https://github.com/JonathanGun/packing-gallery"
 SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons",
@@ -190,7 +190,7 @@ def import_details(src):
 def load_torus():
     pages = {}
     for f in sorted((ROOT / "data" / "torus").glob("*.json")):
-        r = dict(json.loads(f.read_text()), _id=f.stem); pages.setdefault((r["family"], r["N"]), []).append(r)
+        r = exact_floats(dict(json.loads(f.read_text()), _id=f.stem)); pages.setdefault((r["family"], r["N"]), []).append(r)
     return {k: sorted(v, key=lambda r: r["P"]) for k, v in pages.items()}
 
 
@@ -460,8 +460,8 @@ def torus_category():
         "links": lambda pg: ['<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>'],
         "chart": torus_chart,
     }
-    # site scores, not my proofs: shown to the nearest 1e-6, with the holder
-    cat["spans"] = lambda pg, r: [f'{cat["vname"](r)} = {r["score"]:.6f}', f'density {dens_fmt(torus_density(r))}',
+    # site scores to the nearest 1e-6, or my closed form where verify_exact.py proved one, with the holder
+    cat["spans"] = lambda pg, r: [spans(cat, pg, r)[0] if "exact" in r else f'{cat["vname"](r)} = {r["score"]:.6f}', f'density {dens_fmt(torus_density(r))}',
                                   html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")]
     return cat
 
@@ -709,30 +709,26 @@ def curved_outline(C, steps=24):
         n = C["n"]
         return [((C["R"] if k % 2 == 0 else C["r"]) * math.cos(math.pi / 2 + k * math.pi / n),
                  (C["R"] if k % 2 == 0 else C["r"]) * math.sin(math.pi / 2 + k * math.pi / n)) for k in range(2 * n)]
-    s, tau = C["s"], C["tau"]
-    P = [(s / math.sqrt(3) * math.cos(a), s / math.sqrt(3) * math.sin(a)) for a in (math.pi / 2, 7 * math.pi / 6, 11 * math.pi / 6)]
+    n, s, tau = C.get("n", 3), C["s"], C["tau"]
+    R = s / (2 * math.sin(math.pi / n))
+    P = [(R * math.cos(a), R * math.sin(a)) for a in (-math.pi / 2 - math.pi / n + 2 * math.pi * k / n for k in range(n))]
     out = []
-    for k in range(3):
-        (ax, ay), (bx, by) = P[k], P[(k + 1) % 3]
-        mx, my = (ax + bx) / 2, (ay + by) / 2
-        h = math.hypot(mx, my)
-        sag = 0 if tau < 1e-9 else s / tau - math.sqrt((s / tau) ** 2 - s * s / 4)  # how far the arc bulges past the chord
-        for i in range(steps):  # the arc through a, the bulge point and b: a circle through three points, sampled by angle
-            u = i / steps
-            if sag == 0: out.append((ax + u * (bx - ax), ay + u * (by - ay))); continue
-            rho = s / tau
-            cx, cy = mx - (rho - sag) * mx / h, my - (rho - sag) * my / h
-            a0 = math.atan2(ay - cy, ax - cx)
-            d = (math.atan2(by - cy, bx - cx) - a0 + math.pi) % (2 * math.pi) - math.pi  # the short way round: arcs span at most 120 degrees
-            a = a0 + u * d
-            out.append((cx + rho * math.cos(a), cy + rho * math.sin(a)))
+    for k in range(n):  # side k, from corner k to corner k + 1, outward normal at -90 + 360 k / n degrees
+        (ax, ay), (bx, by) = P[k], P[(k + 1) % n]
+        if abs(tau) < 1e-9: out += [(ax + i / steps * (bx - ax), ay + i / steps * (by - ay)) for i in range(steps)]; continue
+        nx, ny = math.cos(-math.pi / 2 + 2 * math.pi * k / n), math.sin(-math.pi / 2 + 2 * math.pi * k / n)
+        rho, e = s / tau, math.sqrt(1 - tau * tau / 4)  # signed: the centre is inside for tau > 0, beyond the side for tau < 0
+        cx, cy = (ax + bx) / 2 - rho * e * nx, (ay + by) / 2 - rho * e * ny
+        a0 = math.atan2(ay - cy, ax - cx)
+        d = (math.atan2(by - cy, bx - cx) - a0 + math.pi) % (2 * math.pi) - math.pi  # the short way round: arcs span under 180 degrees
+        out += [(cx + abs(rho) * math.cos(a0 + i / steps * d), cy + abs(rho) * math.sin(a0 + i / steps * d)) for i in range(steps)]
     return out
 
 
 def curved_area(C):
     if C["shape"] == "star": return C["n"] * C["R"] * C["r"] * math.sin(math.pi / C["n"])
-    tau = C["tau"]; th = 2 * math.asin(tau / 2)
-    return C["s"] ** 2 * (math.sqrt(3) / 4 + (0 if tau == 0 else 3 * (th - math.sin(th)) / (2 * tau * tau)))
+    n, tau = C.get("n", 3), C["tau"]; th = 2 * math.asin(tau / 2)
+    return C["s"] ** 2 * (n / (4 * math.tan(math.pi / n)) + (0 if tau == 0 else n * (th - math.sin(th)) / (2 * tau * tau)))
 
 
 def draw_curved(rec, px=480):
@@ -815,7 +811,36 @@ def reuleaux_category(free=False):
     return cat
 
 
-CATEGORIES = [torus_category, lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
+def curved_category(reuleaux=False):
+    """Curved polygons (the curvature free, in or out; least area) and Reuleaux polygons (odd n; smallest side)."""
+    key, pages = ("reuleaux-polygons" if reuleaux else "curved"), []
+    for n in ((3, 5, 7) if reuleaux else range(3, 9)):
+        for p, k in PIECE.items():
+            recs = records(key, f"{p}-{n}-*.json", lambda r: r["count"])
+            if not recs: continue
+            box = f"Reuleaux {NAME[n]}" if reuleaux else f"curved {NAME[n]}"
+            pages.append({"slug": f"{key}/{SHAPE[k]}-{n}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
+                          "group": box[0].upper() + box[1:], "shape": SHAPE[k], "box": box, "n": n,
+                          "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
+    cat = dict(curved_metrics(not reuleaux, "s"), **{
+        "key": key, "problem": "curved", "title": "Reuleaux polygons" if reuleaux else "Curved polygons", "draft": True,
+        "blurb": ("Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux polygon with 3, 5 or 7 corners." if reuleaux else
+                  "Equal pieces in the polygon of least area whose sides are arcs of any curvature, bent in or out."),
+        "pages": pages,
+        "desc": lambda pg: f"{'Smallest' if reuleaux else 'Least-area'} known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}.",
+        "lede": lambda pg: (f"My smallest {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}." if reuleaux else
+                            f"My least-area {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}, the curvature of the sides free."),
+    })
+    if not reuleaux:  # tau = curvature times side: below 0 the sides bend in
+        def refs(recs):
+            n = recs[0]["container"]["n"]
+            return [(0.0, "flat"), (2 * math.sin(math.pi / n), "circle")] + ([(2 * math.sin(math.pi / (2 * n)), "Reuleaux")] if n % 2 else [])
+        cat.update(shape=lambda r: r["container"]["tau"], sname="curvature × side", sfmt=lambda v: f"{v:+.4f}")
+        cat["chart"] = [("shape", refs), ("density", None)]
+    return cat
+
+
+CATEGORIES = [torus_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
               consecutive_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
@@ -1045,7 +1070,7 @@ def category_page(cat, pg, ver):
 
 
 def build():
-    cats = [c for c in (f() for f in CATEGORIES) if c["pages"]]
+    cats = [c for c in (f() for f in CATEGORIES) if c["pages"] and (os.environ.get("PREVIEW") or not c.get("draft"))]
     sections, total, status = [], 0, {}
     for cat in cats:
         groups = {}
