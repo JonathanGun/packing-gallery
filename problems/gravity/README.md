@@ -10,6 +10,17 @@ The score is s; lower is better. In a closed box any jammed packing is balanced 
 that cannot be moved without overlap carries contact forces that hold any load, the weights included. Without the lid
 nothing holds the top layer down, so the cup asks for more than a square packing does.
 
+**Gravity bowl.** The same pieces in the lower half of a disk of radius R centred at the origin (x² + y² ≤ R², y ≤ 0,
+no lid). The score is R; lower is better. A wall contact is a vertex on the arc, pushing towards the centre; a convex
+piece inside a disk meets the arc only at vertices, so there are no edge contacts with the arc.
+
+**Tilt-proof piles.** n pieces in the open box of width 2.5, any height. The score is the largest angle θ such that the
+pile, held fixed, still balances with gravity turned by θ to the left and also by θ to the right; higher is better, and
+90° is the cap. Per piece the load turned by θ, divided by cos θ, is (tan θ, 1), so one LP over the contact forces gives
+the interval of tan θ that balances: `t_left` and `t_right` (null when unbounded, i.e. 90°). The interval is convex, so
+the pile balances at every angle in between. A pile that touches only one wall, or neither, slides at any tilt and scores
+0: a score above 0 needs a chain of contacts from wall to wall.
+
 **Balanced, not stable.** The check asks only for forces that balance every piece. A square standing on one corner
 exactly over its centroid passes, though a nudge would tip it. A corner meeting a corner counts as a corner on an edge,
 with that edge's normal.
@@ -53,5 +64,21 @@ overlapping, wrong n, outside the box, above the rim of a cup.
     uv run -q --with mpmath --with scipy python3 problems/gravity/verify.py data/gravity/4-8.json      # forces, then verified
     uv run -q --with mpmath python3 problems/gravity/verify.py --check data/gravity/*.json data/gravity-cup/*.json
     uv run -q --with mpmath --with scipy python3 problems/gravity/verify.py --selftest
+
+Bowl and tilt: `data/gravity-bowl/` and `data/gravity-tilt/`, one sweep each (`--bowl`, `--tilt`, 2 minutes per
+problem), draft baselines. The bowl solver packs into a shrinking half disk, then settles with R fixed and no rim (a pile
+that ends above the rim gets a bigger bowl). The tilt solver starts from the `data/gravity/` pile, random piles and
+wall-to-wall rows; it moves by basin hops and by jittering every position and angle, settles each candidate (a third of
+them with gravity turned by up to 35°), and keeps the best tilt LP score, ties to the lower pile. L-BFGS-B stalls on the stiff hinges with forces about 1% off
+balance, which the LP rejects; both searches then run `polish`: Gauss-Newton on poses and forces together, every contact
+within 1e-6 closed exactly and every piece balanced, after which the pile gets fresh separating lines and the LP again. A bowl file has
+`"container": {"shape": "bowl", "R": R}`; a tilt file has `"tilt": true`, `tilt_deg` (= `score`), `t_left`, `t_right`
+and `height`. The checker proves a bowl's containment (every vertex within R + 1e-9 of the centre and at most 1e-9 above the rim) and stores the arc
+contacts; for a tilt file it stores forces that balance the pile at `tilt_deg` − 1e-6° on each side (`forces_left`,
+`forces_right`) and rechecks them with `--check`.
+
+    uv run -q --with numpy --with scipy --with mpmath python3 problems/gravity/solve.py 5 6 --minutes 2 --bowl
+    uv run -q --with numpy --with scipy --with mpmath python3 problems/gravity/solve.py 5 6 --minutes 2 --tilt
+    uv run -q --with mpmath --with scipy python3 problems/gravity/verify.py data/gravity-bowl/*.json data/gravity-tilt/*.json
 
 `draw.py` draws a pile, with `--forces` the contact forces as arrows onto the piece each one pushes.
