@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/symmetric/c2-hexagons.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/symmetric/c2-hexagons.html">
+<meta property="og:title" content="Hexagons in a circle with 2-fold rotation">
+<meta property="og:description" content="Smallest known circle holding n hexagons of side 1 with 2-fold rotation.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/symmetric/img/c2-hexagons-12.svg?v=7c530666">
+<meta name="theme-color" content="#151515">
+<title>Hexagons in a circle with 2-fold rotation</title>
+<meta name="description" content="Smallest known circle holding n hexagons of side 1 with 2-fold rotation.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-symmetric.html">Symmetric packings</a> › <a href="../g-symmetric.html#symmetric">Symmetric packings in a circle</a></nav>
+  <h1>Hexagons in a circle with 2-fold rotation</h1>
+  <p class="lede">My smallest circles holding n hexagons of side 1 with 2-fold rotation, against the best packing without it.</p>
+  <div class="viz" data-pts='[[1,["+0.00%"],52.0,[122.83]],[2,["+0.00%"],71.72,[122.83]],[3,["+32.29%"],91.45,[33.17]],[4,["+0.00%"],111.17,[122.83]],[5,["+7.06%"],130.9,[103.23]],[6,["+0.00%"],150.62,[122.83]],[7,["+0.00%"],170.34,[122.83]],[8,["+9.32%"],190.07,[96.94]],[9,["+0.03%"],209.79,[122.74]],[10,["+1.07%"],229.52,[119.87]],[11,["+8.26%"],249.24,[99.88]],[12,["+5.87%"],268.97,[106.52]],[13,["+10.73%"],288.69,[93.05]],[14,["+0.55%"],308.41,[121.3]],[15,["+5.73%"],328.14,[106.93]],[16,["+5.18%"],347.86,[108.46]],[17,["+1.76%"],367.59,[117.95]],[18,["+5.79%"],387.31,[106.75]],[19,["+0.47%"],407.03,[121.53]],[20,["+4.87%"],426.76,[109.3]],[21,["+4.26%"],446.48,[111.0]],[22,["+4.08%"],466.21,[111.5]],[23,["+7.75%"],485.93,[101.3]],[24,["+7.62%"],505.66,[101.65]],[25,["+4.94%"],525.38,[109.12]],[26,["+3.97%"],545.1,[111.81]],[27,["+6.89%"],564.83,[103.69]],[28,["+1.91%"],584.55,[117.51]],[29,["+5.98%"],604.28,[106.21]],[30,["+2.23%"],624.0,[116.64]]]' data-names='["over the best without symmetry"]'><svg viewBox="0 0 640 170" role="img" aria-label="over the best without symmetry for each n"><text x="52" y="16" class="vt">over the best without symmetry</text><line x1="52" x2="624" y1="122.83" y2="122.83" class="vg"/><text x="46" y="126.83" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="95.06" y2="95.06" class="vg"/><text x="46" y="99.06" class="vk" text-anchor="end">0.1</text><line x1="52" x2="624" y1="67.29" y2="67.29" class="vg"/><text x="46" y="71.29" class="vk" text-anchor="end">0.2</text><line x1="52" x2="624" y1="39.52" y2="39.52" class="vg"/><text x="46" y="43.52" class="vk" text-anchor="end">0.3</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,122.83 71.72,122.83 91.45,33.17 111.17,122.83 130.9,103.23 150.62,122.83 170.34,122.83 190.07,96.94 209.79,122.74 229.52,119.87 249.24,99.88 268.97,106.52 288.69,93.05 308.41,121.3 328.14,106.93 347.86,108.46 367.59,117.95 387.31,106.75 407.03,121.53 426.76,109.3 446.48,111.0 466.21,111.5 485.93,101.3 505.66,101.65 525.38,109.12 545.1,111.81 564.83,103.69 584.55,117.51 604.28,106.21 624.0,116.64"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="71.72" cy="122.83" r="4" class="vd"/><circle cx="91.45" cy="33.17" r="4" class="vd"/><circle cx="111.17" cy="122.83" r="4" class="vd"/><circle cx="130.9" cy="103.23" r="4" class="vd"/><circle cx="150.62" cy="122.83" r="4" class="vd"/><circle cx="170.34" cy="122.83" r="4" class="vd"/><circle cx="190.07" cy="96.94" r="4" class="vd"/><circle cx="209.79" cy="122.74" r="4" class="vd"/><circle cx="229.52" cy="119.87" r="4" class="vd"/><circle cx="249.24" cy="99.88" r="4" class="vd"/><circle cx="268.97" cy="106.52" r="4" class="vd"/><circle cx="288.69" cy="93.05" r="4" class="vd"/><circle cx="308.41" cy="121.3" r="4" class="vd"/><circle cx="328.14" cy="106.93" r="4" class="vd"/><circle cx="347.86" cy="108.46" r="4" class="vd"/><circle cx="367.59" cy="117.95" r="4" class="vd"/><circle cx="387.31" cy="106.75" r="4" class="vd"/><circle cx="407.03" cy="121.53" r="4" class="vd"/><circle cx="426.76" cy="109.3" r="4" class="vd"/><circle cx="446.48" cy="111.0" r="4" class="vd"/><circle cx="466.21" cy="111.5" r="4" class="vd"/><circle cx="485.93" cy="101.3" r="4" class="vd"/><circle cx="505.66" cy="101.65" r="4" class="vd"/><circle cx="525.38" cy="109.12" r="4" class="vd"/><circle cx="545.1" cy="111.81" r="4" class="vd"/><circle cx="564.83" cy="103.69" r="4" class="vd"/><circle cx="584.55" cy="117.51" r="4" class="vd"/><circle cx="604.28" cy="106.21" r="4" class="vd"/><circle cx="624.0" cy="116.64" r="4" class="vd"/><text x="130.9" y="146" class="vk" text-anchor="middle">5</text><text x="229.52" y="146" class="vk" text-anchor="middle">10</text><text x="328.14" y="146" class="vk" text-anchor="middle">15</text><text x="426.76" y="146" class="vk" text-anchor="middle">20</text><text x="525.38" y="146" class="vk" text-anchor="middle">25</text><text x="624.0" y="146" class="vk" text-anchor="middle">30</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, over the best without symmetry +0.00%"><rect x="42.14" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, over the best without symmetry +0.00%"><rect x="61.86" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, over the best without symmetry +32.29%"><rect x="81.59" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, over the best without symmetry +0.00%"><rect x="101.31" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, over the best without symmetry +7.06%"><rect x="121.04" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, over the best without symmetry +0.00%"><rect x="140.76" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, over the best without symmetry +0.00%"><rect x="160.48" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, over the best without symmetry +9.32%"><rect x="180.21" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, over the best without symmetry +0.03%"><rect x="199.93" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, over the best without symmetry +1.07%"><rect x="219.66" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, over the best without symmetry +8.26%"><rect x="239.38" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, over the best without symmetry +5.87%"><rect x="259.11" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, over the best without symmetry +10.73%"><rect x="278.83" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, over the best without symmetry +0.55%"><rect x="298.55" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, over the best without symmetry +5.73%"><rect x="318.28" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, over the best without symmetry +5.18%"><rect x="338.00" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, over the best without symmetry +1.76%"><rect x="357.73" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, over the best without symmetry +5.79%"><rect x="377.45" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, over the best without symmetry +0.47%"><rect x="397.17" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, over the best without symmetry +4.87%"><rect x="416.90" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n21" data-i="20" aria-label="n = 21, over the best without symmetry +4.26%"><rect x="436.62" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n22" data-i="21" aria-label="n = 22, over the best without symmetry +4.08%"><rect x="456.35" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n23" data-i="22" aria-label="n = 23, over the best without symmetry +7.75%"><rect x="476.07" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n24" data-i="23" aria-label="n = 24, over the best without symmetry +7.62%"><rect x="495.80" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n25" data-i="24" aria-label="n = 25, over the best without symmetry +4.94%"><rect x="515.52" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n26" data-i="25" aria-label="n = 26, over the best without symmetry +3.97%"><rect x="535.24" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n27" data-i="26" aria-label="n = 27, over the best without symmetry +6.89%"><rect x="554.97" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n28" data-i="27" aria-label="n = 28, over the best without symmetry +1.91%"><rect x="574.69" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n29" data-i="28" aria-label="n = 29, over the best without symmetry +5.98%"><rect x="594.42" y="16" width="19.72" height="118" fill="transparent"/></a><a href="#n30" data-i="29" aria-label="n = 30, over the best without symmetry +2.23%"><rect x="614.14" y="16" width="19.72" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1"><div data-tip="n = 1|d = 2.000001|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-1.svg?v=9d69a00b" loading="lazy" width="480" height="480" alt="1 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 1</b><span>d = 2.000001</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n2"><div data-tip="n = 2|d = 3.605552|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-2.svg?v=31fc9134" loading="lazy" width="480" height="480" alt="2 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 2</b><span>d = 3.605552</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n3"><div data-tip="n = 3|d = 5.291503|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-3.svg?v=8c7b1743" loading="lazy" width="480" height="480" alt="3 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 3</b><span>d = 5.291503</span><span>+32.29% over free</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|d = 4.479204|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-4.svg?v=8c84b14a" loading="lazy" width="480" height="480" alt="4 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 4</b><span>d = 4.479204</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n5"><div data-tip="n = 5|d = 5.291504|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-5.svg?v=63c324ab" loading="lazy" width="480" height="480" alt="5 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 5</b><span>d = 5.291504</span><span>+7.06% over free</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|d = 5.291504|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-6.svg?v=4fa7c1e8" loading="lazy" width="480" height="480" alt="6 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 6</b><span>d = 5.291504</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n7"><div data-tip="n = 7|d = 5.291504|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-7.svg?v=4d37507c" loading="lazy" width="480" height="480" alt="7 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 7</b><span>d = 5.291504</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|d = 6.526033|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-8.svg?v=c3c98698" loading="lazy" width="480" height="480" alt="8 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 8</b><span>d = 6.526033</span><span>+9.32% over free</span></figcaption></figure>
+<figure id="n9"><div data-tip="n = 9|d = 6.605260|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-9.svg?v=69130996" loading="lazy" width="480" height="480" alt="9 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 9</b><span>d = 6.605260</span><span>+0.03% over free</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|d = 7.037661|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-10.svg?v=26e87873" loading="lazy" width="480" height="480" alt="10 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 10</b><span>d = 7.037661</span><span>+1.07% over free</span></figcaption></figure>
+<figure id="n11"><div data-tip="n = 11|d = 7.773344|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-11.svg?v=401b51dd" loading="lazy" width="480" height="480" alt="11 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 11</b><span>d = 7.773344</span><span>+8.26% over free</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|d = 7.634649|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-12.svg?v=7c530666" loading="lazy" width="480" height="480" alt="12 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 12</b><span>d = 7.634649</span><span>+5.87% over free</span></figcaption></figure>
+<figure id="n13"><div data-tip="n = 13|d = 8.465842|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-13.svg?v=76dc2d4b" loading="lazy" width="480" height="480" alt="13 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 13</b><span>d = 8.465842</span><span>+10.73% over free</span></figcaption></figure>
+<figure id="n14"><div data-tip="n = 14|d = 7.797707|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-14.svg?v=d4e53096" loading="lazy" width="480" height="480" alt="14 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 14</b><span>d = 7.797707</span><span>+0.55% over free</span></figcaption></figure>
+<figure id="n15"><div data-tip="n = 15|d = 8.630453|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-15.svg?v=d2ff6444" loading="lazy" width="480" height="480" alt="15 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 15</b><span>d = 8.630453</span><span>+5.73% over free</span></figcaption></figure>
+<figure id="n16"><div data-tip="n = 16|d = 8.707682|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-16.svg?v=f6d54f2e" loading="lazy" width="480" height="480" alt="16 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 16</b><span>d = 8.707682</span><span>+5.18% over free</span></figcaption></figure>
+<figure id="n17"><div data-tip="n = 17|d = 8.754268|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-17.svg?v=06b8e1a0" loading="lazy" width="480" height="480" alt="17 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 17</b><span>d = 8.754268</span><span>+1.76% over free</span></figcaption></figure>
+<figure id="n18"><div data-tip="n = 18|d = 9.222531|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-18.svg?v=cfb39364" loading="lazy" width="480" height="480" alt="18 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 18</b><span>d = 9.222531</span><span>+5.79% over free</span></figcaption></figure>
+<figure id="n19"><div data-tip="n = 19|d = 8.758654|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-19.svg?v=84fcd5e9" loading="lazy" width="480" height="480" alt="19 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 19</b><span>d = 8.758654</span><span>+0.47% over free</span></figcaption></figure>
+<figure id="n20"><div data-tip="n = 20|d = 9.701065|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-20.svg?v=2620cb7b" loading="lazy" width="480" height="480" alt="20 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 20</b><span>d = 9.701065</span><span>+4.87% over free</span></figcaption></figure>
+<figure id="n21"><div data-tip="n = 21|d = 9.764961|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-21.svg?v=cff5e40f" loading="lazy" width="480" height="480" alt="21 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 21</b><span>d = 9.764961</span><span>+4.26% over free</span></figcaption></figure>
+<figure id="n22"><div data-tip="n = 22|d = 10.183360|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-22.svg?v=179db14a" loading="lazy" width="480" height="480" alt="22 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 22</b><span>d = 10.183360</span><span>+4.08% over free</span></figcaption></figure>
+<figure id="n23"><div data-tip="n = 23|d = 10.745139|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-23.svg?v=5873965c" loading="lazy" width="480" height="480" alt="23 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 23</b><span>d = 10.745139</span><span>+7.75% over free</span></figcaption></figure>
+<figure id="n24"><div data-tip="n = 24|d = 10.942988|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-24.svg?v=7d0c110c" loading="lazy" width="480" height="480" alt="24 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 24</b><span>d = 10.942988</span><span>+7.62% over free</span></figcaption></figure>
+<figure id="n25"><div data-tip="n = 25|d = 10.888292|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-25.svg?v=b23ed7c5" loading="lazy" width="480" height="480" alt="25 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 25</b><span>d = 10.888292</span><span>+4.94% over free</span></figcaption></figure>
+<figure id="n26"><div data-tip="n = 26|d = 10.932085|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-26.svg?v=265fc388" loading="lazy" width="480" height="480" alt="26 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 26</b><span>d = 10.932085</span><span>+3.97% over free</span></figcaption></figure>
+<figure id="n27"><div data-tip="n = 27|d = 11.291244|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-27.svg?v=5e2ec33f" loading="lazy" width="480" height="480" alt="27 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 27</b><span>d = 11.291244</span><span>+6.89% over free</span></figcaption></figure>
+<figure id="n28"><div data-tip="n = 28|d = 11.015231|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-28.svg?v=6baeb03b" loading="lazy" width="480" height="480" alt="28 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 28</b><span>d = 11.015231</span><span>+1.91% over free</span></figcaption></figure>
+<figure id="n29"><div data-tip="n = 29|d = 11.687097|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-29.svg?v=82c58b4c" loading="lazy" width="480" height="480" alt="29 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 29</b><span>d = 11.687097</span><span>+5.98% over free</span></figcaption></figure>
+<figure id="n30"><div data-tip="n = 30|d = 11.376467|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-hexagons-30.svg?v=e05cd71b" loading="lazy" width="480" height="480" alt="30 hexagons in a circle with 2-fold rotation"></div><figcaption><b>n = 30</b><span>d = 11.376467</span><span>+2.23% over free</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

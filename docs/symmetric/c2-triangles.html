@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/symmetric/c2-triangles.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/symmetric/c2-triangles.html">
+<meta property="og:title" content="Triangles in a circle with 2-fold rotation">
+<meta property="og:description" content="Smallest known circle holding n triangles of side 1 with 2-fold rotation.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/symmetric/img/c2-triangles-12.svg?v=7f58af1e">
+<meta name="theme-color" content="#151515">
+<title>Triangles in a circle with 2-fold rotation</title>
+<meta name="description" content="Smallest known circle holding n triangles of side 1 with 2-fold rotation.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-symmetric.html">Symmetric packings</a> › <a href="../g-symmetric.html#symmetric">Symmetric packings in a circle</a></nav>
+  <h1>Triangles in a circle with 2-fold rotation</h1>
+  <p class="lede">My smallest circles holding n triangles of side 1 with 2-fold rotation, against the best packing without it.</p>
+  <div class="viz" data-pts='[[2,["+0.00%"],52.0,[122.83]],[4,["+2.03%"],92.86,[116.98]],[6,["+31.18%"],133.71,[33.17]],[8,["+11.82%"],174.57,[88.84]],[10,["+2.99%"],215.43,[114.24]],[12,["+5.92%"],256.29,[105.79]],[14,["+4.72%"],297.14,[109.25]],[16,["+2.06%"],338.0,[116.91]],[18,["+6.46%"],378.86,[104.26]],[20,["+4.03%"],419.71,[111.24]],[22,["+7.59%"],460.57,[100.99]],[24,["+10.20%"],501.43,[93.51]],[26,["+7.29%"],542.29,[101.86]],[28,["+5.78%"],583.14,[106.21]],[30,["+2.51%"],624.0,[115.62]]]' data-names='["over the best without symmetry"]'><svg viewBox="0 0 640 170" role="img" aria-label="over the best without symmetry for each n"><text x="52" y="16" class="vt">over the best without symmetry</text><line x1="52" x2="624" y1="122.83" y2="122.83" class="vg"/><text x="46" y="126.83" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="94.07" y2="94.07" class="vg"/><text x="46" y="98.07" class="vk" text-anchor="end">0.1</text><line x1="52" x2="624" y1="65.32" y2="65.32" class="vg"/><text x="46" y="69.32" class="vk" text-anchor="end">0.2</text><line x1="52" x2="624" y1="36.56" y2="36.56" class="vg"/><text x="46" y="40.56" class="vk" text-anchor="end">0.3</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,122.83 92.86,116.98 133.71,33.17 174.57,88.84 215.43,114.24 256.29,105.79 297.14,109.25 338.0,116.91 378.86,104.26 419.71,111.24 460.57,100.99 501.43,93.51 542.29,101.86 583.14,106.21 624.0,115.62"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="92.86" cy="116.98" r="4" class="vd"/><circle cx="133.71" cy="33.17" r="4" class="vd"/><circle cx="174.57" cy="88.84" r="4" class="vd"/><circle cx="215.43" cy="114.24" r="4" class="vd"/><circle cx="256.29" cy="105.79" r="4" class="vd"/><circle cx="297.14" cy="109.25" r="4" class="vd"/><circle cx="338.0" cy="116.91" r="4" class="vd"/><circle cx="378.86" cy="104.26" r="4" class="vd"/><circle cx="419.71" cy="111.24" r="4" class="vd"/><circle cx="460.57" cy="100.99" r="4" class="vd"/><circle cx="501.43" cy="93.51" r="4" class="vd"/><circle cx="542.29" cy="101.86" r="4" class="vd"/><circle cx="583.14" cy="106.21" r="4" class="vd"/><circle cx="624.0" cy="115.62" r="4" class="vd"/><text x="113.29" y="146" class="vk" text-anchor="middle">5</text><text x="215.43" y="146" class="vk" text-anchor="middle">10</text><text x="317.57" y="146" class="vk" text-anchor="middle">15</text><text x="419.71" y="146" class="vk" text-anchor="middle">20</text><text x="521.86" y="146" class="vk" text-anchor="middle">25</text><text x="624.0" y="146" class="vk" text-anchor="middle">30</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n2" data-i="0" aria-label="n = 2, over the best without symmetry +0.00%"><rect x="31.57" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n4" data-i="1" aria-label="n = 4, over the best without symmetry +2.03%"><rect x="72.43" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n6" data-i="2" aria-label="n = 6, over the best without symmetry +31.18%"><rect x="113.28" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n8" data-i="3" aria-label="n = 8, over the best without symmetry +11.82%"><rect x="154.14" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n10" data-i="4" aria-label="n = 10, over the best without symmetry +2.99%"><rect x="195.00" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n12" data-i="5" aria-label="n = 12, over the best without symmetry +5.92%"><rect x="235.86" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n14" data-i="6" aria-label="n = 14, over the best without symmetry +4.72%"><rect x="276.71" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n16" data-i="7" aria-label="n = 16, over the best without symmetry +2.06%"><rect x="317.57" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n18" data-i="8" aria-label="n = 18, over the best without symmetry +6.46%"><rect x="358.43" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n20" data-i="9" aria-label="n = 20, over the best without symmetry +4.03%"><rect x="399.28" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n22" data-i="10" aria-label="n = 22, over the best without symmetry +7.59%"><rect x="440.14" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n24" data-i="11" aria-label="n = 24, over the best without symmetry +10.20%"><rect x="481.00" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n26" data-i="12" aria-label="n = 26, over the best without symmetry +7.29%"><rect x="521.86" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n28" data-i="13" aria-label="n = 28, over the best without symmetry +5.78%"><rect x="562.71" y="16" width="40.86" height="118" fill="transparent"/></a><a href="#n30" data-i="14" aria-label="n = 30, over the best without symmetry +2.51%"><rect x="603.57" y="16" width="40.86" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n2"><div data-tip="n = 2|d = 1.732052|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-2.svg?v=1d03d808" loading="lazy" width="480" height="480" alt="2 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 2</b><span>d = 1.732052</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|d = 2.001098|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-4.svg?v=8d2d4698" loading="lazy" width="480" height="480" alt="4 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 4</b><span>d = 2.001098</span><span>+2.03% over free</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|d = 2.623591|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-6.svg?v=3d54fad0" loading="lazy" width="480" height="480" alt="6 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 6</b><span>d = 2.623591</span><span>+31.18% over free</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|d = 2.825405|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-8.svg?v=c6b0833e" loading="lazy" width="480" height="480" alt="8 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 8</b><span>d = 2.825405</span><span>+11.82% over free</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|d = 2.852080|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-10.svg?v=c28fdc1e" loading="lazy" width="480" height="480" alt="10 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 10</b><span>d = 2.852080</span><span>+2.99% over free</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|d = 3.192857|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-12.svg?v=7f58af1e" loading="lazy" width="480" height="480" alt="12 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 12</b><span>d = 3.192857</span><span>+5.92% over free</span></figcaption></figure>
+<figure id="n14"><div data-tip="n = 14|d = 3.360550|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-14.svg?v=87fb06a5" loading="lazy" width="480" height="480" alt="14 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 14</b><span>d = 3.360550</span><span>+4.72% over free</span></figcaption></figure>
+<figure id="n16"><div data-tip="n = 16|d = 3.444382|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-16.svg?v=e4c905de" loading="lazy" width="480" height="480" alt="16 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 16</b><span>d = 3.444382</span><span>+2.06% over free</span></figcaption></figure>
+<figure id="n18"><div data-tip="n = 18|d = 3.836177|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-18.svg?v=f760f4cb" loading="lazy" width="480" height="480" alt="18 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 18</b><span>d = 3.836177</span><span>+6.46% over free</span></figcaption></figure>
+<figure id="n20"><div data-tip="n = 20|d = 3.899750|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-20.svg?v=24c70669" loading="lazy" width="480" height="480" alt="20 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 20</b><span>d = 3.899750</span><span>+4.03% over free</span></figcaption></figure>
+<figure id="n22"><div data-tip="n = 22|d = 4.183101|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-22.svg?v=b7bfc252" loading="lazy" width="480" height="480" alt="22 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 22</b><span>d = 4.183101</span><span>+7.59% over free</span></figcaption></figure>
+<figure id="n24"><div data-tip="n = 24|d = 4.407867|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-24.svg?v=61eb8201" loading="lazy" width="480" height="480" alt="24 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 24</b><span>d = 4.407867</span><span>+10.20% over free</span></figcaption></figure>
+<figure id="n26"><div data-tip="n = 26|d = 4.520571|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-26.svg?v=8a1e7633" loading="lazy" width="480" height="480" alt="26 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 26</b><span>d = 4.520571</span><span>+7.29% over free</span></figcaption></figure>
+<figure id="n28"><div data-tip="n = 28|d = 4.629017|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-28.svg?v=1052debf" loading="lazy" width="480" height="480" alt="28 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 28</b><span>d = 4.629017</span><span>+5.78% over free</span></figcaption></figure>
+<figure id="n30"><div data-tip="n = 30|d = 4.615313|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-30.svg?v=bd275999" loading="lazy" width="480" height="480" alt="30 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 30</b><span>d = 4.615313</span><span>+2.51% over free</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>
