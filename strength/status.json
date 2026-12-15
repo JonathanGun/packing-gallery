@@ -1,6 +1,7 @@
 {
  "torus": {
-  "optimal": 75,
+  "trivial": 55,
+  "proven": 20,
   "likely": 150,
   "none": 475,
   "weak": 458,
@@ -986,7 +987,8 @@
   ]
  },
  "classic": {
-  "optimal": 212,
+  "trivial": 27,
+  "proven": 185,
   "likely": 0,
   "none": 2286,
   "weak": 0,
@@ -3634,7 +3636,8 @@
   ]
  },
  "reuleaux-free": {
-  "optimal": 5,
+  "trivial": 5,
+  "proven": 0,
   "likely": 30,
   "none": 45,
   "weak": 38,
@@ -3840,7 +3843,8 @@
   ]
  },
  "reuleaux": {
-  "optimal": 0,
+  "trivial": 0,
+  "proven": 0,
   "likely": 35,
   "none": 45,
   "weak": 40,
@@ -4028,7 +4032,8 @@
   ]
  },
  "star-free": {
-  "optimal": 3,
+  "trivial": 3,
+  "proven": 0,
   "likely": 56,
   "none": 261,
   "weak": 248,
@@ -4774,7 +4779,8 @@
   ]
  },
  "star": {
-  "optimal": 1,
+  "trivial": 1,
+  "proven": 0,
   "likely": 149,
   "none": 170,
   "weak": 147,
@@ -5586,7 +5592,8 @@
   ]
  },
  "consecutive": {
-  "optimal": 1,
+  "trivial": 1,
+  "proven": 0,
   "likely": 7,
   "none": 12,
   "weak": 11,
@@ -5636,14 +5643,16 @@
   ]
  },
  "gravity": {
-  "optimal": 0,
+  "trivial": 0,
+  "proven": 0,
   "likely": 0,
   "none": 71,
   "weak": 0,
   "dips": []
  },
  "gravity-cup": {
-  "optimal": 0,
+  "trivial": 0,
+  "proven": 0,
   "likely": 0,
   "none": 69,
   "weak": 0,
@@ -5657,8 +5666,9 @@
   ]
  },
  "flowers": {
-  "optimal": 0,
-  "likely": 57,
+  "trivial": 20,
+  "proven": 0,
+  "likely": 37,
   "none": 63,
   "weak": 56,
   "dips": [
@@ -5887,7 +5897,8 @@
   ]
  },
  "ring": {
-  "optimal": 0,
+  "trivial": 0,
+  "proven": 0,
   "likely": 69,
   "none": 51,
   "weak": 44,
@@ -6075,7 +6086,8 @@
   ]
  },
  "mixed": {
-  "optimal": 0,
+  "trivial": 0,
+  "proven": 0,
   "likely": 35,
   "none": 37,
   "weak": 35,

@@ -218,14 +218,14 @@ def nice_ticks(lo, hi, k=4):
     return [round(first + i * step, 10) for i in range(int((hi - first) / step + 1e-9) + 1)]
 
 
-def viz(ns, panels, marks=None, opt_label=""):
+def viz(ns, panels, marks=None):
     """Charts stacked on one n axis, one series each. A panel is a dict: name, vals, fmt (value -> tooltip text) and
     optional refs [(value, or one value per n, label)] drawn dashed; log puts it on a log scale, where values at or above
     cap (or infinite) sit on the top edge labelled top. Hover or focus a column for its values; click to jump to it.
-    marks gives each n "optimal", "weak" or None: on the density panel optimal points are larger green dots (legend
-    opt_label, and the tooltip says so) and weak ones hollow grey dots."""
+    marks gives each n "proven", "trivial", "weak" or None: on the density panel proven points are larger green dots,
+    trivial ones grey dots (each in the legend, and the tooltip says so) and weak ones hollow grey dots."""
     marks = marks or [None] * len(ns)
-    opt = [m == "optimal" for m in marks]
+    opt = [MARK_WORDS.get(m) for m in marks]
     W, left, right, H, gap = 640, 52, 16, 104, 46
     lo_n, hi_n = min(ns), max(ns)
     X = lambda n: round(left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5), 2)
@@ -262,12 +262,15 @@ def viz(ns, panels, marks=None, opt_label=""):
                            f'<text x="{W - right}" y="{Y(v) - 5}" class="vk" text-anchor="end">{label}</text>')
         pts = [(X(n), Y(v)) for n, v in zip(ns, pn["vals"])]
         dens = pn["name"] == "density"
-        dot = {None: ("4", "vd"), "optimal": ("5.5", "vd vo"), "weak": ("3.5", "vd vw")}
+        dot = {None: ("4", "vd"), "proven": ("5.5", "vd vo"), "trivial": ("5", "vd vtr"), "weak": ("3.5", "vd vw")}
         out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
                    + "".join('<circle cx="{}" cy="{}" r="{}" class="{}"/>'.format(a, b, *dot[m if dens else None]) for (a, b), m in zip(pts, marks)))
-        if dens and any(opt):  # legend: the mark and its meaning, on the panel's title line
-            out.append(f'<circle cx="{left + 66}" cy="{top - 14}" r="5.5" class="vd vo"/>'
-                       f'<text x="{left + 76}" y="{top - 10}" class="vk">{opt_label}</text>')
+        x = left + 66
+        for m, words in MARK_WORDS.items():  # legend: each mark that occurs and its meaning, on the panel's title line
+            if not dens or m not in marks: continue
+            out.append(f'<circle cx="{x}" cy="{top - 14}" r="{dot[m][0]}" class="{dot[m][1]}"/>'
+                       f'<text x="{x + 10}" y="{top - 10}" class="vk">{words}</text>')
+            x += 30 + 6.5 * len(words)
     bottom = 26 + (len(panels) - 1) * (H + gap) + H
     for t in nice_ticks(lo_n, hi_n, 5):
         if lo_n <= t <= hi_n: out.append(f'<text x="{X(t)}" y="{bottom + 16}" class="vk" text-anchor="middle">{t:g}</text>')
@@ -276,10 +279,10 @@ def viz(ns, panels, marks=None, opt_label=""):
     step = max((W - left - right) / max(len(ns) - 1, 1), 12)
     rows = [[pn["fmt"](v) for pn in panels for v in [pn["vals"][i]]] for i in range(len(ns))]
     for i, n in enumerate(ns):  # one column per n: the hit target spans every panel, wider than the dot
-        label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i])) + (", optimal" if opt[i] else "")
+        label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i])) + (f", {opt[i]}" if opt[i] else "")
         out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, {html.escape(label)}">'
                    f'<rect x="{X(n) - step / 2:.2f}" y="16" width="{step:.2f}" height="{bottom - 12}" fill="transparent"/></a>')
-    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] + ([1] if opt[i] else []) for i, n in enumerate(ns)], separators=(",", ":"))
+    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] + ([opt[i]] if opt[i] else []) for i, n in enumerate(ns)], separators=(",", ":"))
     names = json.dumps([pn["name"] for pn in panels])
     return (f"  <div class=\"viz\" data-pts='{html.escape(data, quote=False)}' data-names='{html.escape(names, quote=False)}'>"
             f'<svg viewBox="0 0 {W} {bottom + 40}" role="img" aria-label="{" and ".join(pn["name"] for pn in panels)} for each n">'
@@ -301,7 +304,7 @@ VIZ_JS = """  <script>
       cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
       hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
-      var o = document.createElement('div'); o.className = 'vot'; o.textContent = 'optimal';
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
       tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
       tip.hidden = false;
       var x = p[2] * k, w = tip.offsetWidth;
@@ -362,18 +365,46 @@ def strength(key):
     return json.loads(f.read_text()) if f.exists() else {}
 
 
+MARK_WORDS = {"proven": "proven optimal", "trivial": "trivially optimal"}
+TIER_WORDS = {"trivial": ("Trivial", "optimal for an obvious reason, like a perfect fill"), "proven": ("Proven", "shown optimal"),
+              "likely": ("Likely optimal", "3 or more of 8 independent restarts found the same value")}  # chip text, meaning
+
+
+def trivial(cat, r):
+    """Why a record is optimal for an obvious reason ("" when its data just says so), or None: marked trivial, one piece
+    the shape of its container, or a perfect fill (fills)."""
+    if r.get("trivial"): return ""
+    if r.get("n") == 1 and r.get("N", -1) == r.get("M"): return "one piece"
+    if "density" in cat and fills(cat["density"])(r): return "perfect fill"
+    return None
+
+
 def tier(cat, r):
-    """'optimal' (proven: at a proven bound), 'likely' (an independent restart found it again in at least 3 of 8), or None."""
-    if cat.get("optimal", lambda r: False)(r): return "optimal"
+    """'trivial' (optimal for an obvious reason), 'proven' (shown optimal: the category's optimal hook, which may return its
+    source), 'likely' (an independent restart found it again in at least 3 of 8), or None."""
+    if trivial(cat, r) is not None: return "trivial"
+    if cat.get("optimal", lambda r: False)(r): return "proven"
     h = cat.setdefault("_strength", strength(cat["key"])).get(r.get("_id"))
     return "likely" if (h.get("hits", 0) if isinstance(h, dict) else h or 0) >= 3 else None
 
 
+def tier_words(cat, r, t):
+    """A picture's tier in its tooltip, with the reason or source where known."""
+    if t == "trivial": w = trivial(cat, r); return "trivially optimal" + (f" ({w})" if w else "")
+    if t == "proven": w = cat["optimal"](r); return "proven optimal" + (f" ({w})" if isinstance(w, str) else "")
+    if t == "likely": return "likely optimal (found again by 3 or more of 8 restarts)"
+
+
+def tier_legend(tiers):
+    """One line saying what each tier on the page means."""
+    return " ".join(f"{a}: {b}." for t, (a, b) in TIER_WORDS.items() if t in tiers)
+
+
 def marks(cat, pg):
-    """Chart mark per record: "optimal", "weak" (strength data says at most 1 hit of 8), or None. Dips stay private."""
+    """Chart mark per record: "proven", "trivial", "weak" (strength data says at most 1 hit of 8), or None. Dips stay private."""
     def mark(r):
         t = tier(cat, r)
-        if t or not cat["_strength"]: return t if t == "optimal" else None
+        if t or not cat["_strength"]: return t if t in MARK_WORDS else None
         h = cat["_strength"].get(r.get("_id"))
         h = h.get("hits", 0) if isinstance(h, dict) else h
         return "weak" if h is not None and h <= 1 else None
@@ -406,7 +437,7 @@ def chart(cat, pg):
         else: pn = dict({"name": cat["sname"], "fmt": cat["sfmt"]}, **cat.get("saxis", {}))
         pn.update(vals=vals, refs=full(vals) if refs is None else refs(recs))
         panels.append(pn)
-    return viz([cat["num"](r) for r in recs], panels, marks(cat, pg), "optimal")
+    return viz([cat["num"](r) for r in recs], panels, marks(cat, pg))
 
 
 def spans(cat, pg, r):
@@ -429,11 +460,11 @@ PLANE_PROVEN = {0, 3, 4, 5, 6}  # plane maxima that are theorems: disks (Fejes T
 
 
 def torus_optimal(r):
-    """A torus packing is a periodic plane packing, so one at the proven plane maximum is optimal."""
+    """A torus packing is a periodic plane packing, so one at the proven plane maximum is optimal (perfect fills are trivial)."""
     ref = PLANE_DENSITY.get(r["N"], (None,))[0]
     if r["N"] not in PLANE_PROVEN or r["family"] == "free" or torus_density(r) < ref * (1 - 1e-9): return False
     if (r["family"], r["N"]) in UNREACHABLE: print(f"BUG: torus {r['family']}-{r['N']} P={r['P']} reaches a density this torus cannot hold"); return False
-    return True
+    return "theorem"
 
 
 def torus_chart(pg):
@@ -618,7 +649,7 @@ def ring_category():
         "key": "ring", "title": "Polygons in a ring",
         "blurb": "Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.",
         "pages": pages, "draw": draw_ring, "num": lambda r: r["n"],
-        "value": lambda r: r["score"], "vname": lambda r: "area", "density": ring_density, "optimal": fills(ring_density),
+        "value": lambda r: r["score"], "vname": lambda r: "area", "density": ring_density,
         "chart": [("density", None)],
         "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} in a ring',
         "extra": lambda pg, r: [f'r = {r["r"]:.4f}, R = {r["R"]:.4f}'],
@@ -658,7 +689,7 @@ def consecutive_category():
         "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "s",
-        "density": consec_density, "optimal": fills(consec_density), "chart": [("density", None)],
+        "density": consec_density, "chart": [("density", None)],
         "alt": lambda pg, r: f'Triangles of sides 1 to {r["n"]} in a triangle',
         "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
         "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
@@ -720,7 +751,8 @@ def classic_category():
                           "group": f"{CLASSIC[N].capitalize()}s", "records": recs, "thumb": pick(recs, lambda r: r["n"], CLASSIC_THUMB),
                           "friedman": pr.get("friedman"), "gaps": pr.get("gaps", []), "N": N, "M": M})
     board = lambda r: f'href="{html.escape(r["polypack_url"])}" target="_blank" rel="noopener"'
-    proven = lambda r: (r.get("literature") or {}).get("status") == "proven" or r["density"] >= 1 - 1e-5
+    lit = lambda r: r.get("literature") or {}
+    proven = lambda r: lit(r).get("status") == "proven" and ("Friedman" if "erich-friedman" in lit(r).get("source_url", "") else True)
     return {
         "key": "classic", "title": "Classic packings", "better": None,
         "blurb": ('Best known packings of circles and regular polygons in a circle or regular polygon, from '
@@ -766,7 +798,7 @@ def shrinking_category():
         "key": "shrinking", "title": "Shrinking polygons", "draft": True,
         "blurb": "Regular polygons of sides 1, 0.9, 0.81, ... in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_shrinking, "num": lambda r: r["n"],
-        "value": lambda r: r["score"], "vname": lambda r: "s", "density": dens, "optimal": fills(dens), "chart": [("density", None)],
+        "value": lambda r: r["score"], "vname": lambda r: "s", "density": dens, "chart": [("density", None)],
         "alt": lambda pg, r: f'{pg["shape"].capitalize()} of sides 0.9^i, i < {r["n"]}, in one',
         "desc": lambda pg: f"Smallest known regular polygon holding {pg['shape']} of sides 1, 0.9, 0.81, ...",
         "lede": lambda pg: f"My smallest regular polygons holding n {pg['shape']} of sides 1, 0.9, 0.81, ..., 0.9<sup>n−1</sup>.",
@@ -873,7 +905,6 @@ def curved_metrics(free, fixed_name):
          "density": lambda r: r["count"] * piece_area(PIECE[r["piece"]]) / curved_area(r["container"]),
          "alt": lambda pg, r: f'{r["count"]} {pg["shape"]} in a {pg["box"]}'}
     m["chart"] = [("shape", None), ("density", None)] if free else [("density", None)]
-    m["optimal"] = fills(m["density"])
     return m
 
 
@@ -1138,16 +1169,20 @@ CSS = """
   .viz .vo { fill: var(--opt); }
   .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
   .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
           -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
   .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
-  .chip.optimal { font-weight: 600; }
-  .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
 """
 
 
@@ -1276,9 +1311,10 @@ def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">
 
 
 def figure(fid, img, alt, title, lines, href=None, tier=None, tip=""):
-    """One picture on a category page with its caption; with href the picture and the title link out. A tier ("optimal" or
-    "likely") is a chip in the picture's top-right corner. tip: the shared tooltip's attributes (tipattr)."""
-    pic = f'<img src="{img}" loading="lazy" width="480" height="480" alt="{alt}">' + (f'<span class="chip {tier}">{tier}</span>' if tier else "")
+    """One picture on a category page with its caption; with href the picture and the title link out. A tier (TIER_WORDS)
+    is a chip in the picture's top-right corner with its meaning as a tooltip. tip: the shared tooltip's attributes (tipattr)."""
+    a, b = TIER_WORDS.get(tier, ("", ""))
+    pic = f'<img src="{img}" loading="lazy" width="480" height="480" alt="{alt}">' + (f'<span class="chip {tier}"{tipattr([a, b[:1].upper() + b[1:]])}>{a.lower()}</span>' if tier else "")
     title = f'<a {href}{tip}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'<div{tip}{" tabindex=\"0\"" if tip else ""}>{pic}</div><figcaption><b>{title}</b>'
     return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
 
@@ -1383,7 +1419,7 @@ def record_tip(cat, pg, r, mark, dates):
     t = tier(cat, r)
     lines = [f"{label} = {cat['num'](r)}", re.sub(r"<[^>]+>", "", sp[0])]
     if "density" in cat and cat["key"] != "malfatti": lines.append(f"density {dens_fmt(cat['density'](r))}")
-    lines.append({"optimal": "proven optimal", "likely": "likely optimal (found again by 3 or more of 8 restarts)"}.get(t, "weak: at most 1 of 8 restarts found it" if mark == "weak" else "best known"))
+    lines.append(tier_words(cat, r, t) or ("weak: at most 1 of 8 restarts found it" if mark == "weak" else "best known"))
     who = classic_holder(r["holder"]) if "holder" in r else "Jonathan Gunawan"
     when = r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json")
     lines.append(who + (f", {str(when)[:10] if re.match(r'\d{4}-', str(when)) else when}" if when else ""))
@@ -1407,7 +1443,8 @@ def category_page(cat, pg, ver, dates=None):
     links = " · ".join(cat.get("links", lambda pg: [])(pg) + ([] if cat.get("no_checker") else [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>'])
                        + [f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
     better = cat.get("better", "smaller")
-    return (header(pg["title"], cat["lede"](pg)) + chart(cat, pg) + grid(figs, big=True) + para(links)
+    legend = tier_legend({tier(cat, r) for r in pg["records"]})
+    return (header(pg["title"], cat["lede"](pg)) + (f'  <p class="legend">{legend}</p>\n' if legend else "") + chart(cat, pg) + grid(figs, big=True) + para(links)
             + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else "") + (TIP_JS if NEW else ""))
 
 
@@ -1416,11 +1453,11 @@ def page_card(cat, pg, thumb, loop, dates):
     label, recs, mk = cat.get("label", "n"), pg["records"], marks(cat, pg)
     ns = [cat["num"](r) for r in recs]
     tiers = [tier(cat, r) for r in recs]
-    opt, lik, weak = tiers.count("optimal"), tiers.count("likely"), mk.count("weak")
+    tri, opt, lik, weak = tiers.count("trivial"), tiers.count("proven"), tiers.count("likely"), mk.count("weak")
     when = max((str(r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json") or "")[:10] for r in recs), default="")
-    counts = " · ".join(f"{c} {w}" for c, w in ((opt, "optimal"), (lik, "likely"), (weak, "weak")) if c) or "no tier yet"
+    counts = " · ".join(f"{c} {w}" for c, w in ((tri, "trivial"), (opt, "proven"), (lik, "likely optimal"), (weak, "weak")) if c) or "no tier yet"
     tip = tipattr([pg["title"], cat["desc"](pg), f"{label} = {min(ns)} to {max(ns)}", counts] + ([f"last improved {when}"] if when else []))
-    fact = f"{label} = {min(ns)}–{max(ns)}" + (f" · {opt} optimal" if opt else "") + (f" · {lik} likely" if lik else "")
+    fact = f"{label} = {min(ns)}–{max(ns)}" + "".join(f" · {c} {w}" for c, w in ((tri, "trivial"), (opt, "proven"), (lik, "likely optimal")) if c)
     return pcard(f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', f'{cat["key"]}/{loop}', pg["title"], pg.get("short", pg["title"]), tip, fact)
 
 
@@ -1436,11 +1473,13 @@ def group_pages(info, status):
         up = [u for u in up if u[0] not in live]
         n = {k: sum(len(pg["records"]) for pg in info[k][0]["pages"]) for k in keys}
         st = [status[k] for k in keys]
-        good = sum(x["optimal"] + x["likely"] for x in st) / max(1, sum(n.values()))
+        good = sum(x["proven"] + x["likely"] for x in st) / max(1, sum(n.values()))  # trivial ones count apart
+        triv = sum(x["trivial"] for x in st) / max(1, sum(n.values()))
         first = info[keys[0]]
         rated = any((ROOT / "strength" / f"{k}.json").exists() for k in keys) or good > 0  # gravity has no restart data yet: no bar
         tip = tipattr([title, line] + [f"{RENAME.get(k, info[k][0]['title'])}: {n[k]} packings" for k in keys] + [f"{u[0]}: upcoming" for u in up]
-                      + ([f"proven or likely optimal: {good:.0%}"] if rated else []), bar=good if rated else None)
+                      + ([f"proven or likely optimal: {good:.0%}"] if rated else []) + ([f"trivially optimal: {triv:.0%}"] if triv else []),
+                      bar=good if rated else None)
         fact = f"{len(keys)} {'category' if len(keys) == 1 else 'categories'} · {sum(n.values())} packings"
         gcards.append(pcard(f"g-{slug}.html", first[2], first[3], title, title, tip, fact, cls="card gcard", vt=f"g-{slug}", line=line))
         jump = '  <nav class="jump" aria-label="Groups">' + "".join(
@@ -1469,7 +1508,7 @@ def build():
         groups = {}
         for pg in cat["pages"]:
             total += len(pg["records"])
-            st = status.setdefault(cat["key"], {"optimal": 0, "likely": 0, "none": 0, "weak": 0, "dips": []})
+            st = status.setdefault(cat["key"], {"trivial": 0, "proven": 0, "likely": 0, "none": 0, "weak": 0, "dips": []})
             for r in pg["records"]: st[tier(cat, r) or "none"] += 1
             st["weak"] += marks(cat, pg).count("weak")
             st["dips"] += dips(cat, pg)
