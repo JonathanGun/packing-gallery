@@ -1,0 +1,4402 @@
+{
+ "torus": {
+  "optimal": 75,
+  "likely": 0,
+  "none": 625,
+  "dips": [
+   {
+    "page": "torus/sq-0",
+    "n": 3,
+    "density": 0.63134,
+    "median": 0.785398
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 6,
+    "density": 0.755512,
+    "median": 0.813593
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 7,
+    "density": 0.736564,
+    "median": 0.810262
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 10,
+    "density": 0.785398,
+    "median": 0.838456
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 13,
+    "density": 0.789924,
+    "median": 0.844766
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 17,
+    "density": 0.802203,
+    "median": 0.838456
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 19,
+    "density": 0.804011,
+    "median": 0.826532
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 21,
+    "density": 0.817939,
+    "median": 0.837507
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 22,
+    "density": 0.833228,
+    "median": 0.846318
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 26,
+    "density": 0.818,
+    "median": 0.845112
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 27,
+    "density": 0.830965,
+    "median": 0.849202
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 31,
+    "density": 0.820425,
+    "median": 0.855283
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 32,
+    "density": 0.833831,
+    "median": 0.856019
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 35,
+    "density": 0.836639,
+    "median": 0.84519
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 37,
+    "density": 0.829328,
+    "median": 0.841655
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 40,
+    "density": 0.835589,
+    "median": 0.852809
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 43,
+    "density": 0.845603,
+    "median": 0.865408
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 44,
+    "density": 0.859069,
+    "median": 0.869343
+   },
+   {
+    "page": "torus/sq-0",
+    "n": 49,
+    "density": 0.842667,
+    "median": 0.851852
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 1,
+    "density": 0.538675,
+    "median": 0.83415
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 3,
+    "density": 0.718234,
+    "median": 0.8528
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 5,
+    "density": 0.755534,
+    "median": 0.866321
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 6,
+    "density": 0.809198,
+    "median": 0.936754
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 9,
+    "density": 0.888712,
+    "median": 0.936754
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 11,
+    "density": 0.88456,
+    "median": 0.912276
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 13,
+    "density": 0.873247,
+    "median": 0.929642
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 14,
+    "density": 0.923443,
+    "median": 0.940513
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 17,
+    "density": 0.946052,
+    "median": 0.966321
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 19,
+    "density": 0.909762,
+    "median": 0.949579
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 20,
+    "density": 0.951564,
+    "median": 0.969231
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 23,
+    "density": 0.950503,
+    "median": 0.969231
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 25,
+    "density": 0.934363,
+    "median": 0.951545
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 26,
+    "density": 0.950066,
+    "median": 0.968696
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 31,
+    "density": 0.958709,
+    "median": 0.979359
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 33,
+    "density": 0.929963,
+    "median": 0.964355
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 34,
+    "density": 0.950066,
+    "median": 0.97873
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 37,
+    "density": 0.938445,
+    "median": 0.968515
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 38,
+    "density": 0.959682,
+    "median": 0.977243
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 41,
+    "density": 0.957217,
+    "median": 0.976717
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 47,
+    "density": 0.971166,
+    "median": 0.985932
+   },
+   {
+    "page": "torus/sq-3",
+    "n": 49,
+    "density": 0.980035,
+    "median": 0.99183
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 3,
+    "density": 0.75,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 6,
+    "density": 0.833333,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 7,
+    "density": 0.875,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 11,
+    "density": 0.909091,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 14,
+    "density": 0.928571,
+    "median": 0.98
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 15,
+    "density": 0.9375,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 19,
+    "density": 0.95,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 21,
+    "density": 0.90025,
+    "median": 0.944388
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 22,
+    "density": 0.909091,
+    "median": 0.950869
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 27,
+    "density": 0.962963,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 28,
+    "density": 0.968856,
+    "median": 0.983333
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 30,
+    "density": 0.966667,
+    "median": 0.984428
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 31,
+    "density": 0.96875,
+    "median": 0.986397
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 33,
+    "density": 0.972795,
+    "median": 0.986111
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 35,
+    "density": 0.972222,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 38,
+    "density": 0.973684,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 39,
+    "density": 0.975,
+    "median": 1.0
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 42,
+    "density": 0.97619,
+    "median": 0.988889
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 43,
+    "density": 0.955556,
+    "median": 0.988889
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 46,
+    "density": 0.938776,
+    "median": 0.978685
+   },
+   {
+    "page": "torus/sq-4",
+    "n": 47,
+    "density": 0.959184,
+    "median": 0.989796
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 1,
+    "density": 0.708763,
+    "median": 0.717702
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 3,
+    "density": 0.670513,
+    "median": 0.757328
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 5,
+    "density": 0.749765,
+    "median": 0.811532
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 7,
+    "density": 0.782265,
+    "median": 0.837319
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 10,
+    "density": 0.799523,
+    "median": 0.863305
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 13,
+    "density": 0.819455,
+    "median": 0.869801
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 14,
+    "density": 0.850958,
+    "median": 0.891445
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 17,
+    "density": 0.831483,
+    "median": 0.877323
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 21,
+    "density": 0.840868,
+    "median": 0.87655
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 22,
+    "density": 0.86033,
+    "median": 0.892784
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 25,
+    "density": 0.850992,
+    "median": 0.870968
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 26,
+    "density": 0.835925,
+    "median": 0.85693
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 31,
+    "density": 0.866301,
+    "median": 0.882677
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 33,
+    "density": 0.857585,
+    "median": 0.872282
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 37,
+    "density": 0.836967,
+    "median": 0.875918
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 38,
+    "density": 0.872231,
+    "median": 0.886187
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 43,
+    "density": 0.848476,
+    "median": 0.891328
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 46,
+    "density": 0.863558,
+    "median": 0.890822
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 49,
+    "density": 0.85529,
+    "median": 0.881151
+   },
+   {
+    "page": "torus/sq-5",
+    "n": 50,
+    "density": 0.866867,
+    "median": 0.8771
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 3,
+    "density": 0.649519,
+    "median": 0.808013
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 6,
+    "density": 0.791523,
+    "median": 0.837019
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 7,
+    "density": 0.761873,
+    "median": 0.837019
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 10,
+    "density": 0.808013,
+    "median": 0.871933
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 13,
+    "density": 0.857483,
+    "median": 0.928876
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 16,
+    "density": 0.866025,
+    "median": 0.899534
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 17,
+    "density": 0.843783,
+    "median": 0.870826
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 19,
+    "density": 0.852902,
+    "median": 0.879994
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 21,
+    "density": 0.884363,
+    "median": 0.904727
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 25,
+    "density": 0.866025,
+    "median": 0.912386
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 26,
+    "density": 0.873127,
+    "median": 0.903854
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 31,
+    "density": 0.887007,
+    "median": 0.940611
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 32,
+    "density": 0.907328,
+    "median": 0.936828
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 36,
+    "density": 0.882385,
+    "median": 0.909216
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 37,
+    "density": 0.888894,
+    "median": 0.908712
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 40,
+    "density": 0.883699,
+    "median": 0.910941
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 41,
+    "density": 0.905792,
+    "median": 0.91496
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 43,
+    "density": 0.919484,
+    "median": 0.934376
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 47,
+    "density": 0.921304,
+    "median": 0.93782
+   },
+   {
+    "page": "torus/sq-6",
+    "n": 50,
+    "density": 0.914256,
+    "median": 0.924941
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 3,
+    "density": 0.654931,
+    "median": 0.788388
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 6,
+    "density": 0.768766,
+    "median": 0.819116
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 7,
+    "density": 0.759423,
+    "median": 0.805964
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 10,
+    "density": 0.798407,
+    "median": 0.844476
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 13,
+    "density": 0.79743,
+    "median": 0.842844
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 14,
+    "density": 0.830295,
+    "median": 0.857628
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 17,
+    "density": 0.809384,
+    "median": 0.852096
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 21,
+    "density": 0.809803,
+    "median": 0.831834
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 22,
+    "density": 0.825297,
+    "median": 0.843755
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 25,
+    "density": 0.829335,
+    "median": 0.841693
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 26,
+    "density": 0.814219,
+    "median": 0.841693
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 31,
+    "density": 0.82591,
+    "median": 0.852222
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 32,
+    "density": 0.837039,
+    "median": 0.86267
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 35,
+    "density": 0.821187,
+    "median": 0.846092
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 37,
+    "density": 0.822526,
+    "median": 0.83128
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 38,
+    "density": 0.820056,
+    "median": 0.836287
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 40,
+    "density": 0.8312,
+    "median": 0.845167
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 43,
+    "density": 0.841484,
+    "median": 0.857646
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 44,
+    "density": 0.850673,
+    "median": 0.860312
+   },
+   {
+    "page": "torus/sq-7",
+    "n": 48,
+    "density": 0.828471,
+    "median": 0.84099
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 3,
+    "density": 0.637733,
+    "median": 0.828427
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 6,
+    "density": 0.76304,
+    "median": 0.839369
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 7,
+    "density": 0.747758,
+    "median": 0.839369
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 10,
+    "density": 0.828427,
+    "median": 0.851884
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 11,
+    "density": 0.822562,
+    "median": 0.840943
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 13,
+    "density": 0.828427,
+    "median": 0.853802
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 14,
+    "density": 0.843941,
+    "median": 0.857549
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 17,
+    "density": 0.796366,
+    "median": 0.84215
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 19,
+    "density": 0.810662,
+    "median": 0.827879
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 21,
+    "density": 0.822892,
+    "median": 0.842627
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 25,
+    "density": 0.839988,
+    "median": 0.852072
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 26,
+    "density": 0.819105,
+    "median": 0.847537
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 31,
+    "density": 0.828528,
+    "median": 0.870389
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 32,
+    "density": 0.848629,
+    "median": 0.885006
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 35,
+    "density": 0.831197,
+    "median": 0.856339
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 36,
+    "density": 0.828427,
+    "median": 0.846158
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 40,
+    "density": 0.84503,
+    "median": 0.86754
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 43,
+    "density": 0.862516,
+    "median": 0.88446
+   },
+   {
+    "page": "torus/sq-8",
+    "n": 49,
+    "density": 0.828427,
+    "median": 0.863663
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 2,
+    "density": 0.6046,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 5,
+    "density": 0.711597,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 6,
+    "density": 0.777343,
+    "median": 0.856516
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 8,
+    "density": 0.806133,
+    "median": 0.842121
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 10,
+    "density": 0.772187,
+    "median": 0.869112
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 11,
+    "density": 0.831325,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 14,
+    "density": 0.806411,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 15,
+    "density": 0.850218,
+    "median": 0.860171
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 17,
+    "density": 0.813443,
+    "median": 0.883034
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 18,
+    "density": 0.859168,
+    "median": 0.885307
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 20,
+    "density": 0.863714,
+    "median": 0.883034
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 22,
+    "density": 0.814721,
+    "median": 0.867169
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 23,
+    "density": 0.834489,
+    "median": 0.888762
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 26,
+    "density": 0.873311,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 29,
+    "density": 0.84842,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 32,
+    "density": 0.826925,
+    "median": 0.867081
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 33,
+    "density": 0.841273,
+    "median": 0.869113
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 38,
+    "density": 0.883646,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 40,
+    "density": 0.844608,
+    "median": 0.884727
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 41,
+    "density": 0.864723,
+    "median": 0.896354
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 44,
+    "density": 0.838936,
+    "median": 0.877461
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 45,
+    "density": 0.850218,
+    "median": 0.878559
+   },
+   {
+    "page": "torus/hex-0",
+    "n": 50,
+    "density": 0.872019,
+    "median": 0.9069
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 1,
+    "density": 0.666667,
+    "median": 0.881966
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 3,
+    "density": 0.763932,
+    "median": 0.82275
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 4,
+    "density": 0.781302,
+    "median": 0.932099
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 7,
+    "density": 0.907407,
+    "median": 0.95
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 10,
+    "density": 0.858556,
+    "median": 0.899704
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 11,
+    "density": 0.88,
+    "median": 0.899704
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 12,
+    "density": 0.899408,
+    "median": 0.921481
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 15,
+    "density": 0.902778,
+    "median": 0.962251
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 16,
+    "density": 0.961538,
+    "median": 0.978518
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 19,
+    "density": 0.893188,
+    "median": 0.940195
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 21,
+    "density": 0.907378,
+    "median": 0.927962
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 22,
+    "density": 0.932569,
+    "median": 0.944103
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 25,
+    "density": 0.970077,
+    "median": 0.982426
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 27,
+    "density": 0.952593,
+    "median": 0.976535
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 29,
+    "density": 0.920635,
+    "median": 0.962159
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 30,
+    "density": 0.952381,
+    "median": 0.977359
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 33,
+    "density": 0.936597,
+    "median": 0.966254
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 35,
+    "density": 0.934312,
+    "median": 0.960551
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 39,
+    "density": 0.961246,
+    "median": 0.981704
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 43,
+    "density": 0.969721,
+    "median": 0.984738
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 45,
+    "density": 0.952315,
+    "median": 0.970705
+   },
+   {
+    "page": "torus/hex-3",
+    "n": 47,
+    "density": 0.946957,
+    "median": 0.969397
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 2,
+    "density": 0.57735,
+    "median": 0.866025
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 5,
+    "density": 0.69282,
+    "median": 0.866025
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 6,
+    "density": 0.7698,
+    "median": 0.882063
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 10,
+    "density": 0.80829,
+    "median": 0.882063
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 11,
+    "density": 0.809364,
+    "median": 0.882063
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 17,
+    "density": 0.883006,
+    "median": 0.907883
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 18,
+    "density": 0.83395,
+    "median": 0.903383
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 19,
+    "density": 0.877572,
+    "median": 0.903383
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 23,
+    "density": 0.953883,
+    "median": 0.979846
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 27,
+    "density": 0.8981,
+    "median": 0.931409
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 28,
+    "density": 0.8981,
+    "median": 0.931409
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 33,
+    "density": 0.944755,
+    "median": 0.968292
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 34,
+    "density": 0.95093,
+    "median": 0.983757
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 38,
+    "density": 0.941993,
+    "median": 0.955032
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 39,
+    "density": 0.917839,
+    "median": 0.954395
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 40,
+    "density": 0.942613,
+    "median": 0.954085
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 44,
+    "density": 0.977054,
+    "median": 0.991661
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 47,
+    "density": 0.958156,
+    "median": 0.982926
+   },
+   {
+    "page": "torus/hex-4",
+    "n": 48,
+    "density": 0.966726,
+    "median": 0.982926
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 2,
+    "density": 0.63389,
+    "median": 0.87048
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 5,
+    "density": 0.708003,
+    "median": 0.872873
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 6,
+    "density": 0.78084,
+    "median": 0.845059
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 8,
+    "density": 0.814851,
+    "median": 0.851767
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 10,
+    "density": 0.821482,
+    "median": 0.853491
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 11,
+    "density": 0.824929,
+    "median": 0.882081
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 14,
+    "density": 0.841059,
+    "median": 0.883169
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 15,
+    "density": 0.852573,
+    "median": 0.861585
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 17,
+    "density": 0.83364,
+    "median": 0.875721
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 18,
+    "density": 0.860723,
+    "median": 0.870684
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 20,
+    "density": 0.850649,
+    "median": 0.87383
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 22,
+    "density": 0.842562,
+    "median": 0.855651
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 23,
+    "density": 0.824395,
+    "median": 0.852408
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 25,
+    "density": 0.844163,
+    "median": 0.869292
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 29,
+    "density": 0.844068,
+    "median": 0.886712
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 32,
+    "density": 0.840964,
+    "median": 0.851097
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 33,
+    "density": 0.844373,
+    "median": 0.85332
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 34,
+    "density": 0.832809,
+    "median": 0.855024
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 38,
+    "density": 0.862074,
+    "median": 0.884822
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 41,
+    "density": 0.848992,
+    "median": 0.874629
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 45,
+    "density": 0.858308,
+    "median": 0.879724
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 46,
+    "density": 0.87427,
+    "median": 0.887822
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 49,
+    "density": 0.87279,
+    "median": 0.890465
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 50,
+    "density": 0.872497,
+    "median": 0.8911
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 2,
+    "density": 0.666667,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 5,
+    "density": 0.742862,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 6,
+    "density": 0.857143,
+    "median": 0.944444
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 8,
+    "density": 0.888889,
+    "median": 0.928571
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 10,
+    "density": 0.833333,
+    "median": 0.958333
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 11,
+    "density": 0.916667,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 14,
+    "density": 0.875,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 15,
+    "density": 0.9375,
+    "median": 0.947368
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 17,
+    "density": 0.894737,
+    "median": 0.973684
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 18,
+    "density": 0.947368,
+    "median": 0.97619
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 20,
+    "density": 0.952381,
+    "median": 0.973684
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 22,
+    "density": 0.88,
+    "median": 0.95619
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 23,
+    "density": 0.92,
+    "median": 0.98
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 26,
+    "density": 0.962963,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 29,
+    "density": 0.935484,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 32,
+    "density": 0.888889,
+    "median": 0.956093
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 33,
+    "density": 0.916667,
+    "median": 0.958333
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 38,
+    "density": 0.974359,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 40,
+    "density": 0.930233,
+    "median": 0.975552
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 41,
+    "density": 0.953488,
+    "median": 0.988372
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 44,
+    "density": 0.916667,
+    "median": 0.967539
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 45,
+    "density": 0.9375,
+    "median": 0.96875
+   },
+   {
+    "page": "torus/hex-6",
+    "n": 50,
+    "density": 0.961538,
+    "median": 1.0
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 2,
+    "density": 0.602458,
+    "median": 0.879618
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 5,
+    "density": 0.720794,
+    "median": 0.879572
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 6,
+    "density": 0.76205,
+    "median": 0.845124
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 8,
+    "density": 0.810723,
+    "median": 0.832313
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 10,
+    "density": 0.785102,
+    "median": 0.846843
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 11,
+    "density": 0.812078,
+    "median": 0.881678
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 14,
+    "density": 0.818056,
+    "median": 0.881926
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 15,
+    "density": 0.830044,
+    "median": 0.85015
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 17,
+    "density": 0.812189,
+    "median": 0.858089
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 18,
+    "density": 0.835253,
+    "median": 0.859628
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 20,
+    "density": 0.838329,
+    "median": 0.857491
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 22,
+    "density": 0.824172,
+    "median": 0.842422
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 23,
+    "density": 0.821546,
+    "median": 0.862299
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 26,
+    "density": 0.849224,
+    "median": 0.878723
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 29,
+    "density": 0.825442,
+    "median": 0.878764
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 32,
+    "density": 0.827066,
+    "median": 0.842314
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 33,
+    "density": 0.821103,
+    "median": 0.845064
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 34,
+    "density": 0.832873,
+    "median": 0.842161
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 38,
+    "density": 0.859864,
+    "median": 0.876358
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 40,
+    "density": 0.828076,
+    "median": 0.858571
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 41,
+    "density": 0.843662,
+    "median": 0.867079
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 44,
+    "density": 0.831962,
+    "median": 0.851403
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 45,
+    "density": 0.827213,
+    "median": 0.854696
+   },
+   {
+    "page": "torus/hex-7",
+    "n": 50,
+    "density": 0.853143,
+    "median": 0.880565
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 2,
+    "density": 0.612519,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 5,
+    "density": 0.71436,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 6,
+    "density": 0.778248,
+    "median": 0.862613
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 10,
+    "density": 0.77439,
+    "median": 0.862613
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 11,
+    "density": 0.821055,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 14,
+    "density": 0.82476,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 15,
+    "density": 0.841618,
+    "median": 0.858633
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 17,
+    "density": 0.814967,
+    "median": 0.871698
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 18,
+    "density": 0.85089,
+    "median": 0.873554
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 20,
+    "density": 0.854603,
+    "median": 0.871698
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 22,
+    "density": 0.828672,
+    "median": 0.856008
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 23,
+    "density": 0.829799,
+    "median": 0.87496
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 26,
+    "density": 0.859902,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 29,
+    "density": 0.841057,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 32,
+    "density": 0.839417,
+    "median": 0.854521
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 33,
+    "density": 0.835161,
+    "median": 0.85598
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 34,
+    "density": 0.843933,
+    "median": 0.853723
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 38,
+    "density": 0.870052,
+    "median": 0.892506
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 40,
+    "density": 0.856634,
+    "median": 0.871004
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 41,
+    "density": 0.8518,
+    "median": 0.882231
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 44,
+    "density": 0.843803,
+    "median": 0.863948
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 45,
+    "density": 0.848574,
+    "median": 0.865023
+   },
+   {
+    "page": "torus/hex-8",
+    "n": 50,
+    "density": 0.859197,
+    "median": 0.892506
+   }
+  ]
+ },
+ "reuleaux-free": {
+  "optimal": 4,
+  "likely": 0,
+  "none": 76,
+  "dips": [
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 2,
+    "density": 0.5,
+    "median": 1.0
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 3,
+    "density": 0.75,
+    "median": 0.84458
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 5,
+    "density": 0.689161,
+    "median": 0.802385
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 9,
+    "density": 0.738678,
+    "median": 0.792776
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 10,
+    "density": 0.758788,
+    "median": 0.793626
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 12,
+    "density": 0.779478,
+    "median": 0.817815
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 13,
+    "density": 0.827856,
+    "median": 0.841387
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 17,
+    "density": 0.83472,
+    "median": 0.872863
+   },
+   {
+    "page": "reuleaux-free/triangles",
+    "n": 18,
+    "density": 0.7924,
+    "median": 0.825037
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 2,
+    "density": 0.519957,
+    "median": 0.637972
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 4,
+    "density": 0.637972,
+    "median": 0.723771
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 5,
+    "density": 0.685221,
+    "median": 0.742589
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 8,
+    "density": 0.693347,
+    "median": 0.769897
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 11,
+    "density": 0.742313,
+    "median": 0.769897
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 13,
+    "density": 0.748581,
+    "median": 0.802852
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 16,
+    "density": 0.791007,
+    "median": 0.823799
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 17,
+    "density": 0.806445,
+    "median": 0.821045
+   },
+   {
+    "page": "reuleaux-free/squares",
+    "n": 19,
+    "density": 0.800936,
+    "median": 0.836038
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 2,
+    "density": 0.504549,
+    "median": 0.711506
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 4,
+    "density": 0.665298,
+    "median": 0.695499
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 5,
+    "density": 0.679493,
+    "median": 0.719761
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 8,
+    "density": 0.72984,
+    "median": 0.739361
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 9,
+    "density": 0.721374,
+    "median": 0.734157
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 11,
+    "density": 0.738473,
+    "median": 0.756349
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 14,
+    "density": 0.736362,
+    "median": 0.759995
+   },
+   {
+    "page": "reuleaux-free/pentagons",
+    "n": 17,
+    "density": 0.75549,
+    "median": 0.767423
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 2,
+    "density": 0.526469,
+    "median": 0.789704
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 4,
+    "density": 0.686814,
+    "median": 0.73512
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 5,
+    "density": 0.685833,
+    "median": 0.781091
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 8,
+    "density": 0.733513,
+    "median": 0.781091
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 9,
+    "density": 0.729009,
+    "median": 0.766276
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 11,
+    "density": 0.754776,
+    "median": 0.773399
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 13,
+    "density": 0.745934,
+    "median": 0.786858
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 16,
+    "density": 0.753266,
+    "median": 0.783515
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 17,
+    "density": 0.776168,
+    "median": 0.797026
+   },
+   {
+    "page": "reuleaux-free/disks",
+    "n": 20,
+    "density": 0.762393,
+    "median": 0.797026
+   }
+  ]
+ },
+ "reuleaux": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 80,
+  "dips": [
+   {
+    "page": "reuleaux/triangles",
+    "n": 2,
+    "density": 0.409601,
+    "median": 0.614402
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 3,
+    "density": 0.56714,
+    "median": 0.614402
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 5,
+    "density": 0.642786,
+    "median": 0.668601
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 8,
+    "density": 0.693372,
+    "median": 0.730743
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 9,
+    "density": 0.70247,
+    "median": 0.730743
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 15,
+    "density": 0.750096,
+    "median": 0.77198
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 17,
+    "density": 0.768096,
+    "median": 0.776826
+   },
+   {
+    "page": "reuleaux/triangles",
+    "n": 20,
+    "density": 0.776571,
+    "median": 0.797878
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 1,
+    "density": 0.594467,
+    "median": 0.618414
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 2,
+    "density": 0.508947,
+    "median": 0.610956
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 4,
+    "density": 0.610956,
+    "median": 0.703287
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 5,
+    "density": 0.678692,
+    "median": 0.699978
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 7,
+    "density": 0.672076,
+    "median": 0.708668
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 8,
+    "density": 0.693347,
+    "median": 0.733505
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 11,
+    "density": 0.719734,
+    "median": 0.741196
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 13,
+    "density": 0.739372,
+    "median": 0.756012
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 14,
+    "density": 0.756474,
+    "median": 0.767541
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 15,
+    "density": 0.755551,
+    "median": 0.772674
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 19,
+    "density": 0.760062,
+    "median": 0.797496
+   },
+   {
+    "page": "reuleaux/squares",
+    "n": 20,
+    "density": 0.78256,
+    "median": 0.798479
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 2,
+    "density": 0.493365,
+    "median": 0.656132
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 4,
+    "density": 0.6353,
+    "median": 0.682816
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 5,
+    "density": 0.662588,
+    "median": 0.698824
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 7,
+    "density": 0.694604,
+    "median": 0.71095
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 9,
+    "density": 0.704654,
+    "median": 0.71966
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 11,
+    "density": 0.722073,
+    "median": 0.736041
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 14,
+    "density": 0.727482,
+    "median": 0.75672
+   },
+   {
+    "page": "reuleaux/pentagons",
+    "n": 17,
+    "density": 0.749549,
+    "median": 0.76078
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 2,
+    "density": 0.524879,
+    "median": 0.787318
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 4,
+    "density": 0.62828,
+    "median": 0.704531
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 5,
+    "density": 0.663849,
+    "median": 0.722847
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 7,
+    "density": 0.700482,
+    "median": 0.712375
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 9,
+    "density": 0.703595,
+    "median": 0.717318
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 11,
+    "density": 0.713482,
+    "median": 0.732966
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 14,
+    "density": 0.732949,
+    "median": 0.750994
+   },
+   {
+    "page": "reuleaux/disks",
+    "n": 19,
+    "density": 0.751754,
+    "median": 0.764708
+   }
+  ]
+ },
+ "star-free": {
+  "optimal": 3,
+  "likely": 0,
+  "none": 317,
+  "dips": [
+   {
+    "page": "star-free/triangles-5",
+    "n": 1,
+    "density": 0.412209,
+    "median": 0.584803
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 2,
+    "density": 0.508986,
+    "median": 0.66062
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 7,
+    "density": 0.726484,
+    "median": 0.796939
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 8,
+    "density": 0.748645,
+    "median": 0.797115
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 11,
+    "density": 0.716965,
+    "median": 0.793028
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 12,
+    "density": 0.722354,
+    "median": 0.778455
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 15,
+    "density": 0.778609,
+    "median": 0.787123
+   },
+   {
+    "page": "star-free/triangles-5",
+    "n": 17,
+    "density": 0.791064,
+    "median": 0.799532
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 2,
+    "density": 0.49288,
+    "median": 0.700801
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 3,
+    "density": 0.570634,
+    "median": 0.703582
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 7,
+    "density": 0.683882,
+    "median": 0.744
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 8,
+    "density": 0.709718,
+    "median": 0.744
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 12,
+    "density": 0.785858,
+    "median": 0.79548
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 13,
+    "density": 0.754767,
+    "median": 0.790736
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 15,
+    "density": 0.771596,
+    "median": 0.781514
+   },
+   {
+    "page": "star-free/squares-5",
+    "n": 16,
+    "density": 0.770999,
+    "median": 0.793822
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 2,
+    "density": 0.499997,
+    "median": 0.667907
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 3,
+    "density": 0.6,
+    "median": 0.698698
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 8,
+    "density": 0.719202,
+    "median": 0.757966
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 11,
+    "density": 0.740527,
+    "median": 0.75923
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 12,
+    "density": 0.758848,
+    "median": 0.773085
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 15,
+    "density": 0.749903,
+    "median": 0.781638
+   },
+   {
+    "page": "star-free/pentagons-5",
+    "n": 16,
+    "density": 0.757273,
+    "median": 0.778498
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 2,
+    "density": 0.505009,
+    "median": 0.664871
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 3,
+    "density": 0.602279,
+    "median": 0.717661
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 4,
+    "density": 0.664871,
+    "median": 0.685437
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 7,
+    "density": 0.712298,
+    "median": 0.737247
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 8,
+    "density": 0.701113,
+    "median": 0.730902
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 9,
+    "density": 0.705898,
+    "median": 0.730902
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 13,
+    "density": 0.743135,
+    "median": 0.766279
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 17,
+    "density": 0.753249,
+    "median": 0.766481
+   },
+   {
+    "page": "star-free/disks-5",
+    "n": 19,
+    "density": 0.743729,
+    "median": 0.758069
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 2,
+    "density": 0.666666,
+    "median": 0.75
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 3,
+    "density": 0.57151,
+    "median": 0.75
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 7,
+    "density": 0.731986,
+    "median": 0.791666
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 8,
+    "density": 0.735666,
+    "median": 0.791666
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 9,
+    "density": 0.75,
+    "median": 0.784499
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 13,
+    "density": 0.83043,
+    "median": 0.865931
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 14,
+    "density": 0.788672,
+    "median": 0.822813
+   },
+   {
+    "page": "star-free/triangles-6",
+    "n": 19,
+    "density": 0.798373,
+    "median": 0.814631
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 1,
+    "density": 0.618801,
+    "median": 0.630181
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 2,
+    "density": 0.57735,
+    "median": 0.669624
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 5,
+    "density": 0.663945,
+    "median": 0.707531
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 8,
+    "density": 0.653491,
+    "median": 0.728299
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 9,
+    "density": 0.684493,
+    "median": 0.733146
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 12,
+    "density": 0.751644,
+    "median": 0.7688
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 16,
+    "density": 0.754735,
+    "median": 0.809417
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 17,
+    "density": 0.777368,
+    "median": 0.799226
+   },
+   {
+    "page": "star-free/squares-6",
+    "n": 20,
+    "density": 0.781211,
+    "median": 0.799226
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 2,
+    "density": 0.595424,
+    "median": 0.677911
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 3,
+    "density": 0.661903,
+    "median": 0.675945
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 5,
+    "density": 0.673978,
+    "median": 0.71289
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 8,
+    "density": 0.716465,
+    "median": 0.735792
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 10,
+    "density": 0.686801,
+    "median": 0.72962
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 15,
+    "density": 0.746822,
+    "median": 0.769905
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 17,
+    "density": 0.770703,
+    "median": 0.785667
+   },
+   {
+    "page": "star-free/pentagons-6",
+    "n": 20,
+    "density": 0.750679,
+    "median": 0.826028
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 2,
+    "density": 0.520898,
+    "median": 0.680228
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 5,
+    "density": 0.672066,
+    "median": 0.709769
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 8,
+    "density": 0.70304,
+    "median": 0.727424
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 9,
+    "density": 0.689374,
+    "median": 0.715875
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 11,
+    "density": 0.716211,
+    "median": 0.74843
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 15,
+    "density": 0.759047,
+    "median": 0.778163
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 16,
+    "density": 0.754525,
+    "median": 0.778163
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 17,
+    "density": 0.779057,
+    "median": 0.78909
+   },
+   {
+    "page": "star-free/disks-6",
+    "n": 20,
+    "density": 0.751477,
+    "median": 0.841887
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 2,
+    "density": 0.49069,
+    "median": 0.558614
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 3,
+    "density": 0.558614,
+    "median": 0.574108
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 4,
+    "density": 0.623062,
+    "median": 0.642633
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 8,
+    "density": 0.784238,
+    "median": 0.803128
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 9,
+    "density": 0.772148,
+    "median": 0.782795
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 10,
+    "density": 0.734621,
+    "median": 0.782795
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 11,
+    "density": 0.781352,
+    "median": 0.800068
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 14,
+    "density": 0.786111,
+    "median": 0.818223
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 17,
+    "density": 0.747694,
+    "median": 0.795447
+   },
+   {
+    "page": "star-free/triangles-7",
+    "n": 18,
+    "density": 0.761564,
+    "median": 0.788923
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 2,
+    "density": 0.526013,
+    "median": 0.634142
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 4,
+    "density": 0.634142,
+    "median": 0.646426
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 5,
+    "density": 0.62582,
+    "median": 0.667629
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 6,
+    "density": 0.668226,
+    "median": 0.685303
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 9,
+    "density": 0.664429,
+    "median": 0.73184
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 11,
+    "density": 0.716716,
+    "median": 0.725587
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 12,
+    "density": 0.723958,
+    "median": 0.740668
+   },
+   {
+    "page": "star-free/squares-7",
+    "n": 19,
+    "density": 0.773426,
+    "median": 0.801122
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 2,
+    "density": 0.504995,
+    "median": 0.697464
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 3,
+    "density": 0.651237,
+    "median": 0.691633
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 5,
+    "density": 0.685802,
+    "median": 0.699931
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 6,
+    "density": 0.702398,
+    "median": 0.738151
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 9,
+    "density": 0.716006,
+    "median": 0.757774
+   },
+   {
+    "page": "star-free/pentagons-7",
+    "n": 16,
+    "density": 0.738229,
+    "median": 0.748803
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 2,
+    "density": 0.503434,
+    "median": 0.665155
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 3,
+    "density": 0.633786,
+    "median": 0.667984
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 6,
+    "density": 0.679864,
+    "median": 0.717622
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 9,
+    "density": 0.675803,
+    "median": 0.738358
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 10,
+    "density": 0.690012,
+    "median": 0.713255
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 16,
+    "density": 0.723854,
+    "median": 0.7432
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 17,
+    "density": 0.743758,
+    "median": 0.754185
+   },
+   {
+    "page": "star-free/disks-7",
+    "n": 18,
+    "density": 0.742642,
+    "median": 0.757036
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 1,
+    "density": 0.415224,
+    "median": 0.578058
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 3,
+    "density": 0.557655,
+    "median": 0.608557
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 4,
+    "density": 0.618653,
+    "median": 0.651296
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 7,
+    "density": 0.714655,
+    "median": 0.750421
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 8,
+    "density": 0.744148,
+    "median": 0.764894
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 13,
+    "density": 0.760655,
+    "median": 0.775235
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 17,
+    "density": 0.749046,
+    "median": 0.779004
+   },
+   {
+    "page": "star-free/triangles-8",
+    "n": 20,
+    "density": 0.787853,
+    "median": 0.807128
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 2,
+    "density": 0.56066,
+    "median": 0.853553
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 3,
+    "density": 0.640165,
+    "median": 0.749133
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 5,
+    "density": 0.644713,
+    "median": 0.690114
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 6,
+    "density": 0.681621,
+    "median": 0.72866
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 7,
+    "density": 0.698606,
+    "median": 0.720168
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 10,
+    "density": 0.732233,
+    "median": 0.767625
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 13,
+    "density": 0.739216,
+    "median": 0.785878
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 14,
+    "density": 0.75809,
+    "median": 0.78886
+   },
+   {
+    "page": "star-free/squares-8",
+    "n": 17,
+    "density": 0.769353,
+    "median": 0.787224
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 2,
+    "density": 0.570473,
+    "median": 0.697103
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 3,
+    "density": 0.642823,
+    "median": 0.689008
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 5,
+    "density": 0.680913,
+    "median": 0.700184
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 6,
+    "density": 0.703265,
+    "median": 0.727368
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 8,
+    "density": 0.757634,
+    "median": 0.771383
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 13,
+    "density": 0.736496,
+    "median": 0.764428
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 15,
+    "density": 0.739947,
+    "median": 0.75534
+   },
+   {
+    "page": "star-free/pentagons-8",
+    "n": 19,
+    "density": 0.751873,
+    "median": 0.761392
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 2,
+    "density": 0.512279,
+    "median": 0.713941
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 3,
+    "density": 0.631646,
+    "median": 0.69364
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 5,
+    "density": 0.673339,
+    "median": 0.693348
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 6,
+    "density": 0.672755,
+    "median": 0.720001
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 8,
+    "density": 0.726061,
+    "median": 0.738139
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 10,
+    "density": 0.726887,
+    "median": 0.735813
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 11,
+    "density": 0.723099,
+    "median": 0.736227
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 13,
+    "density": 0.720065,
+    "median": 0.740971
+   },
+   {
+    "page": "star-free/disks-8",
+    "n": 17,
+    "density": 0.742779,
+    "median": 0.751136
+   }
+  ]
+ },
+ "star": {
+  "optimal": 1,
+  "likely": 0,
+  "none": 319,
+  "dips": [
+   {
+    "page": "star/triangles-5",
+    "n": 1,
+    "density": 0.328275,
+    "median": 0.455969
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 2,
+    "density": 0.421174,
+    "median": 0.487501
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 4,
+    "density": 0.487501,
+    "median": 0.496061
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 5,
+    "density": 0.501358,
+    "median": 0.524566
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 7,
+    "density": 0.566046,
+    "median": 0.576916
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 8,
+    "density": 0.595466,
+    "median": 0.608203
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 11,
+    "density": 0.630173,
+    "median": 0.644186
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 12,
+    "density": 0.629772,
+    "median": 0.649819
+   },
+   {
+    "page": "star/triangles-5",
+    "n": 13,
+    "density": 0.638011,
+    "median": 0.6459
+   },
+   {
+    "page": "star/squares-5",
+    "n": 2,
+    "density": 0.285362,
+    "median": 0.425325
+   },
+   {
+    "page": "star/squares-5",
+    "n": 3,
+    "density": 0.352671,
+    "median": 0.431418
+   },
+   {
+    "page": "star/squares-5",
+    "n": 7,
+    "density": 0.500522,
+    "median": 0.561068
+   },
+   {
+    "page": "star/squares-5",
+    "n": 8,
+    "density": 0.564959,
+    "median": 0.572182
+   },
+   {
+    "page": "star/squares-5",
+    "n": 11,
+    "density": 0.585193,
+    "median": 0.606027
+   },
+   {
+    "page": "star/squares-5",
+    "n": 13,
+    "density": 0.582916,
+    "median": 0.615708
+   },
+   {
+    "page": "star/squares-5",
+    "n": 15,
+    "density": 0.612552,
+    "median": 0.621218
+   },
+   {
+    "page": "star/squares-5",
+    "n": 18,
+    "density": 0.624398,
+    "median": 0.640048
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 2,
+    "density": 0.323607,
+    "median": 0.472136
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 3,
+    "density": 0.412023,
+    "median": 0.472136
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 4,
+    "density": 0.472136,
+    "median": 0.501096
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 7,
+    "density": 0.593049,
+    "median": 0.629366
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 10,
+    "density": 0.626745,
+    "median": 0.635046
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 13,
+    "density": 0.629671,
+    "median": 0.646593
+   },
+   {
+    "page": "star/pentagons-5",
+    "n": 18,
+    "density": 0.639464,
+    "median": 0.650886
+   },
+   {
+    "page": "star/disks-5",
+    "n": 2,
+    "density": 0.304475,
+    "median": 0.408306
+   },
+   {
+    "page": "star/disks-5",
+    "n": 3,
+    "density": 0.362648,
+    "median": 0.433755
+   },
+   {
+    "page": "star/disks-5",
+    "n": 4,
+    "density": 0.459203,
+    "median": 0.468326
+   },
+   {
+    "page": "star/disks-5",
+    "n": 7,
+    "density": 0.546198,
+    "median": 0.585527
+   },
+   {
+    "page": "star/disks-5",
+    "n": 8,
+    "density": 0.57217,
+    "median": 0.604755
+   },
+   {
+    "page": "star/disks-5",
+    "n": 12,
+    "density": 0.609874,
+    "median": 0.621435
+   },
+   {
+    "page": "star/disks-5",
+    "n": 13,
+    "density": 0.618191,
+    "median": 0.625749
+   },
+   {
+    "page": "star/disks-5",
+    "n": 17,
+    "density": 0.629702,
+    "median": 0.642985
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 2,
+    "density": 0.666666,
+    "median": 0.749999
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 3,
+    "density": 0.57151,
+    "median": 0.74537
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 6,
+    "density": 0.694542,
+    "median": 0.738203
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 9,
+    "density": 0.75,
+    "median": 0.784499
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 13,
+    "density": 0.83043,
+    "median": 0.852669
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 14,
+    "density": 0.788672,
+    "median": 0.818901
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 15,
+    "density": 0.756912,
+    "median": 0.798603
+   },
+   {
+    "page": "star/triangles-6",
+    "n": 20,
+    "density": 0.778357,
+    "median": 0.791795
+   },
+   {
+    "page": "star/squares-6",
+    "n": 2,
+    "density": 0.3849,
+    "median": 0.57735
+   },
+   {
+    "page": "star/squares-6",
+    "n": 3,
+    "density": 0.541452,
+    "median": 0.575087
+   },
+   {
+    "page": "star/squares-6",
+    "n": 5,
+    "density": 0.572823,
+    "median": 0.598076
+   },
+   {
+    "page": "star/squares-6",
+    "n": 8,
+    "density": 0.563479,
+    "median": 0.631608
+   },
+   {
+    "page": "star/squares-6",
+    "n": 9,
+    "density": 0.621715,
+    "median": 0.657737
+   },
+   {
+    "page": "star/squares-6",
+    "n": 14,
+    "density": 0.673575,
+    "median": 0.697458
+   },
+   {
+    "page": "star/squares-6",
+    "n": 15,
+    "density": 0.672774,
+    "median": 0.688149
+   },
+   {
+    "page": "star/squares-6",
+    "n": 17,
+    "density": 0.685955,
+    "median": 0.69694
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 2,
+    "density": 0.422593,
+    "median": 0.538819
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 3,
+    "density": 0.526246,
+    "median": 0.544447
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 5,
+    "density": 0.550074,
+    "median": 0.589272
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 8,
+    "density": 0.640105,
+    "median": 0.669014
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 11,
+    "density": 0.673938,
+    "median": 0.695269
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 14,
+    "density": 0.703607,
+    "median": 0.713405
+   },
+   {
+    "page": "star/pentagons-6",
+    "n": 15,
+    "density": 0.696354,
+    "median": 0.712575
+   },
+   {
+    "page": "star/disks-6",
+    "n": 2,
+    "density": 0.403066,
+    "median": 0.546757
+   },
+   {
+    "page": "star/disks-6",
+    "n": 3,
+    "density": 0.546757,
+    "median": 0.554708
+   },
+   {
+    "page": "star/disks-6",
+    "n": 4,
+    "density": 0.541263,
+    "median": 0.557454
+   },
+   {
+    "page": "star/disks-6",
+    "n": 5,
+    "density": 0.568152,
+    "median": 0.613466
+   },
+   {
+    "page": "star/disks-6",
+    "n": 8,
+    "density": 0.629131,
+    "median": 0.677981
+   },
+   {
+    "page": "star/disks-6",
+    "n": 11,
+    "density": 0.67216,
+    "median": 0.702398
+   },
+   {
+    "page": "star/disks-6",
+    "n": 14,
+    "density": 0.672015,
+    "median": 0.711771
+   },
+   {
+    "page": "star/disks-6",
+    "n": 15,
+    "density": 0.683892,
+    "median": 0.701923
+   },
+   {
+    "page": "star/disks-6",
+    "n": 19,
+    "density": 0.705774,
+    "median": 0.720322
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 1,
+    "density": 0.481474,
+    "median": 0.516924
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 2,
+    "density": 0.482464,
+    "median": 0.551385
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 10,
+    "density": 0.720657,
+    "median": 0.740745
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 11,
+    "density": 0.741037,
+    "median": 0.759851
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 14,
+    "density": 0.779568,
+    "median": 0.789176
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 17,
+    "density": 0.722434,
+    "median": 0.782923
+   },
+   {
+    "page": "star/triangles-7",
+    "n": 18,
+    "density": 0.744635,
+    "median": 0.774555
+   },
+   {
+    "page": "star/squares-7",
+    "n": 2,
+    "density": 0.433135,
+    "median": 0.548381
+   },
+   {
+    "page": "star/squares-7",
+    "n": 4,
+    "density": 0.548381,
+    "median": 0.605163
+   },
+   {
+    "page": "star/squares-7",
+    "n": 6,
+    "density": 0.597314,
+    "median": 0.65099
+   },
+   {
+    "page": "star/squares-7",
+    "n": 9,
+    "density": 0.630609,
+    "median": 0.690001
+   },
+   {
+    "page": "star/squares-7",
+    "n": 11,
+    "density": 0.644321,
+    "median": 0.68819
+   },
+   {
+    "page": "star/squares-7",
+    "n": 12,
+    "density": 0.685348,
+    "median": 0.707946
+   },
+   {
+    "page": "star/squares-7",
+    "n": 15,
+    "density": 0.747529,
+    "median": 0.75801
+   },
+   {
+    "page": "star/squares-7",
+    "n": 18,
+    "density": 0.754707,
+    "median": 0.765625
+   },
+   {
+    "page": "star/squares-7",
+    "n": 19,
+    "density": 0.736218,
+    "median": 0.754707
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 2,
+    "density": 0.465476,
+    "median": 0.55985
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 3,
+    "density": 0.535917,
+    "median": 0.563683
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 5,
+    "density": 0.567516,
+    "median": 0.596836
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 11,
+    "density": 0.683498,
+    "median": 0.694027
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 12,
+    "density": 0.685252,
+    "median": 0.70124
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 16,
+    "density": 0.707831,
+    "median": 0.721678
+   },
+   {
+    "page": "star/pentagons-7",
+    "n": 18,
+    "density": 0.709208,
+    "median": 0.724062
+   },
+   {
+    "page": "star/disks-7",
+    "n": 2,
+    "density": 0.432327,
+    "median": 0.539528
+   },
+   {
+    "page": "star/disks-7",
+    "n": 3,
+    "density": 0.539528,
+    "median": 0.552168
+   },
+   {
+    "page": "star/disks-7",
+    "n": 4,
+    "density": 0.53684,
+    "median": 0.553511
+   },
+   {
+    "page": "star/disks-7",
+    "n": 5,
+    "density": 0.567495,
+    "median": 0.579668
+   },
+   {
+    "page": "star/disks-7",
+    "n": 6,
+    "density": 0.619809,
+    "median": 0.63091
+   },
+   {
+    "page": "star/disks-7",
+    "n": 9,
+    "density": 0.670901,
+    "median": 0.690823
+   },
+   {
+    "page": "star/disks-7",
+    "n": 12,
+    "density": 0.670718,
+    "median": 0.687151
+   },
+   {
+    "page": "star/disks-7",
+    "n": 13,
+    "density": 0.686982,
+    "median": 0.698245
+   },
+   {
+    "page": "star/disks-7",
+    "n": 16,
+    "density": 0.721603,
+    "median": 0.730867
+   },
+   {
+    "page": "star/disks-7",
+    "n": 18,
+    "density": 0.699818,
+    "median": 0.714851
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 1,
+    "density": 0.396135,
+    "median": 0.517407
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 2,
+    "density": 0.492799,
+    "median": 0.542014
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 3,
+    "density": 0.542014,
+    "median": 0.555726
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 7,
+    "density": 0.706593,
+    "median": 0.734797
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 8,
+    "density": 0.719161,
+    "median": 0.752844
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 17,
+    "density": 0.743646,
+    "median": 0.75269
+   },
+   {
+    "page": "star/triangles-8",
+    "n": 20,
+    "density": 0.736462,
+    "median": 0.7573
+   },
+   {
+    "page": "star/squares-8",
+    "n": 2,
+    "density": 0.5,
+    "median": 0.853553
+   },
+   {
+    "page": "star/squares-8",
+    "n": 3,
+    "density": 0.640165,
+    "median": 0.746084
+   },
+   {
+    "page": "star/squares-8",
+    "n": 5,
+    "density": 0.638615,
+    "median": 0.659136
+   },
+   {
+    "page": "star/squares-8",
+    "n": 6,
+    "density": 0.603932,
+    "median": 0.718411
+   },
+   {
+    "page": "star/squares-8",
+    "n": 7,
+    "density": 0.678108,
+    "median": 0.698664
+   },
+   {
+    "page": "star/squares-8",
+    "n": 10,
+    "density": 0.732233,
+    "median": 0.761208
+   },
+   {
+    "page": "star/squares-8",
+    "n": 13,
+    "density": 0.703207,
+    "median": 0.776688
+   },
+   {
+    "page": "star/squares-8",
+    "n": 14,
+    "density": 0.746859,
+    "median": 0.78886
+   },
+   {
+    "page": "star/squares-8",
+    "n": 17,
+    "density": 0.769256,
+    "median": 0.787224
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 2,
+    "density": 0.524782,
+    "median": 0.616029
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 3,
+    "density": 0.56423,
+    "median": 0.610427
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 5,
+    "density": 0.604826,
+    "median": 0.629784
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 6,
+    "density": 0.64354,
+    "median": 0.659815
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 8,
+    "density": 0.705463,
+    "median": 0.729842
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 13,
+    "density": 0.718152,
+    "median": 0.741246
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 14,
+    "density": 0.718798,
+    "median": 0.729286
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 16,
+    "density": 0.723412,
+    "median": 0.734049
+   },
+   {
+    "page": "star/pentagons-8",
+    "n": 19,
+    "density": 0.726793,
+    "median": 0.734962
+   },
+   {
+    "page": "star/disks-8",
+    "n": 2,
+    "density": 0.460075,
+    "median": 0.670379
+   },
+   {
+    "page": "star/disks-8",
+    "n": 3,
+    "density": 0.541868,
+    "median": 0.632941
+   },
+   {
+    "page": "star/disks-8",
+    "n": 5,
+    "density": 0.595503,
+    "median": 0.64563
+   },
+   {
+    "page": "star/disks-8",
+    "n": 6,
+    "density": 0.620882,
+    "median": 0.673635
+   },
+   {
+    "page": "star/disks-8",
+    "n": 8,
+    "density": 0.684297,
+    "median": 0.700817
+   },
+   {
+    "page": "star/disks-8",
+    "n": 10,
+    "density": 0.724742,
+    "median": 0.733181
+   },
+   {
+    "page": "star/disks-8",
+    "n": 11,
+    "density": 0.72239,
+    "median": 0.734357
+   },
+   {
+    "page": "star/disks-8",
+    "n": 13,
+    "density": 0.691471,
+    "median": 0.716169
+   },
+   {
+    "page": "star/disks-8",
+    "n": 14,
+    "density": 0.694549,
+    "median": 0.709806
+   },
+   {
+    "page": "star/disks-8",
+    "n": 16,
+    "density": 0.709663,
+    "median": 0.72382
+   }
+  ]
+ },
+ "consecutive": {
+  "optimal": 1,
+  "likely": 0,
+  "none": 19,
+  "dips": [
+   {
+    "page": "consecutive/triangles",
+    "n": 2,
+    "density": 0.555556,
+    "median": 0.612245
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 3,
+    "density": 0.56,
+    "median": 0.645629
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 4,
+    "density": 0.612245,
+    "median": 0.619506
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 12,
+    "density": 0.763593,
+    "median": 0.825883
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 13,
+    "density": 0.772676,
+    "median": 0.806466
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 16,
+    "density": 0.768185,
+    "median": 0.806466
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 17,
+    "density": 0.792223,
+    "median": 0.807201
+   },
+   {
+    "page": "consecutive/triangles",
+    "n": 20,
+    "density": 0.78003,
+    "median": 0.822477
+   }
+  ]
+ },
+ "gravity": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 71,
+  "dips": []
+ },
+ "gravity-cup": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 68,
+  "dips": []
+ },
+ "flowers": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 120,
+  "dips": [
+   {
+    "page": "flowers/triangles",
+    "n": 1,
+    "density": 0.137832,
+    "median": 0.344581
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 2,
+    "density": 0.275664,
+    "median": 0.413497
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 9,
+    "density": 0.554107,
+    "median": 0.583791
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 10,
+    "density": 0.533588,
+    "median": 0.539418
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 11,
+    "density": 0.521242,
+    "median": 0.529158
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 13,
+    "density": 0.502786,
+    "median": 0.521339
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 14,
+    "density": 0.510861,
+    "median": 0.517918
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 17,
+    "density": 0.476214,
+    "median": 0.500642
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 19,
+    "density": 0.465861,
+    "median": 0.476214
+   },
+   {
+    "page": "flowers/triangles",
+    "n": 20,
+    "density": 0.468617,
+    "median": 0.476372
+   },
+   {
+    "page": "flowers/squares",
+    "n": 1,
+    "density": 0.159155,
+    "median": 0.397887
+   },
+   {
+    "page": "flowers/squares",
+    "n": 2,
+    "density": 0.31831,
+    "median": 0.477465
+   },
+   {
+    "page": "flowers/squares",
+    "n": 6,
+    "density": 0.549634,
+    "median": 0.566798
+   },
+   {
+    "page": "flowers/squares",
+    "n": 7,
+    "density": 0.550057,
+    "median": 0.557759
+   },
+   {
+    "page": "flowers/squares",
+    "n": 19,
+    "density": 0.365806,
+    "median": 0.378395
+   },
+   {
+    "page": "flowers/squares",
+    "n": 20,
+    "density": 0.354272,
+    "median": 0.372101
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 1,
+    "density": 0.209182,
+    "median": 0.522954
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 2,
+    "density": 0.418364,
+    "median": 0.627545
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 6,
+    "density": 0.616272,
+    "median": 0.624091
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 8,
+    "density": 0.580787,
+    "median": 0.589804
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 9,
+    "density": 0.563582,
+    "median": 0.57947
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 11,
+    "density": 0.522604,
+    "median": 0.528103
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 19,
+    "density": 0.361819,
+    "median": 0.375424
+   },
+   {
+    "page": "flowers/pentagons",
+    "n": 20,
+    "density": 0.347587,
+    "median": 0.368621
+   },
+   {
+    "page": "flowers/hexagons",
+    "n": 1,
+    "density": 0.206748,
+    "median": 0.516871
+   },
+   {
+    "page": "flowers/hexagons",
+    "n": 2,
+    "density": 0.413497,
+    "median": 0.61619
+   },
+   {
+    "page": "flowers/hexagons",
+    "n": 5,
+    "density": 0.609645,
+    "median": 0.618218
+   },
+   {
+    "page": "flowers/hexagons",
+    "n": 19,
+    "density": 0.362381,
+    "median": 0.374734
+   },
+   {
+    "page": "flowers/hexagons",
+    "n": 20,
+    "density": 0.349307,
+    "median": 0.368557
+   },
+   {
+    "page": "flowers/heptagons",
+    "n": 1,
+    "density": 0.229101,
+    "median": 0.548122
+   },
+   {
+    "page": "flowers/heptagons",
+    "n": 2,
+    "density": 0.458201,
+    "median": 0.638043
+   },
+   {
+    "page": "flowers/heptagons",
+    "n": 19,
+    "density": 0.384834,
+    "median": 0.400303
+   },
+   {
+    "page": "flowers/heptagons",
+    "n": 20,
+    "density": 0.369571,
+    "median": 0.392568
+   },
+   {
+    "page": "flowers/octagons",
+    "n": 1,
+    "density": 0.225079,
+    "median": 0.527426
+   },
+   {
+    "page": "flowers/octagons",
+    "n": 2,
+    "density": 0.450158,
+    "median": 0.604694
+   },
+   {
+    "page": "flowers/octagons",
+    "n": 19,
+    "density": 0.371573,
+    "median": 0.386115
+   },
+   {
+    "page": "flowers/octagons",
+    "n": 20,
+    "density": 0.360239,
+    "median": 0.378844
+   }
+  ]
+ },
+ "ring": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 120,
+  "dips": [
+   {
+    "page": "ring/triangles",
+    "n": 2,
+    "density": 0.367553,
+    "median": 0.454799
+   },
+   {
+    "page": "ring/triangles",
+    "n": 3,
+    "density": 0.454799,
+    "median": 0.493429
+   },
+   {
+    "page": "ring/triangles",
+    "n": 8,
+    "density": 0.668878,
+    "median": 0.72175
+   },
+   {
+    "page": "ring/triangles",
+    "n": 9,
+    "density": 0.660051,
+    "median": 0.701083
+   },
+   {
+    "page": "ring/triangles",
+    "n": 12,
+    "density": 0.670088,
+    "median": 0.704714
+   },
+   {
+    "page": "ring/triangles",
+    "n": 14,
+    "density": 0.70763,
+    "median": 0.715515
+   },
+   {
+    "page": "ring/triangles",
+    "n": 17,
+    "density": 0.708128,
+    "median": 0.726718
+   },
+   {
+    "page": "ring/squares",
+    "n": 2,
+    "density": 0.509296,
+    "median": 0.63662
+   },
+   {
+    "page": "ring/squares",
+    "n": 3,
+    "density": 0.575205,
+    "median": 0.63662
+   },
+   {
+    "page": "ring/squares",
+    "n": 5,
+    "density": 0.63662,
+    "median": 0.653234
+   },
+   {
+    "page": "ring/squares",
+    "n": 8,
+    "density": 0.650353,
+    "median": 0.70112
+   },
+   {
+    "page": "ring/squares",
+    "n": 16,
+    "density": 0.73584,
+    "median": 0.796596
+   },
+   {
+    "page": "ring/squares",
+    "n": 19,
+    "density": 0.758839,
+    "median": 0.78183
+   },
+   {
+    "page": "ring/squares",
+    "n": 20,
+    "density": 0.685793,
+    "median": 0.79333
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 2,
+    "density": 0.462531,
+    "median": 0.66403
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 3,
+    "density": 0.627545,
+    "median": 0.678864
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 8,
+    "density": 0.711602,
+    "median": 0.727707
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 11,
+    "density": 0.710173,
+    "median": 0.725333
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 12,
+    "density": 0.708678,
+    "median": 0.725367
+   },
+   {
+    "page": "ring/pentagons",
+    "n": 19,
+    "density": 0.732295,
+    "median": 0.751962
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 2,
+    "density": 0.508919,
+    "median": 0.667145
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 3,
+    "density": 0.620245,
+    "median": 0.70054
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 4,
+    "density": 0.667145,
+    "median": 0.67709
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 8,
+    "density": 0.768128,
+    "median": 0.775915
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 9,
+    "density": 0.682125,
+    "median": 0.763022
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 15,
+    "density": 0.738437,
+    "median": 0.760965
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 16,
+    "density": 0.74926,
+    "median": 0.770588
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 17,
+    "density": 0.77035,
+    "median": 0.782462
+   },
+   {
+    "page": "ring/hexagons",
+    "n": 20,
+    "density": 0.770406,
+    "median": 0.821329
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 2,
+    "density": 0.482071,
+    "median": 0.680862
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 3,
+    "density": 0.639422,
+    "median": 0.695807
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 6,
+    "density": 0.713995,
+    "median": 0.722568
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 8,
+    "density": 0.734385,
+    "median": 0.743511
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 15,
+    "density": 0.75012,
+    "median": 0.770476
+   },
+   {
+    "page": "ring/heptagons",
+    "n": 16,
+    "density": 0.752491,
+    "median": 0.766687
+   },
+   {
+    "page": "ring/octagons",
+    "n": 2,
+    "density": 0.505702,
+    "median": 0.723891
+   },
+   {
+    "page": "ring/octagons",
+    "n": 3,
+    "density": 0.627546,
+    "median": 0.721501
+   },
+   {
+    "page": "ring/octagons",
+    "n": 6,
+    "density": 0.723958,
+    "median": 0.734869
+   },
+   {
+    "page": "ring/octagons",
+    "n": 10,
+    "density": 0.684161,
+    "median": 0.746081
+   },
+   {
+    "page": "ring/octagons",
+    "n": 12,
+    "density": 0.735076,
+    "median": 0.755153
+   },
+   {
+    "page": "ring/octagons",
+    "n": 17,
+    "density": 0.732597,
+    "median": 0.771143
+   }
+  ]
+ },
+ "mixed": {
+  "optimal": 0,
+  "likely": 0,
+  "none": 72,
+  "dips": []
+ }
+}

@@ -190,7 +190,7 @@ def import_details(src):
 def load_torus():
     pages = {}
     for f in sorted((ROOT / "data" / "torus").glob("*.json")):
-        r = json.loads(f.read_text()); pages.setdefault((r["family"], r["N"]), []).append(r)
+        r = dict(json.loads(f.read_text()), _id=f.stem); pages.setdefault((r["family"], r["N"]), []).append(r)
     return {k: sorted(v, key=lambda r: r["P"]) for k, v in pages.items()}
 
 
@@ -312,7 +312,7 @@ VIZ_JS = """  <script>
 # ---------- shared category pieces ----------
 def records(key, pattern, num):
     """Verified records in data/<key>/ whose file names match pattern, in order of num."""
-    return sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(pattern)) if r.get("verified")), key=num)
+    return sorted((r for r in (dict(json.loads(f.read_text()), _id=f.stem) for f in (ROOT / "data" / key).glob(pattern)) if r.get("verified")), key=num)
 
 
 def pick(recs, num, want): return next((r for r in recs if num(r) == want), recs[-1])  # the record drawn on the index
@@ -324,7 +324,35 @@ def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # round
 def dens_fmt(v): return f"{v:.4f}"
 
 
-def fills(density): return lambda r: density(r) >= 1 - 1e-9  # optimal hook: the pieces fill the container, nothing can be smaller
+def fills(density):
+    """Optimal hook: the pieces fill the container, so nothing can be smaller. 1e-5, not 1e-9: a stored container is the
+    proven one rounded up (the hexagram of 12 triangles has R = sqrt 3 + 5e-7), so a filling packing misses 1 by ~1e-6."""
+    return lambda r: density(r) >= 1 - 1e-5
+
+
+def strength(key):
+    """strength/<key>.json from the independent-restart runs: record id -> hits (or {"hits": h}); {} when absent."""
+    f = ROOT / "strength" / f"{key}.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def tier(cat, r):
+    """'optimal' (proven: at a proven bound), 'likely' (an independent restart found it again in at least 3 of 8), or None."""
+    if cat.get("optimal", lambda r: False)(r): return "optimal"
+    h = cat.setdefault("_strength", strength(cat["key"])).get(r.get("_id"))
+    return "likely" if (h.get("hits", 0) if isinstance(h, dict) else h or 0) >= 3 else None
+
+
+def dips(cat, pg):
+    """Records whose density is more than 1% below the median of their n - 2..n + 2 neighbours on the page (status only)."""
+    if "density" not in cat: return []
+    d = {cat["num"](r): cat["density"](r) for r in pg["records"]}
+    out = []
+    for n, v in d.items():
+        nb = sorted(d[m] for m in (n - 2, n - 1, n + 1, n + 2) if m in d)
+        med = (nb[len(nb) // 2] + nb[(len(nb) - 1) // 2]) / 2 if nb else None
+        if med and v < 0.99 * med: out.append({"page": pg["slug"], "n": n, "density": round(v, 6), "median": round(med, 6)})
+    return out
 
 
 def chart(cat, pg):
@@ -453,7 +481,7 @@ def mixed_category():
         recs = []
         for f in (ROOT / "data" / "mixed").glob(f"{stem}-*.json"):
             r = json.loads(f.read_text())
-            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=r["pieces"][-1][0] - 2))
+            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=r["pieces"][-1][0] - 2, _id=f.stem))
         recs.sort(key=lambda r: r["k"])
         if not recs: continue
         one = {} if kind == "one" else {r["k"]: r["score"] for p in pages if p["slug"] == f"mixed/one-each-r1-{shape}" for r in p["records"]}
@@ -819,7 +847,9 @@ CSS = """
   .viz .vp { fill: var(--opt); }
   .vtip .vot { color: var(--opt); font-weight: 600; }
   .grid.big figure { position: relative; }
-  .opt { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; font-weight: 600; background: var(--opt); color: #191919; }
+  .chip { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; }
+  .chip.optimal { font-weight: 600; background: var(--opt); color: #191919; }
+  .chip.likely { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
 """
 
 
@@ -880,10 +910,10 @@ def para(text): return f'  <p>{text}</p>\n'
 def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">\n' + "\n".join(items) + "\n  </div>\n"
 
 
-def figure(fid, img, alt, title, lines, href=None, optimal=False):
-    """One picture on a category page with its caption; with href the picture and the title link out. A proven optimal
-    packing gets a chip in the picture's top-right corner."""
-    pic = f'<img src="{img}" loading="lazy" alt="{alt}">' + ('<span class="opt">optimal</span>' if optimal else "")
+def figure(fid, img, alt, title, lines, href=None, tier=None):
+    """One picture on a category page with its caption; with href the picture and the title link out. A tier ("optimal" or
+    "likely") is a chip in the picture's top-right corner."""
+    pic = f'<img src="{img}" loading="lazy" alt="{alt}">' + (f'<span class="chip {tier}">{tier}</span>' if tier else "")
     title = f'<a {href}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'{pic}<figcaption><b>{title}</b>'
     return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
 
@@ -972,7 +1002,7 @@ def category_page(cat, pg, ver):
     label = cat.get("label", "n")
     figs = [figure(f"{label}{cat['num'](r)}", ver[name], cat["alt"](pg, r), f"{label} = {cat['num'](r)}",
                    cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
-                   cat.get("optimal", lambda r: False)(r))
+                   tier(cat, r))
             for name, r in zip(ver, pg["records"])]
     links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
                                                                 f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
@@ -983,11 +1013,14 @@ def category_page(cat, pg, ver):
 
 def build():
     cats = [c for c in (f() for f in CATEGORIES) if c["pages"]]
-    sections, total = [], 0
+    sections, total, status = [], 0, {}
     for cat in cats:
         groups = {}
         for pg in cat["pages"]:
             total += len(pg["records"])
+            st = status.setdefault(cat["key"], {"optimal": 0, "likely": 0, "none": 0, "dips": []})
+            for r in pg["records"]: st[tier(cat, r) or "none"] += 1
+            st["dips"] += dips(cat, pg)
             ver = pictures(cat, pg)
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
             (DOCS / pg["slug"]).with_suffix(".html").write_text(
@@ -1003,6 +1036,8 @@ def build():
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
+    (ROOT / "strength").mkdir(exist_ok=True)  # private status: tiers and dips, not on the site
+    (ROOT / "strength" / "status.json").write_text(json.dumps(status, indent=1))
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
 
 
