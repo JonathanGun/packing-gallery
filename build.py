@@ -2,7 +2,8 @@
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
-# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links, after and problem (the
+# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links, after, top (HTML above
+# the pictures) and problem (the
 # problems/ folder, default key). Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
 import hashlib, html, json, math, os, shutil, sys
 from pathlib import Path
@@ -141,9 +142,11 @@ def draw_torus(rec, px=480):
             f'<polygon points="{cellpts}" fill="none" stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"/></svg>')
 
 
+def torus_density(rec): return rec["P"] * piece_area(rec["N"]) / cell_area(*lattice(rec["family"], rec["config"], rec["score"]))
+
+
 def torus_caption(rec):
-    b1, b2 = lattice(rec["family"], rec["config"], rec["score"])
-    d = rec["P"] * piece_area(rec["N"]) / cell_area(b1, b2)
+    d = torus_density(rec)
     what = "L" if rec["family"] != "free" else "√|det|"
     return f'{what} = {rec["score"]:.6f}', f'density {d:.4f}'
 
@@ -186,6 +189,99 @@ def torus_figure(pg, r, name):
             f'<figcaption><a class="t" {board}>n = {r["P"]}</a><span>{a}</span><span>{b}</span><span>{who}</span></figcaption></figure>')
 
 
+# Densest packing of the plane by each shape, the dashed line on the density chart: the hexagonal disk lattice; triangles,
+# squares and hexagons tile; pentagons (5 - sqrt 5)/3 and octagons (4 + 4 sqrt 2)/(5 + 4 sqrt 2) in closed form, which
+# problems/torus/construct.py's lattice search reproduces (0.92128, 0.906164); heptagons its double lattice, 0.892683.
+PLANE_DENSITY = {0: (math.pi / math.sqrt(12), "hexagonal lattice"), 3: (1.0, "tiles the plane"), 4: (1.0, "tiles the plane"),
+                 5: ((5 - math.sqrt(5)) / 3, "densest double lattice"), 6: (1.0, "tiles the plane"),
+                 7: (0.892683, "densest double lattice"), 8: ((4 + 4 * math.sqrt(2)) / (5 + 4 * math.sqrt(2)), "densest lattice")}
+
+
+def nice_ticks(lo, hi, k=4):
+    """About k round tick values covering [lo, hi]."""
+    raw = (hi - lo) / k or 1
+    step = min((m * 10 ** math.floor(math.log10(raw)) for m in (1, 2, 2.5, 5, 10)), key=lambda t: abs(t - raw))
+    first = math.ceil(lo / step - 1e-9) * step
+    return [round(first + i * step, 10) for i in range(int((hi - first) / step + 1e-9) + 1)]
+
+
+def torus_charts(pg):
+    """L and density against n, two panels on one n axis. Hover or focus a column for its values; click to jump to it."""
+    recs = pg["records"]
+    if recs[0]["family"] not in ("sq", "hex"): return ""
+    N = recs[0]["N"]
+    ref, refname = PLANE_DENSITY.get(N, (None, ""))
+    ns, Ls, ds = [r["P"] for r in recs], [r["score"] for r in recs], [torus_density(r) for r in recs]
+    W, left, right, H = 640, 52, 16, 104
+    panels = [("L", Ls, 26), ("density", ds + ([ref] if ref else []), 172)]
+    lo_n, hi_n = min(ns), max(ns)
+    X = lambda n: left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5)
+    out, ys = [], []
+    for name, vals, top in panels:
+        lo, hi = min(vals), max(vals)
+        pad = (hi - lo) * 0.08 or abs(hi) * 0.05 or 1
+        ticks = nice_ticks(lo - pad, hi + pad)
+        y0, y1 = min(ticks[0], lo - pad), max(ticks[-1], hi + pad)
+        Y = lambda v, y0=y0, y1=y1, top=top: round(top + H * (y1 - v) / (y1 - y0), 2)
+        ys.append(Y)
+        out.append(f'<text x="{left}" y="{top - 10}" class="vt">{name}</text>')
+        for t in ticks:
+            out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(t)}" y2="{Y(t)}" class="vg"/>'
+                       f'<text x="{left - 6}" y="{Y(t) + 4}" class="vk" text-anchor="end">{t:g}</text>')
+        out.append(f'<line x1="{left}" x2="{W - right}" y1="{top + H}" y2="{top + H}" class="va"/>')
+    if ref:
+        y = ys[1](ref)
+        out.append(f'<line x1="{left}" x2="{W - right}" y1="{y}" y2="{y}" class="vr"/>'
+                   f'<text x="{W - right}" y="{y - 5}" class="vk" text-anchor="end">{refname if ref == 1 else f"{refname} {ref:.4f}"}</text>')
+    for t in nice_ticks(lo_n, hi_n, 5):
+        if lo_n <= t <= hi_n: out.append(f'<text x="{X(t):.2f}" y="{172 + H + 16}" class="vk" text-anchor="middle">{t:g}</text>')
+    out.append(f'<text x="{W - right}" y="{172 + H + 32}" class="vt" text-anchor="end">n</text>')
+    for vals, Y in zip((Ls, ds), ys):
+        pts = [(round(X(n), 2), Y(v)) for n, v in zip(ns, vals)]
+        out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
+                   + "".join(f'<circle cx="{a}" cy="{b}" r="4" class="vd"/>' for a, b in pts))
+    out.append('<line class="vx" y1="20" y2="276"/><circle class="vh" r="6"/><circle class="vh" r="6"/>')
+    step = (W - left - right) / max(len(ns) - 1, 1)
+    for i, n in enumerate(ns):  # one column per n: the hit target spans both panels, wider than the dot
+        out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, L = {Ls[i]:.6f}, density {ds[i]:.4f}">'
+                   f'<rect x="{X(n) - max(step, 12) / 2:.2f}" y="16" width="{max(step, 12):.2f}" height="264" fill="transparent"/></a>')
+    data = json.dumps([[n, f"{L:.6f}", f"{d:.4f}", round(X(n), 2), ys[0](L), ys[1](d)] for n, L, d in zip(ns, Ls, ds)], separators=(",", ":"))
+    return (f'  <div class="viz" data-pts=\'{data}\'><svg viewBox="0 0 {W} {172 + H + 40}" role="img" '
+            f'aria-label="L and density for each n">{"".join(out)}</svg><div class="vtip" hidden></div></div>\n' + VIZ_JS)
+
+
+VIZ_JS = """  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[3]); cross.setAttribute('x2', p[3]); cross.style.display = 'block';
+      hi[0].setAttribute('cx', p[3]); hi[0].setAttribute('cy', p[4]); hi[1].setAttribute('cx', p[3]); hi[1].setAttribute('cy', p[5]);
+      hi[0].style.display = hi[1].style.display = 'block';
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      tip.replaceChildren(n, row('L', p[1]), row('density', p[2]));
+      tip.hidden = false;
+      var x = p[3] * k, w = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(x + 12, 0), svg.clientWidth - w) + 'px';
+      if (x + 12 + w > svg.clientWidth) tip.style.left = Math.max(x - 12 - w, 0) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi[0].style.display = hi[1].style.display = 'none'; }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+"""
+
+
 TORUS_INTRO = {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."}
 
 
@@ -208,6 +304,7 @@ def torus_category():
                             '<a href="https://polypack.fly.dev/spaces/torus.html">PolyPack</a>. Darker pieces touch more neighbours; '
                             'grey ones touch none. Click one to open its board and try to beat it.'),
         "links": lambda pg: ['<a href="https://polypack.fly.dev/records.html#space=torus" target="_blank" rel="noopener">Full list on PolyPack</a>'],
+        "top": torus_charts,
     }
 
 
@@ -615,6 +712,22 @@ CSS = """
   figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
 """
 
 
@@ -685,7 +798,7 @@ def build():
                 figs.append(cat["figure"](pg, r, ver[name]))
             links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
                                                                         f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
-            body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n'
+            body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n' + cat.get("top", lambda pg: "")(pg) +
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"
                     f'  <p>{links}</p>\n' + (f'  <p>{cat["after"](pg)}</p>\n' if "after" in cat else ""))
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
