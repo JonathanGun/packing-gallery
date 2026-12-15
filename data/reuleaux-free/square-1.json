@@ -1,0 +1,22 @@
+{
+ "problem": "1 unit square in the least-area curved triangle",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   2.7054409952011153e-08,
+   2.5759356303172385e-09,
+   5.926611419904711
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": true,
+  "s": 1.2247450485301143,
+  "tau": 1.7320506338793762,
+  "size": 1.570796576
+ },
+ "lines": [],
+ "score": 1.570796576,
+ "verified": true
+}

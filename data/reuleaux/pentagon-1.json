@@ -1,0 +1,22 @@
+{
+ "problem": "1 unit pentagon in the smallest Reuleaux triangle",
+ "piece": "pentagon",
+ "count": 1,
+ "pieces": [
+  [
+   -5.704196525665462e-17,
+   -0.06111747197595273,
+   5.026548245743665
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": false,
+  "s": 1.928878151,
+  "tau": 1.0,
+  "size": 1.928878151
+ },
+ "lines": [],
+ "score": 1.928878151,
+ "verified": true
+}

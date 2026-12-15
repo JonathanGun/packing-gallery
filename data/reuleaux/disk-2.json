@@ -1,0 +1,34 @@
+{
+ "problem": "2 unit disks in the smallest Reuleaux triangle",
+ "piece": "disk",
+ "count": 2,
+ "pieces": [
+  [
+   -0.500000022392521,
+   -0.2886751801882986,
+   0.0
+  ],
+  [
+   2.8288838882340957e-08,
+   0.5773503113788222,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": false,
+  "s": 2.060660401,
+  "tau": 1.0,
+  "size": 2.060660401
+ },
+ "lines": [
+  [
+   0,
+   1,
+   1.0471975561896527,
+   1.441403438736303e-09
+  ]
+ ],
+ "score": 2.060660401,
+ "verified": true
+}

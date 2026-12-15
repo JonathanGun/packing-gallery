@@ -1,0 +1,35 @@
+{
+ "problem": "2 unit triangles in the least-area curved triangle",
+ "piece": "triangle",
+ "count": 2,
+ "pieces": [
+  [
+   4.555053645581834e-09,
+   0.5773503470074034,
+   2.094395108118576
+  ],
+  [
+   0.5000000508173754,
+   -0.28867517224020617,
+   1.6791910972813184e-08
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": true,
+  "s": 2.0000003466999425,
+  "tau": 0.0,
+  "size": 1.732051409
+ },
+ "lines": [
+  [
+   0,
+   1,
+   -1.55750290271765,
+   -0.28200313326225157
+  ]
+ ],
+ "score": 1.732051409,
+ "verified": true,
+ "trimmed": "from 3"
+}

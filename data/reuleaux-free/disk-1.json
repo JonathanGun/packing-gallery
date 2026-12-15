@@ -1,0 +1,22 @@
+{
+ "problem": "1 unit disk in the least-area curved triangle",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   -1.0116041482322805e-12,
+   -4.763335792948922e-13,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": true,
+  "s": 0.866025500913278,
+  "tau": 1.732050807391934,
+  "size": 0.78539834
+ },
+ "lines": [],
+ "score": 0.78539834,
+ "verified": true
+}

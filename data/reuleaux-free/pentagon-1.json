@@ -1,0 +1,22 @@
+{
+ "problem": "1 unit pentagon in the least-area curved triangle",
+ "piece": "pentagon",
+ "count": 1,
+ "pieces": [
+  [
+   1.1009909100736049e-09,
+   2.9684626712862494e-10,
+   2.055673414617893
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": true,
+  "s": 1.4733705665507104,
+  "tau": 1.7320507494193789,
+  "size": 2.273278154
+ },
+ "lines": [],
+ "score": 2.273278154,
+ "verified": true
+}

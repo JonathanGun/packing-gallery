@@ -1,0 +1,22 @@
+{
+ "problem": "1 unit triangle in the least-area curved triangle",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   1.1622928171964471e-16,
+   3.6181573425170904e-16,
+   4.188790204786391
+  ]
+ ],
+ "container": {
+  "shape": "reuleaux",
+  "free": true,
+  "s": 1.0000001843509934,
+  "tau": 0.0,
+  "size": 0.433012862
+ },
+ "lines": [],
+ "score": 0.433012862,
+ "verified": true
+}
