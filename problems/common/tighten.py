@@ -668,8 +668,8 @@ def notch_lines(M, Vf):
         for j, nb in enumerate(M.notches):
             T1, T2, v = nb.verts(Vf)
             cands = []
-            for T, s in ((T1, -1), (T2, 1)):  # u perpendicular to T - v, turned 1e-12 into the arc where the notch is far
-                a = math.atan2(T[1] - v[1], T[0] - v[0]) + s * (math.pi / 2 - 1e-12); cands.append(a)
+            for T in (T1, T2):  # u perpendicular to T - v, turned 1e-12 toward T; the cone test below keeps the right side
+                for s in (-1, 1): cands.append(math.atan2(T[1] - v[1], T[0] - v[0]) + s * (math.pi / 2 - 1e-12))
             if b.k:
                 for e in range(len(Wb)):
                     nx, ny = unit_normal(Wb[e], Wb[(e + 1) % len(Wb)]); cands.append(math.atan2(ny, nx))
