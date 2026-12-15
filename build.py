@@ -715,7 +715,7 @@ SYM_WORDS = {"m": ("Mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"
 def free_circle(N, n):
     """Diameter of the best packing of n N-gons in a circle without the symmetry (data/classic), or None."""
     f = ROOT / "data" / "classic" / f"{N}-0-{n}.json"
-    return json.loads(f.read_text())["score"] if f.exists() else None
+    return json.loads(f.read_text())["container"]["size"] if f.exists() else None  # "score" is Friedman's truncated value for literature records
 
 
 def sym_gap(r):

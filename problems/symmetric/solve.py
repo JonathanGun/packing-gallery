@@ -102,7 +102,7 @@ class Symmetric(mixed.Pruned):
 
 
 def free_record(N, n):
-    try: return json.loads((DATA / "classic" / f"{N}-0-{n}.json").read_text())["score"]
+    try: return json.loads((DATA / "classic" / f"{N}-0-{n}.json").read_text())["container"]["size"]  # "score" is truncated for literature records
     except (OSError, ValueError, KeyError): return None
 
 
