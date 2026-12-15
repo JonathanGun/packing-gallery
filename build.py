@@ -359,26 +359,26 @@ def tier(cat, r):
 
 
 def marks(cat, pg):
-    """Chart mark per record: "optimal", "weak" (once strength data exists: at most 1 hit of 8, or a dip), or None."""
-    dipped = {d["n"] for d in dips(cat, pg)}
+    """Chart mark per record: "optimal", "weak" (strength data says at most 1 hit of 8), or None. Dips stay private."""
     def mark(r):
         t = tier(cat, r)
         if t or not cat["_strength"]: return t if t == "optimal" else None
         h = cat["_strength"].get(r.get("_id"))
         h = h.get("hits", 0) if isinstance(h, dict) else h
-        return "weak" if (h is not None and h <= 1) or cat["num"](r) in dipped else None
+        return "weak" if h is not None and h <= 1 else None
     return [mark(r) for r in pg["records"]]
 
 
 def dips(cat, pg):
-    """Records whose density is more than 1% below the median of their n - 2..n + 2 neighbours on the page (status only)."""
+    """Records whose density is more than 1% (torus 3%, its density zigzags with n) below the median of their n - 2..n + 2
+    neighbours on the page. A triage signal for strength/status.json, never shown on the site."""
     if "density" not in cat: return []
     d = {cat["num"](r): cat["density"](r) for r in pg["records"]}
     out = []
     for n, v in d.items():
         nb = sorted(d[m] for m in (n - 2, n - 1, n + 1, n + 2) if m in d)
         med = (nb[len(nb) // 2] + nb[(len(nb) - 1) // 2]) / 2 if nb else None
-        if med and v < 0.99 * med: out.append({"page": pg["slug"], "n": n, "density": round(v, 6), "median": round(med, 6)})
+        if med and v < (0.97 if cat["key"] == "torus" else 0.99) * med: out.append({"page": pg["slug"], "n": n, "density": round(v, 6), "median": round(med, 6)})
     return out
 
 
@@ -1063,6 +1063,7 @@ def build():
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                           "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
     (DOCS / ".nojekyll").write_text("")
+    status["gravity-cup"]["known_weak"] = [{"page": "gravity-cup/pentagons", "n": 11, "note": "7.979 while n = 12 is 7.882; dropping a piece unbalances the pile"}]
     (ROOT / "strength").mkdir(exist_ok=True)  # private status: tiers and dips, not on the site
     (ROOT / "strength" / "status.json").write_text(json.dumps(status, indent=1))
     print(f"{total} packings on {sum(len(c['pages']) for c in cats)} pages")
