@@ -17,5 +17,18 @@
  },
  "lines": [],
  "score": 1.000000001,
- "verified": true
+ "verified": true,
+ "exact": "1",
+ "exact_config": {
+  "S": "1",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "7*pi/4"
+ },
+ "exact_floats": {
+  "score": 1.0,
+  "container": {
+   "size": 1.0
+  }
+ }
 }
