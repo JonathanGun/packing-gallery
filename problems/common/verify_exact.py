@@ -379,7 +379,10 @@ def prove(d, cat, S):
     for i in range(len(pieces)):
         for j in range(i + 1, len(pieces)):
             assert apart(pieces[i], pieces[j]), f"pieces {i} and {j} overlap"
-    return sp.nsimplify(sp.simplify(score)) if not score.has(sp.asin) else sp.simplify(score)
+    s = sp.simplify(score)
+    if score.has(sp.asin): return s
+    n = sp.nsimplify(s)  # a shorter form only if it is proven equal: nsimplify fits 15 digits and can land on a wrong number
+    return n if n == s or sign(n - s) == 0 else s
 
 
 def exact_floats(d, cat, S, score):
