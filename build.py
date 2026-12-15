@@ -909,6 +909,71 @@ def reuleaux_category(free=False):
     return cat
 
 
+# ---------- Malfatti stars: m pieces of any size covering the most of a star {n/2} (problems/malfatti) ----------
+def gain4(v): return f"{v if abs(v) >= 5e-5 else 0.0:+.4f}"  # no "-0.0000"
+
+
+def malfatti_pieces(rec, M):
+    """The pieces (x, y, turn, size: side, or a disk's diameter) through the map M, larger pieces more opaque."""
+    k, big = PIECE[rec["piece"]], max(p[3] for p in rec["pieces"])
+    out = []
+    for x, y, t, sz in rec["pieces"]:
+        op = f'{0.4 + 0.55 * sz / big:.2f}'
+        if k == 0:
+            (cx, cy), (ex, _) = M(x, y), M(x + sz / 2, y)
+            out.append(f'<circle cx="{cx}" cy="{cy}" r="{round(ex - cx, 2)}" fill="{COLOR[0]}" fill-opacity="{op}"/>')
+        else: out.append(f'<polygon fill="{COLOR[k]}" fill-opacity="{op}" points="{pts(M, [(x + sz * (a - x), y + sz * (b - y)) for a, b in piece(k, x, y, t)])}"/>')
+    return "".join(out)
+
+
+def draw_malfatti(rec, px=480):
+    """SVG: the best packing in the star, and the greedy one small in the lower right corner (which no star tip reaches)."""
+    side = 2.6; s = px / side
+    T = lambda c: (lambda x, y: (round((x * c[2] + c[0]) * s, 2), round((side - (y * c[2] + c[1])) * s, 2)))
+    box = curved_outline(rec["container"])
+    sw = stroke(s)
+    def one(r, c, w):
+        M = T(c)
+        return (f'<polygon points="{pts(M, box)}" fill="#ecebe6" stroke="#222" stroke-width="{w:.2f}" stroke-linejoin="round"/>'
+                f'<g stroke="#fff" stroke-width="{w / 2:.2f}" stroke-linejoin="round">{malfatti_pieces(r, M)}</g>')
+    out = one(rec, (1.04, 1.56, 1.0), sw)
+    g = rec.get("_greedy")
+    if g: out += one(g, (2.25, 0.35, 0.33), sw * 0.5) + f'<text x="{round(2.25 * s, 2)}" y="{round((side - 0.02) * s, 2)}" font-size="{round(0.1 * s, 1)}" text-anchor="middle" fill="#666" font-family="system-ui, sans-serif">greedy</text>'
+    return frame(px, out)
+
+
+def malfatti_category():
+    pages, D = [], ROOT / "data" / "malfatti" / "greedy"
+    for n in STAR:
+        for p, k in PIECE.items():
+            recs = records("malfatti", f"{p}-{n}-*.json", lambda r: r["count"])
+            if not recs: continue
+            last = None
+            for r in recs:  # greedy stops when nothing fits: its fraction stays where it stopped
+                f = D / f"{r['_id']}.json"
+                g = json.loads(f.read_text()) if f.exists() else None
+                if g and g.get("verified"): last = g
+                r["_greedy"], r["_gscore"], r["_gstop"] = (g if g and g.get("verified") else None), last["score"] if last else 0.0, g is None
+            pages.append({"slug": f"malfatti/{SHAPE[k]}-{n}", "title": f"{SHAPE[k].capitalize()} of any size in a {STAR[n]}", "short": SHAPE[k].capitalize(),
+                          "group": f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": STAR[n], "records": recs,
+                          "thumb": pick(recs, lambda r: r["count"], 8)})
+    down6 = lambda v: f"{math.floor(v * 1e6) / 1e6:.6f}"  # the stored fraction is a proven lower bound: never round it up
+    return {
+        "key": "malfatti", "title": "Malfatti stars", "draft": True, "better": "better", "label": "m",
+        "blurb": "m pieces of any size covering as much of a regular star as they can, against placing the largest that fits, one at a time.",
+        "pages": pages, "draw": draw_malfatti, "num": lambda r: r["count"],
+        "value": lambda r: r["score"], "vname": lambda r: "covered", "density": lambda r: r["score"],
+        "shape": lambda r: r["score"] - r["_gscore"], "sname": "gain over greedy", "sfmt": lambda v: gain4(v),
+        "chart": [("value", lambda recs: [([r["_gscore"] for r in recs], "greedy")]), ("shape", None)],
+        "spans": lambda pg, r: [f"covered {down6(r['score'])}",
+                                f"greedy {down6(r['_gscore'])}" + (" (stopped)" if r["_gstop"] else "") + f", gain {gain4(r['score'] - r['_gscore'])}"],
+        "alt": lambda pg, r: f'{r["count"]} {pg["shape"]} of any size in a {pg["box"]}',
+        "desc": lambda pg: f"The most of a {pg['box']} that m {pg['shape']} of any size are known to cover.",
+        "lede": lambda pg: (f"My best coverings of a {pg['box']} with tips at radius 1 by m {pg['shape']} of any size, each against greedy "
+                            "(the largest piece that fits, one at a time), drawn small in the corner. Larger pieces are darker."),
+    }
+
+
 def curved_category(reuleaux=False):
     """Curved polygons (the curvature free, in or out; least area) and Reuleaux polygons (odd n; smallest side)."""
     key, pages = ("reuleaux-polygons" if reuleaux else "curved"), []
@@ -939,7 +1004,7 @@ def curved_category(reuleaux=False):
 
 
 CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
-              consecutive_category, shrinking_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
+              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
 # ---------- pages ----------
@@ -985,7 +1050,7 @@ CSS = """
   .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
   .viz .vg { stroke: var(--line); stroke-width: 1; }
   .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
-  .viz .vr { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
   .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
   .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }

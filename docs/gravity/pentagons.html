@@ -55,7 +55,7 @@
   .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
   .viz .vg { stroke: var(--line); stroke-width: 1; }
   .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
-  .viz .vr { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
   .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
   .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
@@ -116,16 +116,16 @@
   <div class="grid big">
 <figure id="n1"><img src="img/pentagons-1.svg?v=8cc8bada" loading="lazy" alt="1 pentagons piled in a box"><figcaption><b>n = 1</b><span>height = √5 ≈ 2.236068</span></figcaption></figure>
 <figure id="n2"><img src="img/pentagons-2.svg?v=4decd726" loading="lazy" alt="2 pentagons piled in a box"><figcaption><b>n = 2</b><span>height = √5 ≈ 2.236068</span></figcaption></figure>
-<figure id="n3"><img src="img/pentagons-3.svg?v=af1a6585" loading="lazy" alt="3 pentagons piled in a box"><figcaption><b>n = 3</b><span>height = 3.509882</span></figcaption></figure>
-<figure id="n4"><img src="img/pentagons-4.svg?v=6e8f2d0d" loading="lazy" alt="4 pentagons piled in a box"><figcaption><b>n = 4</b><span>height = 4.255832</span></figcaption></figure>
-<figure id="n5"><img src="img/pentagons-5.svg?v=a87ed937" loading="lazy" alt="5 pentagons piled in a box"><figcaption><b>n = 5</b><span>height = 5.322181</span></figcaption></figure>
-<figure id="n6"><img src="img/pentagons-6.svg?v=d81b60a9" loading="lazy" alt="6 pentagons piled in a box"><figcaption><b>n = 6</b><span>height = 6.367288</span></figcaption></figure>
-<figure id="n7"><img src="img/pentagons-7.svg?v=ace2a671" loading="lazy" alt="7 pentagons piled in a box"><figcaption><b>n = 7</b><span>height = 8.399865</span></figcaption></figure>
-<figure id="n8"><img src="img/pentagons-8.svg?v=ac058c7b" loading="lazy" alt="8 pentagons piled in a box"><figcaption><b>n = 8</b><span>height = 8.399865</span></figcaption></figure>
-<figure id="n9"><img src="img/pentagons-9.svg?v=978b7788" loading="lazy" alt="9 pentagons piled in a box"><figcaption><b>n = 9</b><span>height = 10.592621</span></figcaption></figure>
-<figure id="n10"><img src="img/pentagons-10.svg?v=3cf87764" loading="lazy" alt="10 pentagons piled in a box"><figcaption><b>n = 10</b><span>height = 10.686136</span></figcaption></figure>
-<figure id="n11"><img src="img/pentagons-11.svg?v=3fbc7c85" loading="lazy" alt="11 pentagons piled in a box"><figcaption><b>n = 11</b><span>height = 11.477548</span></figcaption></figure>
-<figure id="n12"><img src="img/pentagons-12.svg?v=35ea3f6c" loading="lazy" alt="12 pentagons piled in a box"><figcaption><b>n = 12</b><span>height = 13.061828</span></figcaption></figure>
+<figure id="n3"><img src="img/pentagons-3.svg?v=af1a6585" loading="lazy" alt="3 pentagons piled in a box"><figcaption><b>n = 3</b><span>height = -5√5√(10 - 2√5)/8 - 5/2 + 5√(10 - 2√5)/8 + 7√5/2 ≈ 3.509882</span></figcaption></figure>
+<figure id="n4"><img src="img/pentagons-4.svg?v=6e8f2d0d" loading="lazy" alt="4 pentagons piled in a box"><figcaption><b>n = 4</b><span>height = -10 - 5√(50 - 10√5)/4 + 5√(10 - 2√5)/4 + 8√5 ≈ 4.255831</span></figcaption></figure>
+<figure id="n5"><img src="img/pentagons-5.svg?v=a87ed937" loading="lazy" alt="5 pentagons piled in a box"><figcaption><b>n = 5</b><span>height = -3√5√(10 - 2√5)/4 - 3/2 - √(2√5 + 10)/4 + 3√(10 - 2√5)/4 + √5√(2√5 + 10)/4 + 7√5/2 ≈ 5.322181</span></figcaption></figure>
+<figure id="n6"><img src="img/pentagons-6.svg?v=d81b60a9" loading="lazy" alt="6 pentagons piled in a box"><figcaption><b>n = 6</b><span>height = -5√5√(10 - 2√5)/4 + 5√(10 - 2√5)/4 + 10 ≈ 6.367287</span></figcaption></figure>
+<figure id="n7"><img src="img/pentagons-7.svg?v=ace2a671" loading="lazy" alt="7 pentagons piled in a box"><figcaption><b>n = 7</b><span>height = -3/2 - √5√(10 - 2√5)/4 - √(50 - 10√5)/4 - √(2√5 + 10)/4 + √(10 - 2√5)/4 + √5√(2√5 + 10)/4 + √5√(50 - 10√5)/4 + 7√5/2 ≈ 8.399864</span></figcaption></figure>
+<figure id="n8"><img src="img/pentagons-8.svg?v=ac058c7b" loading="lazy" alt="8 pentagons piled in a box"><figcaption><b>n = 8</b><span>height = -3/2 - √5√(10 - 2√5)/4 - √(50 - 10√5)/4 - √(2√5 + 10)/4 + √(10 - 2√5)/4 + √5√(2√5 + 10)/4 + √5√(50 - 10√5)/4 + 7√5/2 ≈ 8.399864</span></figcaption></figure>
+<figure id="n9"><img src="img/pentagons-9.svg?v=978b7788" loading="lazy" alt="9 pentagons piled in a box"><figcaption><b>n = 9</b><span>height = -3√(50 - 10√5)/4 - 5/2 - √(10 - 2√5)/2 - √(2√5 + 10)/4 + √5√(2√5 + 10)/4 + √5√(10 - 2√5)/2 + 5√5/2 + 3√5√(50 - 10√5)/4 ≈ 10.592621</span></figcaption></figure>
+<figure id="n10"><img src="img/pentagons-10.svg?v=3cf87764" loading="lazy" alt="10 pentagons piled in a box"><figcaption><b>n = 10</b><span>height = -√(2√5 + 10)/4 + √5√(2√5 + 10)/4 + 5√2√(5 - √5)/4 + 5√10√(5 - √5)/4 ≈ 10.686136</span></figcaption></figure>
+<figure id="n11"><img src="img/pentagons-11.svg?v=3fbc7c85" loading="lazy" alt="11 pentagons piled in a box"><figcaption><b>n = 11</b><span>height = -3/2 - √(50 - 10√5)/4 + 11√(10 - 2√5)/4 + 7√5/2 ≈ 11.477548</span></figcaption></figure>
+<figure id="n12"><img src="img/pentagons-12.svg?v=35ea3f6c" loading="lazy" alt="12 pentagons piled in a box"><figcaption><b>n = 12</b><span>height = -7√(50 - 10√5)/8 - 23√(10 - 2√5)/16 - √(2√5 + 10)/4 + 5/8 + 5√5/8 + √5√(2√5 + 10)/4 + 23√5√(10 - 2√5)/16 + 7√5√(50 - 10√5)/8 ≈ 13.061827</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/gravity/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/gravity">The packings as JSON</a></p>
   <p>Found a lower one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>

@@ -49,8 +49,8 @@
    {
     "page": "torus/sq-0",
     "n": 31,
-    "density": 0.820425,
-    "median": 0.855283
+    "density": 0.820646,
+    "median": 0.855488
    },
    {
     "page": "torus/sq-3",
@@ -164,7 +164,7 @@
     "page": "torus/sq-4",
     "n": 22,
     "density": 0.909091,
-    "median": 0.950869
+    "median": 0.955101
    },
    {
     "page": "torus/sq-4",
@@ -236,31 +236,19 @@
     "page": "torus/sq-5",
     "n": 21,
     "density": 0.840868,
-    "median": 0.87655
+    "median": 0.876688
    },
    {
     "page": "torus/sq-5",
     "n": 22,
-    "density": 0.86033,
+    "density": 0.860606,
     "median": 0.892784
    },
    {
     "page": "torus/sq-5",
-    "n": 37,
-    "density": 0.836967,
-    "median": 0.875918
-   },
-   {
-    "page": "torus/sq-5",
     "n": 43,
-    "density": 0.848476,
+    "density": 0.852073,
     "median": 0.891328
-   },
-   {
-    "page": "torus/sq-5",
-    "n": 46,
-    "density": 0.863558,
-    "median": 0.890822
    },
    {
     "page": "torus/sq-6",
@@ -313,26 +301,26 @@
    {
     "page": "torus/sq-6",
     "n": 25,
-    "density": 0.866025,
+    "density": 0.878852,
     "median": 0.912386
    },
    {
     "page": "torus/sq-6",
     "n": 26,
     "density": 0.873127,
-    "median": 0.903854
+    "median": 0.906952
    },
    {
     "page": "torus/sq-6",
     "n": 31,
     "density": 0.887007,
-    "median": 0.940611
+    "median": 0.940896
    },
    {
     "page": "torus/sq-6",
     "n": 32,
     "density": 0.907328,
-    "median": 0.936828
+    "median": 0.937114
    },
    {
     "page": "torus/sq-7",
@@ -379,7 +367,7 @@
    {
     "page": "torus/sq-7",
     "n": 26,
-    "density": 0.814219,
+    "density": 0.814913,
     "median": 0.841693
    },
    {
@@ -409,32 +397,26 @@
    {
     "page": "torus/sq-8",
     "n": 17,
-    "density": 0.796366,
-    "median": 0.84215
+    "density": 0.805069,
+    "median": 0.842357
    },
    {
     "page": "torus/sq-8",
     "n": 26,
     "density": 0.819105,
-    "median": 0.847537
+    "median": 0.850497
    },
    {
     "page": "torus/sq-8",
     "n": 31,
-    "density": 0.828528,
+    "density": 0.831239,
     "median": 0.870389
    },
    {
     "page": "torus/sq-8",
     "n": 32,
-    "density": 0.848629,
+    "density": 0.849141,
     "median": 0.885006
-   },
-   {
-    "page": "torus/sq-8",
-    "n": 49,
-    "density": 0.828427,
-    "median": 0.863663
    },
    {
     "page": "torus/hex-0",
@@ -493,7 +475,7 @@
    {
     "page": "torus/hex-0",
     "n": 23,
-    "density": 0.834489,
+    "density": 0.834591,
     "median": 0.888762
    },
    {
@@ -523,7 +505,7 @@
    {
     "page": "torus/hex-0",
     "n": 40,
-    "density": 0.844608,
+    "density": 0.845086,
     "median": 0.884727
    },
    {
@@ -541,7 +523,7 @@
    {
     "page": "torus/hex-0",
     "n": 45,
-    "density": 0.850218,
+    "density": 0.850229,
     "median": 0.878559
    },
    {
@@ -661,7 +643,7 @@
    {
     "page": "torus/hex-4",
     "n": 39,
-    "density": 0.917839,
+    "density": 0.918426,
     "median": 0.954395
    },
    {
@@ -715,14 +697,26 @@
    {
     "page": "torus/hex-5",
     "n": 23,
-    "density": 0.824395,
-    "median": 0.852408
+    "density": 0.832305,
+    "median": 0.873795
    },
    {
     "page": "torus/hex-5",
     "n": 29,
     "density": 0.844068,
     "median": 0.886712
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 41,
+    "density": 0.857013,
+    "median": 0.886287
+   },
+   {
+    "page": "torus/hex-5",
+    "n": 45,
+    "density": 0.858308,
+    "median": 0.887536
    },
    {
     "page": "torus/hex-6",
@@ -884,37 +878,31 @@
     "page": "torus/hex-7",
     "n": 23,
     "density": 0.821546,
-    "median": 0.862299
+    "median": 0.863443
    },
    {
     "page": "torus/hex-7",
     "n": 26,
     "density": 0.849224,
-    "median": 0.878723
+    "median": 0.880419
    },
    {
     "page": "torus/hex-7",
     "n": 29,
-    "density": 0.825442,
-    "median": 0.878764
+    "density": 0.832078,
+    "median": 0.87951
    },
    {
     "page": "torus/hex-7",
     "n": 40,
-    "density": 0.828076,
-    "median": 0.858571
-   },
-   {
-    "page": "torus/hex-7",
-    "n": 45,
-    "density": 0.827213,
-    "median": 0.854696
+    "density": 0.82888,
+    "median": 0.859088
    },
    {
     "page": "torus/hex-7",
     "n": 50,
     "density": 0.853143,
-    "median": 0.880565
+    "median": 0.880569
    },
    {
     "page": "torus/hex-8",
@@ -955,7 +943,7 @@
    {
     "page": "torus/hex-8",
     "n": 17,
-    "density": 0.814967,
+    "density": 0.823822,
     "median": 0.871698
    },
    {
@@ -967,7 +955,7 @@
    {
     "page": "torus/hex-8",
     "n": 23,
-    "density": 0.829799,
+    "density": 0.834033,
     "median": 0.87496
    },
    {
@@ -979,7 +967,7 @@
    {
     "page": "torus/hex-8",
     "n": 29,
-    "density": 0.841057,
+    "density": 0.842201,
     "median": 0.892506
    },
    {
