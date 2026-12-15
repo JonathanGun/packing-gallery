@@ -132,6 +132,19 @@ def trim(k, out=None):
             small.write_text(json.dumps(best, indent=1))
 
 
+def square_rows(n, out=None):
+    """Squares only: rows of four, side by side from the left, row on row (height ceil(n / 4)). Written if it beats the file."""
+    out, W = out or OUT, int(V.W)
+    pieces = [[4, i % W + 0.5, i // W + 0.5, math.pi / 4] for i in range(n)]
+    lines = [[i, j, 0.0, float(i % W + 1)] if i // W == j // W else [i, j, math.pi / 2, float(i // W + 1)]
+             for i in range(n) for j in range(i + 1, n)]  # same row: the shared side; else the top of i's row
+    d = {"problem": f"{n} regular 4-gons of side 1 piled in an open box of width {V.W}, frictionless", "k": 4, "n": n,
+         "pieces": pieces, "lines": lines, "score": float(-(-n // W)), "verified": False, "built": "rows of four"}
+    path = out / f"4-{n}.json"
+    if d["score"] < existing(path) - 1e-10:
+        path.write_text(json.dumps(d, indent=1)); print(f"4-{n}: rows of four, {d['score']:.0f}")
+
+
 def selftest():
     import tempfile
     tmp = Path(tempfile.mkdtemp())
@@ -152,9 +165,13 @@ if __name__ == "__main__":
     ap.add_argument("--minutes", type=float, default=2)
     ap.add_argument("--rng", type=int)
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--rows", action="store_true", help="squares in rows of four, for n = 1..12")
     ap.add_argument("--trim", action="store_true", help="derive n from n + 1 where that piles lower")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
+    if a.rows:
+        for n in range(1, 13): square_rows(n)
+        sys.exit()
     if a.trim: trim(a.k); sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
     run(a.k, a.n, a.minutes, a.rng)

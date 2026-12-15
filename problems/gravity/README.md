@@ -9,8 +9,9 @@ walls x = 0 and x = 4, no lid). Every piece must be in static equilibrium under 
 exactly over its centroid passes, though a nudge would tip it. A corner meeting a corner counts as a corner on an edge,
 with that edge's normal.
 
-**Data.** [`data/gravity/`](../../data/gravity/): my own piles, found with `solve.py`, one sweep so far. Each file stores
-the pieces, a separating line for every pair, the contacts and a force for each. Not on the site yet.
+**Data.** [`data/gravity/`](../../data/gravity/): my own piles, found with `solve.py`, one sweep. Each file stores the
+pieces, a separating line for every pair, the contacts and a force for each. Squares n = 12 is built directly as rows of
+four (`--rows`; its file says `"built"`).
 
 **Solver.** Each try packs the pieces under a lid that comes down (the machinery of
 [`problems/mixed/solve.py`](../mixed/solve.py) with a box container), then takes the lid off and settles: it minimises
