@@ -87,7 +87,7 @@ not part of a tiling ([picture](https://jonathangun.github.io/packing-gallery/to
 
 Evidence:
 - n = 1 to 50: every record in [`data/torus/`](../../data/torus/) equals √(3 Q(n)) except n = 5, after lattice fits,
-  cold and warm search on PolyPack, basin hopping from every record and eight independent restarts per n.
+  cold and warm search on PolyPack, and basin hopping from every record that is not an exact tiling.
 - n = 51 to 500: no record on [PolyPack](https://polypack.fly.dev/spaces/torus.html) is below √(3 Q(n)).
 
 The rule is particular to hexagons. For disks, squares and triangles, layouts that shift pieces into the holes often
