@@ -7,12 +7,12 @@ import math
 SURFACES = ("klein", "mobius")
 
 
-def image(surface, L, x, y, th, a, b):
-    """Pose of the copy of (x, y, th) in cell (a, b)."""
+def image(surface, L, x, y, th, a, b, pi=math.pi):
+    """Pose of the copy of (x, y, th) in cell (a, b); pass mpmath's iv.pi to get intervals."""
     if surface == "klein":
         return (x + a * L, y + b * L, th) if b % 2 == 0 else (-x + a * L, y + b * L, -th)
     assert surface == "mobius" and b == 0, (surface, b)
-    return (x + a * L, y, th) if a % 2 == 0 else (x + a * L, L - y, -th - math.pi)
+    return (x + a * L, y, th) if a % 2 == 0 else (x + a * L, L - y, -th - pi)
 
 
 def offsets(surface, reach, L):
