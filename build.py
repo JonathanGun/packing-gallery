@@ -469,7 +469,7 @@ def gravity_category():
 CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
-NEXT = []
+NEXT = [("star.svg", "Stars"), ("star-free.svg", "Stars, free inner radius"), ("reuleaux.svg", "Reuleaux triangles"), ("reuleaux-free.svg", "Curved triangles")]
 
 
 # ---------- pages ----------
