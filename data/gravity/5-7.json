@@ -388,5 +388,32 @@
   2.5519524250555548,
   4.253254041777692
  ],
- "height": 8.399864379
+ "height": 8.399864379,
+ "exact": "-3/2 - sqrt(5)*sqrt(10 - 2*sqrt(5))/4 - sqrt(50 - 10*sqrt(5))/4 - sqrt(2*sqrt(5) + 10)/4 + sqrt(10 - 2*sqrt(5))/4 + sqrt(5)*sqrt(2*sqrt(5) + 10)/4 + sqrt(5)*sqrt(50 - 10*sqrt(5))/4 + 7*sqrt(5)/2",
+ "exact_config": {
+  "p0x": "6 - 3*sqrt(5)/2",
+  "p0y": "-5*sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 - 3/2 + 9*sqrt(5/8 - sqrt(5)/8)/2 + 7*sqrt(5)/2",
+  "p0t": "7*pi/10",
+  "p1x": "2*sqrt(5/8 - sqrt(5)/8)",
+  "p1y": "1",
+  "p1t": "4*pi/5",
+  "p2x": "5 - 2*sqrt(5/8 - sqrt(5)/8)",
+  "p2y": "1",
+  "p2t": "0",
+  "p3x": "4",
+  "p3y": "-3*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - 3/2 + 3*sqrt(5/8 - sqrt(5)/8) + 7*sqrt(5)/2",
+  "p3t": "pi/10",
+  "p4x": "4",
+  "p4y": "-2*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - 3/2 + 6*sqrt(5/8 - sqrt(5)/8) + 7*sqrt(5)/2",
+  "p4t": "pi/2",
+  "p5x": "5/2",
+  "p5y": "-7/2 - 5*sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 + 5*sqrt(5/8 - sqrt(5)/8)/2 + 7*sqrt(5)/2",
+  "p5t": "7*pi/5",
+  "p6x": "1",
+  "p6y": "-3*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - 3/2 + 3*sqrt(5/8 - sqrt(5)/8) + 7*sqrt(5)/2",
+  "p6t": "7*pi/10"
+ },
+ "exact_floats": {
+  "score": 8.399864378993382
+ }
 }

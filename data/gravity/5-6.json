@@ -309,5 +309,29 @@
   0.3767008605982052,
   0.31428214495986995
  ],
- "height": 6.36728736
+ "height": 6.36728736,
+ "exact": "-5*sqrt(5)*sqrt(10 - 2*sqrt(5))/4 + 5*sqrt(10 - 2*sqrt(5))/4 + 10",
+ "exact_config": {
+  "p0x": "2*sqrt(5/8 - sqrt(5)/8)",
+  "p0y": "-1 + sqrt(5)",
+  "p0t": "9*pi/5",
+  "p1x": "-sqrt(5/8 - sqrt(5)/8) + 3*sqrt(5)*sqrt(5/8 - sqrt(5)/8)",
+  "p1y": "1",
+  "p1t": "0",
+  "p2x": "2*sqrt(5/8 - sqrt(5)/8)",
+  "p2y": "1 + sqrt(5)",
+  "p2t": "0",
+  "p3x": "5 - 2*sqrt(5/8 - sqrt(5)/8)",
+  "p3y": "-5*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - sqrt(5) + 5*sqrt(5/8 - sqrt(5)/8) + 11",
+  "p3t": "2*pi",
+  "p4x": "-3*sqrt(5)*sqrt(5/8 - sqrt(5)/8) + sqrt(5/8 - sqrt(5)/8) + 5",
+  "p4y": "-5*sqrt(5)*sqrt(5/8 - sqrt(5)/8) + 5*sqrt(5/8 - sqrt(5)/8) + 9",
+  "p4t": "9*pi/5",
+  "p5x": "5 - 2*sqrt(5/8 - sqrt(5)/8)",
+  "p5y": "-5*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - sqrt(5) + 5*sqrt(5/8 - sqrt(5)/8) + 9",
+  "p5t": "9*pi/5"
+ },
+ "exact_floats": {
+  "score": 6.367287359973195
+ }
 }

@@ -138,5 +138,20 @@
   0.5549581320874877,
   0.0
  ],
- "height": 3.537002265
+ "height": 3.537002265,
+ "exact": "-5*cos(3*pi/14) - 5*sin(pi/7) + 1 + 6*cos(2*pi/7) + 5*sin(3*pi/7)",
+ "exact_config": {
+  "p0x": "5/2",
+  "p0y": "-6 - 10*sin(pi/7) - 10*sin(pi/7)*cos(pi/7) + 20*sin(pi/7)*cos(pi/7)**2 + 12*cos(pi/7)**2",
+  "p0t": "13*pi/7",
+  "p1x": "-4*sin(pi/7) + 8*sin(pi/7)*cos(pi/7)**2",
+  "p1y": "1",
+  "p1t": "6*pi/7",
+  "p2x": "-8*sin(pi/7)*cos(pi/7)**2 + 4*sin(pi/7) + 5",
+  "p2y": "1",
+  "p2t": "6*pi/7"
+ },
+ "exact_floats": {
+  "score": 3.5370022641335797
+ }
 }

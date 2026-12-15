@@ -630,5 +630,41 @@
   2.55195242505635,
   1.701301616696098
  ],
- "height": 10.686135668
+ "height": 10.686135668,
+ "exact": "-sqrt(2*sqrt(5) + 10)/4 + sqrt(5)*sqrt(2*sqrt(5) + 10)/4 + 5*sqrt(2)*sqrt(5 - sqrt(5))/4 + 5*sqrt(10)*sqrt(5 - sqrt(5))/4",
+ "exact_config": {
+  "p0x": "4",
+  "p0y": "-5/2 - sqrt(5)*sqrt(5/8 - sqrt(5)/8) + 5*sqrt(5)/2 + 13*sqrt(5/8 - sqrt(5)/8)",
+  "p0t": "pi/10",
+  "p1x": "-21*sqrt(5)/4 - 15*sqrt(5/8 - sqrt(5)/8)/2 + 5*sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 + 61/4",
+  "p1y": "-5/4 + sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 + 9*sqrt(5/8 - sqrt(5)/8)/2 + 5*sqrt(5)/4",
+  "p1t": "9*pi/10",
+  "p2x": "4",
+  "p2y": "-3*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - 5/2 + 7*sqrt(5/8 - sqrt(5)/8) + 5*sqrt(5)/2",
+  "p2t": "pi/2",
+  "p3x": "-1 + sqrt(5)",
+  "p3y": "2*sqrt(5/8 - sqrt(5)/8)",
+  "p3t": "pi/10",
+  "p4x": "-41/4 - 5*sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 + 15*sqrt(5/8 - sqrt(5)/8)/2 + 21*sqrt(5)/4",
+  "p4y": "-5/4 + 3*sqrt(5)*sqrt(5/8 - sqrt(5)/8)/2 + 5*sqrt(5)/4 + 15*sqrt(5/8 - sqrt(5)/8)/2",
+  "p4t": "3*pi/2",
+  "p5x": "2*sqrt(5/8 - sqrt(5)/8) + sqrt(5)",
+  "p5y": "1",
+  "p5t": "6*pi/5",
+  "p6x": "4",
+  "p6y": "2*sqrt(5/8 - sqrt(5)/8) + 4*sqrt(5)*sqrt(5/8 - sqrt(5)/8)",
+  "p6t": "9*pi/10",
+  "p7x": "1",
+  "p7y": "-sqrt(5/8 - sqrt(5)/8) + 3*sqrt(5)*sqrt(5/8 - sqrt(5)/8)",
+  "p7t": "3*pi/2",
+  "p8x": "1",
+  "p8y": "-2*sqrt(5)*sqrt(5/8 - sqrt(5)/8) - 5/2 + 5*sqrt(5)/2 + 10*sqrt(5/8 - sqrt(5)/8)",
+  "p8t": "3*pi/2",
+  "p9x": "1",
+  "p9y": "5*sqrt(5/8 - sqrt(5)/8) + 5*sqrt(5)*sqrt(5/8 - sqrt(5)/8)",
+  "p9t": "19*pi/10"
+ },
+ "exact_floats": {
+  "score": 10.686135667536481
+ }
 }

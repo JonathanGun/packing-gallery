@@ -543,5 +543,38 @@
   1.408622653242104,
   1.1792759051426733
  ],
- "height": 8.895805812
+ "height": 8.895805812,
+ "exact": "-92*cos(pi/14)/7 - 2 + sin(3*pi/14)*tan(pi/7) + cos(31*pi/14) + 58*sin(pi/7)/7 + 6*cos(pi/7) + 122*cos(3*pi/14)/7",
+ "exact_config": {
+  "p0x": "-8*cos(pi/7)**2 - 6 - 3*sin(pi/7) + 8*sin(pi/7)*cos(pi/7)**2 + 15*cos(pi/7)",
+  "p0y": "-24*sin(pi/7)*cos(pi/7)**2 - 7 + 3*cos(pi/7) + 11*sin(pi/7) + 8*cos(pi/7)**2 + 20*sin(pi/7)*cos(pi/7)",
+  "p0t": "19*pi/14",
+  "p1x": "1",
+  "p1y": "-32*sin(pi/7)*cos(pi/7)**2 - 6 + 2*cos(pi/7) + 4*cos(pi/7)**2 + 10*sin(pi/7) + 40*sin(pi/7)*cos(pi/7)",
+  "p1t": "3*pi/2",
+  "p2x": "1",
+  "p2y": "-8 - 16*sin(pi/7)*cos(pi/7)**2 + 4*cos(pi/7) + 12*sin(pi/7) + 12*cos(pi/7)**2",
+  "p2t": "17*pi/14",
+  "p3x": "-8*sin(pi/7) + 1 + 16*sin(pi/7)*cos(pi/7)**2",
+  "p3y": "-6 - 68*sin(pi/7)/7 + 4*sin(pi/7)*cos(pi/7)/7 + 128*sin(pi/7)*cos(pi/7)**2/7 + 8*cos(pi/7)**2",
+  "p3t": "13*pi/14",
+  "p4x": "-4*sin(pi/7) + 8*sin(pi/7)*cos(pi/7)**2",
+  "p4y": "-9 - 24*sin(pi/7)*cos(pi/7)**2 + 4*cos(pi/7) + 16*sin(pi/7) + 12*cos(pi/7)**2",
+  "p4t": "9*pi/7",
+  "p5x": "-4*cos(pi/7) - 3 - 8*sin(pi/7)*cos(pi/7)**2 + 4*sin(pi/7)*cos(pi/7) + 12*cos(pi/7)**2",
+  "p5y": "1",
+  "p5t": "2*pi",
+  "p6x": "4",
+  "p6y": "-4*sin(pi/7) + 8*sin(pi/7)*cos(pi/7)**2",
+  "p6t": "15*pi/14",
+  "p7x": "-4*cos(pi/7) + 1 + 8*cos(pi/7)**2",
+  "p7y": "-368*sin(pi/7)*cos(pi/7)**2/7 - 2 + 6*cos(pi/7) + 150*sin(pi/7)/7 + 244*sin(pi/7)*cos(pi/7)/7",
+  "p7t": "5*pi/14",
+  "p8x": "4",
+  "p8y": "-12 - 108*sin(pi/7)/7 + 8*sin(pi/7)*cos(pi/7)/7 + 200*sin(pi/7)*cos(pi/7)**2/7 + 16*cos(pi/7)**2",
+  "p8t": "3*pi/14"
+ },
+ "exact_floats": {
+  "score": 8.895805811998793
+ }
 }

@@ -180,5 +180,23 @@
   0.9334971014668405,
   0.06650289853636338
  ],
- "height": 3.896384566
+ "height": 3.896384566,
+ "exact": "-24*cos(pi/7) - 10*cos(3*pi/14) - 10*sin(pi/7) - 2 + 10*cos(pi/14) + 48*sin(3*pi/14)",
+ "exact_config": {
+  "p0x": "-12*sin(pi/7) + 24*sin(pi/7)*cos(pi/7)**2",
+  "p0y": "1",
+  "p0t": "6*pi/7",
+  "p1x": "-24*sin(pi/7)*cos(pi/7)**2 + 5 + 12*sin(pi/7)",
+  "p1y": "-51 - 24*cos(pi/7) - 20*sin(pi/7) - 20*sin(pi/7)*cos(pi/7) + 40*sin(pi/7)*cos(pi/7)**2 + 96*cos(pi/7)**2",
+  "p1t": "pi",
+  "p2x": "-8*sin(pi/7)*cos(pi/7)**2 + 4*sin(pi/7) + 5",
+  "p2y": "-51 - 24*cos(pi/7) - 20*sin(pi/7) - 20*sin(pi/7)*cos(pi/7) + 40*sin(pi/7)*cos(pi/7)**2 + 96*cos(pi/7)**2",
+  "p2t": "11*pi/7",
+  "p3x": "-4*sin(pi/7) + 8*sin(pi/7)*cos(pi/7)**2",
+  "p3y": "1",
+  "p3t": "0"
+ },
+ "exact_floats": {
+  "score": 3.8963845655235074
+ }
 }
