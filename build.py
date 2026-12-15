@@ -337,7 +337,10 @@ def pick(recs, num, want): return next((r for r in recs if num(r) == want), recs
 
 def closed_form(e):
     """SymPy's string of a proven value, as text: sqrt(3) as √3, pi as π, no * signs."""
-    return re.sub(r"sqrt\((\d+)\)", r"√\1", e).replace("sqrt(", "√(").replace("pi", "π").replace("*", "")
+    e = re.sub(r"(\d+)\*\*\(1/4\)", r"∜\1", e)  # powers first: 3**(1/4) as ∜3, x**2 as x², x**(3/2) as x^(3/2)
+    e = re.sub(r"\*\*2(?![\d.])", "²", e).replace("**", "^")
+    e = re.sub(r"sqrt\((\d+)\)", r"√\1", e).replace("sqrt(", "√(").replace("pi", "π")
+    return re.sub(r"(?<=\d)\*(?=\d)", "·", e).replace("*", "")  # √2·3 stays apart; other products just touch
 
 
 def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # rounded up, so it never claims more than was proven
