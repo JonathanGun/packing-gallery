@@ -1,0 +1,217 @@
+# Klein bottle and Moebius strip: n regular N-gons of side 1 on the cell [0, L)^2 with flipped gluing; minimize L.
+#   uv run -q --with numpy --with scipy python3 problems/surfaces/solve.py klein 4 9 --seconds 60
+#   uv run -q --with numpy --with scipy --with mpmath python3 problems/surfaces/solve.py --selftest
+# z holds the n poses and the separating lines; full(z, L) adds the copies of every piece in the cells around the cell
+# (geometry.image), and the hinges of problems/mixed/solve.py keep each piece apart from every copy near it. A copy's
+# pose is +-x + const, +-y + const, +-theta + const, so the gradient comes back with those signs. Moebius walls: every
+# vertex of a piece keeps 0 <= y <= L with the hinge margin. Writes data/<surface>/<N>-<n>.json when it beats the file.
+import argparse, importlib.util, json, math, sys, time
+from datetime import date
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parent))
+from geometry import image, offsets, SURFACES
+_spec = importlib.util.spec_from_file_location("mixed_solve", HERE.parents[1] / "mixed" / "solve.py")
+mixed = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(mixed)
+DATA = HERE.parents[2] / "data"
+DELTA = mixed.DELTA
+REACH = 0.6  # slack over two circumradii for the near pairs, as mixed.Pruned
+
+
+class Surface(mixed.Prob):
+    def __init__(self, surface, N, n, Lmin):
+        """Lmin: the smallest L the run can reach (it fixes how many cells of copies are needed)."""
+        self.surface, self.N, self.n = surface, N, n
+        self.cells = [(0, 0)] + [c for c in offsets(surface, 2 * mixed.circumradius(N) + REACH, Lmin) if c != (0, 0)]
+        C = len(self.cells)
+        sx = np.array([[-1.0 if surface == "klein" and b % 2 else 1.0] * n for a, b in self.cells]).ravel()
+        sy = np.array([[-1.0 if surface == "mobius" and a % 2 else 1.0] * n for a, b in self.cells]).ravel()
+        self.sx, self.sy, self.st = sx, sy, sx * sy  # x -> -x and y -> -y both turn theta to -theta (+ const)
+        self.ns, self.shape, self.m, self.unit, self.delta = [N] * (n * C), "square", n * C, "side", DELTA
+        rho = mixed.circumradius(N)
+        a = math.pi / 2 + 2 * math.pi * np.arange(N) / N
+        self.off = np.tile(np.stack([rho * np.cos(a), rho * np.sin(a)], 1), (self.m, 1))
+        self.own, self.nv = np.repeat(np.arange(self.m), N), self.m * N
+        self.rho = np.full(self.m, rho)
+        # pairs: original i with every copy of j > i, and with the copies of itself outside the cell
+        self.pairs = [(i, c * n + j) for i in range(n) for c in range(C) for j in range(n) if j > i or (j == i and c > 0)]
+        self.q = len(self.pairs)
+        pi_, pj_ = np.array([p[0] for p in self.pairs]), np.array([p[1] for p in self.pairs])
+        k = np.arange(N)
+        self.P0 = np.repeat(np.arange(self.q), 2 * N)
+        self.V0 = np.stack([pi_[:, None] * N + k, pj_[:, None] * N + k], 1).reshape(self.q, 2 * N).ravel()
+        self.S0 = np.tile(np.r_[np.ones(N), -np.ones(N)], self.q)
+        self.pi, self.pj = pi_, pj_
+        self.P, self.V, self.S, self.far = self.P0, self.V0, self.S0, np.zeros(0, int)
+
+    def full(self, z, L):
+        """Poses of every copy (cell-major), then the lines."""
+        n = self.n
+        x, y, t = z[:n], z[n:2 * n], z[2 * n:3 * n]
+        X, Y, T = [], [], []
+        for a, b in self.cells:
+            cx, cy, ct = image(self.surface, L, x, y, t, a, b)
+            X.append(cx); Y.append(cy); T.append(ct)
+        return np.concatenate([np.concatenate(X), np.concatenate(Y), np.concatenate(T), z[3 * n:]])
+
+    def gaps(self, zm):
+        m = self.m
+        return np.hypot(zm[self.pi] - zm[self.pj], zm[m + self.pi] - zm[m + self.pj]) - 2 * self.rho[0]
+
+    def activate(self, z, L):
+        near = self.gaps(self.full(z, L)) < REACH
+        rows = near[self.P0]
+        self.P, self.V, self.S = self.P0[rows], self.V0[rows], self.S0[rows]
+        self.far = np.where(~near)[0]
+
+    def walls(self, z, L):
+        """Moebius wall hinges on the vertices of the originals: value and gradient in (x, y, theta) of the n pieces."""
+        n, N = self.n, self.N
+        if self.surface != "mobius": return 0.0, np.zeros(3 * n)
+        t = z[2 * n:3 * n][:, None] + math.pi / 2 + 2 * math.pi * np.arange(N) / N
+        R = self.rho[0]
+        wy = z[n:2 * n][:, None] + R * np.sin(t)
+        lo, hi = np.maximum(-wy + DELTA, 0), np.maximum(wy - L + DELTA, 0)
+        f = (lo * lo).sum() + (hi * hi).sum()
+        dwy = -2 * lo + 2 * hi
+        g = np.concatenate([np.zeros(n), dwy.sum(1), (dwy * R * np.cos(t)).sum(1)])
+        return f, g
+
+    def fg(self, z, L):
+        n, m = self.n, self.m
+        f, g = mixed.Prob.fg(self, self.full(z, L), math.inf)
+        C = len(self.cells)
+        gx, gy, gt = (g[k * m:(k + 1) * m] for k in range(3))
+        red = lambda h, s: (h * s).reshape(C, n).sum(0)
+        fw, gw = self.walls(z, L)
+        return f + fw * 1e10, np.concatenate([red(gx, self.sx) + gw[:n] * 1e10, red(gy, self.sy) + gw[n:2 * n] * 1e10,
+                                              red(gt, self.st) + gw[2 * n:] * 1e10, g[3 * m:]])
+
+    def viol(self, z, L):
+        zm = self.full(z, L)
+        if (self.gaps(zm)[self.far] <= DELTA).any(): return 1.0
+        m, q = self.m, self.q
+        wx, wy, _, _ = self.verts(zm)
+        phi, cc = zm[3 * m:3 * m + q], zm[3 * m + q:]
+        h = self.S * (np.cos(phi)[self.P] * wx[self.V] + np.sin(phi)[self.P] * wy[self.V] - cc[self.P]) + DELTA
+        v = h.max(initial=-1)
+        if self.surface == "mobius":
+            ow = wy[:self.n * self.N]
+            v = max(v, (np.maximum(-ow, ow - L) + DELTA).max())
+        return v
+
+    def repair(self, z, L, iters=3000):
+        self.activate(z, L)
+        return mixed.Prob.repair(self, z, L, iters)
+
+    def lines(self, z, L, only=None):
+        zm = mixed.Prob.lines(self, self.full(z, L), only)
+        z = z.copy(); z[3 * self.n:] = zm[3 * self.m:]
+        return z
+
+    def descend(self, z, L, step=0.03, minstep=2e-8, deadline=math.inf):
+        z, ok = self.repair(z, L)
+        while not ok:
+            L *= 1.05; z = self.lines(z, L); z, ok = self.repair(z, L)
+        while step > minstep and time.time() < deadline:
+            z2, ok = self.repair(z, L * (1 - step))
+            if ok: z, L, step = z2, L * (1 - step), min(step * 1.5, 0.05)
+            else: step /= 2
+        return z, L
+
+    def random(self, rng):
+        n = self.n
+        L = math.sqrt(n * mixed.area(self.N) / 0.45) + 0.5
+        z = np.zeros(3 * n + 2 * self.q)
+        z[:2 * n] = rng.uniform(0, L, 2 * n)
+        z[2 * n:3 * n] = rng.uniform(0, 2 * math.pi, n)
+        return self.lines(z, L), L
+
+
+def wrap(surface, L, x, y, t):
+    """The same piece, as the copy whose centre is in the cell."""
+    if surface == "klein":
+        b = -math.floor(y / L); x, y, t = image(surface, L, x, y, t, 0, b)
+        a = -math.floor(x / L); x, y, t = image(surface, L, x, y, t, a, 0)
+    else:
+        a = -math.floor(x / L); x, y, t = image(surface, L, x, y, t, a, 0)
+    return [min(max(x, 0.0), L), min(max(y, 0.0), L), t % (2 * math.pi)]
+
+
+def save(prob, z, L, path):
+    n = prob.n
+    poses = [wrap(prob.surface, L, z[i], z[n + i], z[2 * n + i]) for i in range(n)]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"id": f"{prob.surface}/{prob.N}/{n}", "surface": prob.surface, "N": prob.N, "n": n, "score": L,
+                                "holder": "Jonathan Gunawan", "date": date.today().isoformat(), "config": {"poses": poses}}))
+
+
+def existing(path):
+    try: return json.loads(path.read_text())["score"]
+    except (OSError, ValueError, KeyError): return math.inf
+
+
+def grid(surface, k, path):
+    """k x k axis-aligned unit squares on the k x k cell: both gluings map the grid onto itself."""
+    poses = [[i + 0.5, j + 0.5, math.pi / 4] for i in range(k) for j in range(k)]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"id": f"{surface}/4/{k * k}", "surface": surface, "N": 4, "n": k * k, "score": float(k),
+                                "holder": "Jonathan Gunawan", "date": date.today().isoformat(), "trivial": True, "config": {"poses": poses}}))
+    return float(k)
+
+
+def run(surface, N, n, seconds, rngseed=None, path=None, quiet=False):
+    path = path or DATA / surface / f"{N}-{n}.json"
+    if N == 4 and math.isqrt(n) ** 2 == n: return grid(surface, math.isqrt(n), path)
+    rng = np.random.default_rng(rngseed)
+    prob = Surface(surface, N, n, math.sqrt(n * mixed.area(N)))
+    t0, best, bz, tries = time.time(), math.inf, None, 0
+    while time.time() - t0 < seconds:
+        tries += 1
+        if bz is None or rng.random() < 0.3: z, L = prob.random(rng)
+        else:  # basin hop: re-place one piece
+            z = bz.copy(); i = int(rng.integers(n))
+            z[i], z[n + i], z[2 * n + i] = rng.uniform(0, best), rng.uniform(0, best), rng.uniform(0, 2 * math.pi)
+            L = best * 1.03; z = prob.lines(z, L, {i})
+        z, L = prob.descend(z, L, deadline=t0 + seconds)
+        if L < best - 1e-10:
+            best, bz = L, z
+            if not quiet: print(f"{time.time() - t0:7.1f}s try {tries}: {surface} N={N} n={n} {L:.9f}", flush=True)
+            if L < existing(path) - 1e-10: save(prob, z, L, path)
+    if not quiet: print(f"done {surface} N={N} n={n} best {best:.9f} tries {tries} in {time.time() - t0:.0f}s", flush=True)
+    return best
+
+
+def selftest():
+    import tempfile
+    from verify import check
+    tmp = Path(tempfile.mkdtemp())
+    prob = Surface("klein", 5, 3, 3.0); rng = np.random.default_rng(1)
+    z, L = prob.random(rng); L *= 0.6
+    prob.activate(z, L)
+    f, g = prob.fg(z, L); e = 1e-7
+    num = np.array([(prob.fg(z + e * np.eye(len(z))[i], L)[0] - prob.fg(z - e * np.eye(len(z))[i], L)[0]) / (2 * e) for i in range(len(z))])
+    assert np.allclose(num, g, rtol=1e-4, atol=1e-5 * max(1, abs(g).max())), abs(num - g).max()
+    for surf in SURFACES:  # n = k^2 squares are the k x k grid, built directly (density 1, so optimal)
+        assert run(surf, 4, 9, 1, path=tmp / f"g{surf}.json", quiet=True) == 3.0
+        assert check(json.loads((tmp / f"g{surf}.json").read_text())) >= 3.0
+    b = run("klein", 3, 2, 20, rngseed=0, path=tmp / "k.json", quiet=True)
+    check(json.loads((tmp / "k.json").read_text()))
+    b2 = run("mobius", 3, 2, 20, rngseed=0, path=tmp / "m.json", quiet=True)
+    check(json.loads((tmp / "m.json").read_text()))
+    print("selftest ok", b, b2)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("surface", nargs="?", choices=SURFACES)
+    ap.add_argument("N", nargs="?", type=int)
+    ap.add_argument("n", nargs="?", type=int)
+    ap.add_argument("--seconds", type=float, default=60)
+    ap.add_argument("--rng", type=int)
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest: selftest(); sys.exit()
+    run(a.surface, a.N, a.n, a.seconds, a.rng)
