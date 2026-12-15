@@ -651,6 +651,73 @@ def consecutive_category():
     }
 
 
+# ---------- classic: PolyPack's best N-gons (side 1) or circles (diameter 1) in the smallest M-gon or circle, n = 1..100 ----------
+CLASSIC = {0: "circle", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon"}
+CLASSIC_THUMB = 10
+
+
+def classic_holder(h):
+    """Literature holders as short names."""
+    if h.startswith("Eckard Specht"): return "Packomania (Specht)"
+    if h.startswith("Erich Friedman"): return "Friedman's Packing Center"
+    if h.startswith("PolyPack (derived"): return "PolyPack (derived)"
+    return h.split(",")[0] if h.startswith("David Ellsworth") else h
+
+
+def draw_classic(rec, px=480):
+    """SVG of one record: the container (side size, or diameter size for a circle; vertex k at phi - pi/2 + pi/M + 2 pi k/M,
+    the PolyPack convention) and the pieces (side 1, vertex k at theta + pi/2 + 2 pi k/N; circles of diameter 1)."""
+    N, M, C = rec["N"], rec["M"], rec["container"]
+    R = C["size"] / 2 if M == 0 else C["size"] / (2 * math.sin(math.pi / M))
+    s, T = view(R * 1.02, px, C["cx"], C["cy"])
+    sw = stroke(s)
+    if M == 0: box = f'<circle cx="{T(C["cx"], C["cy"])[0]}" cy="{T(C["cx"], C["cy"])[1]}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>'
+    else:
+        phi = rec.get("container_phi", 0)
+        V = [(C["cx"] + R * math.cos(phi - math.pi / 2 + math.pi / M + 2 * math.pi * k / M), C["cy"] + R * math.sin(phi - math.pi / 2 + math.pi / M + 2 * math.pi * k / M)) for k in range(M)]
+        box = f'<polygon points="{pts(T, V)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+    if N == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, *_ in rec["pieces"])
+    else: pieces = "".join(poly(COLOR[N], T, piece(N, x, y, t)) for x, y, t in rec["pieces"])
+    return frame(px, box + pieces_g(sw, pieces))
+
+
+def classic_category():
+    pairs = {(p["N"], p["M"]): p for p in json.loads((ROOT / "data" / "classic" / "pairs.json").read_text())} \
+        if (ROOT / "data" / "classic" / "pairs.json").exists() else {}
+    pages = []
+    for N in CLASSIC:
+        for M in CLASSIC:
+            recs = sorted((dict(r, _id=f.stem) for f in (ROOT / "data" / "classic").glob(f"{N}-{M}-*.json")
+                           for r in [json.loads(f.read_text())] if r.get("pieces")), key=lambda r: r["n"])
+            if not recs: continue
+            pr = pairs.get((N, M), {})
+            title = pr.get("title", f"{CLASSIC[N].capitalize()}s in {CLASSIC[M].capitalize()}s")
+            pages.append({"slug": f"classic/{CLASSIC[N]}s-in-{CLASSIC[M]}s", "title": title, "short": f"In {CLASSIC[M]}s",
+                          "group": f"{CLASSIC[N].capitalize()}s", "records": recs, "thumb": pick(recs, lambda r: r["n"], CLASSIC_THUMB),
+                          "friedman": pr.get("friedman"), "gaps": pr.get("gaps", []), "N": N, "M": M})
+    board = lambda r: f'href="{html.escape(r["polypack_url"])}" target="_blank" rel="noopener"'
+    proven = lambda r: (r.get("literature") or {}).get("status") == "proven" or r["density"] >= 1 - 1e-5
+    return {
+        "key": "classic", "title": "Classic packings", "better": None,
+        "blurb": ('Best known packings of circles and regular polygons in a circle or regular polygon, from '
+                  '<a href="https://polypack.fly.dev/">PolyPack</a> and '
+                  '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.'),
+        "pages": pages, "draw": draw_classic, "num": lambda r: r["n"], "href": board,
+        "value": lambda r: r["score"], "vname": lambda r: "d" if r["M"] == 0 else "s", "density": lambda r: r["density"],
+        "optimal": proven, "chart": [("density", None)],
+        "alt": lambda pg, r: f'{r["n"]} {html.escape(pg["title"].lower())}',
+        "desc": lambda pg: f"Best known packings of {pg['title'].lower()}, n = 1 to 100.",
+        "lede": lambda pg: (f'{"Circles of diameter 1" if pg["N"] == 0 else CLASSIC[pg["N"]].capitalize() + "s of side 1"} in the smallest '
+                            f'{CLASSIC[pg["M"]]}, of {"diameter d" if pg["M"] == 0 else "side s"}. Best known packings from '
+                            '<a href="https://polypack.fly.dev/">PolyPack</a>. Click one to open its board.'),
+        "links": lambda pg: ([f'<a href="{pg["friedman"]["url"]}">{html.escape(pg["friedman"]["title"])} on Erich Friedman\'s Packing Center</a>']
+                             if pg.get("friedman") else []),
+        "spans": lambda pg, r: [f'{"d" if r["M"] == 0 else "s"} = {r["score"]:.6f}', f'density {dens_fmt(r["density"])}',
+                                html.escape(classic_holder(r["holder"]))],
+        "no_checker": True,
+    }
+
+
 # ---------- shrinking: k-gons of sides 0.9^i, i < n, in the smallest k-gon (problems/shrinking) ----------
 def draw_shrinking(rec, px=480):
     """SVG of one packing: the container k-gon (flat base) and the pieces, larger pieces more opaque."""
@@ -871,7 +938,7 @@ def curved_category(reuleaux=False):
     return cat
 
 
-CATEGORIES = [torus_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
+CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
               consecutive_category, shrinking_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
@@ -931,6 +998,7 @@ CSS = """
   .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
   .vtip .vot { color: var(--opt); font-weight: 600; }
   .grid.big figure { position: relative; }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
           -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
@@ -1093,8 +1161,12 @@ def category_page(cat, pg, ver):
                    cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
                    tier(cat, r))
             for name, r in zip(ver, pg["records"])]
-    links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
-                                                                f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
+    for n in pg.get("gaps", []):  # a proven value with no published coordinates: a caption, no picture
+        at = next((i for i, r in enumerate(pg["records"]) if cat["num"](r) > n), len(figs))
+        figs.insert(at, f'<figure id="{label}{n}" class="gap"><div class="nopic">no coordinates published</div>'
+                        f'<figcaption><b>{label} = {n}</b><span>proven, see the link below</span></figcaption></figure>')
+    links = " · ".join(cat.get("links", lambda pg: [])(pg) + ([] if cat.get("no_checker") else [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>'])
+                       + [f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
     better = cat.get("better", "smaller")
     return (header(pg["title"], cat["lede"](pg)) + chart(cat, pg) + grid(figs, big=True) + para(links)
             + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else ""))
