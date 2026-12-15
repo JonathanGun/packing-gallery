@@ -468,4 +468,15 @@ if __name__ == "__main__":
         for f in args[1:]:
             if "exact" in json.loads(Path(f).read_text()): check(f); print("ok ", f)
         sys.exit()
-    for f in args: print(f, run(f), flush=True)
+    secs = int(args.pop(args.index("--seconds") + 1)) if "--seconds" in args else 0  # per file; then give up on it
+    if "--seconds" in args: args.remove("--seconds")
+    import signal
+    def timeout(*_): raise TimeoutError
+    signal.signal(signal.SIGALRM, timeout)
+    for f in args:
+        if "exact" in json.loads(Path(f).read_text()): print(f, "already exact", flush=True); continue
+        signal.alarm(secs)
+        try: out = run(f)
+        except TimeoutError: out = f"gave up after {secs} s"
+        signal.alarm(0)
+        print(f, out, flush=True)
