@@ -210,10 +210,13 @@ def nice_ticks(lo, hi, k=4):
     return [round(first + i * step, 10) for i in range(int((hi - first) / step + 1e-9) + 1)]
 
 
-def viz(ns, panels):
+def viz(ns, panels, opt=None, opt_label=""):
     """Charts stacked on one n axis, one series each. A panel is a dict: name, vals, fmt (value -> tooltip text) and
     optional refs [(value, or one value per n, label)] drawn dashed; log puts it on a log scale, where values at or above
-    cap (or infinite) sit on the top edge labelled top. Hover or focus a column for its values; click to jump to it."""
+    cap (or infinite) sit on the top edge labelled top. Hover or focus a column for its values; click to jump to it.
+    opt flags the proven optimal n: on the density panel they get a ring in the optimal colour, with a legend opt_label,
+    and the tooltip says so."""
+    opt = opt or [False] * len(ns)
     W, left, right, H, gap = 640, 52, 16, 104, 46
     lo_n, hi_n = min(ns), max(ns)
     X = lambda n: round(left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5), 2)
@@ -249,8 +252,13 @@ def viz(ns, panels):
                 out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(v)}" y2="{Y(v)}" class="vr"/>'
                            f'<text x="{W - right}" y="{Y(v) - 5}" class="vk" text-anchor="end">{label}</text>')
         pts = [(X(n), Y(v)) for n, v in zip(ns, pn["vals"])]
+        hit = pn["name"] == "density" and any(opt)
         out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
-                   + "".join(f'<circle cx="{a}" cy="{b}" r="4" class="vd"/>' for a, b in pts))
+                   + "".join(f'<circle cx="{a}" cy="{b}" r="4" class="vd"/>' if not (hit and o) else
+                             f'<circle cx="{a}" cy="{b}" r="6" class="vo"/><circle cx="{a}" cy="{b}" r="2.5" class="vp"/>' for (a, b), o in zip(pts, opt)))
+        if hit:  # legend: the mark and its meaning, on the panel's title line
+            out.append(f'<circle cx="{left + 66}" cy="{top - 14}" r="5" class="vo"/><circle cx="{left + 66}" cy="{top - 14}" r="2" class="vp"/>'
+                       f'<text x="{left + 76}" y="{top - 10}" class="vk">{opt_label}</text>')
     bottom = 26 + (len(panels) - 1) * (H + gap) + H
     for t in nice_ticks(lo_n, hi_n, 5):
         if lo_n <= t <= hi_n: out.append(f'<text x="{X(t)}" y="{bottom + 16}" class="vk" text-anchor="middle">{t:g}</text>')
@@ -259,10 +267,10 @@ def viz(ns, panels):
     step = max((W - left - right) / max(len(ns) - 1, 1), 12)
     rows = [[pn["fmt"](v) for pn in panels for v in [pn["vals"][i]]] for i in range(len(ns))]
     for i, n in enumerate(ns):  # one column per n: the hit target spans every panel, wider than the dot
-        label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i]))
+        label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i])) + (", optimal" if opt[i] else "")
         out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, {html.escape(label)}">'
                    f'<rect x="{X(n) - step / 2:.2f}" y="16" width="{step:.2f}" height="{bottom - 12}" fill="transparent"/></a>')
-    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] for i, n in enumerate(ns)], separators=(",", ":"))
+    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] + ([1] if opt[i] else []) for i, n in enumerate(ns)], separators=(",", ":"))
     names = json.dumps([pn["name"] for pn in panels])
     return (f"  <div class=\"viz\" data-pts='{html.escape(data, quote=False)}' data-names='{html.escape(names, quote=False)}'>"
             f'<svg viewBox="0 0 {W} {bottom + 40}" role="img" aria-label="{" and ".join(pn["name"] for pn in panels)} for each n">'
@@ -284,7 +292,8 @@ VIZ_JS = """  <script>
       cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
       hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
-      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      var o = document.createElement('div'); o.className = 'vot'; o.textContent = 'optimal';
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
       tip.hidden = false;
       var x = p[2] * k, w = tip.offsetWidth;
       tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
@@ -315,6 +324,9 @@ def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # round
 def dens_fmt(v): return f"{v:.4f}"
 
 
+def fills(density): return lambda r: density(r) >= 1 - 1e-9  # optimal hook: the pieces fill the container, nothing can be smaller
+
+
 def chart(cat, pg):
     """The category's chart panels for this page: each a metric hook (value, density or shape) plus its dashed refs."""
     spec = cat.get("chart", [])
@@ -328,7 +340,8 @@ def chart(cat, pg):
         else: pn = dict({"name": cat["sname"], "fmt": cat["sfmt"]}, **cat.get("saxis", {}))
         pn.update(vals=vals, refs=full(vals) if refs is None else refs(recs))
         panels.append(pn)
-    return viz([cat["num"](r) for r in recs], panels)
+    opt = [cat.get("optimal", lambda r: False)(r) for r in recs]
+    return viz([cat["num"](r) for r in recs], panels, opt, cat.get("opt_label", "optimal (fills the container)"))
 
 
 def spans(cat, pg, r):
@@ -342,11 +355,27 @@ def spans(cat, pg, r):
 TORUS_INTRO = {"sq": "Square torus of side L.", "hex": "Hexagonal torus, lattice points L apart.", "free": "Any lattice; the size is the square root of its cell area."}
 
 
+# Where the densest plane packing cannot fit the torus: the triangular lattice (behind the triangle and hexagon tilings and
+# the disk lattice) has no square sublattice, and the square lattice has no hexagonal one.
+UNREACHABLE = {("sq", 0), ("sq", 3), ("sq", 6), ("hex", 4)}
+PLANE_PROVEN = {0, 3, 4, 5, 6}  # plane maxima that are theorems: disks (Fejes Toth), the three tilings, pentagons (Hales and Kusner)
+
+
+def torus_optimal(r):
+    """A torus packing is a periodic plane packing, so one at the proven plane maximum is optimal."""
+    ref = PLANE_DENSITY.get(r["N"], (None,))[0]
+    if r["N"] not in PLANE_PROVEN or r["family"] == "free" or torus_density(r) < ref * (1 - 1e-9): return False
+    if (r["family"], r["N"]) in UNREACHABLE: print(f"BUG: torus {r['family']}-{r['N']} P={r['P']} reaches a density this torus cannot hold"); return False
+    return True
+
+
 def torus_chart(pg):
     recs = pg["records"]
-    if recs[0]["family"] not in ("sq", "hex"): return []
-    ref, name = PLANE_DENSITY.get(recs[0]["N"], (None, ""))
-    return [("value", lambda recs: []), ("density", lambda recs: [(ref, name if ref == 1 else f"{name} {ref:.4f}")] if ref else [])]
+    fam, N = recs[0]["family"], recs[0]["N"]
+    if fam not in ("sq", "hex"): return []
+    ref, name = PLANE_DENSITY.get(N, (None, ""))
+    if (fam, N) in UNREACHABLE: name = "plane density, not reachable on this torus"
+    return [("value", lambda recs: []), ("density", lambda recs: [(ref, name if ref == 1 or (fam, N) in UNREACHABLE else f"{name} {ref:.4f}")] if ref else [])]
 
 
 def torus_category():
@@ -366,6 +395,7 @@ def torus_category():
                   "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "href": board,
         "value": lambda r: r["score"], "vname": lambda r: "L" if r["family"] != "free" else "√|det|", "density": torus_density,
+        "optimal": torus_optimal, "opt_label": "optimal (reaches plane density)",
         "alt": lambda pg, r: f'{r["P"]} {html.escape(pg["title"].lower())}',
         "desc": lambda pg: f"Best known packings of {pg['title'].lower()}.",
         "lede": lambda pg: (f'{TORUS_INTRO[pg["slug"].split("/")[1].split("-")[0]]} Best known packings from '
@@ -508,6 +538,9 @@ def draw_ring(rec, px=480):
     return frame(px, ring + pieces_g(sw, polys))
 
 
+def ring_density(r): return r["n"] * piece_area(r["k"]) / r["score"]
+
+
 def ring_category():
     pages = [{"slug": f"ring/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a ring", "short": SHAPE[k].capitalize(),
               "shape": SHAPE[k], "records": recs, "thumb": max(recs, key=lambda r: r["r"])} for k, recs in per_k("ring", "ring-{k}-*.json")]  # the widest hole
@@ -515,7 +548,7 @@ def ring_category():
         "key": "ring", "title": "Polygons in a ring",
         "blurb": "Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.",
         "pages": pages, "draw": draw_ring, "num": lambda r: r["n"],
-        "value": lambda r: r["score"], "vname": lambda r: "area", "density": lambda r: r["n"] * piece_area(r["k"]) / r["score"],
+        "value": lambda r: r["score"], "vname": lambda r: "area", "density": ring_density, "optimal": fills(ring_density),
         "chart": [("density", None)],
         "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} in a ring',
         "extra": lambda pg, r: [f'r = {r["r"]:.4f}, R = {r["R"]:.4f}'],
@@ -541,6 +574,9 @@ def draw_consecutive(rec, px=480):
                      f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>')
 
 
+def consec_density(r): return sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2
+
+
 def consecutive_category():
     recs = records("consecutive", "tri-*.json", lambda r: r["n"])
     pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "Triangles",
@@ -551,7 +587,7 @@ def consecutive_category():
         "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "s",
-        "density": lambda r: sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2, "chart": [("density", None)],
+        "density": consec_density, "optimal": fills(consec_density), "chart": [("density", None)],
         "alt": lambda pg, r: f'Triangles of sides 1 to {r["n"]} in a triangle',
         "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
         "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
@@ -662,6 +698,7 @@ def curved_metrics(free, fixed_name):
          "density": lambda r: r["count"] * piece_area(PIECE[r["piece"]]) / curved_area(r["container"]),
          "alt": lambda pg, r: f'{r["count"]} {pg["shape"]} in a {pg["box"]}'}
     m["chart"] = [("shape", None), ("density", None)] if free else [("density", None)]
+    m["optimal"] = fills(m["density"])
     return m
 
 
@@ -726,8 +763,8 @@ CATEGORIES = [torus_category, lambda: reuleaux_category(True), reuleaux_category
 
 # ---------- pages ----------
 CSS = """
-  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #f47230; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #e76624; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
@@ -773,6 +810,11 @@ CSS = """
   .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
           font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: none; stroke: var(--opt); stroke-width: 2.5; }
+  .viz .vp { fill: var(--opt); }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .grid.big figure { position: relative; }
+  .opt { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; font-weight: 600; background: var(--opt); color: #191919; }
 """
 
 
@@ -833,9 +875,10 @@ def para(text): return f'  <p>{text}</p>\n'
 def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">\n' + "\n".join(items) + "\n  </div>\n"
 
 
-def figure(fid, img, alt, title, lines, href=None):
-    """One picture on a category page with its caption; with href the picture and the title link out."""
-    pic = f'<img src="{img}" loading="lazy" alt="{alt}">'
+def figure(fid, img, alt, title, lines, href=None, optimal=False):
+    """One picture on a category page with its caption; with href the picture and the title link out. A proven optimal
+    packing gets a chip in the picture's top-right corner."""
+    pic = f'<img src="{img}" loading="lazy" alt="{alt}">' + ('<span class="opt">optimal</span>' if optimal else "")
     title = f'<a {href}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'{pic}<figcaption><b>{title}</b>'
     return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
 
@@ -888,7 +931,8 @@ def pictures(cat, pg):
 def category_page(cat, pg, ver):
     label = cat.get("label", "n")
     figs = [figure(f"{label}{cat['num'](r)}", ver[name], cat["alt"](pg, r), f"{label} = {cat['num'](r)}",
-                   cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None)
+                   cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
+                   cat.get("optimal", lambda r: False)(r))
             for name, r in zip(ver, pg["records"])]
     links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
                                                                 f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])

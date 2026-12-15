@@ -14,8 +14,8 @@
 <title>Octagons in a cup</title>
 <meta name="description" content="Smallest known open square cup holding n octagons of inradius 1, balanced with no friction.">
 <style>
-  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #f47230; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #e76624; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
@@ -61,6 +61,11 @@
   .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
           font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: none; stroke: var(--opt); stroke-width: 2.5; }
+  .viz .vp { fill: var(--opt); }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .grid.big figure { position: relative; }
+  .opt { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; font-weight: 600; background: var(--opt); color: #191919; }
 </style>
 </head>
 <body>
@@ -82,7 +87,8 @@
       cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
       hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
-      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      var o = document.createElement('div'); o.className = 'vot'; o.textContent = 'optimal';
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
       tip.hidden = false;
       var x = p[2] * k, w = tip.offsetWidth;
       tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
