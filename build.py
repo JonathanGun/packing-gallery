@@ -373,7 +373,7 @@ TIER_WORDS = {"trivial": ("Trivial", "optimal for an obvious reason, like a perf
 def trivial(cat, r):
     """Why a record is optimal for an obvious reason ("" when its data just says so), or None: marked trivial, one piece
     the shape of its container, or a perfect fill (fills)."""
-    if r.get("trivial"): return ""
+    if r.get("trivial"): return "r = 0" if r.get("r") == 0 else ""  # flowers: the hub shrinks to a point
     if r.get("n") == 1 and r.get("N", -1) == r.get("M"): return "one piece"
     if "density" in cat and fills(cat["density"])(r): return "perfect fill"
     return None
@@ -1157,7 +1157,7 @@ def curved_category(reuleaux=False):
         def refs(recs):
             n = recs[0]["container"]["n"]
             return [(0.0, "flat"), (2 * math.sin(math.pi / n), "circle")] + ([(2 * math.sin(math.pi / (2 * n)), "Reuleaux")] if n % 2 else [])
-        cat.update(shape=lambda r: r["container"]["tau"], sname="curvature × side", sfmt=lambda v: f"{v:+.4f}")
+        cat.update(shape=lambda r: r["container"]["tau"], sname="curvature × side", sfmt=gain4)
         cat["chart"] = [("shape", refs), ("density", None)]
     return cat
 
