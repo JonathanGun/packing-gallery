@@ -473,7 +473,7 @@ def torus_category():
     }
     # site scores to the nearest 1e-6, or my closed form where verify_exact.py proved one, with the holder
     cat["spans"] = lambda pg, r: [spans(cat, pg, r)[0] if "exact" in r else f'{cat["vname"](r)} = {r["score"]:.6f}', f'density {dens_fmt(torus_density(r))}',
-                                  html.escape(r["holder"]) + (f", {r['date']}" if r.get("date") else "")]
+                                  html.escape(classic_holder(r["holder"])) + (f", {r['date']}" if r.get("date") else "")]
     return cat
 
 
@@ -539,7 +539,7 @@ def mixed_category():
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k",
         "value": lambda r: r["score"], "vname": lambda r: "r" if r["container"]["shape"] == "circle" else "s",
         "alt": lambda pg, r: f'{mixed_range(r["k"]).capitalize()} in a {r["container"]["shape"]}',
-        "extra": lambda pg, r: ([mixed_range(r["k"])] + ([html.escape(r["holder"])] if r.get("holder") else [])
+        "extra": lambda pg, r: ([mixed_range(r["k"])] + ([html.escape(classic_holder(r["holder"]))] if r.get("holder") else [])
                                 + ([f'circles: {CIRCLES[pg["shape"]][r["k"] - 1]:.6f}'] if r.get("unit") == "r1" and pg["set"] == "one" else [])
                                 + ([f'one each: {up6(pg["one"][r["k"]])}'] if r["k"] in pg.get("one", {}) else [])),
         "desc": lambda pg: {"one": f"Smallest known {pg['shape']} holding one regular polygon of each size, from a triangle up" + (", all with circumradius 1." if pg["unit"] == "r1" else "."),
@@ -670,8 +670,12 @@ CLASSIC = {0: "circle", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon"}
 CLASSIC_THUMB = 10
 
 
+HOLDER_NAMES = {"jg-claude": "Jonathan Gunawan"}  # PolyPack account -> the person
+
+
 def classic_holder(h):
-    """Literature holders as short names."""
+    """Literature holders as short names, PolyPack accounts as their people."""
+    if h in HOLDER_NAMES: return HOLDER_NAMES[h]
     if h.startswith("Eckard Specht"): return "Packomania (Specht)"
     if h.startswith("Erich Friedman"): return "Friedman's Packing Center"
     if h.startswith("PolyPack (derived"): return "PolyPack (derived)"
@@ -699,12 +703,17 @@ def draw_classic(rec, px=480):
 def classic_category():
     pairs = {(p["N"], p["M"]): p for p in json.loads((ROOT / "data" / "classic" / "pairs.json").read_text())} \
         if (ROOT / "data" / "classic" / "pairs.json").exists() else {}
+    cf = ROOT / "data" / "classic" / "friedman.json"  # from problems/classic/friedman_credits.py
+    credits = json.loads(cf.read_text()) if cf.exists() else {}
     pages = []
     for N in CLASSIC:
         for M in CLASSIC:
             recs = sorted((dict(r, _id=f.stem) for f in (ROOT / "data" / "classic").glob(f"{N}-{M}-*.json")
                            for r in [json.loads(f.read_text())] if r.get("pieces")), key=lambda r: r["n"])
             if not recs: continue
+            for r in recs:  # a record equal to Friedman's value goes under the name his page credits
+                c = credits.get(f"{N}-{M}", {}).get(str(r["n"]))
+                if c and c["lo"] <= r["score"] < c["hi"]: r["holder"], r["date"] = c["name"], c["when"]
             pr = pairs.get((N, M), {})
             title = pr.get("title", f"{CLASSIC[N].capitalize()}s in {CLASSIC[M].capitalize()}s")
             pages.append({"slug": f"classic/{CLASSIC[N]}s-in-{CLASSIC[M]}s", "title": title, "short": f"In {CLASSIC[M]}s",
@@ -1377,7 +1386,7 @@ def record_tip(cat, pg, r, mark, dates):
     lines.append({"optimal": "proven optimal", "likely": "likely optimal (found again by 3 or more of 8 restarts)"}.get(t, "weak: at most 1 of 8 restarts found it" if mark == "weak" else "best known"))
     who = classic_holder(r["holder"]) if "holder" in r else "Jonathan Yudi Gunawan"
     when = r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json")
-    lines.append(who + (f", {str(when)[:10]}" if when else ""))
+    lines.append(who + (f", {str(when)[:10] if re.match(r'\d{4}-', str(when)) else when}" if when else ""))
     if cat["key"] == "classic": lines.append("opens on PolyPack")
     elif "href" in cat: lines.append("opens its PolyPack board")
     return tipattr(lines)

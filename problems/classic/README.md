@@ -54,3 +54,9 @@ response time) apart, and needs PolyPack's geometry from a checkout of the fleet
 It skips pairs already in `pairs.json` unless `--refresh`. `check.py` checks counts, gaps, densities and known cases:
 
     python3 problems/classic/check.py
+
+## Attribution
+
+A record whose value equals Erich Friedman's published value (inside his cut-off window) is shown under the name and
+date his page credits. `python3 problems/classic/friedman_credits.py` reads his live pages (one request a second) and
+writes `data/classic/friedman.json`; `build.py` applies it.
