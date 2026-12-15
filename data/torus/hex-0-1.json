@@ -1,1 +1,1 @@
-{"id":"torus/hex/0/1","family":"hex","N":0,"P":1,"score":1.000000000001,"holder":"PolyPack research record","date":null,"config":{"lattice":{"L":1},"poses":[[0,0,0]]}}
+{"id":"torus/hex/0/1","family":"hex","N":0,"P":1,"score":1.000000000001,"holder":"PolyPack research record","date":null,"config":{"lattice":{"L":1},"poses":[[0,0,0]]},"exact":"1","exact_config":{"L":"1","p0x":"0","p0y":"0"},"exact_floats":{"score":1.0}}
