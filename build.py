@@ -714,7 +714,7 @@ def classic_category():
                              if pg.get("friedman") else []),
         "spans": lambda pg, r: [f'{"d" if r["M"] == 0 else "s"} = {r["score"]:.6f}', f'density {dens_fmt(r["density"])}',
                                 html.escape(classic_holder(r["holder"]))],
-        "no_checker": True,
+        "no_checker": True, "gap_name": lambda pg: "d" if pg["M"] == 0 else "s",
     }
 
 
@@ -1161,10 +1161,11 @@ def category_page(cat, pg, ver):
                    cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
                    tier(cat, r))
             for name, r in zip(ver, pg["records"])]
-    for n in pg.get("gaps", []):  # a proven value with no published coordinates: a caption, no picture
-        at = next((i for i, r in enumerate(pg["records"]) if cat["num"](r) > n), len(figs))
+    for g in pg.get("gaps", []):  # a value with no published coordinates: a caption, no picture
+        n = g["n"]; at = next((i for i, r in enumerate(pg["records"]) if cat["num"](r) > n), len(figs))
         figs.insert(at, f'<figure id="{label}{n}" class="gap"><div class="nopic">no coordinates published</div>'
-                        f'<figcaption><b>{label} = {n}</b><span>proven, see the link below</span></figcaption></figure>')
+                        f'<figcaption><b>{label} = {n}</b><span>{cat["gap_name"](pg)} = {g["score"]}, {html.escape(g["status"])}</span>'
+                        f'<span>{html.escape(classic_holder(g["holder"]))}</span></figcaption></figure>')
     links = " · ".join(cat.get("links", lambda pg: [])(pg) + ([] if cat.get("no_checker") else [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>'])
                        + [f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
     better = cat.get("better", "smaller")
