@@ -268,7 +268,7 @@ def params(d, cat):
     C = d.get("container", {})
     if cat in ("star", "star-free"): P["R"] = C["R"]; P.update({"r": C["r"]} if C["free"] else {})
     elif cat in ("reuleaux", "reuleaux-free"): P["s"] = C["s"]; P.update({"tau": C["tau"]} if C["free"] else {})
-    elif cat in ("consecutive", "mixed"): P["S"] = C["size"]
+    elif cat in ("consecutive", "mixed", "shrinking"): P["S"] = C["size"]
     elif cat == "flowers": P["r"] = d["r"]
     elif cat == "ring": P["r"] = d["r"]; P["R"] = d["R"]
     elif cat == "gravity-cup": P["W"] = d["width"]
@@ -300,6 +300,12 @@ def hook(d, cat, S):
         Sz = S["S"]
         pieces = [regular(3, p[0] * side_R(3), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         H = normals(regular(3, Sz * side_R(3), 0, 0, 0))
+        return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
+    if cat == "shrinking":  # k-gons of sides (9/10)^i in a k-gon of side S with a flat base, centred at the origin
+        Sz, k = S["S"], d["k"]
+        pieces = [regular(k, sp.Rational(9, 10) ** i * side_R(k), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i in range(len(d["pieces"]))]
+        a = [-sp.pi / 2 + 2 * sp.pi * j / k for j in range(k)]
+        H = [((sp.cos(b), sp.sin(b)), (Sz / (2 * sp.tan(sp.pi / k)) * sp.cos(b), Sz / (2 * sp.tan(sp.pi / k)) * sp.sin(b))) for b in a]
         return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
     if cat == "mixed":
         Sz, unit = S["S"], d.get("unit", "side")
