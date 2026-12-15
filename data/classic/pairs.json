@@ -1,0 +1,673 @@
+[
+ {
+  "N": 0,
+  "M": 0,
+  "piece": "circle",
+  "container": "circle",
+  "title": "Circles in Circles",
+  "friedman": {
+   "title": "Circles in Circles",
+   "url": "https://erich-friedman.github.io/packing/cirincir/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Circles in Circles",
+    "url": "https://erich-friedman.github.io/packing/cirincir/"
+   },
+   {
+    "name": "Eckard Specht, Packomania: The best known packings of equal circles in a circle",
+    "url": "http://www.packomania.com/cci/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 53,
+   "site": 47
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:23.915Z"
+ },
+ {
+  "N": 0,
+  "M": 3,
+  "piece": "circle",
+  "container": "triangle",
+  "title": "Circles in Triangles",
+  "friedman": {
+   "title": "Circles in Triangles",
+   "url": "https://erich-friedman.github.io/packing/cirintri/"
+  },
+  "friedman_ratio": 2,
+  "friedman_conversion": "his side s = 2 x PolyPack score (his disks have radius 1, PolyPack's diameter 1)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Circles in Triangles",
+    "url": "https://erich-friedman.github.io/packing/cirintri/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 13,
+   "site": 87
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:26.482Z"
+ },
+ {
+  "N": 0,
+  "M": 4,
+  "piece": "circle",
+  "container": "square",
+  "title": "Circles in Squares",
+  "friedman": {
+   "title": "Circles in Squares",
+   "url": "https://erich-friedman.github.io/packing/cirinsqu/"
+  },
+  "friedman_ratio": 2,
+  "friedman_conversion": "his side s = 2 x PolyPack score (his disks have radius 1, PolyPack's diameter 1)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Circles in Squares",
+    "url": "https://erich-friedman.github.io/packing/cirinsqu/"
+   },
+   {
+    "name": "Eckard Specht, Packomania: The best known packings of equal circles in a square",
+    "url": "http://www.packomania.com/csq/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 56,
+   "site": 44
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:28.930Z"
+ },
+ {
+  "N": 0,
+  "M": 5,
+  "piece": "circle",
+  "container": "pentagon",
+  "title": "Circles in Pentagons",
+  "friedman": {
+   "title": "Circles in Pentagons",
+   "url": "https://erich-friedman.github.io/packing/cirinpen/"
+  },
+  "friedman_ratio": 2,
+  "friedman_conversion": "his side s = 2 x PolyPack score (his disks have radius 1, PolyPack's diameter 1)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Circles in Pentagons",
+    "url": "https://erich-friedman.github.io/packing/cirinpen/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 4,
+   "site": 96
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:31.498Z"
+ },
+ {
+  "N": 0,
+  "M": 6,
+  "piece": "circle",
+  "container": "hexagon",
+  "title": "Circles in Hexagons",
+  "friedman": {
+   "title": "Circles in Hexagons",
+   "url": "https://erich-friedman.github.io/packing/cirinhex/"
+  },
+  "friedman_ratio": 2,
+  "friedman_conversion": "his side s = 2 x PolyPack score (his disks have radius 1, PolyPack's diameter 1)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Circles in Hexagons",
+    "url": "https://erich-friedman.github.io/packing/cirinhex/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 7,
+   "site": 93
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:34.086Z"
+ },
+ {
+  "N": 3,
+  "M": 0,
+  "piece": "triangle",
+  "container": "circle",
+  "title": "Triangles in Circles",
+  "friedman": {
+   "title": "Triangles in Circles",
+   "url": "https://erich-friedman.github.io/packing/triincir/"
+  },
+  "friedman_ratio": 0.5,
+  "friedman_conversion": "his radius r = PolyPack score / 2 (PolyPack scores a circle container by its diameter)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Triangles in Circles",
+    "url": "https://erich-friedman.github.io/packing/triincir/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 5,
+   "site": 95
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:36.537Z"
+ },
+ {
+  "N": 3,
+  "M": 3,
+  "piece": "triangle",
+  "container": "triangle",
+  "title": "Triangles in Triangles",
+  "friedman": {
+   "title": "Triangles in Triangles",
+   "url": "https://erich-friedman.github.io/packing/triintri/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Triangles in Triangles",
+    "url": "https://erich-friedman.github.io/packing/triintri/"
+   },
+   {
+    "name": "PolyPack (derived here, not from the literature)",
+    "url": "/api#derived-records"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 23,
+   "site": 77
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:39.206Z"
+ },
+ {
+  "N": 3,
+  "M": 4,
+  "piece": "triangle",
+  "container": "square",
+  "title": "Triangles in Squares",
+  "friedman": {
+   "title": "Triangles in Squares",
+   "url": "https://erich-friedman.github.io/packing/triinsqu/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Triangles in Squares",
+    "url": "https://erich-friedman.github.io/packing/triinsqu/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 2,
+   "site": 98
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:41.611Z"
+ },
+ {
+  "N": 3,
+  "M": 5,
+  "piece": "triangle",
+  "container": "pentagon",
+  "title": "Triangles in Pentagons",
+  "friedman": {
+   "title": "Triangles in Pentagons",
+   "url": "https://erich-friedman.github.io/packing/triinpen/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Triangles in Pentagons",
+    "url": "https://erich-friedman.github.io/packing/triinpen/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 2,
+   "site": 98
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:44.093Z"
+ },
+ {
+  "N": 3,
+  "M": 6,
+  "piece": "triangle",
+  "container": "hexagon",
+  "title": "Triangles in Hexagons",
+  "friedman": {
+   "title": "Triangles in Hexagons",
+   "url": "https://erich-friedman.github.io/packing/triinhex/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Triangles in Hexagons",
+    "url": "https://erich-friedman.github.io/packing/triinhex/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 8,
+   "site": 92
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:46.539Z"
+ },
+ {
+  "N": 4,
+  "M": 0,
+  "piece": "square",
+  "container": "circle",
+  "title": "Squares in Circles",
+  "friedman": {
+   "title": "Squares in Circles",
+   "url": "https://erich-friedman.github.io/packing/squincir/"
+  },
+  "friedman_ratio": 0.5,
+  "friedman_conversion": "his radius r = PolyPack score / 2 (PolyPack scores a circle container by its diameter)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Squares in Circles",
+    "url": "https://erich-friedman.github.io/packing/squincir/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 2,
+   "site": 98
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:48.988Z"
+ },
+ {
+  "N": 4,
+  "M": 3,
+  "piece": "square",
+  "container": "triangle",
+  "title": "Squares in Triangles",
+  "friedman": {
+   "title": "Squares in Triangles",
+   "url": "https://erich-friedman.github.io/packing/squintri/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Squares in Triangles",
+    "url": "https://erich-friedman.github.io/packing/squintri/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 2,
+   "site": 98
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:51.468Z"
+ },
+ {
+  "N": 4,
+  "M": 4,
+  "piece": "square",
+  "container": "square",
+  "title": "Squares in Squares",
+  "friedman": {
+   "title": "Squares in Squares",
+   "url": "https://erich-friedman.github.io/packing/squinsqu/",
+   "note": "now a pointer to David Ellsworth's page, https://kingbird.myphotos.cc/packing/squares_in_squares.html"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "David Ellsworth, Squares in Squares (continuing Erich Friedman's page)",
+    "url": "https://kingbird.myphotos.cc/packing/squares_in_squares.html"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 35,
+   "site": 65
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:53.894Z"
+ },
+ {
+  "N": 4,
+  "M": 5,
+  "piece": "square",
+  "container": "pentagon",
+  "title": "Squares in Pentagons",
+  "friedman": {
+   "title": "Squares in Pentagons",
+   "url": "https://erich-friedman.github.io/packing/squinpen/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Squares in Pentagons",
+    "url": "https://erich-friedman.github.io/packing/squinpen/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 1,
+   "site": 99
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:37:56.351Z"
+ },
+ {
+  "N": 4,
+  "M": 6,
+  "piece": "square",
+  "container": "hexagon",
+  "title": "Squares in Hexagons",
+  "friedman": {
+   "title": "Squares in Hexagons",
+   "url": "https://erich-friedman.github.io/packing/squinhex/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Squares in Hexagons",
+    "url": "https://erich-friedman.github.io/packing/squinhex/"
+   }
+  ],
+  "fetched": 99,
+  "by_source": {
+   "literature": 5,
+   "site": 94
+  },
+  "gaps": [
+   25
+  ],
+  "fetched_at": "2026-12-15T08:37:58.807Z"
+ },
+ {
+  "N": 5,
+  "M": 0,
+  "piece": "pentagon",
+  "container": "circle",
+  "title": "Pentagons in Circles",
+  "friedman": {
+   "title": "Pentagons in Circles",
+   "url": "https://erich-friedman.github.io/packing/penincir/"
+  },
+  "friedman_ratio": 0.5,
+  "friedman_conversion": "his radius r = PolyPack score / 2 (PolyPack scores a circle container by its diameter)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Pentagons in Circles",
+    "url": "https://erich-friedman.github.io/packing/penincir/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 3,
+   "site": 97
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:01.280Z"
+ },
+ {
+  "N": 5,
+  "M": 3,
+  "piece": "pentagon",
+  "container": "triangle",
+  "title": "Pentagons in Triangles",
+  "friedman": {
+   "title": "Pentagons in Triangles",
+   "url": "https://erich-friedman.github.io/packing/penintri/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Pentagons in Triangles",
+    "url": "https://erich-friedman.github.io/packing/penintri/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 1,
+   "site": 99
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:03.853Z"
+ },
+ {
+  "N": 5,
+  "M": 4,
+  "piece": "pentagon",
+  "container": "square",
+  "title": "Pentagons in Squares",
+  "friedman": {
+   "title": "Pentagons in Squares",
+   "url": "https://erich-friedman.github.io/packing/peninsqu/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Pentagons in Squares",
+    "url": "https://erich-friedman.github.io/packing/peninsqu/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 2,
+   "site": 98
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:06.302Z"
+ },
+ {
+  "N": 5,
+  "M": 5,
+  "piece": "pentagon",
+  "container": "pentagon",
+  "title": "Pentagons in Pentagons",
+  "friedman": {
+   "title": "Pentagons in Pentagons",
+   "url": "https://erich-friedman.github.io/packing/peninpen/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Pentagons in Pentagons",
+    "url": "https://erich-friedman.github.io/packing/peninpen/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 5,
+   "site": 95
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:08.832Z"
+ },
+ {
+  "N": 5,
+  "M": 6,
+  "piece": "pentagon",
+  "container": "hexagon",
+  "title": "Pentagons in Hexagons",
+  "friedman": {
+   "title": "Pentagons in Hexagons",
+   "url": "https://erich-friedman.github.io/packing/peninhex/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Pentagons in Hexagons",
+    "url": "https://erich-friedman.github.io/packing/peninhex/"
+   },
+   {
+    "name": "PolyPack (derived here, not from the literature)",
+    "url": "/api#derived-records"
+   }
+  ],
+  "fetched": 99,
+  "by_source": {
+   "literature": 1,
+   "site": 98
+  },
+  "gaps": [
+   3
+  ],
+  "fetched_at": "2026-12-15T08:38:11.382Z"
+ },
+ {
+  "N": 6,
+  "M": 0,
+  "piece": "hexagon",
+  "container": "circle",
+  "title": "Hexagons in Circles",
+  "friedman": {
+   "title": "Hexagons in Circles",
+   "url": "https://erich-friedman.github.io/packing/hexincir/"
+  },
+  "friedman_ratio": 0.5,
+  "friedman_conversion": "his radius r = PolyPack score / 2 (PolyPack scores a circle container by its diameter)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Hexagons in Circles",
+    "url": "https://erich-friedman.github.io/packing/hexincir/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 9,
+   "site": 91
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:13.842Z"
+ },
+ {
+  "N": 6,
+  "M": 3,
+  "piece": "hexagon",
+  "container": "triangle",
+  "title": "Hexagons in Triangles",
+  "friedman": {
+   "title": "Hexagons in Triangles",
+   "url": "https://erich-friedman.github.io/packing/hexintri/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Hexagons in Triangles",
+    "url": "https://erich-friedman.github.io/packing/hexintri/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 25,
+   "site": 75
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:16.554Z"
+ },
+ {
+  "N": 6,
+  "M": 4,
+  "piece": "hexagon",
+  "container": "square",
+  "title": "Hexagons in Squares",
+  "friedman": {
+   "title": "Hexagons in Squares",
+   "url": "https://erich-friedman.github.io/packing/hexinsqu/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Hexagons in Squares",
+    "url": "https://erich-friedman.github.io/packing/hexinsqu/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 5,
+   "site": 95
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:19.044Z"
+ },
+ {
+  "N": 6,
+  "M": 5,
+  "piece": "hexagon",
+  "container": "pentagon",
+  "title": "Hexagons in Pentagons",
+  "friedman": {
+   "title": "Hexagons in Pentagons",
+   "url": "https://erich-friedman.github.io/packing/hexinpen/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Hexagons in Pentagons",
+    "url": "https://erich-friedman.github.io/packing/hexinpen/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 1,
+   "site": 99
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:21.511Z"
+ },
+ {
+  "N": 6,
+  "M": 6,
+  "piece": "hexagon",
+  "container": "hexagon",
+  "title": "Hexagons in Hexagons",
+  "friedman": {
+   "title": "Hexagons in Hexagons",
+   "url": "https://erich-friedman.github.io/packing/hexinhex/"
+  },
+  "friedman_ratio": 1,
+  "friedman_conversion": "same number (circles in circles: both scales halve together; polygons: both use side 1 and container side)",
+  "literature_sources": [
+   {
+    "name": "Erich Friedman, Packing Center: Hexagons in Hexagons",
+    "url": "https://erich-friedman.github.io/packing/hexinhex/"
+   }
+  ],
+  "fetched": 100,
+  "by_source": {
+   "literature": 12,
+   "site": 88
+  },
+  "gaps": [],
+  "fetched_at": "2026-12-15T08:38:23.965Z"
+ }
+]
