@@ -379,13 +379,97 @@ def ring_category():
     }
 
 
-CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category]
+# ---------- consecutive: equilateral triangles of sides 1..n in the smallest equilateral triangle ----------
+CONSEC_THUMB = 10  # n drawn on the category index
+
+
+def draw_consecutive(rec, px=480):
+    """SVG of one packing: the container triangle and the pieces, larger pieces more opaque."""
+    S, n = rec["container"]["size"], rec["n"]
+    s, mid = px / (1.08 * S), S / (4 * math.sqrt(3))  # mid: halfway between the container's base and apex
+    T = lambda x, y: (round(px / 2 + x * s, 2), round(px / 2 - (y - mid) * s, 2))
+    tri = lambda side, x, y, t: [(x + side * (a - x), y + side * (b - y)) for a, b in piece(3, x, y, t)]  # piece() has side 1; scale about the centroid
+    pts = lambda P: " ".join(f"{a},{b}" for a, b in (T(*v) for v in P))
+    sw = max(0.6, min(1.6, 0.03 * s))
+    polys = "".join(f'<polygon fill="{COLOR[3]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(tri(side, x, y, t))}"/>'
+                    for side, x, y, t in rec["pieces"])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>'
+            f'<polygon points="{pts(tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
+            f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+
+
+def consecutive_figure(pg, r, name):
+    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
+    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="Triangles of sides 1 to {r["n"]} in a triangle">'
+            f'<figcaption><b>n = {r["n"]}</b><span>s = {score:.6f}</span></figcaption></figure>')
+
+
+def consecutive_category():
+    recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "consecutive").glob("tri-*.json")) if r.get("verified")),
+                  key=lambda r: r["n"])
+    pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "In a triangle",
+              "records": recs, "thumb": next((r for r in recs if r["n"] == CONSEC_THUMB), recs[-1])}] if recs else []
+    return {
+        "key": "consecutive", "title": "Consecutive triangles",
+        "blurb": "Equilateral triangles of sides 1, 2, ..., n in the smallest equilateral triangle.",
+        "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"], "figure": consecutive_figure,
+        "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
+        "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+# ---------- gravity: n regular k-gons of side 1 piled in an open box of width 4, frictionless equilibrium ----------
+GRAVITY_THUMB = 8  # n drawn on the category index
+
+
+def draw_gravity(rec, px=480):
+    """SVG of one pile: the open box (walls drawn a little above the pile) and the pieces."""
+    k, W, H = rec["k"], 4, max(rec["score"], 1)
+    side = max(W, H) * 1.1
+    s = px / side
+    x0, y0 = (side - W) / 2, (side - H) / 2  # pile centred in the square picture
+    T = lambda x, y: (round((x + x0) * s, 2), round((side - y0 - y) * s, 2))
+    sw = max(0.6, min(1.6, 0.03 * s))
+    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
+                    for _, x, y, t in rec["pieces"])
+    top = H + min(0.5, (side - H) / 2 * 0.8)
+    box = " ".join(f"{a},{b}" for a, b in (T(0, top), T(0, 0), T(W, 0), T(W, top)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>'
+            f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>'
+            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g></svg>')
+
+
+def gravity_figure(pg, r, name):
+    score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
+    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} piled in a box">'
+            f'<figcaption><b>n = {r["n"]}</b><span>height = {score:.6f}</span></figcaption></figure>')
+
+
+def gravity_category():
+    pages = []
+    for k in range(3, 9):
+        recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "gravity").glob(f"{k}-*.json")) if r.get("verified")),
+                      key=lambda r: r["n"])
+        if not recs: continue
+        pages.append({"slug": f"gravity/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} piled in a box", "short": SHAPE[k].capitalize(),
+                      "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == GRAVITY_THUMB), recs[-1])})
+    return {
+        "key": "gravity", "title": "Gravity piles",
+        "blurb": "Equal polygons of side 1 in an open box of width 4, each one balanced under gravity with no friction. The lowest pile wins.",
+        "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
+        "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of side 1 in an open box of width 4.",
+        "lede": lambda pg: f"My lowest piles of n {pg['shape']} of side 1 in an open box of width 4, each piece balanced under gravity with no friction.",
+        "after": lambda pg: f'Found a lower one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
-NEXT = [
-    ("consecutive.svg", "Triangles of sides 1 to n"),
-    ("gravity.svg", "Gravity piles"),
-]
+NEXT = []
 
 
 # ---------- pages ----------
