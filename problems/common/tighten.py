@@ -43,7 +43,7 @@ VERIFY = {"star": "star", "star-free": "star", "reuleaux": "reuleaux", "reuleaux
 GRAVITY_INRADIUS, GRAVITY_BOX = Fraction(1), Fraction(5)
 EPS = 4e-10  # float records: piece centres and container scaled by 1 + EPS
 DEBUG = False
-B = math  # the number backend: math (floats) while tightening, mpmath (60 digits) for Newton
+B = math  # the number backend: math (floats) while tightening, mpmath (100 digits) for Newton
 
 
 def Q(x): x = Fraction(x); return x.numerator / x.denominator if B is math else mpf(x.numerator) / x.denominator
@@ -370,8 +370,8 @@ def _seg_dist(p, a, b):
 # the rest, fixed, keep V0); ang (names that are angles); L, a length scale; f(V), the score to minimise, and fk, the names
 # it depends on; cons(V, thr) -> [Con], every constraint within thr of active at V, g(V) >= 0 (or == 0 with eq=True). cons
 # picks features (which edge, which vertex) from float(V[k]); each Con.f must compute with the backend tighten.B (math or
-# mpmath: B.cos, B.sin, B.sqrt, B.pi) so that it runs both in floats and at 60 digits. Then
-#   V, pins, note = tighten(problem)        # V: {name: mpf} solving the active set to ~1e-48, or None with note
+# mpmath: B.cos, B.sin, B.sqrt, B.pi) so that it runs both in floats and at 100 digits. Then
+#   V, pins, note = tighten(problem)        # V: {name: mpf} solving the active set to ~1e-85 L, or None with note
 #   S, loose = snap(problem, V, pins)       # sympy closed forms, or (None, name) when a non-piece number has none
 def jac(cons, V, keys, h):
     """d g / d V by central differences, only over each constraint's own keys."""
@@ -389,7 +389,7 @@ def grad_f(M, V, keys, h): return jac([Con(M.fk, M.f)], V, keys, h)[0]
 
 
 def tighten(M, pin_tols=(1e-3, 1e-5, 1e-8)):
-    """Sequential LP, then Newton at 60 digits on the active set. (V, pins, "") or (None, None, why)."""
+    """Sequential LP, then Newton at 100 digits on the active set. (V, pins, "") or (None, None, why)."""
     Vf, why = slp(M)
     if Vf is None: return None, None, f"tighten failed: {why}"
     for tol in pin_tols:
@@ -561,7 +561,8 @@ def ident_angle(t, tol, basis=()):
 def trig_basis(M):
     """For each k-gon angle pi/k of the problem past sqrt 2, sqrt 3 (k = 5, 7, 8, ...): cos(pi/k)^i and sin(pi/k) cos(pi/k)^i,
     i below the degree of cos(pi/k), so that numbers in Q(cos, sin) of that angle are found by PSLQ."""
-    ks = {b.k for b in M.bodies if b.k} | ({M.d["container"]["n"]} if M.d.get("container", {}).get("shape") == "star" else set())
+    d = getattr(M, "d", {})  # a caller's own problem may set ks (the k-gons it has) instead of bodies and d
+    ks = set(getattr(M, "ks", ())) | {b.k for b in getattr(M, "bodies", ()) if b.k} | ({d["container"]["n"]} if d.get("container", {}).get("shape") == "star" else set())
     out = []
     for k in sorted(ks - {3, 4, 6}):
         c, sn = sp.cos(sp.pi / k), sp.sin(sp.pi / k)
