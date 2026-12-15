@@ -1245,7 +1245,7 @@ def head(title, desc, path, image=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{url}">
-<meta name="author" content="Jonathan Yudi Gunawan">
+<meta name="author" content="Jonathan Gunawan">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(title)}">
@@ -1262,7 +1262,7 @@ def back_link(href, text): return f'  <a class="back" href="{href}">{text}</a>'
 
 
 def footer():
-    return ('  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a>'
+    return ('  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a>'
             f'<a href="https://erich-friedman.github.io/packing/">Erich\'s Packing Center</a><a href="{REPO}">Source</a></footer>')
 
 
@@ -1384,7 +1384,7 @@ def record_tip(cat, pg, r, mark, dates):
     lines = [f"{label} = {cat['num'](r)}", re.sub(r"<[^>]+>", "", sp[0])]
     if "density" in cat and cat["key"] != "malfatti": lines.append(f"density {dens_fmt(cat['density'](r))}")
     lines.append({"optimal": "proven optimal", "likely": "likely optimal (found again by 3 or more of 8 restarts)"}.get(t, "weak: at most 1 of 8 restarts found it" if mark == "weak" else "best known"))
-    who = classic_holder(r["holder"]) if "holder" in r else "Jonathan Yudi Gunawan"
+    who = classic_holder(r["holder"]) if "holder" in r else "Jonathan Gunawan"
     when = r.get("date") or dates.get(f"data/{cat['key']}/{r.get('_id')}.json")
     lines.append(who + (f", {str(when)[:10] if re.match(r'\d{4}-', str(when)) else when}" if when else ""))
     if cat["key"] == "classic": lines.append("opens on PolyPack")
@@ -1457,7 +1457,7 @@ def group_pages(info, status):
                    '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.')
             + '  <div class="grid groups">\n' + "\n".join(gcards) + "\n  </div>\n" + TIP_JS)
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.", "", body,
-                                          back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
+                                          back=("https://jonathangun.github.io/", "← Jonathan Gunawan")))
 
 
 def build():
@@ -1495,7 +1495,7 @@ def build():
       body = header("Packing gallery", 'Best known packings, one page per shape, like '
                     '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
       (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
-                                            "", body, back=("https://jonathangun.github.io/", "← Jonathan Yudi Gunawan")))
+                                            "", body, back=("https://jonathangun.github.io/", "← Jonathan Gunawan")))
     (DOCS / ".nojekyll").write_text("")
     status["gravity-cup"]["known_weak"] = [{"page": "gravity-cup/pentagons", "n": 11, "note": "7.979 while n = 12 is 7.882; dropping a piece unbalances the pile"}]
     if not os.environ.get("PREVIEW") and DOCS == ROOT / "docs":  # private status of the live categories: tiers and dips, not on the site
