@@ -5,8 +5,8 @@ with no overlaps. Pieces may touch and turn freely.
 
 **Score.** The side of the container; lower is better. n = 1 is 1; for n = 2 the solver finds 3, the two triangles side by side.
 
-**Data.** [`data/consecutive/`](../../data/consecutive/): my own packings, found with `solve.py`, one sweep so far. Each
-file stores a separating line for every pair of pieces. Not on the site yet.
+**Data.** [`data/consecutive/`](../../data/consecutive/): my own packings, found with `solve.py`: one sweep, then three
+more seeds each for n = 11 and 18 to 20. Each file stores a separating line for every pair of pieces.
 
 **Solver.** `solve.py` uses the machinery of [`problems/mixed/solve.py`](../mixed/solve.py): poses and separating lines
 as variables, a squared-hinge penalty minimised with L-BFGS-B while the container shrinks, basin hopping between tries.
