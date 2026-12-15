@@ -28,5 +28,21 @@
   ]
  ],
  "score": 3.000000148,
- "verified": true
+ "verified": true,
+ "exact": "3",
+ "exact_config": {
+  "S": "3",
+  "p0x": "1",
+  "p0y": "-sqrt(3)/3",
+  "p0t": "2*pi",
+  "p1x": "0",
+  "p1y": "sqrt(3)/3",
+  "p1t": "0"
+ },
+ "exact_floats": {
+  "score": 3.0,
+  "container": {
+   "size": 3.0
+  }
+ }
 }

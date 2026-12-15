@@ -31,5 +31,24 @@
  ],
  "score": 1.732051409,
  "verified": true,
- "trimmed": "from 3"
+ "trimmed": "from 3",
+ "exact": "sqrt(3)",
+ "exact_config": {
+  "s": "2",
+  "tau": "0",
+  "p0x": "0",
+  "p0y": "sqrt(3)/3",
+  "p0t": "2*pi/3",
+  "p1x": "1/2",
+  "p1y": "-sqrt(3)/6",
+  "p1t": "0"
+ },
+ "exact_floats": {
+  "score": 1.7320508075688772,
+  "container": {
+   "size": 1.7320508075688772,
+   "s": 2.0,
+   "tau": 0.0
+  }
+ }
 }

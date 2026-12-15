@@ -28,5 +28,21 @@
  ],
  "score": 2.474873844,
  "verified": true,
- "unit": "r1"
+ "unit": "r1",
+ "exact": "7*sqrt(2)/4",
+ "exact_config": {
+  "S": "7*sqrt(2)/4",
+  "p0x": "-3*sqrt(2)/8",
+  "p0y": "-3*sqrt(2)/8",
+  "p0t": "17*pi/12",
+  "p1x": "3*sqrt(2)/8",
+  "p1y": "3*sqrt(2)/8",
+  "p1t": "5*pi/4"
+ },
+ "exact_floats": {
+  "score": 2.4748737341529163,
+  "container": {
+   "size": 2.4748737341529163
+  }
+ }
 }

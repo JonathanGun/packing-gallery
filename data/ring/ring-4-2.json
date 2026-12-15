@@ -28,5 +28,21 @@
  "r": 5.56e-08,
  "R": 1.1180340389,
  "score": 3.92699117,
- "verified": true
+ "verified": true,
+ "exact": "5*pi/4",
+ "exact_config": {
+  "r": "0",
+  "R": "sqrt(5)/2",
+  "p0x": "sqrt(2)/4",
+  "p0y": "sqrt(2)/4",
+  "p0t": "0",
+  "p1x": "-sqrt(2)/4",
+  "p1y": "-sqrt(2)/4",
+  "p1t": "pi/2"
+ },
+ "exact_floats": {
+  "score": 3.9269908169872414,
+  "r": 0.0,
+  "R": 1.118033988749895
+ }
 }

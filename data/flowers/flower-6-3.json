@@ -45,5 +45,22 @@
  "r": 0.0,
  "score": 0.0,
  "trivial": true,
- "verified": true
+ "verified": true,
+ "exact": "0",
+ "exact_config": {
+  "r": "0",
+  "p0x": "0",
+  "p0y": "-1",
+  "p0t": "0",
+  "p1x": "sqrt(3)/2",
+  "p1y": "1/2",
+  "p1t": "2*pi/3",
+  "p2x": "-sqrt(3)/2",
+  "p2y": "1/2",
+  "p2t": "4*pi/3"
+ },
+ "exact_floats": {
+  "score": 0.0,
+  "r": 0.0
+ }
 }

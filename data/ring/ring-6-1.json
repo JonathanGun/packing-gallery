@@ -15,5 +15,18 @@
  "r": 0.0,
  "R": 1.0000000001,
  "score": 3.141592655,
- "verified": true
+ "verified": true,
+ "exact": "pi",
+ "exact_config": {
+  "r": "0",
+  "R": "1",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 3.141592653589793,
+  "r": 0.0,
+  "R": 1.0
+ }
 }

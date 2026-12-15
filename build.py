@@ -329,7 +329,7 @@ def pick(recs, num, want): return next((r for r in recs if num(r) == want), recs
 
 def closed_form(e):
     """SymPy's string of a proven value, as text: sqrt(3) as √3, pi as π, no * signs."""
-    return re.sub(r"sqrt\((\d+)\)", r"√\1", e).replace("pi", "π").replace("*", "")
+    return re.sub(r"sqrt\((\d+)\)", r"√\1", e).replace("sqrt(", "√(").replace("pi", "π").replace("*", "")
 
 
 def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # rounded up, so it never claims more than was proven
@@ -401,7 +401,8 @@ def chart(cat, pg):
 def spans(cat, pg, r):
     """Caption lines under a picture: the value, the shape when the category has one, then anything extra."""
     v = cat["value"](r)
-    out = [f'{cat["vname"](r)} = {closed_form(r["exact"])} ≈ {v:.6f}' if "exact" in r else f'{cat["vname"](r)} = {up6(v)}']
+    e = closed_form(r["exact"]) if "exact" in r else None
+    out = [f'{cat["vname"](r)} = ' + (up6(v) if e is None else e if e.isdigit() else f"{e} ≈ {v:.6f}")]
     if "shape" in cat: out.append(f'{cat["sname"]} = {cat["sfmt"](cat["shape"](r))}')
     return out + cat.get("extra", lambda pg, r: [])(pg, r)
 

@@ -14,5 +14,18 @@
  },
  "lines": [],
  "score": 0.57735027,
- "verified": true
+ "verified": true,
+ "exact": "sqrt(3)/3",
+ "exact_config": {
+  "S": "sqrt(3)/3",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 0.5773502691896257,
+  "container": {
+   "size": 0.5773502691896257
+  }
+ }
 }

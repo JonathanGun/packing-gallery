@@ -46,5 +46,24 @@
   ]
  ],
  "score": 5.000000141,
- "verified": true
+ "verified": true,
+ "exact": "5",
+ "exact_config": {
+  "S": "5",
+  "p0x": "-3/2 - sqrt(6)/2 + 2*sqrt(2)/3 + 2*sqrt(3)/3",
+  "p0y": "-151880801/339104139",
+  "p0t": "3387420497/673129243",
+  "p1x": "-3/2",
+  "p1y": "-sqrt(3)/2",
+  "p1t": "4*pi/3",
+  "p2x": "0",
+  "p2y": "2*sqrt(3)/3",
+  "p2t": "4*pi/3"
+ },
+ "exact_floats": {
+  "score": 5.0,
+  "container": {
+   "size": 5.0
+  }
+ }
 }

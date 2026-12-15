@@ -16,5 +16,18 @@
  "score": 1.673032608,
  "verified": true,
  "unit": "r1",
- "set": "staircase"
+ "set": "staircase",
+ "exact": "sqrt(3*sqrt(3)/4 + 3/2)",
+ "exact_config": {
+  "S": "sqrt(6)/4 + 3*sqrt(2)/4",
+  "p0x": "-sqrt(2)/8 + sqrt(6)/8",
+  "p0y": "-sqrt(2)/8 + sqrt(6)/8",
+  "p0t": "5*pi/12"
+ },
+ "exact_floats": {
+  "score": 1.6730326074756159,
+  "container": {
+   "size": 1.6730326074756159
+  }
+ }
 }

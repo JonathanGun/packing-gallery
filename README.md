@@ -66,6 +66,18 @@ beats the file there. Then prove the result, which rounds the size up at 1e-9 an
 
 `--seed data/mixed/<file>.json` starts from a stored packing, and `--selftest` checks the solver.
 
+## Exact values
+
+Some packings have a closed form: the hexagram of 12 triangles has R = √3, and one triangle, square and hexagon fit a
+square of side 1 + √6/4. `problems/common/verify_exact.py` snaps each stored number to a simple closed form (a rational
+multiple of π for angles, else a rational or a sum of square roots), then proves the snapped packing in exact arithmetic
+with SymPy. Only a packing that passes gets `exact` (the score as a SymPy string), `exact_config` and `exact_floats`;
+a page then shows the closed form, e.g. `R = √3 ≈ 1.732051`, and a packing that fills its container exactly gets the
+"optimal" chip. Most packings have no closed form, and the snap is only a guess, so a failed snap or proof changes nothing.
+
+    uv run -q --with sympy python3 problems/common/verify_exact.py data/star/*.json   # snap, prove, store
+    uv run -q --with sympy python3 problems/common/verify_exact.py --check data/*/*.json
+
 ## Build
 
     python3 build.py

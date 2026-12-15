@@ -1022,7 +1022,7 @@
    {
     "page": "reuleaux-free/triangles",
     "n": 7,
-    "density": 0.777777,
+    "density": 0.777778,
     "median": 0.857941
    },
    {
@@ -1240,7 +1240,7 @@
     "page": "reuleaux/triangles",
     "n": 5,
     "density": 0.642786,
-    "median": 0.668601
+    "median": 0.668602
    },
    {
     "page": "reuleaux/triangles",
@@ -1642,7 +1642,7 @@
    {
     "page": "star-free/triangles-6",
     "n": 2,
-    "density": 0.666666,
+    "density": 0.666667,
     "median": 0.75
    },
    {
@@ -1661,7 +1661,7 @@
     "page": "star-free/triangles-6",
     "n": 8,
     "density": 0.735666,
-    "median": 0.791666
+    "median": 0.791667
    },
    {
     "page": "star-free/triangles-6",
@@ -1673,7 +1673,7 @@
     "page": "star-free/triangles-6",
     "n": 13,
     "density": 0.83043,
-    "median": 0.865931
+    "median": 0.865932
    },
    {
     "page": "star-free/triangles-6",
@@ -1703,13 +1703,13 @@
     "page": "star-free/squares-6",
     "n": 5,
     "density": 0.663945,
-    "median": 0.707531
+    "median": 0.707532
    },
    {
     "page": "star-free/squares-6",
     "n": 8,
     "density": 0.653491,
-    "median": 0.728299
+    "median": 0.7283
    },
    {
     "page": "star-free/squares-6",
@@ -2441,8 +2441,8 @@
    {
     "page": "star/triangles-6",
     "n": 2,
-    "density": 0.666666,
-    "median": 0.749999
+    "density": 0.666667,
+    "median": 0.75
    },
    {
     "page": "star/triangles-6",
@@ -2579,7 +2579,7 @@
    {
     "page": "star/disks-6",
     "n": 2,
-    "density": 0.403066,
+    "density": 0.403067,
     "median": 0.546757
    },
    {
@@ -2981,7 +2981,7 @@
    {
     "page": "star/disks-8",
     "n": 2,
-    "density": 0.460075,
+    "density": 0.460076,
     "median": 0.670379
    },
    {
@@ -2994,7 +2994,7 @@
     "page": "star/disks-8",
     "n": 5,
     "density": 0.595503,
-    "median": 0.64563
+    "median": 0.645631
    },
    {
     "page": "star/disks-8",

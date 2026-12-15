@@ -27,5 +27,19 @@
  "r": 0.0,
  "score": 0.0,
  "trivial": true,
- "verified": true
+ "verified": true,
+ "exact": "0",
+ "exact_config": {
+  "r": "0",
+  "p0x": "0",
+  "p0y": "-1",
+  "p0t": "0",
+  "p1x": "0",
+  "p1y": "1",
+  "p1t": "pi"
+ },
+ "exact_floats": {
+  "score": 0.0,
+  "r": 0.0
+ }
 }
