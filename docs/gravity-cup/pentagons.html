@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/gravity-cup/pentagons.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/gravity-cup/pentagons.html">
+<meta property="og:title" content="Pentagons in a cup">
+<meta property="og:description" content="Smallest known open square cup holding n pentagons of inradius 1, balanced with no friction.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/gravity-cup/img/pentagons-12.svg?v=28a7d972">
+<meta name="theme-color" content="#151515">
+<title>Pentagons in a cup</title>
+<meta name="description" content="Smallest known open square cup holding n pentagons of inradius 1, balanced with no friction.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.planned { opacity: .45; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Packing gallery</a>
+  <h1>Pentagons in a cup</h1>
+  <p class="lede">My smallest open square cups, as wide as they are tall, holding n pentagons of inradius 1, each piece balanced under gravity with no friction.</p>
+  <div class="viz" data-pts='[[1,["2.351141"],52.0,[122.83]],[2,["3.579605"],104.0,[103.26]],[3,["4.477739"],156.0,[88.95]],[4,["4.525799"],208.0,[88.18]],[5,["5.157071"],260.0,[78.13]],[6,["5.681976"],312.0,[69.76]],[7,["6.120528"],364.0,[62.78]],[9,["6.960865"],468.0,[49.39]],[10,["7.231241"],520.0,[45.08]],[11,["7.978929"],572.0,[33.17]],[12,["7.882241"],624.0,[34.71]]]' data-names='["s"]'><svg viewBox="0 0 640 170" role="img" aria-label="s for each n"><text x="52" y="16" class="vt">s</text><line x1="52" x2="624" y1="128.42" y2="128.42" class="vg"/><text x="46" y="132.42" class="vk" text-anchor="end">2</text><line x1="52" x2="624" y1="96.56" y2="96.56" class="vg"/><text x="46" y="100.56" class="vk" text-anchor="end">4</text><line x1="52" x2="624" y1="64.7" y2="64.7" class="vg"/><text x="46" y="68.7" class="vk" text-anchor="end">6</text><line x1="52" x2="624" y1="32.84" y2="32.84" class="vg"/><text x="46" y="36.84" class="vk" text-anchor="end">8</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,122.83 104.0,103.26 156.0,88.95 208.0,88.18 260.0,78.13 312.0,69.76 364.0,62.78 468.0,49.39 520.0,45.08 572.0,33.17 624.0,34.71"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="104.0" cy="103.26" r="4" class="vd"/><circle cx="156.0" cy="88.95" r="4" class="vd"/><circle cx="208.0" cy="88.18" r="4" class="vd"/><circle cx="260.0" cy="78.13" r="4" class="vd"/><circle cx="312.0" cy="69.76" r="4" class="vd"/><circle cx="364.0" cy="62.78" r="4" class="vd"/><circle cx="468.0" cy="49.39" r="4" class="vd"/><circle cx="520.0" cy="45.08" r="4" class="vd"/><circle cx="572.0" cy="33.17" r="4" class="vd"/><circle cx="624.0" cy="34.71" r="4" class="vd"/><text x="104.0" y="146" class="vk" text-anchor="middle">2</text><text x="208.0" y="146" class="vk" text-anchor="middle">4</text><text x="312.0" y="146" class="vk" text-anchor="middle">6</text><text x="416.0" y="146" class="vk" text-anchor="middle">8</text><text x="520.0" y="146" class="vk" text-anchor="middle">10</text><text x="624.0" y="146" class="vk" text-anchor="middle">12</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, s 2.351141"><rect x="23.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, s 3.579605"><rect x="75.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, s 4.477739"><rect x="127.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, s 4.525799"><rect x="179.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, s 5.157071"><rect x="231.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, s 5.681976"><rect x="283.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, s 6.120528"><rect x="335.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n9" data-i="7" aria-label="n = 9, s 6.960865"><rect x="439.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n10" data-i="8" aria-label="n = 10, s 7.231241"><rect x="491.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n11" data-i="9" aria-label="n = 11, s 7.978929"><rect x="543.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n12" data-i="10" aria-label="n = 12, s 7.882241"><rect x="595.40" y="16" width="57.20" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); })));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1"><img src="img/pentagons-1.svg?v=76d7c591" loading="lazy" alt="1 pentagons in a cup"><figcaption><b>n = 1</b><span>s = 2.351142</span></figcaption></figure>
+<figure id="n2"><img src="img/pentagons-2.svg?v=139dbae0" loading="lazy" alt="2 pentagons in a cup"><figcaption><b>n = 2</b><span>s = 3.579605</span></figcaption></figure>
+<figure id="n3"><img src="img/pentagons-3.svg?v=309d7c4c" loading="lazy" alt="3 pentagons in a cup"><figcaption><b>n = 3</b><span>s = 4.477740</span></figcaption></figure>
+<figure id="n4"><img src="img/pentagons-4.svg?v=6e14a8f7" loading="lazy" alt="4 pentagons in a cup"><figcaption><b>n = 4</b><span>s = 4.525799</span></figcaption></figure>
+<figure id="n5"><img src="img/pentagons-5.svg?v=cbb407dc" loading="lazy" alt="5 pentagons in a cup"><figcaption><b>n = 5</b><span>s = 5.157071</span></figcaption></figure>
+<figure id="n6"><img src="img/pentagons-6.svg?v=d06c68ea" loading="lazy" alt="6 pentagons in a cup"><figcaption><b>n = 6</b><span>s = 5.681976</span></figcaption></figure>
+<figure id="n7"><img src="img/pentagons-7.svg?v=a290db36" loading="lazy" alt="7 pentagons in a cup"><figcaption><b>n = 7</b><span>s = 6.120529</span></figcaption></figure>
+<figure id="n9"><img src="img/pentagons-9.svg?v=c32bb997" loading="lazy" alt="9 pentagons in a cup"><figcaption><b>n = 9</b><span>s = 6.960865</span></figcaption></figure>
+<figure id="n10"><img src="img/pentagons-10.svg?v=affc70ad" loading="lazy" alt="10 pentagons in a cup"><figcaption><b>n = 10</b><span>s = 7.231241</span></figcaption></figure>
+<figure id="n11"><img src="img/pentagons-11.svg?v=8e687e28" loading="lazy" alt="11 pentagons in a cup"><figcaption><b>n = 11</b><span>s = 7.978930</span></figcaption></figure>
+<figure id="n12"><img src="img/pentagons-12.svg?v=28a7d972" loading="lazy" alt="12 pentagons in a cup"><figcaption><b>n = 12</b><span>s = 7.882241</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/gravity/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/gravity-cup">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

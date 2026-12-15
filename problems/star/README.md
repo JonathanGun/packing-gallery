@@ -5,8 +5,9 @@ Pieces are unit-side triangles, squares or pentagons, or disks of diameter 1; th
 The star has 2n corners: tips at radius R and inner corners at radius r, alternating every π/n.
 
 - **Fixed shape** ([`data/star/`](../../data/star/)): the regular star {n/2}, r/R = cos(2π/n)/cos(π/n). Score R.
-- **Free inner radius** ([`data/star-free/`](../../data/star-free/)): any 0 < r ≤ R cos(π/n); the top end is the plain
-  n-gon. Score the area n R r sin(π/n).
+- **Free inner radius** ([`data/star-free/`](../../data/star-free/)), shown on the site as *dented polygons*: any
+  0 < r ≤ R cos(π/n); the top end is the plain n-gon. Every one of these is an isotoxal 2n-gon (all sides equal, the
+  inner corners pushed in). Score the area n R r sin(π/n).
 
 Lower is better. Twelve unit triangles tile the hexagram with arm edge 1 (R = √3); the checker proves that tiling at
 R = 1.732051318.

@@ -1,5 +1,6 @@
-# Gravity piles: n regular k-gons of side 1 in an open box of width 4 (floor y = 0, walls x = 0 and x = 4), every piece in
-# frictionless static equilibrium. Minimize the height of the pile.
+# Gravity piles: n regular k-gons of inradius 1 in an open box of width 5 (floor y = 0, walls x = 0 and x = 5), every piece in
+# frictionless static equilibrium. Minimize the height of the pile. With --cup: the same pieces in an open square cup whose
+# width equals its rim height s, every piece at or below the rim; minimize s (data/gravity-cup/).
 #   uv run -q --with numpy --with scipy --with mpmath python3 problems/gravity/solve.py 4 8 --minutes 2
 #   uv run -q --with numpy --with scipy --with mpmath python3 problems/gravity/solve.py --selftest
 # Each try: pack with a lid that comes down (problems/mixed/solve.py, box container), then settle: take the lid off, set the
@@ -18,13 +19,14 @@ def _load(name, path):
 mixed = _load("mixed_solve", HERE.parents[1] / "mixed" / "solve.py")
 V = _load("gravity_verify", HERE.parent / "verify.py")
 OUT = HERE.parents[2] / "data" / "gravity"
+CUP = HERE.parents[2] / "data" / "gravity-cup"
 OPEN = 1e6  # lid height while settling: no lid
 WEIGHT = 0.1  # per piece while settling; light against the 1e10 hinges, so a contact sinks < 1e-10
 
 
 class Pile(mixed.Prob):
     def __init__(self, k, n):
-        super().__init__([k] * n, "box")
+        super().__init__([k] * n, "box", unit="in1")
         self.k, self.W = k, float(V.W)
 
     def random(self, rng):
@@ -66,13 +68,62 @@ class Pile(mixed.Prob):
 
     def record(self, z):
         m = self.m
-        return {"problem": f"{m} regular {self.k}-gons of side 1 piled in an open box of width {V.W}, frictionless", "k": self.k, "n": m,
+        return {"problem": f"{m} regular {self.k}-gons of inradius 1 piled in an open box of width {V.W}, frictionless", "k": self.k, "n": m,
                 "pieces": [[self.k, z[i], z[m + i], z[2 * m + i] % (2 * math.pi)] for i in range(m)],
                 "lines": [[i, j, z[3 * m + p], z[3 * m + self.q + p]] for p, (i, j) in enumerate(self.pairs)],
                 "score": self.size(z), "verified": False}
 
     def balanced(self, d):
-        return V.solve_forces(d["pieces"], V.contacts(d["pieces"])) is not None
+        return V.solve_forces(d["pieces"], V.contacts(d["pieces"], V.width(d))) is not None
+
+
+class Cup(Pile):
+    """Open square cup: walls at x = 0 and x = W, rim at y = W. Packing squeezes the pieces into the square of side S (walls
+    follow the lid); settling then takes the lid off with the walls fixed. The cup is the smallest W that still holds the pile:
+    max(right edge, top) once the pile is pushed against the left wall."""
+    open = False
+
+    def __init__(self, k, n):
+        super().__init__(k, n)
+        self.W0 = 1.2 * math.sqrt(n * mixed.area(k, "in1")) + 2 * self.rho[0]
+
+    def random(self, rng):
+        self.W = self.W0
+        return super().random(rng)
+
+    def fg(self, z, S):
+        if not self.open: self.W = S
+        return super().fg(z, S)
+
+    def viol(self, z, S):
+        if not self.open: self.W = S
+        return super().viol(z, S)
+
+    def settle(self, z):
+        wx, wy, _, _ = self.verts(z)
+        z = z.copy(); z[:self.m] -= wx.min(); z[3 * self.m + self.q:] -= np.cos(z[3 * self.m:3 * self.m + self.q]) * wx.min()
+        self.W, self.open = float(max(wx.max() - wx.min(), wy.max())), True
+        try:
+            for _ in range(6):  # a pile that settles above the rim gets a wider cup and settles again
+                z, ok = super().settle(z)
+                top = float(self.verts(z)[1].max())
+                if not ok or top <= self.W + 1e-10: return z, ok
+                self.W = top
+            return z, False
+        finally: self.open = False
+
+    def size(self, z):
+        wx, wy, _, _ = self.verts(z)
+        return float(max(wx.max(), wy.max()))
+
+    def record(self, z):
+        d = super().record(z)
+        wx, wy, _, _ = self.verts(z)
+        W = float(max(wx.max(), wy.max()))
+        if wy.max() > self.W + 1e-10: W = math.inf  # it settled above the rim: no cup
+        d.update(problem=f"{self.m} regular {self.k}-gons of inradius 1 in an open square cup, width = rim height, frictionless",
+                 width=W, score=W, cup=True)
+        return d
 
 
 def existing(path):
@@ -80,9 +131,9 @@ def existing(path):
     except (FileNotFoundError, KeyError, ValueError): return math.inf
 
 
-def run(k, n, minutes, rngseed=None, path=None, quiet=False):
+def run(k, n, minutes, rngseed=None, path=None, quiet=False, cup=False):
     rng = np.random.default_rng(rngseed)
-    prob, path = Pile(k, n), path or OUT / f"{k}-{n}.json"
+    prob, path = (Cup if cup else Pile)(k, n), path or (CUP if cup else OUT) / f"{k}-{n}.json"
     t0, best, bz, tries, ok = time.time(), math.inf, None, 0, 0
     end = t0 + minutes * 60
     while time.time() < end:
@@ -91,8 +142,8 @@ def run(k, n, minutes, rngseed=None, path=None, quiet=False):
         else:  # basin hop: lift one piece above the pile at a random spot and drop it again
             z, m, r = bz.copy(), prob.m, prob.rho[0]
             i = int(rng.integers(m))
-            z[i], z[m + i], z[2 * m + i] = rng.uniform(r, prob.W - r), best + r + 0.1, rng.uniform(0, 2 * math.pi)
-            z, S = prob.lines(z, {i}), best + 2.5 * r
+            z[i], z[m + i], z[2 * m + i] = rng.uniform(r, max(r, prob.W - r)), best + r + 0.1, rng.uniform(0, 2 * math.pi)
+            z, S = prob.lines(z, {i}), (best if cup else best + 2.5 * r)
         z, fit = prob.repair(z, S)
         for _ in range(30):  # a start that will not fit even under a high lid is dropped (mixed descend would grow it forever)
             if fit: break
@@ -111,10 +162,11 @@ def run(k, n, minutes, rngseed=None, path=None, quiet=False):
     return best
 
 
-def trim(k, out=None):
-    """Monotonicity fix: where n + 1 piles lower than n, try the n + 1 pile with each piece taken out in turn; keep the lowest
-    rest that still balances (taking a piece away can unbalance the others, so each is checked). Runs from the top n down."""
-    out = out or OUT
+def trim(k, cup=False):
+    """Monotonicity fix: where n + 1 scores lower than n, try the n + 1 pile with each piece taken out in turn; keep the lowest
+    rest that still balances (taking a piece away can unbalance the others, so each is checked). Runs from the top n down.
+    A trimmed cup keeps its width (a wall may still hold a piece up), so it only helps where n + 1 is smaller outright."""
+    out = CUP if cup else OUT
     for n in range(max(int(f.stem.split("-")[1]) for f in out.glob(f"{k}-*.json")) - 1, 0, -1):
         big, small = out / f"{k}-{n + 1}.json", out / f"{k}-{n}.json"
         if not big.exists() or existing(big) >= existing(small): continue
@@ -122,7 +174,7 @@ def trim(k, out=None):
         for o in range(n + 1):
             pieces = [p for i, p in enumerate(d["pieces"]) if i != o]
             lines = [[i - (i > o), j - (j > o), a, c] for i, j, a, c in d["lines"] if o not in (i, j)]
-            score = max(y for p in pieces for _, y in V.verts(*p))
+            score = d["width"] if cup else max(y for p in pieces for _, y in V.verts(*p))
             e = dict(d, n=n, pieces=pieces, lines=lines, score=score, verified=False, problem=d["problem"].replace(f"{n + 1} regular", f"{n} regular"),
                      trimmed=f"from n = {n + 1}")
             for key in ("contacts", "forces", "height"): e.pop(key, None)
@@ -132,29 +184,41 @@ def trim(k, out=None):
             small.write_text(json.dumps(best, indent=1))
 
 
-def square_rows(n, out=None):
-    """Squares only: rows of four, side by side from the left, row on row (height ceil(n / 4)). Written if it beats the file."""
-    out, W = out or OUT, int(V.W)
-    pieces = [[4, i % W + 0.5, i // W + 0.5, math.pi / 4] for i in range(n)]
-    lines = [[i, j, 0.0, float(i % W + 1)] if i // W == j // W else [i, j, math.pi / 2, float(i // W + 1)]
-             for i in range(n) for j in range(i + 1, n)]  # same row: the shared side; else the top of i's row
-    d = {"problem": f"{n} regular 4-gons of side 1 piled in an open box of width {V.W}, frictionless", "k": 4, "n": n,
-         "pieces": pieces, "lines": lines, "score": float(-(-n // W)), "verified": False, "built": "rows of four"}
-    path = out / f"4-{n}.json"
+def columns(k, n, cup=False):
+    """Even k only: pieces flat side down in columns, each on the one below, rows filled from the left. The box takes as many
+    per row as fit in its width; the cup tries every row length and keeps the smallest square. Written if it beats the file."""
+    t = math.pi / k
+    vx, vy = zip(*V.verts(k, 0, 0, t))
+    w, h = max(vx) - min(vx), max(vy) - min(vy)
+    if cup: per = min(range(1, n + 1), key=lambda p: max(p * w, -(-n // p) * h))
+    else: per = int(V.W / w + 1e-12)
+    pieces = [[k, (i % per + 0.5) * w, (i // per + 0.5) * h, t] for i in range(n)]
+    lines = [[i, j, 0.0, (i % per + 1) * w] if i // per == j // per else [i, j, math.pi / 2, (i // per + 1) * h]
+             for i in range(n) for j in range(i + 1, n)]  # same row: the vertical between; else the top of i's row
+    top = -(-n // per) * h
+    d = {"problem": f"{n} regular {k}-gons of inradius 1 piled in an open box of width {V.W}, frictionless", "k": k, "n": n,
+         "pieces": pieces, "lines": lines, "score": top, "verified": False, "built": "columns"}
+    if cup:
+        W = max(min(n, per) * w, top)
+        d.update(problem=f"{n} regular {k}-gons of inradius 1 in an open square cup, width = rim height, frictionless", width=W, score=W, cup=True)
+    path = (CUP if cup else OUT) / f"{k}-{n}.json"
     if d["score"] < existing(path) - 1e-10:
-        path.write_text(json.dumps(d, indent=1)); print(f"4-{n}: rows of four, {d['score']:.0f}")
+        path.write_text(json.dumps(d, indent=1)); print(f"{'cup ' if cup else ''}{k}-{n}: columns, {d['score']:.6f}")
 
 
 def selftest():
     import tempfile
     tmp = Path(tempfile.mkdtemp())
     b = run(4, 1, 0.1, rngseed=0, path=tmp / "4-1.json", quiet=True)
-    assert abs(b - 1) < 1e-6, b  # a square lies flat
+    assert abs(b - 2) < 1e-6, b  # a square lies flat
     b = run(3, 1, 0.1, rngseed=0, path=tmp / "3-1.json", quiet=True)
-    assert abs(b - math.sqrt(3) / 2) < 1e-6, b
-    b = run(4, 3, 0.5, rngseed=0, path=tmp / "4-3.json", quiet=True)
-    assert abs(b - 1) < 1e-6, b  # three squares side by side on the floor
-    assert abs(V.finalize(tmp / "4-3.json") - 1) < 1e-8
+    assert abs(b - 3) < 1e-6, b  # a triangle on an edge: inradius + circumradius
+    b = run(4, 2, 0.5, rngseed=0, path=tmp / "4-2.json", quiet=True)
+    assert abs(b - 2) < 1e-6, b  # two squares side by side on the floor
+    assert abs(V.finalize(tmp / "4-2.json") - 2) < 1e-8
+    b = run(4, 1, 0.1, rngseed=0, path=tmp / "c4-1.json", quiet=True, cup=True)
+    assert abs(b - 2) < 1e-6, b  # one square fills a cup of side 2
+    assert abs(V.finalize(tmp / "c4-1.json") - 2) < 1e-8
     print("selftest ok")
 
 
@@ -165,13 +229,14 @@ if __name__ == "__main__":
     ap.add_argument("--minutes", type=float, default=2)
     ap.add_argument("--rng", type=int)
     ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--rows", action="store_true", help="squares in rows of four, for n = 1..12")
-    ap.add_argument("--trim", action="store_true", help="derive n from n + 1 where that piles lower")
+    ap.add_argument("--cup", action="store_true", help="open square cup, width = rim height")
+    ap.add_argument("--columns", action="store_true", help="even k: flat pieces in columns, for n = 1..12")
+    ap.add_argument("--trim", action="store_true", help="derive n from n + 1 where that scores lower")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
-    if a.rows:
-        for n in range(1, 13): square_rows(n)
+    (CUP if a.cup else OUT).mkdir(parents=True, exist_ok=True)
+    if a.columns:
+        for n in range(1, 13): columns(a.k, n, a.cup)
         sys.exit()
-    if a.trim: trim(a.k); sys.exit()
-    OUT.mkdir(parents=True, exist_ok=True)
-    run(a.k, a.n, a.minutes, a.rng)
+    if a.trim: trim(a.k, a.cup); sys.exit()
+    run(a.k, a.n, a.minutes, a.rng, cup=a.cup)

@@ -27,9 +27,9 @@ def lattice(fam, cfg, score):
 
 
 def piece(N, x, y, t, unit="side"):
-    """Vertices of a regular N-gon of side 1, or of circumradius 1 when unit is "r1"."""
+    """Vertices of a regular N-gon of side 1, or of circumradius 1 when unit is "r1", or inradius 1 when "in1"."""
     if N == 0: return None
-    R = 1.0 if unit == "r1" else 1 / (2 * math.sin(math.pi / N))
+    R = 1.0 if unit == "r1" else 1 / math.cos(math.pi / N) if unit == "in1" else 1 / (2 * math.sin(math.pi / N))
     return [(x + R * math.cos(t + math.pi / 2 + 2 * math.pi * k / N), y + R * math.sin(t + math.pi / 2 + 2 * math.pi * k / N)) for k in range(N)]
 
 
@@ -322,8 +322,9 @@ def flower_charts(pg):
 
 def gravity_charts(pg):
     recs = pg["records"]
+    if recs[0].get("cup"): return viz([r["n"] for r in recs], [{"name": "s", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}"}])
     return viz([r["n"] for r in recs], [{"name": "height", "vals": [r["score"] for r in recs], "fmt": lambda v: f"{v:.6f}",
-                                         "refs": [([r["n"] * piece_area(r["k"]) / 4 for r in recs], "area / 4")]}])
+                                         "refs": [([r["n"] * IN1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")]}])
 
 
 VIZ_JS = """  <script>
@@ -450,7 +451,7 @@ def mixed_category():
                       "records": recs, "thumb": next((r for r in recs if r["k"] == MIXED_SETS[kind][1].get(shape)), recs[-1])})
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
-        "key": "mixed", "title": "Consecutive polygons",
+        "key": "mixed", "title": "Mixed polygons",
         "planned": [("Decreasing counts", "In a hexagon"), ("Halving counts", "In a hexagon")],
         "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k", "figure": mixed_figure,
@@ -584,9 +585,9 @@ def consecutive_category():
     pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "Triangles",
               "records": recs, "thumb": next((r for r in recs if r["n"] == CONSEC_THUMB), recs[-1])}] if recs else []
     return {
-        "key": "consecutive", "title": "Consecutive triangles", "top": consecutive_charts,
+        "key": "consecutive", "title": "Consecutive polygons", "top": consecutive_charts,
         "planned": [(None, "Squares"), (None, "Pentagons"), (None, "Hexagons")],
-        "blurb": "Equilateral triangles of sides 1, 2, ..., n in the smallest equilateral triangle.",
+        "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"], "figure": consecutive_figure,
         "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
         "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
@@ -594,21 +595,25 @@ def consecutive_category():
     }
 
 
-# ---------- gravity: n regular k-gons of side 1 piled in an open box of width 4, frictionless equilibrium ----------
+# ---------- gravity: n regular k-gons of inradius 1 piled in an open box of width 5, or in an open square cup ----------
 GRAVITY_THUMB = 8  # n drawn on the category index
+GRAVITY_W = 5
+IN1_AREA = lambda k: k * math.tan(math.pi / k)  # regular k-gon of inradius 1
 
 
 def draw_gravity(rec, px=480):
-    """SVG of one pile: the open box (walls drawn a little above the pile) and the pieces."""
-    k, W, H = rec["k"], 4, max(rec["score"], 1)
+    """SVG of one pile: the open box or cup (box walls drawn a little above the pile, cup walls up to its rim) and the pieces."""
+    k, cup = rec["k"], rec.get("cup")
+    W = rec["width"] if cup else GRAVITY_W
+    H = W if cup else max(rec["score"], 1)
     side = max(W, H) * 1.1
     s = px / side
     x0, y0 = (side - W) / 2, (side - H) / 2  # pile centred in the square picture
     T = lambda x, y: (round((x + x0) * s, 2), round((side - y0 - y) * s, 2))
     sw = max(0.6, min(1.6, 0.03 * s))
-    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t))) + '"/>'
+    polys = "".join(f'<polygon fill="{COLOR[k]}" points="' + " ".join(f"{a},{b}" for a, b in (T(*p) for p in piece(k, x, y, t, "in1"))) + '"/>'
                     for _, x, y, t in rec["pieces"])
-    top = H + min(0.5, (side - H) / 2 * 0.8)
+    top = H if cup else H + min(0.5, (side - H) / 2 * 0.8)
     box = " ".join(f"{a},{b}" for a, b in (T(0, top), T(0, 0), T(W, 0), T(W, top)))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
             f'<rect width="100%" height="100%" fill="#fff"/>'
@@ -618,25 +623,36 @@ def draw_gravity(rec, px=480):
 
 def gravity_figure(pg, r, name):
     score = math.ceil(r["score"] * 1e6) / 1e6  # shown rounded up, so it never claims more than was proven
-    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} piled in a box">'
-            f'<figcaption><b>n = {r["n"]}</b><span>height = {score:.6f}</span></figcaption></figure>')
+    where = "in a cup" if r.get("cup") else "piled in a box"
+    return (f'<figure id="n{r["n"]}"><img src="{name}" loading="lazy" alt="{r["n"]} {SHAPE[r["k"]]} {where}">'
+            f'<figcaption><b>n = {r["n"]}</b><span>{"s" if r.get("cup") else "height"} = {score:.6f}</span></figcaption></figure>')
 
 
-def gravity_category():
+def gravity_category(cup=False):
+    key = "gravity-cup" if cup else "gravity"
     pages = []
     for k in range(3, 9):
-        recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / "gravity").glob(f"{k}-*.json")) if r.get("verified")),
+        recs = sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(f"{k}-*.json")) if r.get("verified")),
                       key=lambda r: r["n"])
         if not recs: continue
-        pages.append({"slug": f"gravity/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} piled in a box", "short": SHAPE[k].capitalize(),
-                      "shape": SHAPE[k], "records": recs, "thumb": next((r for r in recs if r["n"] == GRAVITY_THUMB), recs[-1])})
-    return {
-        "key": "gravity", "title": "Gravity piles", "top": gravity_charts,
-        "planned": [(None, "Lowest centre of mass"), (None, "V-shaped hopper")],
-        "blurb": "Equal polygons of side 1 in an open box of width 4, each one balanced under gravity with no friction. The lowest pile wins.",
+        pages.append({"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a cup" if cup else f"{SHAPE[k].capitalize()} piled in a box",
+                      "short": SHAPE[k].capitalize(), "shape": SHAPE[k], "records": recs,
+                      "thumb": next((r for r in recs if r["n"] == GRAVITY_THUMB), recs[-1])})
+    if cup: return {
+        "key": key, "problem": "gravity", "title": "Gravity cup", "top": gravity_charts,
+        "blurb": "Equal polygons of inradius 1 in an open square cup, each one balanced under gravity with no friction and none above the rim. The smallest cup wins.",
         "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
-        "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of side 1 in an open box of width 4.",
-        "lede": lambda pg: f"My lowest piles of n {pg['shape']} of side 1 in an open box of width 4, each piece balanced under gravity with no friction.",
+        "desc": lambda pg: f"Smallest known open square cup holding n {pg['shape']} of inradius 1, balanced with no friction.",
+        "lede": lambda pg: f"My smallest open square cups, as wide as they are tall, holding n {pg['shape']} of inradius 1, each piece balanced under gravity with no friction.",
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+    return {
+        "key": key, "title": "Gravity piles", "top": gravity_charts,
+        "planned": [(None, "Lowest centre of mass"), (None, "V-shaped hopper")],
+        "blurb": f"Equal polygons of inradius 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
+        "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"], "figure": gravity_figure,
+        "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}.",
+        "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
         "after": lambda pg: f'Found a lower one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
 
@@ -715,19 +731,19 @@ def star_category(free=False):
         for p, k in PIECE.items():
             recs = curved_records(key, f"{p}-{n}")
             if not recs: continue
-            box = f"free {n}-point star" if free else STAR[n]
+            box = f"dented {NAME[n]}" if free else STAR[n]
             pages.append({"slug": f"{key}/{SHAPE[k]}-{n}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
-                          "group": f"{n} points" if free else f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": box, "n": n,
+                          "group": f"Dented {NAME[n]}" if free else f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": box, "n": n,
                           "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
     return {
-        "key": key, "problem": "star", "title": "Stars, free inner radius" if free else "Stars", "top": curved_charts,
-        "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}"), ("{n/3} stars", "Octagram {8/3}")],
-        "blurb": ("The same pieces in the star of least area with its inner radius free; at the top end it is a plain polygon." if free else
+        "key": key, "problem": "star", "title": "Dented polygons" if free else "Stars", "top": curved_charts,
+        "planned": [] if free else [("{n/3} stars", "Heptagram {7/3}"), ("{n/3} stars", "Octagram {8/3}"), ("Free sizes", "Pieces of any size")],
+        "blurb": ("Equal pieces in the polygon of least area whose sides are pushed inward, from a plain polygon to a spiky star." if free else
                   "Equal polygons of side 1, or disks of diameter 1, in the smallest regular star with 5 to 8 points."),
         "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
-        "desc": lambda pg: (f"Least-area known {pg['n']}-point star holding n {pg['shape']} of {unit(pg['shape'])}." if free else
+        "desc": lambda pg: (f"Least-area known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}." if free else
                             f"Smallest known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}."),
-        "lede": lambda pg: (f"My least-area {pg['n']}-point stars holding n {pg['shape']} of {unit(pg['shape'])}, the inner radius free." if free else
+        "lede": lambda pg: (f"My least-area {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}, the depth of the dents free." if free else
                             f"My smallest {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}."),
         "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
     }
@@ -754,8 +770,8 @@ def reuleaux_category(free=False):
     }
 
 
-CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category,
-              star_category, lambda: star_category(True), reuleaux_category, lambda: reuleaux_category(True)]
+CATEGORIES = [torus_category, lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
+              consecutive_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
 
 
 
