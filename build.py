@@ -658,6 +658,93 @@ def ring_category():
     }
 
 
+# ---------- Klein bottle and Moebius strip: n regular N-gons of side 1 on the square [0, L)^2 with flipped gluing ----------
+def surface_copy(surface, L, x, y, t, a, b):
+    """Pose of a piece's copy in cell (a, b): problems/surfaces/geometry.py image()."""
+    if surface == "klein": return (x + a * L, y + b * L, t) if b % 2 == 0 else (-x + a * L, y + b * L, -t)
+    return (x + a * L, y, t) if a % 2 == 0 else (x + a * L, L - y, -t - math.pi)
+
+
+def draw_surface(rec, px=480):
+    """SVG of one packing: the cell (dashed where it is glued, solid at the Moebius walls), the copies around it faded."""
+    surf, N, L = rec["surface"], rec["N"], rec["score"]
+    half = 0.7 * L
+    s, T = view(half, px, L / 2, L / 2)
+    sw = stroke(s)
+    cells = [(a, b) for a in (-2, -1, 0, 1, 2) for b in ((-1, 0, 1) if surf == "klein" else (0,))]  # a mirrored copy in cell a sits in [(a - 1) L, a L]
+    body = "".join(poly(COLOR[N], T, piece(N, *surface_copy(surf, L, x, y, t, a, b))) for x, y, t in rec["config"]["poses"] for a, b in cells)
+    cell = [(0, 0), (L, 0), (L, L), (0, L)]
+    dash = f'stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"'
+    line = lambda p, q, st: f'<line x1="{T(*p)[0]}" y1="{T(*p)[1]}" x2="{T(*q)[0]}" y2="{T(*q)[1]}" {st}/>'
+    solid = f'stroke="#222" stroke-width="{1.5 * sw:.2f}"'
+    edges = (line((0, 0), (L, 0), dash if surf == "klein" else solid) + line((0, L), (L, L), dash if surf == "klein" else solid)
+             + line((0, 0), (0, L), dash) + line((L, 0), (L, L), dash))
+    c = COLOR[N]
+    return frame(px, f'<g fill-opacity=".16" stroke="{c}" stroke-opacity=".35" stroke-width="{sw:.2f}">{body}</g>'
+                     f'<g clip-path="url(#c)" fill-opacity=".92" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{body}</g>' + edges,
+                 defs=f'<defs><clipPath id="c"><polygon points="{pts(T, cell)}"/></clipPath></defs>')
+
+
+SURFACE_WORDS = {"klein": ("Packing on a Klein bottle", "Klein bottle",
+                           "A square glued like a torus, except that a piece leaving through the top comes back mirrored at the bottom."),
+                 "mobius": ("Packing on a Möbius strip", "Möbius strip",
+                            "A strip whose ends are glued with a flip, so a piece leaving one end comes back mirrored. Top and bottom are walls.")}
+
+
+def surface_category(surf):
+    title, name, blurb = SURFACE_WORDS[surf]
+    pages = [{"slug": f"{surf}/{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} on a {name}", "short": SHAPE[N].capitalize(),
+              "shape": SHAPE[N], "records": recs, "thumb": pick(recs, lambda r: r["n"], 9)}
+             for N in range(3, 9) for recs in [records(surf, f"{N}-*.json", lambda r: r["n"])] if recs]
+    return {
+        "key": surf, "problem": "surfaces", "title": title, "blurb": blurb,
+        "pages": pages, "draw": draw_surface, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "L",
+        "density": lambda r: r["n"] * piece_area(r["N"]) / r["score"] ** 2,
+        "chart": [("density", None)],
+        "alt": lambda pg, r: f'{r["n"]} {pg["shape"]} on a {name}',
+        "desc": lambda pg: f"Smallest known {name} holding n {pg['shape']} of side 1.",
+        "lede": lambda pg: f"My smallest {name}s holding n {pg['shape']} of side 1. The dashed lines are glued.",
+    }
+
+
+# ---------- symmetric: n regular N-gons of side 1 in the smallest circle, forced to have a mirror or k-fold rotation ----------
+SYM_WORDS = {"m": ("Mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"with {k}-fold rotation") for k in range(2, 7)}}
+
+
+def free_circle(N, n):
+    """Diameter of the best packing of n N-gons in a circle without the symmetry (data/classic), or None."""
+    f = ROOT / "data" / "classic" / f"{N}-0-{n}.json"
+    return json.loads(f.read_text())["score"] if f.exists() else None
+
+
+def sym_gap(r):
+    free = free_circle(r["N"], r["n"])
+    return None if free is None else r["score"] / free - 1
+
+
+def symmetric_category():
+    pages = []
+    for sym, (group, words) in SYM_WORDS.items():
+        for N in range(3, 7):
+            recs = records("symmetric", f"{sym}-{N}-*.json", lambda r: r["n"])
+            if recs: pages.append({"slug": f"symmetric/{sym}-{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} in a circle {words}",
+                                   "short": SHAPE[N].capitalize(), "group": group, "shape": SHAPE[N], "words": words,
+                                   "records": recs, "thumb": pick(recs, lambda r: r["n"], 12)})
+    return {
+        "key": "symmetric", "title": "Symmetric packings in a circle",
+        "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
+        "pages": pages, "draw": draw_mixed, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "d",
+        "gap": sym_gap, "sname": "over the best without symmetry", "sfmt": lambda v: f"{v:+.2%}",
+        "chart": lambda pg: [("gap", None)] if all(sym_gap(r) is not None for r in pg["records"]) else [],
+        "extra": lambda pg, r: [] if sym_gap(r) is None else [f"{sym_gap(r):+.2%} over free"],
+        "alt": lambda pg, r: f'{r["n"]} {pg["shape"]} in a circle {pg["words"]}',
+        "desc": lambda pg: f"Smallest known circle holding n {pg['shape']} of side 1 {pg['words']}.",
+        "lede": lambda pg: f"My smallest circles holding n {pg['shape']} of side 1 {pg['words']}, against the best packing without it.",
+    }
+
+
 # ---------- consecutive: equilateral triangles of sides 1..n in the smallest equilateral triangle ----------
 CONSEC_THUMB = 10  # n drawn on the category index
 
@@ -1059,14 +1146,17 @@ def curved_category(reuleaux=False):
 
 
 CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
-              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category]
+              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category,
+              lambda: surface_category("klein"), lambda: surface_category("mobius"), symmetric_category]
 
 
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
     ("torus", "On a torus", "Pieces wrap around the edges.", ["torus"], []),
+    ("surfaces", "Twisted surfaces", "Pieces wrap around the edges, some come back mirrored.", ["klein", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
+    ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
     ("odd", "Odd containers", "Familiar pieces, unusual containers.", ["star", "star-free", "curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
     ("sizes", "Many sizes", "Pieces of different sizes in one container.", ["mixed", "consecutive", "shrinking", "malfatti"],
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
