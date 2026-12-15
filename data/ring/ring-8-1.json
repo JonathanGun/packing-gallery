@@ -15,5 +15,18 @@
  "r": 0.0,
  "R": 1.3065629649,
  "score": 5.363034123,
- "verified": true
+ "verified": true,
+ "exact": "pi*(sqrt(2 - sqrt(2)) + sqrt(sqrt(2) + 2))**2/4",
+ "exact_config": {
+  "r": "0",
+  "R": "sqrt(1/2 - sqrt(2)/4) + sqrt(sqrt(2)/4 + 1/2)",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 5.363034122668976,
+  "r": 0.0,
+  "R": 1.3065629648763766
+ }
 }
