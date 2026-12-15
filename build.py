@@ -30,9 +30,9 @@ def lattice(fam, cfg, score):
 
 
 def piece(N, x, y, t, unit="side"):
-    """Vertices of a regular N-gon of side 1, or of circumradius 1 when unit is "r1", or inradius 1 when "in1"."""
+    """Vertices of a regular N-gon of side 1, or of circumradius 1 when unit is "r1", or inscribed diameter 1 when "d1"."""
     if N == 0: return None
-    R = 1.0 if unit == "r1" else 1 / math.cos(math.pi / N) if unit == "in1" else 1 / (2 * math.sin(math.pi / N))
+    R = 1.0 if unit == "r1" else 0.5 / math.cos(math.pi / N) if unit == "d1" else 1 / (2 * math.sin(math.pi / N))
     return [(x + R * math.cos(t + math.pi / 2 + 2 * math.pi * k / N), y + R * math.sin(t + math.pi / 2 + 2 * math.pi * k / N)) for k in range(N)]
 
 
@@ -749,24 +749,24 @@ def shrinking_category():
     }
 
 
-# ---------- gravity: n regular k-gons of inradius 1 piled in an open box of width 5, or in an open square cup ----------
+# ---------- gravity: n regular k-gons of inscribed diameter 1 piled in an open box of width 2.5, or in an open square cup ----------
 GRAVITY_THUMB = 8  # n drawn on the category index
-GRAVITY_W = 5
-IN1_AREA = lambda k: k * math.tan(math.pi / k)  # regular k-gon of inradius 1
+GRAVITY_W = 2.5
+D1_AREA = lambda k: k * math.tan(math.pi / k) / 4  # regular k-gon of inscribed diameter 1
 
 
 def draw_gravity(rec, px=480):
     """SVG of one pile: the open box or cup (box walls drawn a little above the pile, cup walls up to its rim) and the pieces."""
     k, cup = rec["k"], rec.get("cup")
     W = rec["width"] if cup else GRAVITY_W
-    H = W if cup else max(rec["score"], 1)
+    H = W if cup else max(rec["score"], 0.5)
     side = max(W, H) * 1.1
     s = px / side
     x0, y0 = (side - W) / 2, (side - H) / 2  # pile centred in the square picture
     T = lambda x, y: (round((x + x0) * s, 2), round((side - y0 - y) * s, 2))
     sw = stroke(s)
-    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t, "in1")) for _, x, y, t in rec["pieces"])
-    top = H if cup else H + min(0.5, (side - H) / 2 * 0.8)
+    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t, "d1")) for _, x, y, t in rec["pieces"])
+    top = H if cup else H + min(0.25, (side - H) / 2 * 0.8)
     box = pts(T, (( 0, top), (0, 0), (W, 0), (W, top)))
     return frame(px, f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>' + pieces_g(sw, polys))
 
@@ -781,17 +781,17 @@ def gravity_category(cup=False):
            "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} {"in a cup" if cup else "piled in a box"}'}
     if cup: return dict(cat, **{
         "problem": "gravity", "title": "Gravity cup", "chart": [("value", lambda recs: [])],
-        "blurb": "Equal polygons of inradius 1 in an open square cup, each one balanced under gravity with no friction and none above the rim. The smallest cup wins.",
-        "desc": lambda pg: f"Smallest known open square cup holding n {pg['shape']} of inradius 1, balanced with no friction.",
-        "lede": lambda pg: f"My smallest open square cups, as wide as they are tall, holding n {pg['shape']} of inradius 1, each piece balanced under gravity with no friction.",
+        "blurb": "Equal polygons of inscribed diameter 1 (a square is 1 wide; a triangle is 1.5 tall) in an open square cup, each one balanced under gravity with no friction and none above the rim. The smallest cup wins.",
+        "desc": lambda pg: f"Smallest known open square cup holding n {pg['shape']} of inscribed diameter 1, balanced with no friction.",
+        "lede": lambda pg: f"My smallest open square cups, as wide as they are tall, holding n {pg['shape']} of inscribed diameter 1, each piece balanced under gravity with no friction.",
     })
     return dict(cat, **{
         "title": "Gravity piles", "better": "lower",
-        "chart": [("value", lambda recs: [([r["n"] * IN1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")])],
+        "chart": [("value", lambda recs: [([r["n"] * D1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")])],
         "planned": [(None, "Lowest centre of mass", "box", 5), (None, "V-shaped hopper", "V", 6)],
-        "blurb": f"Equal polygons of inradius 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
-        "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}.",
-        "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inradius 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
+        "blurb": f"Equal polygons of inscribed diameter 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
+        "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inscribed diameter 1 in an open box of width {GRAVITY_W}.",
+        "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inscribed diameter 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
     })
 
 
