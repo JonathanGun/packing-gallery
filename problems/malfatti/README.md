@@ -15,7 +15,9 @@ for three. Here greedy is the baseline: m pieces, each the largest that fits bes
 **Data.** [`data/malfatti/`](../../data/malfatti/): the best packing found, its `method` saying where it came from
 (`greedy`, `m - 1 plus a piece`, or `optimiser`). [`data/malfatti/greedy/`](../../data/malfatti/greedy/): the greedy
 packings; four triangles tile the hexagram, so nothing fits beside them and greedy stops at m = 4 there. One short
-sweep with `solve.py`. Each file stores a separating line for every pair of pieces and one for every
+sweep with `solve.py`. Then `--monotone`: where m scored below m - 1, the m - 1 packing plus the largest piece that fits
+in a gap (as it stands, or with every piece shrunk by 0.1% or 1% to open gaps), polished. For triangles in the hexagram,
+`--hexagram` cuts the four greedy tiles into k² smaller triangles, which covers it at m = 7, 10, 12, 13, 15, 16, 18, 19, 20. Each file stores a separating line for every pair of pieces and one for every
 piece and notch.
 
 **Solver.** `solve.py`: per piece (x, y, θ, size), per pair a separating line, per piece and notch a line through the
@@ -26,6 +28,8 @@ each count starts from its greedy packing and from the best m - 1 packing plus a
 basin hops.
 
     uv run -q --with numpy --with scipy python3 problems/malfatti/solve.py disk 5 1 20 --minutes 0.2
+    uv run -q --with numpy --with scipy python3 problems/malfatti/solve.py disk 5 --monotone
+    uv run -q --with numpy --with scipy python3 problems/malfatti/solve.py --hexagram
     uv run -q --with numpy --with scipy python3 problems/malfatti/solve.py --selftest
 
 **Checker.** `verify.py` proves in mpmath interval arithmetic that the pieces are of the stated kind and count, that each

@@ -220,6 +220,63 @@ def chain(piece, n, lo, hi, minutes, out, rngseed=None, gtries=12, quiet=False):
         if not quiet: print(f"{piece}-{n}-{m}: best {f:.6f} ({how}) greedy {gf} tries {len(cands)} in {time.time() - t0:.0f}s", flush=True)
 
 
+def monotone(piece, n, out, rngseed=0, quiet=False):
+    """Where best(m) < best(m - 1): best(m - 1) plus the largest piece that fits in a gap, as it stands or with every piece
+    shrunk about its centre by d to open gaps, then all of it polished; kept where it beats best(m). Runs m = 2..20 in turn,
+    so a replaced m carries forward."""
+    rng, changed = np.random.default_rng(rngseed), []
+    for m in range(2, 21):
+        cov, pp, pm = Cover(piece, m, n), out / f"{piece}-{n}-{m - 1}.json", out / f"{piece}-{n}-{m}.json"
+        fp, fm = json.loads(pp.read_text())["score"], json.loads(pm.read_text())["score"]
+        if fm >= fp: continue
+        prev, cands = load(cov, pp), []
+        for d in (0, 1e-3, 1e-2):
+            q = prev.copy(); q[3 * (m - 1):] *= 1 - d
+            z = extend(cov, rng, q, 6)
+            if z is None: continue
+            cands.append(z)
+            z = cov.run_lams(z.copy(), LAMS[2:])
+            if z is not None: cands.append(z)
+        if not cands: continue
+        z = max(cands, key=cov.frac)
+        if cov.frac(z) > fm:
+            save(cov, z, pm, "m - 1 plus a piece"); changed.append(m)
+            if not quiet: print(f"{piece}-{n}-{m}: {fm:.6f} -> {cov.frac(z):.6f} (m - 1: {fp:.6f})", flush=True)
+    return changed
+
+
+def hexagram(out):
+    """Triangles in {6/2}: the 4 greedy tiles (data/malfatti/greedy/triangle-6-4.json) with tiles cut into k^2 triangles of
+    side 1/k of theirs, every count 4 + sum(k^2 - 1) up to 20; pieces shrunk by 1e-9 about their centres, then repaired.
+    Kept where it beats the stored best."""
+    import itertools
+    g = json.loads((out / "greedy" / "triangle-6-4.json").read_text())["pieces"]
+    done = {}
+    for ks in itertools.product((1, 2, 3, 4), repeat=4):
+        m = sum(k * k for k in ks)
+        if m > 20 or m in done: continue
+        done[m] = ks
+        P = []
+        for (x, y, t, s), k in zip(g, ks):
+            V = [np.array([x + s / math.sqrt(3) * math.cos(t + math.pi / 2 + 2 * math.pi * j / 3),
+                           y + s / math.sqrt(3) * math.sin(t + math.pi / 2 + 2 * math.pi * j / 3)]) for j in range(3)]
+            at = lambda i, j: V[0] + i * (V[1] - V[0]) / k + j * (V[2] - V[0]) / k
+            for i in range(k):
+                for j in range(k - i):
+                    P.append([*(at(i, j) + at(i + 1, j) + at(i, j + 1)) / 3, t, s / k])  # upright
+                    if i + j <= k - 2: P.append([*(at(i + 1, j) + at(i, j + 1) + at(i + 1, j + 1)) / 3, t + math.pi, s / k])
+        cov = Cover("triangle", m, 6)
+        z = np.zeros(cov.nz)
+        for i, p in enumerate(P):
+            for o in range(4): z[o * m + i] = p[o]
+        z[3 * m:4 * m] *= 1 - 1e-9
+        z = cov.polish(cov.notches(cov.lines(z)))
+        path = out / f"triangle-6-{m}.json"
+        if z is not None and cov.frac(z) > json.loads(path.read_text())["score"]:
+            save(cov, z, path, f"greedy tiles cut into {'/'.join(str(k * k) for k in ks)}")
+            print(f"triangle-6-{m}: {cov.frac(z):.9f} ({ks})", flush=True)
+
+
 def load(cov, path):
     d = json.loads(path.read_text())
     return np.array([p[o] for o in range(4) for p in d["pieces"]])
@@ -253,6 +310,10 @@ if __name__ == "__main__":
     ap.add_argument("--rng", type=int)
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--monotone", action="store_true", help="piece n: repair best(m) < best(m - 1) from the m - 1 packing")
+    ap.add_argument("--hexagram", action="store_true", help="triangles in {6/2}: the greedy tiles cut into smaller triangles")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
+    if a.hexagram: hexagram(a.out); sys.exit()
+    if a.monotone: monotone(a.piece, a.n, a.out); sys.exit()
     chain(a.piece, a.n, a.lo, a.hi, a.minutes, a.out, a.rng)
