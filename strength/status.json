@@ -1801,9 +1801,9 @@
   ]
  },
  "reuleaux-free": {
-  "optimal": 4,
+  "optimal": 5,
   "likely": 0,
-  "none": 76,
+  "none": 75,
   "dips": [
    {
     "page": "reuleaux-free/triangles",
@@ -1825,15 +1825,15 @@
    },
    {
     "page": "reuleaux-free/triangles",
-    "n": 9,
-    "density": 0.738678,
-    "median": 0.792776
+    "n": 7,
+    "density": 0.777777,
+    "median": 0.857941
    },
    {
     "page": "reuleaux-free/triangles",
     "n": 10,
     "density": 0.758788,
-    "median": 0.793626
+    "median": 0.848331
    },
    {
     "page": "reuleaux-free/triangles",
