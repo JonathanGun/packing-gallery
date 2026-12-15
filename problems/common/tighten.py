@@ -40,7 +40,7 @@ def _load(name, path):
 ve = _load("verify_exact", HERE.with_name("verify_exact.py"))
 VERIFY = {"star": "star", "star-free": "star", "reuleaux": "reuleaux", "reuleaux-free": "reuleaux", "gravity": "gravity",
           "gravity-cup": "gravity", "consecutive": "consecutive", "mixed": "mixed", "ring": "ring", "flowers": "flowers", "shrinking": "shrinking"}
-GRAVITY_INRADIUS, GRAVITY_BOX = Fraction(1), Fraction(5)
+GRAVITY_INRADIUS, GRAVITY_BOX = Fraction(1, 2), Fraction(5, 2)
 EPS = 4e-10  # float records: piece centres and container scaled by 1 + EPS
 DEBUG = False
 B = math  # the number backend: math (floats) while tightening, mpmath (100 digits) for Newton

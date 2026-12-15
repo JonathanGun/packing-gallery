@@ -1,10 +1,10 @@
-# Check a gravity pile: n regular k-gons of inradius 1 in an open box 0 <= x <= W, y >= 0 (W = 5, or the file's "width"), each in
+# Check a gravity pile: n regular k-gons of inradius 0.5 in an open box 0 <= x <= W, y >= 0 (W = 2.5, or the file's "width"), each in
 # frictionless static equilibrium. A cup file ("cup": true) is an open square cup: width W = rim height, every piece at or below
 # the rim (no lid, so no contact up there), and its score is W.
 #   uv run -q --with mpmath --with scipy python3 problems/gravity/verify.py data/gravity/*.json          # solve forces, store, mark verified
 #   uv run -q --with mpmath python3 problems/gravity/verify.py --check data/gravity/*.json               # recheck stored forces only
 #   uv run -q --with mpmath --with scipy python3 problems/gravity/verify.py --selftest                   # broken piles must fail
-# Piece [k, x, y, t]: centroid (x, y), vertices at angles t + pi/2 + 2 pi j / k, circumradius 1 / cos(pi / k) (inradius 1).
+# Piece [k, x, y, t]: centroid (x, y), vertices at angles t + pi/2 + 2 pi j / k, circumradius 0.5 / cos(pi / k) (inradius 0.5).
 # 1. Overlap (interval arithmetic, mpmath.iv at 30 digits): each pair's line (phi, c) has every vertex of i at u.w <= c + TOL/2
 #    and of j at u.w >= c - TOL/2, and every vertex has x >= -TOL, x <= W + TOL, y >= -TOL (a cup: also y <= W + TOL). So nothing overlaps by more
 #    than TOL = 1e-9. The score is the proven top of the pile, rounded up at 1e-9.
@@ -21,10 +21,10 @@ from pathlib import Path
 from mpmath import iv, mpf, ceil
 
 iv.dps = 30
-TOL, FTOL, W = 1e-9, 1e-6, 5
+TOL, FTOL, W = 1e-9, 1e-6, 2.5
 
 
-def rho(k): return 1 / math.cos(math.pi / k)
+def rho(k): return 0.5 / math.cos(math.pi / k)
 
 
 def width(d): return d.get("width", W)
@@ -34,7 +34,7 @@ def verts(k, x, y, t): return [(x + rho(k) * math.cos(t + math.pi / 2 + 2 * math
 
 
 def iverts(k, x, y, t):
-    r = 1 / iv.cos(iv.pi / k)
+    r = iv.mpf(0.5) / iv.cos(iv.pi / k)
     return [(iv.mpf(x) + r * iv.cos(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * j / k), iv.mpf(y) + r * iv.sin(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * j / k)) for j in range(k)]
 
 
@@ -159,30 +159,30 @@ def finalize(path):
 
 
 def selftest():
-    r3 = rho(3)  # triangle circumradius 2: inradius 1, so 2 x inradius = r3 across a shared edge
-    flat = lambda x, y: [4, x, y, math.pi / 4]  # square of side 2 with its sides level
+    r3 = rho(3)  # triangle circumradius 1: inradius 0.5, so 2 x inradius = r3 across a shared edge
+    flat = lambda x, y: [4, x, y, math.pi / 4]  # square of side 1 with its sides level
     def pile(k, pieces, lines=(), n=None, **kw):
         return dict({"k": k, "n": n or len(pieces), "pieces": pieces, "lines": list(lines), "score": 99}, **kw)
     # triangle T1 upright on the floor; T2 shares its right edge (normal at 30 degrees), slid up that edge by s
     def leaning(s):
-        c1 = (2.5, 1.0); nx, ny = math.cos(math.pi / 6), math.sin(math.pi / 6)
+        c1 = (1.25, 0.5); nx, ny = math.cos(math.pi / 6), math.sin(math.pi / 6)
         c2 = (c1[0] + r3 * nx - s * ny, c1[1] + r3 * ny + s * nx)
-        return pile(3, [[3, *c1, 0.0], [3, *c2, math.pi]], [[0, 1, math.pi / 6, nx * c1[0] + ny * c1[1] + 1.0]])
-    good = {"square flat on the floor": pile(4, [flat(2, 1)]),
-            "two squares side by side": pile(4, [flat(1, 1), flat(3, 1)], [[0, 1, 0.0, 2.0]]),
-            "square on a corner over its centroid (balanced, not stable)": pile(4, [[4, 2.5, rho(4), 0.0]]),
-            "square stacked on a square": pile(4, [flat(2, 1), flat(2.4, 3)], [[0, 1, math.pi / 2, 2.0]]),
-            "square filling a cup of width 2": pile(4, [flat(1, 1)], width=2.0, cup=True),
-            "two squares stacked in a cup of width 4": pile(4, [flat(1, 1), flat(1, 3)], [[0, 1, math.pi / 2, 2.0]], width=4.0, cup=True)}
-    bad = {"floating": pile(4, [flat(2, 2)]),
-           "tipping on a corner": pile(4, [[4, 2.5, rho(4) * math.cos(0.3), 0.3]]),
-           "leaning on a slope": leaning(0.4),
-           "overlap": pile(4, [flat(1, 1), flat(2.4, 1)], [[0, 1, 0.0, 1.7]]),
-           "wrong n": pile(4, [flat(2, 1)], n=2),
-           "out of the box": pile(4, [flat(-0.4, 1)]),
-           "wrong piece": pile(4, [[3, 1, 1, 0.0]]),
-           "above the rim of the cup": pile(4, [flat(1, 1), flat(1, 3)], [[0, 1, math.pi / 2, 2.0]], width=2.0, cup=True),
-           "leaning on a lid that is not there": pile(4, [[4, 1, rho(4) * math.cos(0.3), 0.3]], width=2.0, cup=True)}
+        return pile(3, [[3, *c1, 0.0], [3, *c2, math.pi]], [[0, 1, math.pi / 6, nx * c1[0] + ny * c1[1] + 0.5]])
+    good = {"square flat on the floor": pile(4, [flat(1, 0.5)]),
+            "two squares side by side": pile(4, [flat(0.5, 0.5), flat(1.5, 0.5)], [[0, 1, 0.0, 1.0]]),
+            "square on a corner over its centroid (balanced, not stable)": pile(4, [[4, 1.25, rho(4), 0.0]]),
+            "square stacked on a square": pile(4, [flat(1, 0.5), flat(1.2, 1.5)], [[0, 1, math.pi / 2, 1.0]]),
+            "square filling a cup of width 1": pile(4, [flat(0.5, 0.5)], width=1.0, cup=True),
+            "two squares stacked in a cup of width 2": pile(4, [flat(0.5, 0.5), flat(0.5, 1.5)], [[0, 1, math.pi / 2, 1.0]], width=2.0, cup=True)}
+    bad = {"floating": pile(4, [flat(1, 1)]),
+           "tipping on a corner": pile(4, [[4, 1.25, rho(4) * math.cos(0.3), 0.3]]),
+           "leaning on a slope": leaning(0.2),
+           "overlap": pile(4, [flat(0.5, 0.5), flat(1.2, 0.5)], [[0, 1, 0.0, 0.85]]),
+           "wrong n": pile(4, [flat(1, 0.5)], n=2),
+           "out of the box": pile(4, [flat(-0.2, 0.5)]),
+           "wrong piece": pile(4, [[3, 0.5, 0.5, 0.0]]),
+           "above the rim of the cup": pile(4, [flat(0.5, 0.5), flat(0.5, 1.5)], [[0, 1, math.pi / 2, 1.0]], width=1.0, cup=True),
+           "leaning on a lid that is not there": pile(4, [[4, 0.5, rho(4) * math.cos(0.3), 0.3]], width=1.0, cup=True)}
     tmp = Path(__import__("tempfile").mkdtemp())
     for name, d in good.items():
         (tmp / "g.json").write_text(json.dumps(d)); finalize(tmp / "g.json"); check(json.loads((tmp / "g.json").read_text()))

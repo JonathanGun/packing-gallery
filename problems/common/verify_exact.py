@@ -323,9 +323,9 @@ def hook(d, cat, S):
         return pieces, (lambda p: in_disc(p, (0, 0), R) and outside_disc(p, r)), [("0 <= r <= R", lambda: sign(r) >= 0 and ge(R, r))], sp.pi * (R ** 2 - r ** 2)
     if cat == "torus": return torus_hook(d, S)
     if cat in ("gravity", "gravity-cup"):
-        pieces = [regular(p[0], 1 / sp.cos(sp.pi / p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
+        pieces = [regular(p[0], 1 / (2 * sp.cos(sp.pi / p[0])), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         cup = cat == "gravity-cup"
-        W = S["W"] if cup else sp.Integer(5)
+        W = S["W"] if cup else sp.Rational(5, 2)
         top = max((y for P in pieces for _, y in P.V), key=fl)
         H = [((-1, 0), (0, 0)), ((1, 0), (W, 0)), ((0, -1), (0, 0))] + ([((0, 1), (0, W))] if cup else [])
         inside = lambda p: in_halfplanes(p, H)

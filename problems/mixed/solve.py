@@ -14,7 +14,7 @@ DELTA = 1e-7
 OUT = Path(__file__).resolve().parents[2] / "data" / "mixed"
 
 
-def circumradius(n, unit="side"): return 1.0 if unit == "r1" else 1 / math.cos(math.pi / n) if unit == "in1" else 1 / (2 * math.sin(math.pi / n))
+def circumradius(n, unit="side"): return 1.0 if unit == "r1" else 0.5 / math.cos(math.pi / n) if unit == "d1" else 1 / (2 * math.sin(math.pi / n))
 
 
 SQ3 = math.sqrt(3)

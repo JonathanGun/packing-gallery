@@ -1,7 +1,7 @@
 # Gravity piles
 
-**Problem.** For k = 3 to 8 and n = 1 to 12, pile n regular k-gons of inradius 1 in an open box of width 5 (floor y = 0,
-walls x = 0 and x = 5, no lid). Every piece must be in static equilibrium under gravity with frictionless contacts.
+**Problem.** For k = 3 to 8 and n = 1 to 12, pile n regular k-gons of inradius 0.5 (inscribed circle of diameter 1) in an open box of width 2.5
+(floor y = 0, walls x = 0 and x = 2.5, no lid). Every piece must be in static equilibrium under gravity with frictionless contacts.
 
 **Score.** The height of the pile, the highest point of any piece; lower is better.
 

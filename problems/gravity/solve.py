@@ -1,4 +1,4 @@
-# Gravity piles: n regular k-gons of inradius 1 in an open box of width 5 (floor y = 0, walls x = 0 and x = 5), every piece in
+# Gravity piles: n regular k-gons of inradius 0.5 in an open box of width 2.5 (floor y = 0, walls x = 0 and x = 2.5), every piece in
 # frictionless static equilibrium. Minimize the height of the pile. With --cup: the same pieces in an open square cup whose
 # width equals its rim height s, every piece at or below the rim; minimize s (data/gravity-cup/).
 #   uv run -q --with numpy --with scipy --with mpmath python3 problems/gravity/solve.py 4 8 --minutes 2
@@ -26,12 +26,12 @@ WEIGHT = 0.1  # per piece while settling; light against the 1e10 hinges, so a co
 
 class Pile(mixed.Prob):
     def __init__(self, k, n):
-        super().__init__([k] * n, "box", unit="in1")
+        super().__init__([k] * n, "box", unit="d1")
         self.k, self.W = k, float(V.W)
 
     def random(self, rng):
         m, r = self.m, self.rho[0]
-        top = r + 1.5 * self.m * mixed.area(self.k) / self.W + 1
+        top = r + 1.5 * self.m * mixed.area(self.k, "d1") / self.W + 0.5
         z = np.zeros(3 * m + 2 * self.q)
         z[:m] = rng.uniform(r, self.W - r, m)
         z[m:2 * m] = rng.uniform(r, top, m)
@@ -44,7 +44,7 @@ class Pile(mixed.Prob):
             per = max(1, int(self.W / (w + 1e-3)))
             for i in range(m):
                 row, col = divmod(i, per)
-                z[i] = (col + 0.5) * self.W / per + rng.normal(0, 0.02)
+                z[i] = (col + 0.5) * self.W / per + rng.normal(0, 0.01)
                 z[m + i] = -min(vy) + row * h * 1.02
                 z[2 * m + i] = t0 + rng.normal(0, 0.02)
             top = (m // per + 1) * h * 1.02
@@ -68,7 +68,7 @@ class Pile(mixed.Prob):
 
     def record(self, z):
         m = self.m
-        return {"problem": f"{m} regular {self.k}-gons of inradius 1 piled in an open box of width {V.W}, frictionless", "k": self.k, "n": m,
+        return {"problem": f"{m} regular {self.k}-gons of inradius 0.5 piled in an open box of width {V.W}, frictionless", "k": self.k, "n": m,
                 "pieces": [[self.k, z[i], z[m + i], z[2 * m + i] % (2 * math.pi)] for i in range(m)],
                 "lines": [[i, j, z[3 * m + p], z[3 * m + self.q + p]] for p, (i, j) in enumerate(self.pairs)],
                 "score": self.size(z), "verified": False}
@@ -85,7 +85,7 @@ class Cup(Pile):
 
     def __init__(self, k, n):
         super().__init__(k, n)
-        self.W0 = 1.2 * math.sqrt(n * mixed.area(k, "in1")) + 2 * self.rho[0]
+        self.W0 = 1.2 * math.sqrt(n * mixed.area(k, "d1")) + 2 * self.rho[0]
 
     def random(self, rng):
         self.W = self.W0
@@ -121,7 +121,7 @@ class Cup(Pile):
         wx, wy, _, _ = self.verts(z)
         W = float(max(wx.max(), wy.max()))
         if wy.max() > self.W + 1e-10: W = math.inf  # it settled above the rim: no cup
-        d.update(problem=f"{self.m} regular {self.k}-gons of inradius 1 in an open square cup, width = rim height, frictionless",
+        d.update(problem=f"{self.m} regular {self.k}-gons of inradius 0.5 in an open square cup, width = rim height, frictionless",
                  width=W, score=W, cup=True)
         return d
 
@@ -142,7 +142,7 @@ def run(k, n, minutes, rngseed=None, path=None, quiet=False, cup=False):
         else:  # basin hop: lift one piece above the pile at a random spot and drop it again
             z, m, r = bz.copy(), prob.m, prob.rho[0]
             i = int(rng.integers(m))
-            z[i], z[m + i], z[2 * m + i] = rng.uniform(r, max(r, prob.W - r)), best + r + 0.1, rng.uniform(0, 2 * math.pi)
+            z[i], z[m + i], z[2 * m + i] = rng.uniform(r, max(r, prob.W - r)), best + r + 0.05, rng.uniform(0, 2 * math.pi)
             z, S = prob.lines(z, {i}), (best if cup else best + 2.5 * r)
         z, fit = prob.repair(z, S)
         for _ in range(30):  # a start that will not fit even under a high lid is dropped (mixed descend would grow it forever)
@@ -196,11 +196,11 @@ def columns(k, n, cup=False):
     lines = [[i, j, 0.0, (i % per + 1) * w] if i // per == j // per else [i, j, math.pi / 2, (i // per + 1) * h]
              for i in range(n) for j in range(i + 1, n)]  # same row: the vertical between; else the top of i's row
     top = -(-n // per) * h
-    d = {"problem": f"{n} regular {k}-gons of inradius 1 piled in an open box of width {V.W}, frictionless", "k": k, "n": n,
+    d = {"problem": f"{n} regular {k}-gons of inradius 0.5 piled in an open box of width {V.W}, frictionless", "k": k, "n": n,
          "pieces": pieces, "lines": lines, "score": top, "verified": False, "built": "columns"}
     if cup:
         W = max(min(n, per) * w, top)
-        d.update(problem=f"{n} regular {k}-gons of inradius 1 in an open square cup, width = rim height, frictionless", width=W, score=W, cup=True)
+        d.update(problem=f"{n} regular {k}-gons of inradius 0.5 in an open square cup, width = rim height, frictionless", width=W, score=W, cup=True)
     path = (CUP if cup else OUT) / f"{k}-{n}.json"
     if d["score"] < existing(path) - 1e-10:
         path.write_text(json.dumps(d, indent=1)); print(f"{'cup ' if cup else ''}{k}-{n}: columns, {d['score']:.6f}")
@@ -210,15 +210,15 @@ def selftest():
     import tempfile
     tmp = Path(tempfile.mkdtemp())
     b = run(4, 1, 0.1, rngseed=0, path=tmp / "4-1.json", quiet=True)
-    assert abs(b - 2) < 1e-6, b  # a square lies flat
+    assert abs(b - 1) < 1e-6, b  # a square lies flat
     b = run(3, 1, 0.1, rngseed=0, path=tmp / "3-1.json", quiet=True)
-    assert abs(b - 3) < 1e-6, b  # a triangle on an edge: inradius + circumradius
+    assert abs(b - 1.5) < 1e-6, b  # a triangle on an edge: inradius + circumradius
     b = run(4, 2, 0.5, rngseed=0, path=tmp / "4-2.json", quiet=True)
-    assert abs(b - 2) < 1e-6, b  # two squares side by side on the floor
-    assert abs(V.finalize(tmp / "4-2.json") - 2) < 1e-8
+    assert abs(b - 1) < 1e-6, b  # two squares side by side on the floor
+    assert abs(V.finalize(tmp / "4-2.json") - 1) < 1e-8
     b = run(4, 1, 0.1, rngseed=0, path=tmp / "c4-1.json", quiet=True, cup=True)
-    assert abs(b - 2) < 1e-6, b  # one square fills a cup of side 2
-    assert abs(V.finalize(tmp / "c4-1.json") - 2) < 1e-8
+    assert abs(b - 1) < 1e-6, b  # one square fills a cup of side 1
+    assert abs(V.finalize(tmp / "c4-1.json") - 1) < 1e-8
     print("selftest ok")
 
 
