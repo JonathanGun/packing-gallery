@@ -1,0 +1,21 @@
+{
+ "problem": "regular 3-gons of sides 0.9^i, i = 0..0, in a regular 3-gon",
+ "k": 3,
+ "n": 1,
+ "ratio": 0.9,
+ "pieces": [
+  [
+   3,
+   5.225424056897679e-17,
+   -9.504922444996443e-17,
+   4.188790204786391
+  ]
+ ],
+ "container": {
+  "shape": "gon3",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}

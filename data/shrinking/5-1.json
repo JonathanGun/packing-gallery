@@ -1,0 +1,21 @@
+{
+ "problem": "regular 5-gons of sides 0.9^i, i = 0..0, in a regular 5-gon",
+ "k": 5,
+ "n": 1,
+ "ratio": 0.9,
+ "pieces": [
+  [
+   5,
+   -9.219631489872064e-18,
+   -1.5332904944762711e-16,
+   5.026548245743669
+  ]
+ ],
+ "container": {
+  "shape": "gon5",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}
