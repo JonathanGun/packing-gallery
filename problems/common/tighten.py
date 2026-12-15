@@ -116,7 +116,7 @@ class Model:
             self.bodies.append(Body(keys, regular(i, k, rho), k, pad))
             rhos.append(fl(rho()) + pad)
         self.L = sum(rhos) / len(rhos)  # length scale: a piece's reach
-        self.half, self.discs, self.hole, self.notches, self.touch = [], [], None, [], False
+        self.half, self.discs, self.hole, self.notches, self.touch, self.extra = [], [], None, [], False, []
         V0 = self.V0
         ang = lambda a: (lambda: (B.cos(Q(a) * PI()), B.sin(Q(a) * PI())))  # unit normal at angle a pi
         fix = lambda x, y: (lambda: (Q(x), Q(y)))
@@ -140,6 +140,7 @@ class Model:
                     return [(R * B.cos(a), R * B.sin(a)), (R * B.cos(b), R * B.sin(b)), (r * B.cos(c), r * B.sin(c))]
                 return verts
             self.notches = [Body(ck, notch(j), 3) for j in range(n)]
+            if free: self.extra.append(Con(ck, lambda V: V["R"] * B.cos(PI() / n) - V["r"]))  # r <= R cos(pi/n): at most the n-gon
             self.f = (lambda V: n * V["R"] * V["r"] * B.sin(PI() / n)) if free else (lambda V: V["R"])
             self.fk = ck
         elif cat in ("reuleaux", "reuleaux-free"):
@@ -266,6 +267,7 @@ class Model:
                 if g is not None:
                     f = lambda V, g=g, rf=rf: g(V) - rf(V)
                     if self.touch or f(V) < thr: out.append(Con(b.keys + rk, f, eq=self.touch))
+        out += [c for c in self.extra if c.f(V) < thr]
         near = lambda A, Bb: self.pair(A, Bb, V, thr)
         for i, j in itertools.combinations(range(len(self.bodies)), 2): out += near(self.bodies[i], self.bodies[j])
         for b in self.bodies:
@@ -675,12 +677,13 @@ def notch_lines(M, Vf):
                     nx, ny = unit_normal(Wb[e], Wb[(e + 1) % len(Wb)]); cands.append(math.atan2(ny, nx))
             cx, cy = sum(x for x, _ in Wb) / len(Wb), sum(y for _, y in Wb) / len(Wb)
             cands.append(math.atan2(v[1] - cy, v[0] - cx))
+            cands.append(math.atan2(T1[1] + T2[1], T1[0] + T2[0]))  # the chord's normal: a notch nearly flat (r near R cos(pi/n))
             for x, y in Wb:
                 a = math.atan2(y - v[1], x - v[0]); cands += [a + math.pi / 2, a - math.pi / 2]
             best = None
             for phi in cands:
                 u = (math.cos(phi), math.sin(phi))
-                if min(u[0] * (T[0] - v[0]) + u[1] * (T[1] - v[1]) for T in (T1, T2)) < 1e-14: continue
+                if min(u[0] * (T[0] - v[0]) + u[1] * (T[1] - v[1]) for T in (T1, T2)) < 1e-20: continue
                 gap = -max(u[0] * (x - v[0]) + u[1] * (y - v[1]) for x, y in Wb) - b.pad
                 if best is None or gap > best[0]: best = (gap, phi)
             out.append([i, j, best[1]])
@@ -702,7 +705,7 @@ def float_record(M, V):
     C = d.get("container")
     if cat in ("star", "star-free"):
         C["R"] = Vf["R"] * s; Vs["R"] = C["R"]
-        if C["free"]: C["r"] = Vf["r"] * s; Vs["r"] = C["r"]
+        if C["free"]: C["r"] = min(Vf["r"] * s, C["R"] * math.cos(math.pi / C["n"]) * (1 - 1e-15)); Vs["r"] = C["r"]
     if cat in ("reuleaux", "reuleaux-free"):
         C["s"] = Vf["s"] * s
         if C["free"]: C["tau"] = Vf["tau"]
