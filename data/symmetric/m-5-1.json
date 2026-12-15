@@ -1,0 +1,1 @@
+{"problem": "m symmetric, 1 regular 5-gons in a circle", "sym": "m", "N": 5, "n": 1, "pieces": [[5, 0.0, -6.387867207982784e-17, 0.6283185307179586]], "lines": [], "container": {"shape": "circle", "size": 0.8506508643397074}, "score": 1.7013017286794148, "free": 1.7013, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}

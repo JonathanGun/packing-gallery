@@ -1,0 +1,1 @@
+{"problem": "c2 symmetric, 1 regular 6-gons in a circle", "sym": "c2", "N": 6, "n": 1, "pieces": [[6, 0.0, 0.0, 0.0]], "lines": [], "container": {"shape": "circle", "size": 1.0000000000000002}, "score": 2.0000000000000004, "free": 2, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}
