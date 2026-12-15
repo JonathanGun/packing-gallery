@@ -723,6 +723,23 @@ def sym_gap(r):
     return None if free is None else r["score"] / free - 1
 
 
+def draw_symmetric(rec, px=480):
+    """SVG of one symmetric packing: the circle, the pieces, and over them its symmetry as dashed lines (the mirror line,
+    or k rays from the centre bounding the k equal wedges)."""
+    S = rec["container"]["size"]
+    s, T = view(S * 1.04, px)
+    sw = stroke(s)
+    k = 1 if rec["sym"] == "m" else int(rec["sym"][1:])
+    ends = ([((0, -S), (0, S))] if rec["sym"] == "m" else
+            [((0, 0), (S * math.cos(math.pi / 2 + 2 * math.pi * j / k), S * math.sin(math.pi / 2 + 2 * math.pi * j / k))) for j in range(k)])
+    axes = "".join(f'<line x1="{T(*a)[0]}" y1="{T(*a)[1]}" x2="{T(*b)[0]}" y2="{T(*b)[1]}"/>' for a, b in ends)
+    c = round(px / 2, 2)
+    under, over = walls(f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>')
+    polys = "".join(poly(COLOR[n], T, piece(n, x, y, t)) for n, x, y, t in rec["pieces"])
+    return frame(px, under + pieces_g(sw, polys) + over
+                 + f'<g stroke="#222" stroke-opacity=".7" stroke-width="{1.3 * sw:.2f}" stroke-dasharray="{4 * sw:.1f} {3 * sw:.1f}">{axes}</g>')
+
+
 def symmetric_category():
     pages = []
     for sym, (group, words) in SYM_WORDS.items():
@@ -734,7 +751,7 @@ def symmetric_category():
     return {
         "key": "symmetric", "title": "Symmetric packings in a circle",
         "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
-        "pages": pages, "draw": draw_mixed, "num": lambda r: r["n"],
+        "pages": pages, "draw": draw_symmetric, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "d",
         "gap": sym_gap, "sname": "over the best without symmetry", "sfmt": lambda v: f"{v:+.2%}",
         "chart": lambda pg: [("gap", None)] if all(sym_gap(r) is not None for r in pg["records"]) else [],
