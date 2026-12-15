@@ -16,7 +16,11 @@ with that edge's normal.
 
 **Data.** [`data/gravity/`](../../data/gravity/) and [`data/gravity-cup/`](../../data/gravity-cup/): my own piles,
 found with `solve.py`, one sweep each. Each file stores the pieces, a separating line for every pair, the contacts and a
-force for each. @@BUILT@@
+force for each. Where the sweep found no balanced pile, two constructions filled the gap:
+`--columns` stacks even-sided pieces in flat columns (squares in the cup for n = 2 to 12, octagons in the cup for n = 3,
+4, 8 and 9), and `--trim` drops the top piece of the n + 1 pile and settles again (triangles and squares n = 11,
+pentagons n = 7 and 9 in the box; triangles n = 2, hexagons n = 7 and heptagons n = 3 in the cup). Such files say so in
+`built` or `trimmed`.
 
 **Solver.** Each try packs the pieces under a lid that comes down (the machinery of
 [`problems/mixed/solve.py`](../mixed/solve.py) with a box container), then takes the lid off and settles: it minimises
