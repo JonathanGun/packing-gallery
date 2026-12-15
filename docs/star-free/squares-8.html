@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/star-free/squares-8.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/star-free/squares-8.html">
+<meta property="og:title" content="Squares in a free 8-point star">
+<meta property="og:description" content="Least-area known 8-point star holding n squares of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/star-free/img/squares-8-12.svg?v=1b758132">
+<meta name="theme-color" content="#151515">
+<title>Squares in a free 8-point star</title>
+<meta name="description" content="Least-area known 8-point star holding n squares of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Packing gallery</a>
+  <h1>Squares in a free 8-point star</h1>
+  <p class="lede">My least-area 8-point stars holding n squares of side 1, the inner radius free.</p>
+  <div class="grid big">
+<figure id="n1"><img src="img/squares-8-1.svg?v=31b39673" loading="lazy" alt="1 squares in a free 8-point star"><figcaption><b>n = 1</b><span>area = 1.171574</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n2"><img src="img/squares-8-2.svg?v=e6c83cba" loading="lazy" alt="2 squares in a free 8-point star"><figcaption><b>n = 2</b><span>area = 3.567225</span><span>r/R = 0.8582</span></figcaption></figure>
+<figure id="n3"><img src="img/squares-8-3.svg?v=48eafa3b" loading="lazy" alt="3 squares in a free 8-point star"><figcaption><b>n = 3</b><span>area = 4.686293</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n4"><img src="img/squares-8-4.svg?v=3eb2eebb" loading="lazy" alt="4 squares in a free 8-point star"><figcaption><b>n = 4</b><span>area = 4.686293</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n5"><img src="img/squares-8-5.svg?v=59e97e1a" loading="lazy" alt="5 squares in a free 8-point star"><figcaption><b>n = 5</b><span>area = 7.755383</span><span>r/R = 0.8238</span></figcaption></figure>
+<figure id="n6"><img src="img/squares-8-6.svg?v=64926608" loading="lazy" alt="6 squares in a free 8-point star"><figcaption><b>n = 6</b><span>area = 8.802543</span><span>r/R = 0.9148</span></figcaption></figure>
+<figure id="n7"><img src="img/squares-8-7.svg?v=feb60f9a" loading="lazy" alt="7 squares in a free 8-point star"><figcaption><b>n = 7</b><span>area = 10.019950</span><span>r/R = 0.8148</span></figcaption></figure>
+<figure id="n8"><img src="img/squares-8-8.svg?v=8ece18a0" loading="lazy" alt="8 squares in a free 8-point star"><figcaption><b>n = 8</b><span>area = 10.544160</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n9"><img src="img/squares-8-9.svg?v=4f4daf93" loading="lazy" alt="9 squares in a free 8-point star"><figcaption><b>n = 9</b><span>area = 11.784709</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n10"><img src="img/squares-8-10.svg?v=eacb2876" loading="lazy" alt="10 squares in a free 8-point star"><figcaption><b>n = 10</b><span>area = 13.656859</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n11"><img src="img/squares-8-11.svg?v=94b48d0e" loading="lazy" alt="11 squares in a free 8-point star"><figcaption><b>n = 11</b><span>area = 14.257035</span><span>r/R = 0.8604</span></figcaption></figure>
+<figure id="n12"><img src="img/squares-8-12.svg?v=1b758132" loading="lazy" alt="12 squares in a free 8-point star"><figcaption><b>n = 12</b><span>area = 14.604927</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n13"><img src="img/squares-8-13.svg?v=19c57442" loading="lazy" alt="13 squares in a free 8-point star"><figcaption><b>n = 13</b><span>area = 17.586207</span><span>r/R = 0.9083</span></figcaption></figure>
+<figure id="n14"><img src="img/squares-8-14.svg?v=3d3e51b3" loading="lazy" alt="14 squares in a free 8-point star"><figcaption><b>n = 14</b><span>area = 18.467460</span><span>r/R = 0.8027</span></figcaption></figure>
+<figure id="n15"><img src="img/squares-8-15.svg?v=6ad6ae19" loading="lazy" alt="15 squares in a free 8-point star"><figcaption><b>n = 15</b><span>area = 18.745173</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n16"><img src="img/squares-8-16.svg?v=508dee25" loading="lazy" alt="16 squares in a free 8-point star"><figcaption><b>n = 16</b><span>area = 20.578424</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n17"><img src="img/squares-8-17.svg?v=d07d8f81" loading="lazy" alt="17 squares in a free 8-point star"><figcaption><b>n = 17</b><span>area = 22.096485</span><span>r/R = 0.7689</span></figcaption></figure>
+<figure id="n18"><img src="img/squares-8-18.svg?v=ca85a41b" loading="lazy" alt="18 squares in a free 8-point star"><figcaption><b>n = 18</b><span>area = 22.898369</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n19"><img src="img/squares-8-19.svg?v=18bd521d" loading="lazy" alt="19 squares in a free 8-point star"><figcaption><b>n = 19</b><span>area = 24.100514</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n20"><img src="img/squares-8-20.svg?v=2a9635ba" loading="lazy" alt="20 squares in a free 8-point star"><figcaption><b>n = 20</b><span>area = 25.511455</span><span>r/R = 0.7654</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/star-free">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

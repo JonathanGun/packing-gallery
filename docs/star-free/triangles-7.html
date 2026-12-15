@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/star-free/triangles-7.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/star-free/triangles-7.html">
+<meta property="og:title" content="Triangles in a free 7-point star">
+<meta property="og:description" content="Least-area known 7-point star holding n triangles of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/star-free/img/triangles-7-12.svg?v=aa6f0abc">
+<meta name="theme-color" content="#151515">
+<title>Triangles in a free 7-point star</title>
+<meta name="description" content="Least-area known 7-point star holding n triangles of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Packing gallery</a>
+  <h1>Triangles in a free 7-point star</h1>
+  <p class="lede">My least-area 7-point stars holding n triangles of side 1, the inner radius free.</p>
+  <div class="grid big">
+<figure id="n1"><img src="img/triangles-7-1.svg?v=162d06cf" loading="lazy" alt="1 triangles in a free 7-point star"><figcaption><b>n = 1</b><span>area = 0.824543</span><span>r/R = 0.6052</span></figcaption></figure>
+<figure id="n2"><img src="img/triangles-7-2.svg?v=283a00ec" loading="lazy" alt="2 triangles in a free 7-point star"><figcaption><b>n = 2</b><span>area = 1.764913</span><span>r/R = 0.6052</span></figcaption></figure>
+<figure id="n3"><img src="img/triangles-7-3.svg?v=136e5143" loading="lazy" alt="3 triangles in a free 7-point star"><figcaption><b>n = 3</b><span>area = 2.325468</span><span>r/R = 0.6052</span></figcaption></figure>
+<figure id="n4"><img src="img/triangles-7-4.svg?v=b63360a9" loading="lazy" alt="4 triangles in a free 7-point star"><figcaption><b>n = 4</b><span>area = 2.779903</span><span>r/R = 0.8103</span></figcaption></figure>
+<figure id="n5"><img src="img/triangles-7-5.svg?v=5235b29f" loading="lazy" alt="5 triangles in a free 7-point star"><figcaption><b>n = 5</b><span>area = 2.979504</span><span>r/R = 0.7937</span></figcaption></figure>
+<figure id="n6"><img src="img/triangles-7-6.svg?v=d314f14d" loading="lazy" alt="6 triangles in a free 7-point star"><figcaption><b>n = 6</b><span>area = 3.073807</span><span>r/R = 0.8586</span></figcaption></figure>
+<figure id="n7"><img src="img/triangles-7-7.svg?v=05fc36c6" loading="lazy" alt="7 triangles in a free 7-point star"><figcaption><b>n = 7</b><span>area = 3.633930</span><span>r/R = 0.9010</span></figcaption></figure>
+<figure id="n8"><img src="img/triangles-7-8.svg?v=974a943c" loading="lazy" alt="8 triangles in a free 7-point star"><figcaption><b>n = 8</b><span>area = 4.417156</span><span>r/R = 0.7847</span></figcaption></figure>
+<figure id="n9"><img src="img/triangles-7-9.svg?v=27a0c47a" loading="lazy" alt="9 triangles in a free 7-point star"><figcaption><b>n = 9</b><span>area = 5.047110</span><span>r/R = 0.7630</span></figcaption></figure>
+<figure id="n10"><img src="img/triangles-7-10.svg?v=05790510" loading="lazy" alt="10 triangles in a free 7-point star"><figcaption><b>n = 10</b><span>area = 5.894367</span><span>r/R = 0.6842</span></figcaption></figure>
+<figure id="n11"><img src="img/triangles-7-11.svg?v=699724bf" loading="lazy" alt="11 triangles in a free 7-point star"><figcaption><b>n = 11</b><span>area = 6.096020</span><span>r/R = 0.6346</span></figcaption></figure>
+<figure id="n12"><img src="img/triangles-7-12.svg?v=aa6f0abc" loading="lazy" alt="12 triangles in a free 7-point star"><figcaption><b>n = 12</b><span>area = 6.275639</span><span>r/R = 0.6257</span></figcaption></figure>
+<figure id="n13"><img src="img/triangles-7-13.svg?v=26c82936" loading="lazy" alt="13 triangles in a free 7-point star"><figcaption><b>n = 13</b><span>area = 6.329585</span><span>r/R = 0.6227</span></figcaption></figure>
+<figure id="n14"><img src="img/triangles-7-14.svg?v=571cfba0" loading="lazy" alt="14 triangles in a free 7-point star"><figcaption><b>n = 14</b><span>area = 7.711607</span><span>r/R = 0.6491</span></figcaption></figure>
+<figure id="n15"><img src="img/triangles-7-15.svg?v=284d4bf0" loading="lazy" alt="15 triangles in a free 7-point star"><figcaption><b>n = 15</b><span>area = 8.034052</span><span>r/R = 0.6859</span></figcaption></figure>
+<figure id="n16"><img src="img/triangles-7-16.svg?v=908ba819" loading="lazy" alt="16 triangles in a free 7-point star"><figcaption><b>n = 16</b><span>area = 8.803068</span><span>r/R = 0.7126</span></figcaption></figure>
+<figure id="n17"><img src="img/triangles-7-17.svg?v=fc786b5b" loading="lazy" alt="17 triangles in a free 7-point star"><figcaption><b>n = 17</b><span>area = 9.845229</span><span>r/R = 0.8857</span></figcaption></figure>
+<figure id="n18"><img src="img/triangles-7-18.svg?v=ee48372a" loading="lazy" alt="18 triangles in a free 7-point star"><figcaption><b>n = 18</b><span>area = 10.234505</span><span>r/R = 0.7783</span></figcaption></figure>
+<figure id="n19"><img src="img/triangles-7-19.svg?v=7f5123a1" loading="lazy" alt="19 triangles in a free 7-point star"><figcaption><b>n = 19</b><span>area = 10.234505</span><span>r/R = 0.7783</span></figcaption></figure>
+<figure id="n20"><img src="img/triangles-7-20.svg?v=09b577ef" loading="lazy" alt="20 triangles in a free 7-point star"><figcaption><b>n = 20</b><span>area = 10.950921</span><span>r/R = 0.7320</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/star-free">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

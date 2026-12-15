@@ -2,8 +2,8 @@
 # DETAIL_DIR holds PolyPack problem details (api/spaces/torus/problems/<id>), one JSON per problem; when given, the
 # best configuration of each is copied into data/torus/ first. Pages and pictures are rebuilt from data/ alone.
 # A category is one function in CATEGORIES returning a dict: key (its folder name in problems/, data/ and docs/), title, blurb,
-# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links and after. Every page links to
-# problems/<key>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
+# pages, and the hooks draw, num, figure, desc, lede, with optional label (default "n"), links, after and problem (the
+# problems/ folder, default key). Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function; see torus_category and mixed_category.
 import hashlib, html, json, math, os, shutil, sys
 from pathlib import Path
 
@@ -466,10 +466,122 @@ def gravity_category():
     }
 
 
-CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category]
+# ---------- stars and curved triangles: equal pieces (side 1, or disks of diameter 1) in a star {n/2} or a curved triangle ----------
+CURVED_THUMB = 12  # n drawn on the category index
+PIECE = {"triangle": 3, "square": 4, "pentagon": 5, "disk": 0}
+STAR = {5: "pentagram", 6: "hexagram", 7: "heptagram", 8: "octagram"}
+
+
+def curved_outline(C, steps=24):
+    """Container corners (math coordinates, y up): the star's 2n corners, or each arc of the curved triangle in steps."""
+    if C["shape"] == "star":
+        n = C["n"]
+        return [((C["R"] if k % 2 == 0 else C["r"]) * math.cos(math.pi / 2 + k * math.pi / n),
+                 (C["R"] if k % 2 == 0 else C["r"]) * math.sin(math.pi / 2 + k * math.pi / n)) for k in range(2 * n)]
+    s, tau = C["s"], C["tau"]
+    P = [(s / math.sqrt(3) * math.cos(a), s / math.sqrt(3) * math.sin(a)) for a in (math.pi / 2, 7 * math.pi / 6, 11 * math.pi / 6)]
+    out = []
+    for k in range(3):
+        (ax, ay), (bx, by) = P[k], P[(k + 1) % 3]
+        mx, my = (ax + bx) / 2, (ay + by) / 2
+        h = math.hypot(mx, my)
+        sag = 0 if tau < 1e-9 else s / tau - math.sqrt((s / tau) ** 2 - s * s / 4)  # how far the arc bulges past the chord
+        for i in range(steps):  # the arc through a, the bulge point and b: a circle through three points, sampled by angle
+            u = i / steps
+            if sag == 0: out.append((ax + u * (bx - ax), ay + u * (by - ay))); continue
+            rho = s / tau
+            cx, cy = mx - (rho - sag) * mx / h, my - (rho - sag) * my / h
+            a0 = math.atan2(ay - cy, ax - cx)
+            d = (math.atan2(by - cy, bx - cx) - a0 + math.pi) % (2 * math.pi) - math.pi  # the short way round: arcs span at most 120 degrees
+            a = a0 + u * d
+            out.append((cx + rho * math.cos(a), cy + rho * math.sin(a)))
+    return out
+
+
+def draw_curved(rec, px=480):
+    """SVG of one packing: the star or curved triangle and the pieces."""
+    k, box = PIECE[rec["piece"]], curved_outline(rec["container"])
+    xs, ys = [x for x, _ in box], [y for _, y in box]
+    half = max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.04
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    s = px / (2 * half)
+    T = lambda x, y: (round((x - cx + half) * s, 2), round((half - y + cy) * s, 2))  # y up
+    sw = max(0.6, min(1.6, 0.03 * s))
+    pts = lambda P: " ".join(f"{a},{b}" for a, b in (T(*v) for v in P))
+    if k == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, _ in rec["pieces"])
+    else: pieces = "".join(f'<polygon fill="{COLOR[k]}" points="{pts(piece(k, x, y, t))}"/>' for x, y, t in rec["pieces"])
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">'
+            f'<rect width="100%" height="100%" fill="#fff"/>'
+            f'<polygon points="{pts(box)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+            f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{pieces}</g></svg>')
+
+
+def curved_figure(pg, r, name):
+    score, C = math.ceil(r["score"] * 1e6) / 1e6, r["container"]  # shown rounded up, so it never claims more than was proven
+    if C["shape"] == "star": val = f"area = {score:.6f}</span><span>r/R = {C['r'] / C['R']:.4f}" if C["free"] else f"R = {score:.6f}"
+    else:
+        rs = "∞" if C["tau"] == 0 else f"{1 / C['tau']:.4f}" if C["tau"] > 1e-3 else f"{1 / C['tau']:.0f}"
+        val = f"area = {score:.6f}</span><span>ρ/s = {rs}" if C["free"] else f"s = {score:.6f}"
+    return (f'<figure id="n{r["count"]}"><img src="{name}" loading="lazy" alt="{r["count"]} {pg["shape"]} in a {pg["box"]}">'
+            f'<figcaption><b>n = {r["count"]}</b><span>{val}</span></figcaption></figure>')
+
+
+def curved_records(key, stem):
+    return sorted((r for r in (json.loads(f.read_text()) for f in (ROOT / "data" / key).glob(f"{stem}-*.json")) if r.get("verified")),
+                  key=lambda r: r["count"])
+
+
+def unit(shape): return "diameter 1" if shape == "disks" else "side 1"
+
+
+def star_category(free=False):
+    key, pages = ("star-free" if free else "star"), []
+    for n in STAR:
+        for p, k in PIECE.items():
+            recs = curved_records(key, f"{p}-{n}")
+            if not recs: continue
+            box = f"free {n}-point star" if free else STAR[n]
+            pages.append({"slug": f"{key}/{SHAPE[k]}-{n}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
+                          "group": f"{n} points" if free else f"{STAR[n].capitalize()} {{{n}/2}}", "shape": SHAPE[k], "box": box, "n": n,
+                          "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
+    return {
+        "key": key, "problem": "star", "title": "Stars, free inner radius" if free else "Stars",
+        "blurb": ("The same pieces in the star of least area with its inner radius free; at the top end it is a plain polygon." if free else
+                  "Equal polygons of side 1, or disks of diameter 1, in the smallest regular star with 5 to 8 points."),
+        "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
+        "desc": lambda pg: (f"Least-area known {pg['n']}-point star holding n {pg['shape']} of {unit(pg['shape'])}." if free else
+                            f"Smallest known {pg['box']} holding n {pg['shape']} of {unit(pg['shape'])}."),
+        "lede": lambda pg: (f"My least-area {pg['n']}-point stars holding n {pg['shape']} of {unit(pg['shape'])}, the inner radius free." if free else
+                            f"My smallest {pg['box']}s holding n {pg['shape']} of {unit(pg['shape'])}."),
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+def reuleaux_category(free=False):
+    key, pages = ("reuleaux-free" if free else "reuleaux"), []
+    box = "curved triangle" if free else "Reuleaux triangle"
+    for p, k in PIECE.items():
+        recs = curved_records(key, p)
+        if not recs: continue
+        pages.append({"slug": f"{key}/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a {box}", "short": SHAPE[k].capitalize(),
+                      "shape": SHAPE[k], "box": box, "records": recs, "thumb": next((r for r in recs if r["count"] == CURVED_THUMB), recs[-1])})
+    return {
+        "key": key, "problem": "reuleaux", "title": "Curved triangles" if free else "Reuleaux triangles",
+        "blurb": ("The same pieces in a triangle whose sides are arcs of any curvature, from flat to a circle. The least area wins." if free else
+                  "Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux triangle."),
+        "pages": pages, "draw": draw_curved, "num": lambda r: r["count"], "figure": curved_figure,
+        "desc": lambda pg: f"{'Least-area' if free else 'Smallest'} known {box} holding n {pg['shape']} of {unit(pg['shape'])}.",
+        "lede": lambda pg: (f"My least-area curved triangles holding n {pg['shape']} of {unit(pg['shape'])}, the curvature of the sides free." if free else
+                            f"My smallest Reuleaux triangles holding n {pg['shape']} of {unit(pg['shape'])}."),
+        "after": lambda pg: f'Found a smaller one? <a href="{REPO}/issues/new">Open an issue.</a>',
+    }
+
+
+CATEGORIES = [torus_category, mixed_category, flowers_category, ring_category, consecutive_category, gravity_category,
+              star_category, lambda: star_category(True), reuleaux_category, lambda: reuleaux_category(True)]
 
 # "Coming next" cards on the index: (sketch in next/, title, caption). Delete an entry once its category is live.
-NEXT = [("star.svg", "Stars"), ("star-free.svg", "Stars, free inner radius"), ("reuleaux.svg", "Reuleaux triangles"), ("reuleaux-free.svg", "Curved triangles")]
+NEXT = []
 
 
 # ---------- pages ----------
@@ -571,7 +683,7 @@ def build():
                 (out.parent / name).write_text(svg)
                 ver[name] = f"{name}?v={hashlib.sha1(svg.encode()).hexdigest()[:8]}"
                 figs.append(cat["figure"](pg, r, ver[name]))
-            links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat["key"]}/verify.py">My proof checker</a>',
+            links = " · ".join(cat.get("links", lambda pg: [])(pg) + [f'<a href="{REPO}/blob/main/problems/{cat.get("problem", cat["key"])}/verify.py">My proof checker</a>',
                                                                         f'<a href="{REPO}/tree/main/data/{cat["key"]}">The packings as JSON</a>'])
             body = (f'  <h1>{html.escape(pg["title"])}</h1>\n  <p class="lede">{cat["lede"](pg)}</p>\n'
                     f'  <div class="grid big">\n' + "\n".join(figs) + "\n  </div>\n"

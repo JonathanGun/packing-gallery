@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/reuleaux/pentagons.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/reuleaux/pentagons.html">
+<meta property="og:title" content="Pentagons in a Reuleaux triangle">
+<meta property="og:description" content="Smallest known Reuleaux triangle holding n pentagons of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/reuleaux/img/pentagons-12.svg?v=4c51f246">
+<meta name="theme-color" content="#151515">
+<title>Pentagons in a Reuleaux triangle</title>
+<meta name="description" content="Smallest known Reuleaux triangle holding n pentagons of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Packing gallery</a>
+  <h1>Pentagons in a Reuleaux triangle</h1>
+  <p class="lede">My smallest Reuleaux triangles holding n pentagons of side 1.</p>
+  <div class="grid big">
+<figure id="n1"><img src="img/pentagons-1.svg?v=f3ad2c7b" loading="lazy" alt="1 pentagons in a Reuleaux triangle"><figcaption><b>n = 1</b><span>s = 1.928879</span></figcaption></figure>
+<figure id="n2"><img src="img/pentagons-2.svg?v=ab902e0b" loading="lazy" alt="2 pentagons in a Reuleaux triangle"><figcaption><b>n = 2</b><span>s = 3.145803</span></figcaption></figure>
+<figure id="n3"><img src="img/pentagons-3.svg?v=86e9349d" loading="lazy" alt="3 pentagons in a Reuleaux triangle"><figcaption><b>n = 3</b><span>s = 3.227529</span></figcaption></figure>
+<figure id="n4"><img src="img/pentagons-4.svg?v=e4951a30" loading="lazy" alt="4 pentagons in a Reuleaux triangle"><figcaption><b>n = 4</b><span>s = 3.920497</span></figcaption></figure>
+<figure id="n5"><img src="img/pentagons-5.svg?v=4fcc6024" loading="lazy" alt="5 pentagons in a Reuleaux triangle"><figcaption><b>n = 5</b><span>s = 4.292039</span></figcaption></figure>
+<figure id="n6"><img src="img/pentagons-6.svg?v=d1b5ee3e" loading="lazy" alt="6 pentagons in a Reuleaux triangle"><figcaption><b>n = 6</b><span>s = 4.506441</span></figcaption></figure>
+<figure id="n7"><img src="img/pentagons-7.svg?v=8aebde18" loading="lazy" alt="7 pentagons in a Reuleaux triangle"><figcaption><b>n = 7</b><span>s = 4.959990</span></figcaption></figure>
+<figure id="n8"><img src="img/pentagons-8.svg?v=d878467f" loading="lazy" alt="8 pentagons in a Reuleaux triangle"><figcaption><b>n = 8</b><span>s = 5.218086</span></figcaption></figure>
+<figure id="n9"><img src="img/pentagons-9.svg?v=25524073" loading="lazy" alt="9 pentagons in a Reuleaux triangle"><figcaption><b>n = 9</b><span>s = 5.583853</span></figcaption></figure>
+<figure id="n10"><img src="img/pentagons-10.svg?v=18370d31" loading="lazy" alt="10 pentagons in a Reuleaux triangle"><figcaption><b>n = 10</b><span>s = 5.795140</span></figcaption></figure>
+<figure id="n11"><img src="img/pentagons-11.svg?v=1fe5a9fc" loading="lazy" alt="11 pentagons in a Reuleaux triangle"><figcaption><b>n = 11</b><span>s = 6.098267</span></figcaption></figure>
+<figure id="n12"><img src="img/pentagons-12.svg?v=4c51f246" loading="lazy" alt="12 pentagons in a Reuleaux triangle"><figcaption><b>n = 12</b><span>s = 6.269884</span></figcaption></figure>
+<figure id="n13"><img src="img/pentagons-13.svg?v=1c2469c8" loading="lazy" alt="13 pentagons in a Reuleaux triangle"><figcaption><b>n = 13</b><span>s = 6.496379</span></figcaption></figure>
+<figure id="n14"><img src="img/pentagons-14.svg?v=a39b40fd" loading="lazy" alt="14 pentagons in a Reuleaux triangle"><figcaption><b>n = 14</b><span>s = 6.854145</span></figcaption></figure>
+<figure id="n15"><img src="img/pentagons-15.svg?v=b2585f42" loading="lazy" alt="15 pentagons in a Reuleaux triangle"><figcaption><b>n = 15</b><span>s = 6.927247</span></figcaption></figure>
+<figure id="n16"><img src="img/pentagons-16.svg?v=77cad452" loading="lazy" alt="16 pentagons in a Reuleaux triangle"><figcaption><b>n = 16</b><span>s = 7.162007</span></figcaption></figure>
+<figure id="n17"><img src="img/pentagons-17.svg?v=605eb584" loading="lazy" alt="17 pentagons in a Reuleaux triangle"><figcaption><b>n = 17</b><span>s = 7.440890</span></figcaption></figure>
+<figure id="n18"><img src="img/pentagons-18.svg?v=ef037a8c" loading="lazy" alt="18 pentagons in a Reuleaux triangle"><figcaption><b>n = 18</b><span>s = 7.620199</span></figcaption></figure>
+<figure id="n19"><img src="img/pentagons-19.svg?v=3ba99b0b" loading="lazy" alt="19 pentagons in a Reuleaux triangle"><figcaption><b>n = 19</b><span>s = 7.811679</span></figcaption></figure>
+<figure id="n20"><img src="img/pentagons-20.svg?v=c3af059c" loading="lazy" alt="20 pentagons in a Reuleaux triangle"><figcaption><b>n = 20</b><span>s = 8.059730</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/reuleaux/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/reuleaux">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>
