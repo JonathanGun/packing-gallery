@@ -4115,12 +4115,12 @@
     "page": "star-free/pentagons-5",
     "n": 3,
     "density": 0.6,
-    "median": 0.698698
+    "median": 0.698699
    },
    {
     "page": "star-free/pentagons-5",
     "n": 8,
-    "density": 0.719204,
+    "density": 0.719205,
     "median": 0.757978
    },
    {
@@ -4283,7 +4283,7 @@
     "page": "star-free/pentagons-6",
     "n": 2,
     "density": 0.595424,
-    "median": 0.677922
+    "median": 0.677923
    },
    {
     "page": "star-free/pentagons-6",
@@ -4295,12 +4295,12 @@
     "page": "star-free/pentagons-6",
     "n": 5,
     "density": 0.673979,
-    "median": 0.712897
+    "median": 0.712898
    },
    {
     "page": "star-free/pentagons-6",
     "n": 8,
-    "density": 0.716465,
+    "density": 0.716466,
     "median": 0.757358
    },
    {
