@@ -1197,7 +1197,6 @@ TIP_JS = """  <script>
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
-    addEventListener("scroll", hide, { passive: true });
   })();
   </script>
 """
