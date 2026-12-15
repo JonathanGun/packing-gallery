@@ -8,7 +8,7 @@
 #   metrics, read by both the captions and the charts: value (the score) with vname, density, and shape with sname and sfmt;
 #   spans (caption lines, default the value, the shape, then extra), chart ([(metric, refs)] panels above the pictures).
 # Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function.
-import hashlib, html, json, math, sys
+import re, hashlib, html, json, math, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -210,13 +210,14 @@ def nice_ticks(lo, hi, k=4):
     return [round(first + i * step, 10) for i in range(int((hi - first) / step + 1e-9) + 1)]
 
 
-def viz(ns, panels, opt=None, opt_label=""):
+def viz(ns, panels, marks=None, opt_label=""):
     """Charts stacked on one n axis, one series each. A panel is a dict: name, vals, fmt (value -> tooltip text) and
     optional refs [(value, or one value per n, label)] drawn dashed; log puts it on a log scale, where values at or above
     cap (or infinite) sit on the top edge labelled top. Hover or focus a column for its values; click to jump to it.
-    opt flags the proven optimal n: on the density panel they get a ring in the optimal colour, with a legend opt_label,
-    and the tooltip says so."""
-    opt = opt or [False] * len(ns)
+    marks gives each n "optimal", "weak" or None: on the density panel optimal points are larger green dots (legend
+    opt_label, and the tooltip says so) and weak ones hollow grey dots."""
+    marks = marks or [None] * len(ns)
+    opt = [m == "optimal" for m in marks]
     W, left, right, H, gap = 640, 52, 16, 104, 46
     lo_n, hi_n = min(ns), max(ns)
     X = lambda n: round(left + (W - left - right) * ((n - lo_n) / (hi_n - lo_n) if hi_n > lo_n else 0.5), 2)
@@ -252,12 +253,12 @@ def viz(ns, panels, opt=None, opt_label=""):
                 out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(v)}" y2="{Y(v)}" class="vr"/>'
                            f'<text x="{W - right}" y="{Y(v) - 5}" class="vk" text-anchor="end">{label}</text>')
         pts = [(X(n), Y(v)) for n, v in zip(ns, pn["vals"])]
-        hit = pn["name"] == "density" and any(opt)
+        dens = pn["name"] == "density"
+        dot = {None: ("4", "vd"), "optimal": ("5.5", "vd vo"), "weak": ("3.5", "vd vw")}
         out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
-                   + "".join(f'<circle cx="{a}" cy="{b}" r="4" class="vd"/>' if not (hit and o) else
-                             f'<circle cx="{a}" cy="{b}" r="6" class="vo"/><circle cx="{a}" cy="{b}" r="2.5" class="vp"/>' for (a, b), o in zip(pts, opt)))
-        if hit:  # legend: the mark and its meaning, on the panel's title line
-            out.append(f'<circle cx="{left + 66}" cy="{top - 14}" r="5" class="vo"/><circle cx="{left + 66}" cy="{top - 14}" r="2" class="vp"/>'
+                   + "".join('<circle cx="{}" cy="{}" r="{}" class="{}"/>'.format(a, b, *dot[m if dens else None]) for (a, b), m in zip(pts, marks)))
+        if dens and any(opt):  # legend: the mark and its meaning, on the panel's title line
+            out.append(f'<circle cx="{left + 66}" cy="{top - 14}" r="5.5" class="vd vo"/>'
                        f'<text x="{left + 76}" y="{top - 10}" class="vk">{opt_label}</text>')
     bottom = 26 + (len(panels) - 1) * (H + gap) + H
     for t in nice_ticks(lo_n, hi_n, 5):
@@ -310,12 +311,25 @@ VIZ_JS = """  <script>
 """
 
 # ---------- shared category pieces ----------
+def exact_floats(r):
+    """A record with a proven closed form (problems/common/verify_exact.py) takes its exact numbers in place of the stored ones."""
+    for k, v in r.get("exact_floats", {}).items():
+        if isinstance(v, dict): r[k].update(v)
+        else: r[k] = v
+    return r
+
+
 def records(key, pattern, num):
     """Verified records in data/<key>/ whose file names match pattern, in order of num."""
-    return sorted((r for r in (dict(json.loads(f.read_text()), _id=f.stem) for f in (ROOT / "data" / key).glob(pattern)) if r.get("verified")), key=num)
+    return sorted((exact_floats(r) for r in (dict(json.loads(f.read_text()), _id=f.stem) for f in (ROOT / "data" / key).glob(pattern)) if r.get("verified")), key=num)
 
 
 def pick(recs, num, want): return next((r for r in recs if num(r) == want), recs[-1])  # the record drawn on the index
+
+
+def closed_form(e):
+    """SymPy's string of a proven value, as text: sqrt(3) as √3, pi as π, no * signs."""
+    return re.sub(r"sqrt\((\d+)\)", r"√\1", e).replace("pi", "π").replace("*", "")
 
 
 def up6(v): return "0" if v == 0 else f"{math.ceil(v * 1e6) / 1e6:.6f}"  # rounded up, so it never claims more than was proven
@@ -325,9 +339,10 @@ def dens_fmt(v): return f"{v:.4f}"
 
 
 def fills(density):
-    """Optimal hook: the pieces fill the container, so nothing can be smaller. 1e-5, not 1e-9: a stored container is the
-    proven one rounded up (the hexagram of 12 triangles has R = sqrt 3 + 5e-7), so a filling packing misses 1 by ~1e-6."""
-    return lambda r: density(r) >= 1 - 1e-5
+    """Optimal hook: the pieces fill the container, so nothing can be smaller. With a proven closed form the density is
+    exact (1 - 1e-9 allows for float rounding); without, 1 - 1e-5, as a stored container is the proven one rounded up (the
+    hexagram of 12 triangles has R = sqrt 3 + 5e-7), so a filling packing misses 1 by ~1e-6."""
+    return lambda r: density(r) >= 1 - (1e-9 if "exact" in r else 1e-5)
 
 
 def strength(key):
@@ -341,6 +356,18 @@ def tier(cat, r):
     if cat.get("optimal", lambda r: False)(r): return "optimal"
     h = cat.setdefault("_strength", strength(cat["key"])).get(r.get("_id"))
     return "likely" if (h.get("hits", 0) if isinstance(h, dict) else h or 0) >= 3 else None
+
+
+def marks(cat, pg):
+    """Chart mark per record: "optimal", "weak" (once strength data exists: at most 1 hit of 8, or a dip), or None."""
+    dipped = {d["n"] for d in dips(cat, pg)}
+    def mark(r):
+        t = tier(cat, r)
+        if t or not cat["_strength"]: return t if t == "optimal" else None
+        h = cat["_strength"].get(r.get("_id"))
+        h = h.get("hits", 0) if isinstance(h, dict) else h
+        return "weak" if (h is not None and h <= 1) or cat["num"](r) in dipped else None
+    return [mark(r) for r in pg["records"]]
 
 
 def dips(cat, pg):
@@ -368,13 +395,13 @@ def chart(cat, pg):
         else: pn = dict({"name": cat["sname"], "fmt": cat["sfmt"]}, **cat.get("saxis", {}))
         pn.update(vals=vals, refs=full(vals) if refs is None else refs(recs))
         panels.append(pn)
-    opt = [cat.get("optimal", lambda r: False)(r) for r in recs]
-    return viz([cat["num"](r) for r in recs], panels, opt, cat.get("opt_label", "optimal (fills the container)"))
+    return viz([cat["num"](r) for r in recs], panels, marks(cat, pg), "optimal")
 
 
 def spans(cat, pg, r):
     """Caption lines under a picture: the value, the shape when the category has one, then anything extra."""
-    out = [f'{cat["vname"](r)} = {up6(cat["value"](r))}']
+    v = cat["value"](r)
+    out = [f'{cat["vname"](r)} = {closed_form(r["exact"])} ≈ {v:.6f}' if "exact" in r else f'{cat["vname"](r)} = {up6(v)}']
     if "shape" in cat: out.append(f'{cat["sname"]} = {cat["sfmt"](cat["shape"](r))}')
     return out + cat.get("extra", lambda pg, r: [])(pg, r)
 
@@ -423,7 +450,7 @@ def torus_category():
                   "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "href": board,
         "value": lambda r: r["score"], "vname": lambda r: "L" if r["family"] != "free" else "√|det|", "density": torus_density,
-        "optimal": torus_optimal, "opt_label": "optimal (reaches plane density)",
+        "optimal": torus_optimal,
         "alt": lambda pg, r: f'{r["P"]} {html.escape(pg["title"].lower())}',
         "desc": lambda pg: f"Best known packings of {pg['title'].lower()}.",
         "lede": lambda pg: (f'{TORUS_INTRO[pg["slug"].split("/")[1].split("-")[0]]} Best known packings from '
@@ -481,7 +508,7 @@ def mixed_category():
         recs = []
         for f in (ROOT / "data" / "mixed").glob(f"{stem}-*.json"):
             r = json.loads(f.read_text())
-            if r.get("verified") and r.get("unit", "side") == unit: recs.append(dict(r, k=r["pieces"][-1][0] - 2, _id=f.stem))
+            if r.get("verified") and r.get("unit", "side") == unit: recs.append(exact_floats(dict(r, k=r["pieces"][-1][0] - 2, _id=f.stem)))
         recs.sort(key=lambda r: r["k"])
         if not recs: continue
         one = {} if kind == "one" else {r["k"]: r["score"] for p in pages if p["slug"] == f"mixed/one-each-r1-{shape}" for r in p["records"]}
@@ -793,8 +820,8 @@ CATEGORIES = [torus_category, lambda: reuleaux_category(True), reuleaux_category
 
 # ---------- pages ----------
 CSS = """
-  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #f47230; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #e76624; } }
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; --opt-ink: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; --opt-ink: #151515; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
@@ -843,12 +870,12 @@ CSS = """
   .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
           font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .vtip b { color: var(--fg); font-weight: 600; }
-  .viz .vo { fill: none; stroke: var(--opt); stroke-width: 2.5; }
-  .viz .vp { fill: var(--opt); }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
   .vtip .vot { color: var(--opt); font-weight: 600; }
   .grid.big figure { position: relative; }
   .chip { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; }
-  .chip.optimal { font-weight: 600; background: var(--opt); color: #191919; }
+  .chip.optimal { font-weight: 600; background: var(--opt); color: var(--opt-ink); }
   .chip.likely { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
 """
 
