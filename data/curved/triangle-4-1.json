@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the least-area curved polygon on 4 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   -0.10777236925270493,
+   0.10777236925258299,
+   2.8797932657904712
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 4,
+  "free": true,
+  "s": 1.0755910467693335,
+  "tau": -0.8039198495354272,
+  "size": 0.830396968
+ },
+ "lines": [],
+ "score": 0.830396968,
+ "verified": true
+}

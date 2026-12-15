@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the smallest Reuleaux polygon on 3 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   -8.779672315530021e-17,
+   -5.673523608182519e-17,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 3,
+  "free": false,
+  "s": 1.000000109,
+  "tau": 0.9999999999999999,
+  "size": 1.000000109
+ },
+ "lines": [],
+ "score": 1.000000109,
+ "verified": true
+}

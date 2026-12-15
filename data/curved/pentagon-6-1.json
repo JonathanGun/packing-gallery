@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit pentagon in the least-area curved polygon on 6 corners",
+ "piece": "pentagon",
+ "count": 1,
+ "pieces": [
+  [
+   -0.07355839159554403,
+   0.04246895718551828,
+   5.445427266215226
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 6,
+  "free": true,
+  "s": 0.9640139025564609,
+  "tau": -0.5040208835818282,
+  "size": 2.175631915
+ },
+ "lines": [],
+ "score": 2.175631915,
+ "verified": true
+}

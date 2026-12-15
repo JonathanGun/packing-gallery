@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the smallest Reuleaux polygon on 7 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   0.005293991591111494,
+   -0.01099308681269502,
+   2.804993440696937
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": false,
+  "s": 0.636534823,
+  "tau": 0.4450418679126288,
+  "size": 0.636534823
+ },
+ "lines": [],
+ "score": 0.636534823,
+ "verified": true
+}

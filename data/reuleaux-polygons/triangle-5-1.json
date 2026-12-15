@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the smallest Reuleaux polygon on 5 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   0.036796637165290566,
+   0.011955952170177031,
+   0.8377580409572802
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 5,
+  "free": false,
+  "s": 0.724199192,
+  "tau": 0.6180339887498948,
+  "size": 0.724199192
+ },
+ "lines": [],
+ "score": 0.724199192,
+ "verified": true
+}

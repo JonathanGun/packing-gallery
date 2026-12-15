@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the smallest Reuleaux polygon on 5 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   -0.026625298859662107,
+   -0.008651084017591567,
+   5.811946409141119
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 5,
+  "free": false,
+  "s": 0.88793045,
+  "tau": 0.6180339887498948,
+  "size": 0.88793045
+ },
+ "lines": [],
+ "score": 0.88793045,
+ "verified": true
+}

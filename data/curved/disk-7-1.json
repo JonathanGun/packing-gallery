@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit disk in the least-area curved polygon on 7 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   -1.3052066295998607e-13,
+   2.299481371259732e-13,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": true,
+  "s": 0.4338837921921944,
+  "tau": 0.8677673815596554,
+  "size": 0.785398343
+ },
+ "lines": [],
+ "score": 0.785398343,
+ "verified": true
+}

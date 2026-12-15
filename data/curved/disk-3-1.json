@@ -1,0 +1,39 @@
+{
+ "problem": "1 unit disk in the least-area curved polygon on 3 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   -1.0116041482322805e-12,
+   -4.763335792948922e-13,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "free": true,
+  "s": 0.866025500913278,
+  "tau": 1.732050807391934,
+  "size": 0.78539834,
+  "n": 3
+ },
+ "lines": [],
+ "score": 0.78539834,
+ "verified": true,
+ "exact": "pi/4",
+ "exact_config": {
+  "s": "sqrt(3)/2",
+  "tau": "sqrt(3)",
+  "p0x": "0",
+  "p0y": "0"
+ },
+ "exact_floats": {
+  "score": 0.7853981633974483,
+  "container": {
+   "size": 0.7853981633974483,
+   "s": 0.8660254037844386,
+   "tau": 1.7320508075688772
+  }
+ },
+ "copied": "data/reuleaux-free/disk-1.json"
+}

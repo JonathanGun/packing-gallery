@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the smallest Reuleaux polygon on 7 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   0.007382025542445677,
+   -0.015328933988949946,
+   3.5903916041026998
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": false,
+  "s": 0.515769909,
+  "tau": 0.4450418679126288,
+  "size": 0.515769909
+ },
+ "lines": [],
+ "score": 0.515769909,
+ "verified": true
+}

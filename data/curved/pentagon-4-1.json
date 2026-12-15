@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit pentagon in the least-area curved polygon on 4 corners",
+ "piece": "pentagon",
+ "count": 1,
+ "pieces": [
+  [
+   -2.3365937621894232e-08,
+   -4.510726797666588e-09,
+   6.004353759278239
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 4,
+  "free": true,
+  "s": 1.2030020528533176,
+  "tau": 1.4142133118182318,
+  "size": 2.27327812
+ },
+ "lines": [],
+ "score": 2.27327812,
+ "verified": true
+}

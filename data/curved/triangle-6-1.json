@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the least-area curved polygon on 6 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   -4.435039797017137e-14,
+   2.67924591157239e-13,
+   1.5707963267950114
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 6,
+  "free": true,
+  "s": 0.6384185857008743,
+  "tau": -1.5858350830872472,
+  "size": 0.638418701
+ },
+ "lines": [],
+ "score": 0.638418701,
+ "verified": true
+}

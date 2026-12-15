@@ -1,0 +1,35 @@
+{
+ "problem": "2 unit disks in the smallest Reuleaux polygon on 5 corners",
+ "piece": "disk",
+ "count": 2,
+ "pieces": [
+  [
+   -0.3090169987509082,
+   -0.42532546852770015,
+   0.0
+  ],
+  [
+   3.4284743913827073e-08,
+   0.5257311667528611,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 5,
+  "free": false,
+  "s": 1.247238441,
+  "tau": 0.6180339887498948,
+  "size": 1.247238441
+ },
+ "lines": [
+  [
+   0,
+   1,
+   1.2566370618048253,
+   5.993259923910745e-11
+  ]
+ ],
+ "score": 1.247238441,
+ "verified": true
+}

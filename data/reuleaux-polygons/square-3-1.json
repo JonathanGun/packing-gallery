@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the smallest Reuleaux polygon on 3 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   1.119059065651854e-14,
+   -0.06982256757459858,
+   5.49778714378218
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 3,
+  "free": false,
+  "s": 1.544941861,
+  "tau": 0.9999999999999999,
+  "size": 1.544941861
+ },
+ "lines": [],
+ "score": 1.544941861,
+ "verified": true
+}

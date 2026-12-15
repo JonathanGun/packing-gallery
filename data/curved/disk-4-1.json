@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit disk in the least-area curved polygon on 4 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   3.49650775184026e-11,
+   3.4964338417489336e-11,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 4,
+  "free": true,
+  "s": 0.7071068626691961,
+  "tau": 1.414213537772181,
+  "size": 0.785398337
+ },
+ "lines": [],
+ "score": 0.785398337,
+ "verified": true
+}

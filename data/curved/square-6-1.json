@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the least-area curved polygon on 6 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   1.7867121894854293e-10,
+   -1.2369380480503049e-10,
+   1.1584007645794223
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 6,
+  "free": true,
+  "s": 0.7071068658129172,
+  "tau": 0.9999997508485591,
+  "size": 1.570796623
+ },
+ "lines": [],
+ "score": 1.570796623,
+ "verified": true
+}

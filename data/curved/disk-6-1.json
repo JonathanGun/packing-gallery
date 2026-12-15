@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit disk in the least-area curved polygon on 6 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   3.053888799680412e-11,
+   -4.8397666885607596e-11,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 6,
+  "free": true,
+  "s": 0.5000000575266544,
+  "tau": 0.9999999769056684,
+  "size": 0.785398341
+ },
+ "lines": [],
+ "score": 0.785398341,
+ "verified": true
+}

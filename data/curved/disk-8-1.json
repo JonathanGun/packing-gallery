@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit disk in the least-area curved polygon on 8 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   9.668494242548254e-12,
+   2.3160282116779496e-11,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 8,
+  "free": true,
+  "s": 0.3826834756990997,
+  "tau": 0.7653667686258179,
+  "size": 0.785398331
+ },
+ "lines": [],
+ "score": 0.785398331,
+ "verified": true
+}

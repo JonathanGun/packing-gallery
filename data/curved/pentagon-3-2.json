@@ -1,0 +1,36 @@
+{
+ "problem": "2 unit pentagons in the least-area curved polygon on 3 corners",
+ "piece": "pentagon",
+ "count": 2,
+ "pieces": [
+  [
+   0.7665861596334337,
+   -0.4425887256465425,
+   1.6755160818077697
+  ],
+  [
+   -0.42534763195325026,
+   0.24568554976918078,
+   2.303834612399637
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "free": true,
+  "s": 3.0065429111787374,
+  "tau": 1.1470768421748379,
+  "size": 6.819856167,
+  "n": 3
+ },
+ "lines": [
+  [
+   0,
+   1,
+   2.617993877805539,
+   -0.19698641082254623
+  ]
+ ],
+ "score": 6.819856167,
+ "verified": true,
+ "copied": "data/reuleaux-free/pentagon-2.json"
+}

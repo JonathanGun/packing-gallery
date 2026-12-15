@@ -1,0 +1,56 @@
+{
+ "problem": "2 unit triangles in the least-area curved polygon on 3 corners",
+ "piece": "triangle",
+ "count": 2,
+ "pieces": [
+  [
+   4.555053645581834e-09,
+   0.5773503470074034,
+   2.094395108118576
+  ],
+  [
+   0.5000000508173754,
+   -0.28867517224020617,
+   1.6791910972813184e-08
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "free": true,
+  "s": 2.0000003466999425,
+  "tau": 0.0,
+  "size": 1.732051409,
+  "n": 3
+ },
+ "lines": [
+  [
+   0,
+   1,
+   -1.55750290271765,
+   -0.28200313326225157
+  ]
+ ],
+ "score": 1.732051409,
+ "verified": true,
+ "trimmed": "from 3",
+ "exact": "sqrt(3)",
+ "exact_config": {
+  "s": "2",
+  "tau": "0",
+  "p0x": "0",
+  "p0y": "sqrt(3)/3",
+  "p0t": "2*pi/3",
+  "p1x": "1/2",
+  "p1y": "-sqrt(3)/6",
+  "p1t": "0"
+ },
+ "exact_floats": {
+  "score": 1.7320508075688772,
+  "container": {
+   "size": 1.7320508075688772,
+   "s": 2.0,
+   "tau": 0.0
+  }
+ },
+ "copied": "data/reuleaux-free/triangle-2.json"
+}

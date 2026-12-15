@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit pentagon in the smallest Reuleaux polygon on 5 corners",
+ "piece": "pentagon",
+ "count": 1,
+ "pieces": [
+  [
+   -1.1907165764840434e-14,
+   7.941602380834052e-15,
+   2.5132741228718296
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 5,
+  "free": false,
+  "s": 1.000000067,
+  "tau": 0.6180339887498948,
+  "size": 1.000000067
+ },
+ "lines": [],
+ "score": 1.000000067,
+ "verified": true
+}

@@ -1,0 +1,36 @@
+{
+ "problem": "2 unit squares in the least-area curved polygon on 3 corners",
+ "piece": "square",
+ "count": 2,
+ "pieces": [
+  [
+   0.1453350973097521,
+   0.5065563674690283,
+   4.9193993117944865
+  ],
+  [
+   -0.37543861861732286,
+   -0.3476987675911206,
+   4.9193993581578015
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "free": true,
+  "s": 2.075977821323589,
+  "tau": 1.4804405087367865,
+  "size": 3.846471667,
+  "n": 3
+ },
+ "lines": [
+  [
+   0,
+   1,
+   -2.1491841336826516,
+   -0.0036134299518539846
+  ]
+ ],
+ "score": 3.846471667,
+ "verified": true,
+ "copied": "data/reuleaux-free/square-2.json"
+}

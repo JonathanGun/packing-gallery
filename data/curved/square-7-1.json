@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the least-area curved polygon on 7 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   1.0396610581069606e-08,
+   -1.239484914043064e-08,
+   2.8347596583497983
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": true,
+  "s": 0.6136043489107962,
+  "tau": 0.8677669553674606,
+  "size": 1.570796602
+ },
+ "lines": [],
+ "score": 1.570796602,
+ "verified": true
+}

@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit triangle in the least-area curved polygon on 7 corners",
+ "piece": "triangle",
+ "count": 1,
+ "pieces": [
+  [
+   -0.043362542103711835,
+   -0.0900432464881155,
+   1.6455961518803763
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": true,
+  "s": 0.5654679155232187,
+  "tau": -1.3488586279585197,
+  "size": 0.863958255
+ },
+ "lines": [],
+ "score": 0.863958255,
+ "verified": true
+}

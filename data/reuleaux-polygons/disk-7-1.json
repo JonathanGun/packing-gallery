@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit disk in the smallest Reuleaux polygon on 7 corners",
+ "piece": "disk",
+ "count": 1,
+ "pieces": [
+  [
+   6.604481527629963e-17,
+   2.646123993514634e-17,
+   0.0
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 7,
+  "free": false,
+  "s": 0.456789107,
+  "tau": 0.4450418679126288,
+  "size": 0.456789107
+ },
+ "lines": [],
+ "score": 0.456789107,
+ "verified": true
+}

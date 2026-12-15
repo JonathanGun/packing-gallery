@@ -1,0 +1,23 @@
+{
+ "problem": "1 unit square in the least-area curved polygon on 4 corners",
+ "piece": "square",
+ "count": 1,
+ "pieces": [
+  [
+   1.5262072995734364e-09,
+   7.043090988966818e-10,
+   0.7853981634737239
+  ]
+ ],
+ "container": {
+  "shape": "curved",
+  "n": 4,
+  "free": true,
+  "s": 1.0000001140695773,
+  "tau": 9.480360370520626e-08,
+  "size": 1.00000026
+ },
+ "lines": [],
+ "score": 1.00000026,
+ "verified": true
+}
