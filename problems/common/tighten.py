@@ -390,11 +390,17 @@ def grad_f(M, V, keys, h): return jac([Con(M.fk, M.f)], V, keys, h)[0]
 
 def tighten(M, pin_tols=(1e-3, 1e-5, 1e-8)):
     """Sequential LP, then Newton at 100 digits on the active set. (V, pins, "") or (None, None, why)."""
+    global B
     Vf, why = slp(M)
     if Vf is None: return None, None, f"tighten failed: {why}"
+    B = math; f0 = M.f(Vf)
     for tol in pin_tols:
         V, pins = newton(M, Vf, tol * max(1, M.L))
-        if V is not None: return V, pins, ""
+        if V is None: continue
+        B = math; f1 = M.f({k: fl(v) for k, v in V.items()})
+        B = mpmath
+        if f1 <= f0 + 1e-10 * max(1, abs(f0)): return V, pins, ""  # a fold (score flat in a free angle) can pin a wrong value
+        pins = f"Newton score {f1:.12g} above the SLP's {f0:.12g}"
     return None, Vf, f"no Newton point ({pins})"
 
 
@@ -469,7 +475,7 @@ def nice(v, angle, tol):
 
 
 def newton(M, Vf, pin_tol):
-    """60-digit point solving the active set, or (None, why)."""
+    """100-digit point solving the active set, or (None, why)."""
     global B
     L = M.L
     cs = M.cons(Vf, 0.05 * L)
