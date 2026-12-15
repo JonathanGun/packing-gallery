@@ -1,0 +1,33 @@
+{
+ "problem": "1 regular 5-gons of inradius 0.5 in the lower half of a disk of radius R, frictionless",
+ "k": 5,
+ "n": 1,
+ "pieces": [
+  [
+   5,
+   -3.2936405871246823e-09,
+   -0.5000000884408511,
+   4.398229721623705
+  ]
+ ],
+ "lines": [],
+ "score": 1.118034078,
+ "verified": true,
+ "container": {
+  "shape": "bowl",
+  "R": 1.118034077190746
+ },
+ "contacts": [
+  [
+   -4,
+   0,
+   7.841443398075668e-10,
+   -1.118034077190746,
+   -7.013599637122557e-10,
+   1.0
+  ]
+ ],
+ "forces": [
+  1.0
+ ]
+}

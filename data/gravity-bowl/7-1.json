@@ -1,0 +1,33 @@
+{
+ "problem": "1 regular 7-gons of inradius 0.5 in the lower half of a disk of radius R, frictionless",
+ "k": 7,
+ "n": 1,
+ "pieces": [
+  [
+   7,
+   1.120415807939078e-09,
+   -0.5000000889558569,
+   4.03919055176844
+  ]
+ ],
+ "lines": [],
+ "score": 1.054958222,
+ "verified": true,
+ "container": {
+  "shape": "bowl",
+  "R": 1.0549582210432282
+ },
+ "contacts": [
+  [
+   -4,
+   0,
+   -4.5955465095629933e-10,
+   -1.0549582210432282,
+   4.3561407626346986e-10,
+   1.0
+  ]
+ ],
+ "forces": [
+  1.0
+ ]
+}
