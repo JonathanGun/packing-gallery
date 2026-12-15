@@ -1,6 +1,6 @@
 # Prove a Klein bottle or Moebius strip packing with interval arithmetic: no two pieces overlap, across the glued
 # (and flipped) edges too, and on the Moebius strip every vertex is between the walls y = 0 and y = L.
-#   uv run -q --with mpmath python3 problems/surfaces/verify.py --check data/klein/*.json data/mobius/*.json
+#   uv run -q --with mpmath python3 problems/surfaces/verify.py [--check] data/klein/*.json data/mobius/*.json
 # As problems/torus/verify.py: the proof is at the cell scaled by s = L' / L, L' = L (1 + 1e-9) rounded up at 1e-9;
 # scaling about the origin commutes with the glide maps, so a copy of the scaled packing is the scaled copy.
 # For every pair i <= j and every cell (a, b) of geometry.offsets (not (0, 0) when i = j), with D the scaled centre
@@ -54,18 +54,20 @@ def check(d):
     return Lp
 
 
-def run(f):
+def run(f, write=False):
+    """Prove one file; with write, mark it verified (the gallery shows verified records only)."""
     try:
         d = json.loads(Path(f).read_text())
-        return True, f"ok  {Path(f).name}  L = {d['score']:.12f}  proven at {check(d):.9f}"
+        ub = check(d)
+        if write and not d.get("verified"): d["verified"] = True; Path(f).write_text(json.dumps(d))
+        return True, f"ok  {Path(f).name}  {d['score']:.12f}  proven at {ub:.12f}"
     except AssertionError as e:
         return False, f"BAD {Path(f).name}: {e}"
 
-
 if __name__ == "__main__":
-    files = [a for a in sys.argv[1:] if a != "--check"]
+    files = [a for a in sys.argv[1:] if a != "--check"]  # --check proves only; without it, proven files are marked verified
     with Pool() as pool:
-        results = pool.map(run, files, chunksize=4)
+        results = pool.starmap(run, [(f, "--check" not in sys.argv) for f in files], chunksize=4)
     for _, line in results: print(line)
     bad = sum(not ok for ok, _ in results)
     print(f"{len(files) - bad} ok, {bad} bad")

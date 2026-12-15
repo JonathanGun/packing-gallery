@@ -31,3 +31,12 @@ def test_expanded_is_symmetric():
             img = np.concatenate([c * zm[:m] - s * zm[m:2 * m], s * zm[:m] + c * zm[m:2 * m], zm[2 * m:3 * m] + 2 * math.pi / k, zm[3 * m:]])
         assert vset(prob, zm) == vset(prob, img), sym
         assert prob.m == n
+
+
+def test_finalize_marks_verified(tmp_path):
+    import json, subprocess, tempfile
+    from solve import run
+    f = tmp_path / "c4-4-4.json"
+    run("c4", 4, 4, 3, rngseed=0, path=f, quiet=True)
+    subprocess.run([sys.executable, str(Path(__file__).parent / "verify.py"), str(f)], check=True, capture_output=True)
+    assert json.loads(f.read_text())["verified"] is True

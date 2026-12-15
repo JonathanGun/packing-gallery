@@ -1,7 +1,7 @@
 # Prove a symmetric packing: problems/mixed/verify.py's certificate (every pair has a separating line, every vertex is
 # in the circle, in mpmath intervals), for n copies of one N-gon, plus a float check that the vertex set maps onto
 # itself under the stated mirror (x -> -x) or rotation by 2 pi / k about the centre.
-#   uv run -q --with mpmath python3 problems/symmetric/verify.py --check data/symmetric/*.json
+#   uv run -q --with mpmath python3 problems/symmetric/verify.py [--check] data/symmetric/*.json
 import importlib.util, json, math, sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -45,18 +45,20 @@ def check(d):
     return float(2 * ub)
 
 
-def run(f):
+def run(f, write=False):
+    """Prove one file; with write, mark it verified (the gallery shows verified records only)."""
     try:
         d = json.loads(Path(f).read_text())
-        return True, f"ok  {Path(f).name}  D = {d['score']:.12f}  proven at {check(d):.12f}"
+        ub = check(d)
+        if write and not d.get("verified"): d["verified"] = True; Path(f).write_text(json.dumps(d))
+        return True, f"ok  {Path(f).name}  {d['score']:.12f}  proven at {ub:.12f}"
     except AssertionError as e:
         return False, f"BAD {Path(f).name}: {e}"
 
-
 if __name__ == "__main__":
-    files = [a for a in sys.argv[1:] if a != "--check"]
+    files = [a for a in sys.argv[1:] if a != "--check"]  # --check proves only; without it, proven files are marked verified
     with Pool() as pool:
-        results = pool.map(run, files, chunksize=4)
+        results = pool.starmap(run, [(f, "--check" not in sys.argv) for f in files], chunksize=4)
     for _, line in results: print(line)
     bad = sum(not ok for ok, _ in results)
     print(f"{len(files) - bad} ok, {bad} bad")

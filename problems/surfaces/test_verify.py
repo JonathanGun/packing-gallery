@@ -35,3 +35,10 @@ def test_single_triangle_mobius():
     L = 2.0
     ok = {"surface": "mobius", "N": 3, "n": 1, "score": L, "config": {"poses": [[1.0, 1.0, 0.0]]}}
     check(ok)
+
+
+def test_finalize_marks_verified(tmp_path):
+    import json, subprocess
+    f = tmp_path / "4-1.json"; f.write_text(json.dumps(sq("klein", 1.0, [[0.5, 0.5, Q]])))
+    subprocess.run([sys.executable, str(Path(__file__).parent / "verify.py"), str(f)], check=True, capture_output=True)
+    assert json.loads(f.read_text())["verified"] is True
