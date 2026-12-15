@@ -23,7 +23,8 @@ from fractions import Fraction
 from pathlib import Path
 import sympy as sp
 
-SNAP = 5e-7
+SNAP = float(__import__("os").environ.get("SNAP", 5e-7))  # torus records touch to ~1e-12: SNAP=2e-9 cuts chance fits
+MAXLEN = int(__import__("os").environ.get("MAXLEN", 0))  # if set, closed forms longer than this (as SymPy strings) are skipped
 X = sp.Symbol("x")
 
 
@@ -82,7 +83,12 @@ def torus_angle_snaps(t):
 
 
 def cands(cat, k, v, ang):
-    """Closed forms for parameter k of value v, simplest first."""
+    """Closed forms for parameter k of value v, simplest first (at most MAXLEN characters, when set)."""
+    if MAXLEN: return (e for e in cands_all(cat, k, v, ang) if len(str(e)) <= MAXLEN)
+    return cands_all(cat, k, v, ang)
+
+
+def cands_all(cat, k, v, ang):
     if cat == "torus": return torus_L_snaps(v) if k == "L" else torus_angle_snaps(v) if k in ang else snaps(v)
     return snaps_angle(v) if k in ang else snaps(v, small=not k.startswith("p"))
 
