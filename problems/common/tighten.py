@@ -564,6 +564,19 @@ def ident_angle(t, tol, basis=()):
     return sp.atan(w) + (sp.pi if mpmath.cos(t2) < 0 else 0)
 
 
+R5, S5 = sp.sqrt(5), sp.sqrt(10 - 2 * sp.sqrt(5))
+PENTA = {sp.sqrt(50 - 10 * R5): R5 * S5, sp.sqrt(10 + 2 * R5): S5 * (1 + R5) / 2, sp.sqrt(sp.Rational(5, 8) - R5 / 8): S5 / 4,
+         sp.sqrt(sp.Rational(5, 8) + R5 / 8): S5 * (1 + R5) / 8, sp.sqrt(5 - R5): S5 / sp.sqrt(2), sp.sqrt(5 + R5): S5 * (1 + R5) / (2 * sp.sqrt(2))}
+
+
+def tidy(e):
+    """Pentagon numbers: the basis has sqrt(50 - 10 sqrt 5) = sqrt 5 sqrt(10 - 2 sqrt 5) and the like side by side, so PSLQ
+    sums come out long. Write each in s = sqrt(10 - 2 sqrt 5) and collect; keep the shorter form."""
+    if not e.has(R5): return e
+    t = sp.collect(sp.expand(e.xreplace(PENTA)), S5, sp.factor)
+    return t if sp.count_ops(t) <= sp.count_ops(e) and abs(sp.N(t - e, 60)) < 1e-50 else e
+
+
 def trig_basis(M):
     """For each k-gon angle pi/k of the problem past sqrt 2, sqrt 3 (k = 5, 7, 8, ...): cos(pi/k)^i and sin(pi/k) cos(pi/k)^i,
     i below the degree of cos(pi/k), so that numbers in Q(cos, sin) of that angle are found by PSLQ."""
@@ -590,7 +603,7 @@ def snap(M, V, pins):
         if e is None:
             if not k.startswith("p"): return None, k
             q = Fraction(fl(V[k])).limit_denominator(10 ** 12); e = sp.Rational(q.numerator, q.denominator); loose.append(k)
-        S[k] = e
+        S[k] = e = tidy(e)
         for a in sorted(e.atoms(sp.Pow), key=sp.default_sort_key):  # its square roots, and them times sqrt 2, sqrt 3: a field basis
             if a.exp == sp.Rational(1, 2) and a not in (sp.sqrt(2), sp.sqrt(3), sp.sqrt(6)) and all(a != b for b, _ in basis):
                 basis += [(a * c, mpf(str(sp.N(a * c, 110)))) for c in (1, sp.sqrt(2), sp.sqrt(3))]
