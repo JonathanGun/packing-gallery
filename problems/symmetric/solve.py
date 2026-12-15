@@ -143,7 +143,7 @@ def run(sym, N, n, seconds, rngseed=None, path=None, quiet=False):
                 if i < prob.p: z[i], z[prob.p + i], z[2 * prob.p + i] = rng.normal(0, own / 2, 2).tolist() + [rng.uniform(0, 2 * math.pi)]
                 else: z[3 * prob.p + i - prob.p] = rng.normal(0, own / 2)
                 S = own * 1.03; z = prob.lines(z)
-            if prob.nf == 0: z, S = z, prob.rho[0]  # the centre piece alone
+            if prob.nf == 0: S = prob.rho[0] + mixed.DELTA  # the centre piece alone, with the hinge margin
             else: z, S = prob.descend(z, S, deadline=end)
             if S < own - 1e-10:
                 own, bz, bt = S, z, prob.axis_t.copy()
@@ -171,6 +171,8 @@ def selftest():
     b = run("c4", 4, 4, 20, rngseed=0, path=tmp / "c4.json", quiet=True)
     assert b <= 2 * math.sqrt(2) + 1e-6, b
     check(json.loads((tmp / "c4.json").read_text()))
+    run("c5", 5, 1, 1, path=tmp / "p.json", quiet=True)  # the centre piece alone: its circle needs the margin too (12-16)
+    check(json.loads((tmp / "p.json").read_text()))
     assert run("c3", 4, 5, 1, path=tmp / "x.json", quiet=True) is None and not (tmp / "x.json").exists()
     b2 = run("m", 3, 3, 10, rngseed=0, path=tmp / "m.json", quiet=True)
     check(json.loads((tmp / "m.json").read_text()))

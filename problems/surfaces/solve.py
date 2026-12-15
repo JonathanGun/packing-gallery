@@ -90,6 +90,8 @@ class Surface(mixed.Prob):
                                               red(gt, self.st) + gw[2 * n:] * 1e10, g[3 * m:]])
 
     def viol(self, z, L):
+        n = self.n
+        if (np.abs(z[:n] - L / 2) > L).any() or (np.abs(z[n:2 * n] - L / 2) > L).any(): return 1.0  # drifted past the copies
         zm = self.full(z, L)
         if (self.gaps(zm)[self.far] <= DELTA).any(): return 1.0
         m, q = self.m, self.q
@@ -102,7 +104,18 @@ class Surface(mixed.Prob):
             v = max(v, (np.maximum(-ow, ow - L) + DELTA).max())
         return v
 
+    def rewrap(self, z, L):
+        """Each piece as its copy with the centre in the cell (the copies only cover pieces near the cell); lines reset
+        when any piece moved, since its pairs now meet other copies."""
+        n = self.n
+        P = [wrap(self.surface, L, z[i], z[n + i], z[2 * n + i]) for i in range(n)]
+        if all(abs(P[i][0] - z[i]) < 1e-15 and abs(P[i][1] - z[n + i]) < 1e-15 for i in range(n)): return z
+        z = z.copy()
+        for i, (x, y, t) in enumerate(P): z[i], z[n + i], z[2 * n + i] = x, y, t
+        return self.lines(z, L)
+
     def repair(self, z, L, iters=3000):
+        z = self.rewrap(z, L)
         self.activate(z, L)
         return mixed.Prob.repair(self, z, L, iters)
 
@@ -197,6 +210,8 @@ def selftest():
     for surf in SURFACES:  # n = k^2 squares are the k x k grid, built directly (density 1, so optimal)
         assert run(surf, 4, 9, 1, path=tmp / f"g{surf}.json", quiet=True) == 3.0
         assert check(json.loads((tmp / f"g{surf}.json").read_text())) >= 3.0
+    run("mobius", 4, 2, 20, rngseed=2, path=tmp / "d.json", quiet=True)  # pieces drifted cells away from their copies (12-16)
+    check(json.loads((tmp / "d.json").read_text()))
     b = run("klein", 3, 2, 20, rngseed=0, path=tmp / "k.json", quiet=True)
     check(json.loads((tmp / "k.json").read_text()))
     b2 = run("mobius", 3, 2, 20, rngseed=0, path=tmp / "m.json", quiet=True)
