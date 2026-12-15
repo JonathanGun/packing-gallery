@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/g-polygons.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/g-polygons.html">
+<meta property="og:title" content="Polygons in polygons">
+<meta property="og:description" content="Friedman&#x27;s classic problems, PolyPack&#x27;s records.">
+
+<meta name="theme-color" content="#151515">
+<title>Polygons in polygons</title>
+<meta name="description" content="Friedman&#x27;s classic problems, PolyPack&#x27;s records.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .grid.big figure { position: relative; }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.optimal { font-weight: 600; }
+  .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="./">Packing gallery</a> › Polygons in polygons</nav>
+  <div class="ghead"><img src="classic/img/circles-in-circles-10.svg?v=04d94180" data-loop="classic/img/circles-in-circles-loop.svg?v=0d2813fe" width="480" height="480" alt="" style="view-transition-name: g-polygons-pic"><div><h1 class="g" style="view-transition-name: g-polygons-title">Polygons in polygons</h1><p class="lede">Friedman&#x27;s classic problems, PolyPack&#x27;s records.</p></div></div>
+  <nav class="jump" aria-label="Groups"><a href="g-torus.html">On a torus</a><a href="g-polygons.html" aria-current="page">Polygons in polygons</a><a href="g-odd.html">Odd containers</a><a href="g-sizes.html">Many sizes</a><a href="g-gravity.html">Under gravity</a><a href="g-circle.html">Around a circle</a></nav>
+  <h2 class="c" id="classic">Classic packings</h2>
+  <p>Best known packings of circles and regular polygons in a circle or regular polygon, from <a href="https://polypack.fly.dev/">PolyPack</a> and <a href="https://erich-friedman.github.io/packing/">Erich Friedman's Packing Center</a>.</p>
+  <h3>Circles</h3>
+  <div class="grid">
+<a class="card" href="classic/circles-in-circles.html" data-tip="Circles in Circles|Best known packings of circles in circles, n = 1 to 100.|n = 1 to 100|13 optimal|last improved 2026-12-15"><figure><img src="classic/img/circles-in-circles-10.svg?v=04d94180" data-loop="classic/img/circles-in-circles-loop.svg?v=0d2813fe" loading="lazy" width="480" height="480" alt="Circles in Circles"><figcaption><b>In circles</b><span class="fact">n = 1–100 · 13 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/circles-in-triangles.html" data-tip="Circles in Triangles|Best known packings of circles in triangles, n = 1 to 100.|n = 1 to 100|13 optimal|last improved 2026-12-15"><figure><img src="classic/img/circles-in-triangles-10.svg?v=f5889a60" data-loop="classic/img/circles-in-triangles-loop.svg?v=0cd58754" loading="lazy" width="480" height="480" alt="Circles in Triangles"><figcaption><b>In triangles</b><span class="fact">n = 1–100 · 13 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/circles-in-squares.html" data-tip="Circles in Squares|Best known packings of circles in squares, n = 1 to 100.|n = 1 to 100|24 optimal|last improved 2026-12-15"><figure><img src="classic/img/circles-in-squares-10.svg?v=b74176c0" data-loop="classic/img/circles-in-squares-loop.svg?v=30384a4d" loading="lazy" width="480" height="480" alt="Circles in Squares"><figcaption><b>In squares</b><span class="fact">n = 1–100 · 24 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/circles-in-pentagons.html" data-tip="Circles in Pentagons|Best known packings of circles in pentagons, n = 1 to 100.|n = 1 to 100|4 optimal|last improved 2026-12-15"><figure><img src="classic/img/circles-in-pentagons-10.svg?v=3b6d296f" data-loop="classic/img/circles-in-pentagons-loop.svg?v=f68df394" loading="lazy" width="480" height="480" alt="Circles in Pentagons"><figcaption><b>In pentagons</b><span class="fact">n = 1–100 · 4 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/circles-in-hexagons.html" data-tip="Circles in Hexagons|Best known packings of circles in hexagons, n = 1 to 100.|n = 1 to 100|7 optimal|last improved 2026-12-15"><figure><img src="classic/img/circles-in-hexagons-10.svg?v=cc0dfd43" data-loop="classic/img/circles-in-hexagons-loop.svg?v=11142dbb" loading="lazy" width="480" height="480" alt="Circles in Hexagons"><figcaption><b>In hexagons</b><span class="fact">n = 1–100 · 7 optimal</span></figcaption></figure></a>
+  </div>
+  <h3>Triangles</h3>
+  <div class="grid">
+<a class="card" href="classic/triangles-in-circles.html" data-tip="Triangles in Circles|Best known packings of triangles in circles, n = 1 to 100.|n = 1 to 100|5 optimal|last improved 2026-12-15"><figure><img src="classic/img/triangles-in-circles-10.svg?v=36df1080" data-loop="classic/img/triangles-in-circles-loop.svg?v=ed9dc5d5" loading="lazy" width="480" height="480" alt="Triangles in Circles"><figcaption><b>In circles</b><span class="fact">n = 1–100 · 5 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/triangles-in-triangles.html" data-tip="Triangles in Triangles|Best known packings of triangles in triangles, n = 1 to 100.|n = 1 to 100|23 optimal|last improved 2026-12-15"><figure><img src="classic/img/triangles-in-triangles-10.svg?v=f808ba12" data-loop="classic/img/triangles-in-triangles-loop.svg?v=f2e223da" loading="lazy" width="480" height="480" alt="Triangles in Triangles"><figcaption><b>In triangles</b><span class="fact">n = 1–100 · 23 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/triangles-in-squares.html" data-tip="Triangles in Squares|Best known packings of triangles in squares, n = 1 to 100.|n = 1 to 100|2 optimal|last improved 2026-12-15"><figure><img src="classic/img/triangles-in-squares-10.svg?v=6c9b4d28" data-loop="classic/img/triangles-in-squares-loop.svg?v=5888c65d" loading="lazy" width="480" height="480" alt="Triangles in Squares"><figcaption><b>In squares</b><span class="fact">n = 1–100 · 2 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/triangles-in-pentagons.html" data-tip="Triangles in Pentagons|Best known packings of triangles in pentagons, n = 1 to 100.|n = 1 to 100|2 optimal|last improved 2026-12-15"><figure><img src="classic/img/triangles-in-pentagons-10.svg?v=2d559705" data-loop="classic/img/triangles-in-pentagons-loop.svg?v=0c59ddd3" loading="lazy" width="480" height="480" alt="Triangles in Pentagons"><figcaption><b>In pentagons</b><span class="fact">n = 1–100 · 2 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/triangles-in-hexagons.html" data-tip="Triangles in Hexagons|Best known packings of triangles in hexagons, n = 1 to 100.|n = 1 to 100|10 optimal|last improved 2026-12-15"><figure><img src="classic/img/triangles-in-hexagons-10.svg?v=4e470f27" data-loop="classic/img/triangles-in-hexagons-loop.svg?v=35049094" loading="lazy" width="480" height="480" alt="Triangles in Hexagons"><figcaption><b>In hexagons</b><span class="fact">n = 1–100 · 10 optimal</span></figcaption></figure></a>
+  </div>
+  <h3>Squares</h3>
+  <div class="grid">
+<a class="card" href="classic/squares-in-circles.html" data-tip="Squares in Circles|Best known packings of squares in circles, n = 1 to 100.|n = 1 to 100|2 optimal|last improved 2026-12-15"><figure><img src="classic/img/squares-in-circles-10.svg?v=5217752a" data-loop="classic/img/squares-in-circles-loop.svg?v=148028cc" loading="lazy" width="480" height="480" alt="Squares in Circles"><figcaption><b>In circles</b><span class="fact">n = 1–100 · 2 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/squares-in-triangles.html" data-tip="Squares in Triangles|Best known packings of squares in triangles, n = 1 to 100.|n = 1 to 100|2 optimal|last improved 2026-12-15"><figure><img src="classic/img/squares-in-triangles-10.svg?v=6d387373" data-loop="classic/img/squares-in-triangles-loop.svg?v=6e07e110" loading="lazy" width="480" height="480" alt="Squares in Triangles"><figcaption><b>In triangles</b><span class="fact">n = 1–100 · 2 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/squares-in-squares.html" data-tip="Squares in Squares|Best known packings of squares in squares, n = 1 to 100.|n = 1 to 100|35 optimal|last improved 2026-12-15"><figure><img src="classic/img/squares-in-squares-10.svg?v=7aec621f" data-loop="classic/img/squares-in-squares-loop.svg?v=596ddff1" loading="lazy" width="480" height="480" alt="Squares in Squares"><figcaption><b>In squares</b><span class="fact">n = 1–100 · 35 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/squares-in-pentagons.html" data-tip="Squares in Pentagons|Best known packings of squares in pentagons, n = 1 to 100.|n = 1 to 100|1 optimal|last improved 2026-12-15"><figure><img src="classic/img/squares-in-pentagons-10.svg?v=26a94baa" data-loop="classic/img/squares-in-pentagons-loop.svg?v=dbd2aa9c" loading="lazy" width="480" height="480" alt="Squares in Pentagons"><figcaption><b>In pentagons</b><span class="fact">n = 1–100 · 1 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/squares-in-hexagons.html" data-tip="Squares in Hexagons|Best known packings of squares in hexagons, n = 1 to 100.|n = 1 to 100|5 optimal|last improved 2026-12-15"><figure><img src="classic/img/squares-in-hexagons-10.svg?v=4faa27da" data-loop="classic/img/squares-in-hexagons-loop.svg?v=5eea60f9" loading="lazy" width="480" height="480" alt="Squares in Hexagons"><figcaption><b>In hexagons</b><span class="fact">n = 1–100 · 5 optimal</span></figcaption></figure></a>
+  </div>
+  <h3>Pentagons</h3>
+  <div class="grid">
+<a class="card" href="classic/pentagons-in-circles.html" data-tip="Pentagons in Circles|Best known packings of pentagons in circles, n = 1 to 100.|n = 1 to 100|3 optimal|last improved 2026-12-15"><figure><img src="classic/img/pentagons-in-circles-10.svg?v=f7f8033a" data-loop="classic/img/pentagons-in-circles-loop.svg?v=a017c159" loading="lazy" width="480" height="480" alt="Pentagons in Circles"><figcaption><b>In circles</b><span class="fact">n = 1–100 · 3 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/pentagons-in-triangles.html" data-tip="Pentagons in Triangles|Best known packings of pentagons in triangles, n = 1 to 100.|n = 1 to 100|1 optimal|last improved 2026-12-15"><figure><img src="classic/img/pentagons-in-triangles-10.svg?v=c41bd0aa" data-loop="classic/img/pentagons-in-triangles-loop.svg?v=0f63bf59" loading="lazy" width="480" height="480" alt="Pentagons in Triangles"><figcaption><b>In triangles</b><span class="fact">n = 1–100 · 1 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/pentagons-in-squares.html" data-tip="Pentagons in Squares|Best known packings of pentagons in squares, n = 1 to 100.|n = 1 to 100|2 optimal|last improved 2026-12-15"><figure><img src="classic/img/pentagons-in-squares-10.svg?v=40926d31" data-loop="classic/img/pentagons-in-squares-loop.svg?v=10f9cfb1" loading="lazy" width="480" height="480" alt="Pentagons in Squares"><figcaption><b>In squares</b><span class="fact">n = 1–100 · 2 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/pentagons-in-pentagons.html" data-tip="Pentagons in Pentagons|Best known packings of pentagons in pentagons, n = 1 to 100.|n = 1 to 100|5 optimal|last improved 2026-12-15"><figure><img src="classic/img/pentagons-in-pentagons-10.svg?v=34a732dd" data-loop="classic/img/pentagons-in-pentagons-loop.svg?v=291ce013" loading="lazy" width="480" height="480" alt="Pentagons in Pentagons"><figcaption><b>In pentagons</b><span class="fact">n = 1–100 · 5 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/pentagons-in-hexagons.html" data-tip="Pentagons in Hexagons|Best known packings of pentagons in hexagons, n = 1 to 100.|n = 1 to 100|1 optimal|last improved 2026-12-15"><figure><img src="classic/img/pentagons-in-hexagons-10.svg?v=c9188302" data-loop="classic/img/pentagons-in-hexagons-loop.svg?v=fcf8bac7" loading="lazy" width="480" height="480" alt="Pentagons in Hexagons"><figcaption><b>In hexagons</b><span class="fact">n = 1–100 · 1 optimal</span></figcaption></figure></a>
+  </div>
+  <h3>Hexagons</h3>
+  <div class="grid">
+<a class="card" href="classic/hexagons-in-circles.html" data-tip="Hexagons in Circles|Best known packings of hexagons in circles, n = 1 to 100.|n = 1 to 100|9 optimal|last improved 2026-12-15"><figure><img src="classic/img/hexagons-in-circles-10.svg?v=005f7fbd" data-loop="classic/img/hexagons-in-circles-loop.svg?v=f2aca1f4" loading="lazy" width="480" height="480" alt="Hexagons in Circles"><figcaption><b>In circles</b><span class="fact">n = 1–100 · 9 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/hexagons-in-triangles.html" data-tip="Hexagons in Triangles|Best known packings of hexagons in triangles, n = 1 to 100.|n = 1 to 100|25 optimal|last improved 2026-12-15"><figure><img src="classic/img/hexagons-in-triangles-10.svg?v=c6e6ca7f" data-loop="classic/img/hexagons-in-triangles-loop.svg?v=431c02f3" loading="lazy" width="480" height="480" alt="Hexagons in Triangles"><figcaption><b>In triangles</b><span class="fact">n = 1–100 · 25 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/hexagons-in-squares.html" data-tip="Hexagons in Squares|Best known packings of hexagons in squares, n = 1 to 100.|n = 1 to 100|5 optimal|last improved 2026-12-15"><figure><img src="classic/img/hexagons-in-squares-10.svg?v=134655d1" data-loop="classic/img/hexagons-in-squares-loop.svg?v=42f2f0ae" loading="lazy" width="480" height="480" alt="Hexagons in Squares"><figcaption><b>In squares</b><span class="fact">n = 1–100 · 5 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/hexagons-in-pentagons.html" data-tip="Hexagons in Pentagons|Best known packings of hexagons in pentagons, n = 1 to 100.|n = 1 to 100|1 optimal|last improved 2026-12-15"><figure><img src="classic/img/hexagons-in-pentagons-10.svg?v=4c3a6f47" data-loop="classic/img/hexagons-in-pentagons-loop.svg?v=f3a16467" loading="lazy" width="480" height="480" alt="Hexagons in Pentagons"><figcaption><b>In pentagons</b><span class="fact">n = 1–100 · 1 optimal</span></figcaption></figure></a>
+<a class="card" href="classic/hexagons-in-hexagons.html" data-tip="Hexagons in Hexagons|Best known packings of hexagons in hexagons, n = 1 to 100.|n = 1 to 100|12 optimal|last improved 2026-12-15"><figure><img src="classic/img/hexagons-in-hexagons-10.svg?v=40ccbb8d" data-loop="classic/img/hexagons-in-hexagons-loop.svg?v=6f2c866c" loading="lazy" width="480" height="480" alt="Hexagons in Hexagons"><figcaption><b>In hexagons</b><span class="fact">n = 1–100 · 12 optimal</span></figcaption></figure></a>
+  </div>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

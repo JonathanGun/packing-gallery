@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/g-circle.html">
+<meta name="author" content="Jonathan Yudi Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/g-circle.html">
+<meta property="og:title" content="Around a circle">
+<meta property="og:description" content="Polygons around a circle, and polygons in a ring.">
+
+<meta name="theme-color" content="#151515">
+<title>Around a circle</title>
+<meta name="description" content="Polygons around a circle, and polygons in a ring.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .grid.big figure { position: relative; }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.optimal { font-weight: 600; }
+  .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="./">Packing gallery</a> › Around a circle</nav>
+  <div class="ghead"><img src="flowers/img/triangles-12.svg?v=fc121d06" data-loop="flowers/img/triangles-loop.svg?v=839da039" width="480" height="480" alt="" style="view-transition-name: g-circle-pic"><div><h1 class="g" style="view-transition-name: g-circle-title">Around a circle</h1><p class="lede">Polygons around a circle, and polygons in a ring.</p></div></div>
+  <nav class="jump" aria-label="Groups"><a href="g-torus.html">On a torus</a><a href="g-polygons.html">Polygons in polygons</a><a href="g-odd.html">Odd containers</a><a href="g-sizes.html">Many sizes</a><a href="g-gravity.html">Under gravity</a><a href="g-circle.html" aria-current="page">Around a circle</a></nav>
+  <h2 class="c" id="flowers">Polygons around a circle</h2>
+  <p>Equal polygons of side 1, each touching a central circle from outside. The smallest circle wins.</p>
+  <div class="grid">
+<a class="card" href="flowers/triangles.html" data-tip="Triangles around a circle|Smallest known circle that n triangles of side 1 all touch from outside.|n = 1 to 20|10 likely · 8 weak|last improved 2026-12-15"><figure><img src="flowers/img/triangles-12.svg?v=fc121d06" data-loop="flowers/img/triangles-loop.svg?v=839da039" loading="lazy" width="480" height="480" alt="Triangles around a circle"><figcaption><b>Triangles</b><span class="fact">n = 1–20 · 10 likely</span></figcaption></figure></a>
+<a class="card" href="flowers/squares.html" data-tip="Squares around a circle|Smallest known circle that n squares of side 1 all touch from outside.|n = 1 to 20|13 likely · 5 weak|last improved 2026-12-15"><figure><img src="flowers/img/squares-12.svg?v=378a7408" data-loop="flowers/img/squares-loop.svg?v=9dc039d4" loading="lazy" width="480" height="480" alt="Squares around a circle"><figcaption><b>Squares</b><span class="fact">n = 1–20 · 13 likely</span></figcaption></figure></a>
+<a class="card" href="flowers/pentagons.html" data-tip="Pentagons around a circle|Smallest known circle that n pentagons of side 1 all touch from outside.|n = 1 to 20|10 likely · 9 weak|last improved 2026-12-15"><figure><img src="flowers/img/pentagons-12.svg?v=14f89660" data-loop="flowers/img/pentagons-loop.svg?v=5cf48901" loading="lazy" width="480" height="480" alt="Pentagons around a circle"><figcaption><b>Pentagons</b><span class="fact">n = 1–20 · 10 likely</span></figcaption></figure></a>
+<a class="card" href="flowers/hexagons.html" data-tip="Hexagons around a circle|Smallest known circle that n hexagons of side 1 all touch from outside.|n = 1 to 20|10 likely · 9 weak|last improved 2026-12-15"><figure><img src="flowers/img/hexagons-12.svg?v=61b8ed89" data-loop="flowers/img/hexagons-loop.svg?v=0c7dcec0" loading="lazy" width="480" height="480" alt="Hexagons around a circle"><figcaption><b>Hexagons</b><span class="fact">n = 1–20 · 10 likely</span></figcaption></figure></a>
+<a class="card" href="flowers/heptagons.html" data-tip="Heptagons around a circle|Smallest known circle that n heptagons of side 1 all touch from outside.|n = 1 to 20|7 likely · 12 weak|last improved 2026-12-15"><figure><img src="flowers/img/heptagons-12.svg?v=ca268253" data-loop="flowers/img/heptagons-loop.svg?v=3dccf05d" loading="lazy" width="480" height="480" alt="Heptagons around a circle"><figcaption><b>Heptagons</b><span class="fact">n = 1–20 · 7 likely</span></figcaption></figure></a>
+<a class="card" href="flowers/octagons.html" data-tip="Octagons around a circle|Smallest known circle that n octagons of side 1 all touch from outside.|n = 1 to 20|7 likely · 13 weak|last improved 2026-12-15"><figure><img src="flowers/img/octagons-12.svg?v=5b370443" data-loop="flowers/img/octagons-loop.svg?v=03a1a2ab" loading="lazy" width="480" height="480" alt="Octagons around a circle"><figcaption><b>Octagons</b><span class="fact">n = 1–20 · 7 likely</span></figcaption></figure></a>
+  </div>
+  <h2 class="c" id="ring">Polygons in a ring</h2>
+  <p>Equal polygons of side 1 in a ring whose two radii are both free. The smallest ring area wins.</p>
+  <div class="grid">
+<a class="card" href="ring/triangles.html" data-tip="Triangles in a ring|Smallest known ring holding n triangles of side 1.|n = 1 to 20|7 likely · 12 weak|last improved 2026-12-15"><figure><img src="ring/img/triangles-16.svg?v=6c41e668" data-loop="ring/img/triangles-loop.svg?v=7412fcd5" loading="lazy" width="480" height="480" alt="Triangles in a ring"><figcaption><b>Triangles</b><span class="fact">n = 1–20 · 7 likely</span></figcaption></figure></a>
+<a class="card" href="ring/squares.html" data-tip="Squares in a ring|Smallest known ring holding n squares of side 1.|n = 1 to 20|17 likely · 2 weak|last improved 2026-12-15"><figure><img src="ring/img/squares-20.svg?v=377cf15f" data-loop="ring/img/squares-loop.svg?v=426b2515" loading="lazy" width="480" height="480" alt="Squares in a ring"><figcaption><b>Squares</b><span class="fact">n = 1–20 · 17 likely</span></figcaption></figure></a>
+<a class="card" href="ring/pentagons.html" data-tip="Pentagons in a ring|Smallest known ring holding n pentagons of side 1.|n = 1 to 20|5 likely · 14 weak|last improved 2026-12-15"><figure><img src="ring/img/pentagons-12.svg?v=ee3a19a0" data-loop="ring/img/pentagons-loop.svg?v=f81bd0aa" loading="lazy" width="480" height="480" alt="Pentagons in a ring"><figcaption><b>Pentagons</b><span class="fact">n = 1–20 · 5 likely</span></figcaption></figure></a>
+<a class="card" href="ring/hexagons.html" data-tip="Hexagons in a ring|Smallest known ring holding n hexagons of side 1.|n = 1 to 20|12 likely · 7 weak|last improved 2026-12-15"><figure><img src="ring/img/hexagons-13.svg?v=1468642a" data-loop="ring/img/hexagons-loop.svg?v=c0afad22" loading="lazy" width="480" height="480" alt="Hexagons in a ring"><figcaption><b>Hexagons</b><span class="fact">n = 1–20 · 12 likely</span></figcaption></figure></a>
+<a class="card" href="ring/heptagons.html" data-tip="Heptagons in a ring|Smallest known ring holding n heptagons of side 1.|n = 1 to 20|11 likely · 8 weak|last improved 2026-12-15"><figure><img src="ring/img/heptagons-18.svg?v=b0bb8586" data-loop="ring/img/heptagons-loop.svg?v=8aa89bf5" loading="lazy" width="480" height="480" alt="Heptagons in a ring"><figcaption><b>Heptagons</b><span class="fact">n = 1–20 · 11 likely</span></figcaption></figure></a>
+<a class="card" href="ring/octagons.html" data-tip="Octagons in a ring|Smallest known ring holding n octagons of side 1.|n = 1 to 20|17 likely · 1 weak|last improved 2026-12-15"><figure><img src="ring/img/octagons-20.svg?v=3aeaf6d8" data-loop="ring/img/octagons-loop.svg?v=31531275" loading="lazy" width="480" height="480" alt="Octagons in a ring"><figcaption><b>Octagons</b><span class="fact">n = 1–20 · 17 likely</span></figcaption></figure></a>
+  </div>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

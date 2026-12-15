@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://jonathangun.github.io/packing-gallery/mixed/one-each-r1-square.html">
 <meta property="og:title" content="One of each in a square, circumradius 1">
 <meta property="og:description" content="Smallest known square holding one regular polygon of each size, from a triangle up, all with circumradius 1.">
-<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/mixed/img/one-each-r1-square-10.svg?v=62ab78b5">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/mixed/img/one-each-r1-square-10.svg?v=1c188d95">
 <meta name="theme-color" content="#151515">
 <title>One of each in a square, circumradius 1</title>
 <meta name="description" content="Smallest known square holding one regular polygon of each size, from a triangle up, all with circumradius 1.">
@@ -77,27 +77,82 @@
   .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Packing gallery</a>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-sizes.html">Many sizes</a> › <a href="../g-sizes.html#mixed">Mixed polygons</a></nav>
   <h1>One of each in a square, circumradius 1</h1>
   <p class="lede">Pack one regular polygon of each side count, from a triangle up, all with circumradius 1, into the smallest square.</p>
   <div class="grid big">
-<figure id="k1"><img src="img/one-each-r1-square-1.svg?v=77c2f5c6" loading="lazy" alt="Triangle in a square"><span class="chip likely">likely</span><figcaption><b>k = 1</b><span>s = √(3√3/4 + 3/2) ≈ 1.673033</span><span>triangle</span><span>circles: 2.000000</span></figcaption></figure>
-<figure id="k2"><img src="img/one-each-r1-square-2.svg?v=a7979813" loading="lazy" alt="Triangle and square in a square"><span class="chip likely">likely</span><figcaption><b>k = 2</b><span>s = 7√2/4 ≈ 2.474874</span><span>triangle and square</span><span>circles: 3.414214</span></figcaption></figure>
-<figure id="k3"><img src="img/one-each-r1-square-3.svg?v=6be5af1d" loading="lazy" alt="Triangle to pentagon in a square"><span class="chip likely">likely</span><figcaption><b>k = 3</b><span>s = 2.916434</span><span>triangle to pentagon</span><span>circles: 3.931852</span></figcaption></figure>
-<figure id="k4"><img src="img/one-each-r1-square-4.svg?v=6eb16000" loading="lazy" alt="Triangle to hexagon in a square"><span class="chip likely">likely</span><figcaption><b>k = 4</b><span>s = 3.286283</span><span>triangle to hexagon</span><span>circles: 4.000000</span></figcaption></figure>
-<figure id="k5"><img src="img/one-each-r1-square-5.svg?v=8ed9ae6d" loading="lazy" alt="Triangle to heptagon in a square"><span class="chip likely">likely</span><figcaption><b>k = 5</b><span>s = 3.874263</span><span>triangle to heptagon</span><span>circles: 4.828427</span></figcaption></figure>
-<figure id="k6"><img src="img/one-each-r1-square-6.svg?v=bc4b40b5" loading="lazy" alt="Triangle to octagon in a square"><span class="chip likely">likely</span><figcaption><b>k = 6</b><span>s = 4.269619</span><span>triangle to octagon</span><span>circles: 5.328201</span></figcaption></figure>
-<figure id="k7"><img src="img/one-each-r1-square-7.svg?v=ea434ae0" loading="lazy" alt="Triangle to nonagon in a square"><span class="chip likely">likely</span><figcaption><b>k = 7</b><span>s = 4.719782</span><span>triangle to nonagon</span><span>circles: 5.732051</span></figcaption></figure>
-<figure id="k8"><img src="img/one-each-r1-square-8.svg?v=86cc79cf" loading="lazy" alt="Triangle to decagon in a square"><figcaption><b>k = 8</b><span>s = 5.062453</span><span>triangle to decagon</span><span>circles: 5.863703</span></figcaption></figure>
-<figure id="k9"><img src="img/one-each-r1-square-9.svg?v=725e0f98" loading="lazy" alt="Triangle to hendecagon in a square"><figcaption><b>k = 9</b><span>s = 5.344488</span><span>triangle to hendecagon</span><span>circles: 6.000000</span></figcaption></figure>
-<figure id="k10"><img src="img/one-each-r1-square-10.svg?v=62ab78b5" loading="lazy" alt="Triangle to dodecagon in a square"><figcaption><b>k = 10</b><span>s = 5.729699</span><span>triangle to dodecagon</span><span>circles: 6.747442</span></figcaption></figure>
+<figure id="k1"><div data-tip="k = 1|s = √(3√3/4 + 3/2) ≈ 1.673033|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-1.svg?v=db460bed" loading="lazy" width="480" height="480" alt="Triangle in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 1</b><span>s = √(3√3/4 + 3/2) ≈ 1.673033</span><span>triangle</span><span>circles: 2.000000</span></figcaption></figure>
+<figure id="k2"><div data-tip="k = 2|s = 7√2/4 ≈ 2.474874|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-2.svg?v=511e2548" loading="lazy" width="480" height="480" alt="Triangle and square in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 2</b><span>s = 7√2/4 ≈ 2.474874</span><span>triangle and square</span><span>circles: 3.414214</span></figcaption></figure>
+<figure id="k3"><div data-tip="k = 3|s = 2.916434|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-3.svg?v=b8898ce1" loading="lazy" width="480" height="480" alt="Triangle to pentagon in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 3</b><span>s = 2.916434</span><span>triangle to pentagon</span><span>circles: 3.931852</span></figcaption></figure>
+<figure id="k4"><div data-tip="k = 4|s = 3.286283|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-4.svg?v=d6c6ad80" loading="lazy" width="480" height="480" alt="Triangle to hexagon in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 4</b><span>s = 3.286283</span><span>triangle to hexagon</span><span>circles: 4.000000</span></figcaption></figure>
+<figure id="k5"><div data-tip="k = 5|s = 3.874263|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-5.svg?v=8a1daab9" loading="lazy" width="480" height="480" alt="Triangle to heptagon in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 5</b><span>s = 3.874263</span><span>triangle to heptagon</span><span>circles: 4.828427</span></figcaption></figure>
+<figure id="k6"><div data-tip="k = 6|s = 4.269619|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-6.svg?v=d2e04325" loading="lazy" width="480" height="480" alt="Triangle to octagon in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 6</b><span>s = 4.269619</span><span>triangle to octagon</span><span>circles: 5.328201</span></figcaption></figure>
+<figure id="k7"><div data-tip="k = 7|s = 4.719782|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-7.svg?v=81611ac7" loading="lazy" width="480" height="480" alt="Triangle to nonagon in a square"><span class="chip likely">likely</span></div><figcaption><b>k = 7</b><span>s = 4.719782</span><span>triangle to nonagon</span><span>circles: 5.732051</span></figcaption></figure>
+<figure id="k8"><div data-tip="k = 8|s = 5.062453|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-8.svg?v=8c66a797" loading="lazy" width="480" height="480" alt="Triangle to decagon in a square"></div><figcaption><b>k = 8</b><span>s = 5.062453</span><span>triangle to decagon</span><span>circles: 5.863703</span></figcaption></figure>
+<figure id="k9"><div data-tip="k = 9|s = 5.344488|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-9.svg?v=2decf292" loading="lazy" width="480" height="480" alt="Triangle to hendecagon in a square"></div><figcaption><b>k = 9</b><span>s = 5.344488</span><span>triangle to hendecagon</span><span>circles: 6.000000</span></figcaption></figure>
+<figure id="k10"><div data-tip="k = 10|s = 5.729699|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/one-each-r1-square-10.svg?v=1c188d95" loading="lazy" width="480" height="480" alt="Triangle to dodecagon in a square"></div><figcaption><b>k = 10</b><span>s = 5.729699</span><span>triangle to dodecagon</span><span>circles: 6.747442</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/mixed/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/mixed">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
 
   <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
 </main>

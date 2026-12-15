@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://jonathangun.github.io/packing-gallery/ring/pentagons.html">
 <meta property="og:title" content="Pentagons in a ring">
 <meta property="og:description" content="Smallest known ring holding n pentagons of side 1.">
-<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/ring/img/pentagons-12.svg?v=77f88aaa">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/ring/img/pentagons-12.svg?v=ee3a19a0">
 <meta name="theme-color" content="#151515">
 <title>Pentagons in a ring</title>
 <meta name="description" content="Smallest known ring holding n pentagons of side 1.">
@@ -77,11 +77,38 @@
   .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Packing gallery</a>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-circle.html">Around a circle</a> › <a href="../g-circle.html#ring">Polygons in a ring</a></nav>
   <h1>Pentagons in a ring</h1>
   <p class="lede">My smallest rings, or disks, holding n pentagons of side 1.</p>
   <div class="viz" data-pts='[[1,["0.7568"],52.0,[37.26]],[2,["0.4625"],82.11,[122.83]],[3,["0.6275"],112.21,[74.85]],[4,["0.6640"],142.32,[64.24]],[5,["0.6937"],172.42,[55.62]],[6,["0.7117"],202.53,[50.37]],[7,["0.7280"],232.63,[45.64]],[8,["0.7222"],262.74,[47.34]],[9,["0.7276"],292.84,[45.76]],[10,["0.7709"],322.95,[33.17]],[11,["0.7233"],353.05,[47.01]],[12,["0.7528"],383.16,[38.44]],[13,["0.7430"],413.26,[41.28]],[14,["0.7320"],443.37,[44.48]],[15,["0.7387"],473.47,[42.54]],[16,["0.7353"],503.58,[43.51]],[17,["0.7520"],533.68,[38.67]],[18,["0.7471"],563.79,[40.08]],[19,["0.7689"],593.89,[33.74]],[20,["0.7583"],624.0,[36.83]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="111.93" y2="111.93" class="vg"/><text x="46" y="115.93" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="82.86" y2="82.86" class="vg"/><text x="46" y="86.86" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="53.78" y2="53.78" class="vg"/><text x="46" y="57.78" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,37.26 82.11,122.83 112.21,74.85 142.32,64.24 172.42,55.62 202.53,50.37 232.63,45.64 262.74,47.34 292.84,45.76 322.95,33.17 353.05,47.01 383.16,38.44 413.26,41.28 443.37,44.48 473.47,42.54 503.58,43.51 533.68,38.67 563.79,40.08 593.89,33.74 624.0,36.83"/><circle cx="52.0" cy="37.26" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="74.85" r="4" class="vd"/><circle cx="142.32" cy="64.24" r="4" class="vd"/><circle cx="172.42" cy="55.62" r="4" class="vd"/><circle cx="202.53" cy="50.37" r="3.5" class="vd vw"/><circle cx="232.63" cy="45.64" r="4" class="vd"/><circle cx="262.74" cy="47.34" r="3.5" class="vd vw"/><circle cx="292.84" cy="45.76" r="3.5" class="vd vw"/><circle cx="322.95" cy="33.17" r="3.5" class="vd vw"/><circle cx="353.05" cy="47.01" r="3.5" class="vd vw"/><circle cx="383.16" cy="38.44" r="3.5" class="vd vw"/><circle cx="413.26" cy="41.28" r="3.5" class="vd vw"/><circle cx="443.37" cy="44.48" r="3.5" class="vd vw"/><circle cx="473.47" cy="42.54" r="3.5" class="vd vw"/><circle cx="503.58" cy="43.51" r="3.5" class="vd vw"/><circle cx="533.68" cy="38.67" r="3.5" class="vd vw"/><circle cx="563.79" cy="40.08" r="3.5" class="vd vw"/><circle cx="593.89" cy="33.74" r="3.5" class="vd vw"/><circle cx="624.0" cy="36.83" r="3.5" class="vd vw"/><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.7568"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.4625"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.6275"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.6640"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.6937"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.7117"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.7280"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.7222"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.7276"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.7709"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.7233"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 0.7528"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.7430"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.7320"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.7387"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.7353"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.7520"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.7471"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.7689"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7583"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
@@ -114,29 +141,57 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><img src="img/pentagons-1.svg?v=551e0c77" loading="lazy" alt="1 pentagons in a ring"><span class="chip likely">likely</span><figcaption><b>n = 1</b><span>area = 2.273278</span><span>r = 0.0000, R = 0.8507</span></figcaption></figure>
-<figure id="n2"><img src="img/pentagons-2.svg?v=6fadbc5b" loading="lazy" alt="2 pentagons in a ring"><span class="chip likely">likely</span><figcaption><b>n = 2</b><span>area = 7.439399</span><span>r = 0.0000, R = 1.5388</span></figcaption></figure>
-<figure id="n3"><img src="img/pentagons-3.svg?v=5dbfc885" loading="lazy" alt="3 pentagons in a ring"><span class="chip likely">likely</span><figcaption><b>n = 3</b><span>area = 8.224798</span><span>r = 0.0000, R = 1.6180</span></figcaption></figure>
-<figure id="n4"><img src="img/pentagons-4.svg?v=a95474f0" loading="lazy" alt="4 pentagons in a ring"><span class="chip likely">likely</span><figcaption><b>n = 4</b><span>area = 10.363849</span><span>r = 0.2212, R = 1.8297</span></figcaption></figure>
-<figure id="n5"><img src="img/pentagons-5.svg?v=59366048" loading="lazy" alt="5 pentagons in a ring"><span class="chip likely">likely</span><figcaption><b>n = 5</b><span>area = 12.400788</span><span>r = 0.4319, R = 2.0332</span></figcaption></figure>
-<figure id="n6"><img src="img/pentagons-6.svg?v=d022aadd" loading="lazy" alt="6 pentagons in a ring"><figcaption><b>n = 6</b><span>area = 14.503857</span><span>r = 0.6494, R = 2.2447</span></figcaption></figure>
-<figure id="n7"><img src="img/pentagons-7.svg?v=997c7f7e" loading="lazy" alt="7 pentagons in a ring"><figcaption><b>n = 7</b><span>area = 16.542666</span><span>r = 0.0000, R = 2.2947</span></figcaption></figure>
-<figure id="n8"><img src="img/pentagons-8.svg?v=eda925ca" loading="lazy" alt="8 pentagons in a ring"><figcaption><b>n = 8</b><span>area = 19.058840</span><span>r = 1.1205, R = 2.7059</span></figcaption></figure>
-<figure id="n9"><img src="img/pentagons-9.svg?v=20db89ae" loading="lazy" alt="9 pentagons in a ring"><figcaption><b>n = 9</b><span>area = 21.281411</span><span>r = 1.3504, R = 2.9322</span></figcaption></figure>
-<figure id="n10"><img src="img/pentagons-10.svg?v=8b9dd610" loading="lazy" alt="10 pentagons in a ring"><figcaption><b>n = 10</b><span>area = 22.318198</span><span>r = 1.5388, R = 3.0777</span></figcaption></figure>
-<figure id="n11"><img src="img/pentagons-11.svg?v=770fa5b9" loading="lazy" alt="11 pentagons in a ring"><figcaption><b>n = 11</b><span>area = 26.165333</span><span>r = 1.8555, R = 3.4310</span></figcaption></figure>
-<figure id="n12"><img src="img/pentagons-12.svg?v=77f88aaa" loading="lazy" alt="12 pentagons in a ring"><figcaption><b>n = 12</b><span>area = 27.426864</span><span>r = 2.0662, R = 3.6055</span></figcaption></figure>
-<figure id="n13"><img src="img/pentagons-13.svg?v=b7de6c0a" loading="lazy" alt="13 pentagons in a ring"><figcaption><b>n = 13</b><span>area = 30.102513</span><span>r = 0.0172, R = 3.0955</span></figcaption></figure>
-<figure id="n14"><img src="img/pentagons-14.svg?v=9e02ca7c" loading="lazy" alt="14 pentagons in a ring"><figcaption><b>n = 14</b><span>area = 32.905945</span><span>r = 0.1630, R = 3.2405</span></figcaption></figure>
-<figure id="n15"><img src="img/pentagons-15.svg?v=a50df79e" loading="lazy" alt="15 pentagons in a ring"><figcaption><b>n = 15</b><span>area = 34.937640</span><span>r = 0.1919, R = 3.3403</span></figcaption></figure>
-<figure id="n16"><img src="img/pentagons-16.svg?v=4a5f1add" loading="lazy" alt="16 pentagons in a ring"><figcaption><b>n = 16</b><span>area = 37.434904</span><span>r = 0.7103, R = 3.5243</span></figcaption></figure>
-<figure id="n17"><img src="img/pentagons-17.svg?v=f6342e13" loading="lazy" alt="17 pentagons in a ring"><figcaption><b>n = 17</b><span>area = 38.895747</span><span>r = 0.0000, R = 3.5187</span></figcaption></figure>
-<figure id="n18"><img src="img/pentagons-18.svg?v=f8da7afc" loading="lazy" alt="18 pentagons in a ring"><figcaption><b>n = 18</b><span>area = 41.450465</span><span>r = 0.7852, R = 3.7163</span></figcaption></figure>
-<figure id="n19"><img src="img/pentagons-19.svg?v=368717e6" loading="lazy" alt="19 pentagons in a ring"><figcaption><b>n = 19</b><span>area = 42.511373</span><span>r = 0.0000, R = 3.6786</span></figcaption></figure>
-<figure id="n20"><img src="img/pentagons-20.svg?v=71f76e8e" loading="lazy" alt="20 pentagons in a ring"><figcaption><b>n = 20</b><span>area = 45.377235</span><span>r = 0.0000, R = 3.8005</span></figcaption></figure>
+<figure id="n1"><div data-tip="n = 1|area = 2.273278|density 0.7568|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-1.svg?v=78e3af9d" loading="lazy" width="480" height="480" alt="1 pentagons in a ring"><span class="chip likely">likely</span></div><figcaption><b>n = 1</b><span>area = 2.273278</span><span>r = 0.0000, R = 0.8507</span></figcaption></figure>
+<figure id="n2"><div data-tip="n = 2|area = 7.439399|density 0.4625|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-2.svg?v=301fc3b1" loading="lazy" width="480" height="480" alt="2 pentagons in a ring"><span class="chip likely">likely</span></div><figcaption><b>n = 2</b><span>area = 7.439399</span><span>r = 0.0000, R = 1.5388</span></figcaption></figure>
+<figure id="n3"><div data-tip="n = 3|area = 8.224798|density 0.6275|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-3.svg?v=585f37b2" loading="lazy" width="480" height="480" alt="3 pentagons in a ring"><span class="chip likely">likely</span></div><figcaption><b>n = 3</b><span>area = 8.224798</span><span>r = 0.0000, R = 1.6180</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|area = 10.363849|density 0.6640|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-4.svg?v=558fda74" loading="lazy" width="480" height="480" alt="4 pentagons in a ring"><span class="chip likely">likely</span></div><figcaption><b>n = 4</b><span>area = 10.363849</span><span>r = 0.2212, R = 1.8297</span></figcaption></figure>
+<figure id="n5"><div data-tip="n = 5|area = 12.400788|density 0.6937|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-5.svg?v=ac1dacd0" loading="lazy" width="480" height="480" alt="5 pentagons in a ring"><span class="chip likely">likely</span></div><figcaption><b>n = 5</b><span>area = 12.400788</span><span>r = 0.4319, R = 2.0332</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|area = 14.503857|density 0.7117|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-6.svg?v=d798c9b4" loading="lazy" width="480" height="480" alt="6 pentagons in a ring"></div><figcaption><b>n = 6</b><span>area = 14.503857</span><span>r = 0.6494, R = 2.2447</span></figcaption></figure>
+<figure id="n7"><div data-tip="n = 7|area = 16.542666|density 0.7280|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-7.svg?v=11a59e30" loading="lazy" width="480" height="480" alt="7 pentagons in a ring"></div><figcaption><b>n = 7</b><span>area = 16.542666</span><span>r = 0.0000, R = 2.2947</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|area = 19.058840|density 0.7222|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-8.svg?v=fa686c06" loading="lazy" width="480" height="480" alt="8 pentagons in a ring"></div><figcaption><b>n = 8</b><span>area = 19.058840</span><span>r = 1.1205, R = 2.7059</span></figcaption></figure>
+<figure id="n9"><div data-tip="n = 9|area = 21.281411|density 0.7276|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-9.svg?v=2912a7e8" loading="lazy" width="480" height="480" alt="9 pentagons in a ring"></div><figcaption><b>n = 9</b><span>area = 21.281411</span><span>r = 1.3504, R = 2.9322</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|area = 22.318198|density 0.7709|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-10.svg?v=31b3fedd" loading="lazy" width="480" height="480" alt="10 pentagons in a ring"></div><figcaption><b>n = 10</b><span>area = 22.318198</span><span>r = 1.5388, R = 3.0777</span></figcaption></figure>
+<figure id="n11"><div data-tip="n = 11|area = 26.165333|density 0.7233|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-11.svg?v=7943c715" loading="lazy" width="480" height="480" alt="11 pentagons in a ring"></div><figcaption><b>n = 11</b><span>area = 26.165333</span><span>r = 1.8555, R = 3.4310</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|area = 27.426864|density 0.7528|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-12.svg?v=ee3a19a0" loading="lazy" width="480" height="480" alt="12 pentagons in a ring"></div><figcaption><b>n = 12</b><span>area = 27.426864</span><span>r = 2.0662, R = 3.6055</span></figcaption></figure>
+<figure id="n13"><div data-tip="n = 13|area = 30.102513|density 0.7430|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-13.svg?v=87d300a0" loading="lazy" width="480" height="480" alt="13 pentagons in a ring"></div><figcaption><b>n = 13</b><span>area = 30.102513</span><span>r = 0.0172, R = 3.0955</span></figcaption></figure>
+<figure id="n14"><div data-tip="n = 14|area = 32.905945|density 0.7320|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-14.svg?v=0123b581" loading="lazy" width="480" height="480" alt="14 pentagons in a ring"></div><figcaption><b>n = 14</b><span>area = 32.905945</span><span>r = 0.1630, R = 3.2405</span></figcaption></figure>
+<figure id="n15"><div data-tip="n = 15|area = 34.937640|density 0.7387|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-15.svg?v=df7ffe0f" loading="lazy" width="480" height="480" alt="15 pentagons in a ring"></div><figcaption><b>n = 15</b><span>area = 34.937640</span><span>r = 0.1919, R = 3.3403</span></figcaption></figure>
+<figure id="n16"><div data-tip="n = 16|area = 37.434904|density 0.7353|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-16.svg?v=21488aae" loading="lazy" width="480" height="480" alt="16 pentagons in a ring"></div><figcaption><b>n = 16</b><span>area = 37.434904</span><span>r = 0.7103, R = 3.5243</span></figcaption></figure>
+<figure id="n17"><div data-tip="n = 17|area = 38.895747|density 0.7520|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-17.svg?v=db75309a" loading="lazy" width="480" height="480" alt="17 pentagons in a ring"></div><figcaption><b>n = 17</b><span>area = 38.895747</span><span>r = 0.0000, R = 3.5187</span></figcaption></figure>
+<figure id="n18"><div data-tip="n = 18|area = 41.450465|density 0.7471|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-18.svg?v=87425289" loading="lazy" width="480" height="480" alt="18 pentagons in a ring"></div><figcaption><b>n = 18</b><span>area = 41.450465</span><span>r = 0.7852, R = 3.7163</span></figcaption></figure>
+<figure id="n19"><div data-tip="n = 19|area = 42.511373|density 0.7689|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-19.svg?v=c05eb938" loading="lazy" width="480" height="480" alt="19 pentagons in a ring"></div><figcaption><b>n = 19</b><span>area = 42.511373</span><span>r = 0.0000, R = 3.6786</span></figcaption></figure>
+<figure id="n20"><div data-tip="n = 20|area = 45.377235|density 0.7583|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/pentagons-20.svg?v=97294197" loading="lazy" width="480" height="480" alt="20 pentagons in a ring"></div><figcaption><b>n = 20</b><span>area = 45.377235</span><span>r = 0.0000, R = 3.8005</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/ring/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/ring">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
 
   <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
 </main>

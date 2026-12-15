@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://jonathangun.github.io/packing-gallery/reuleaux/squares.html">
 <meta property="og:title" content="Squares in a Reuleaux triangle">
 <meta property="og:description" content="Smallest known Reuleaux triangle holding n squares of side 1.">
-<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/reuleaux/img/squares-12.svg?v=edbc80bf">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/reuleaux/img/squares-12.svg?v=256149ee">
 <meta name="theme-color" content="#151515">
 <title>Squares in a Reuleaux triangle</title>
 <meta name="description" content="Smallest known Reuleaux triangle holding n squares of side 1.">
@@ -77,11 +77,38 @@
   .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Packing gallery</a>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-odd.html">Odd containers</a> › <a href="../g-odd.html#reuleaux">Reuleaux triangles</a></nav>
   <h1>Squares in a Reuleaux triangle</h1>
   <p class="lede">My smallest Reuleaux triangles holding n squares of side 1.</p>
   <div class="viz" data-pts='[[1,["0.5945"],52.0,[99.73]],[2,["0.5089"],82.11,[122.83]],[3,["0.7279"],112.21,[63.71]],[4,["0.6110"],142.32,[95.28]],[5,["0.6787"],172.42,[76.99]],[6,["0.7438"],202.53,[59.42]],[7,["0.6725"],232.63,[78.65]],[8,["0.6976"],262.74,[71.9]],[9,["0.7241"],292.84,[64.72]],[10,["0.7510"],322.95,[57.46]],[11,["0.7477"],353.05,[58.36]],[12,["0.7795"],383.16,[49.76]],[13,["0.7394"],413.26,[60.61]],[14,["0.7565"],443.37,[55.99]],[15,["0.7832"],473.47,[48.78]],[16,["0.7905"],503.58,[46.79]],[17,["0.7977"],533.68,[44.86]],[18,["0.8410"],563.79,[33.17]],[19,["0.7885"],593.89,[47.34]],[20,["0.7826"],624.0,[48.94]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="125.24" y2="125.24" class="vg"/><text x="46" y="129.24" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="98.24" y2="98.24" class="vg"/><text x="46" y="102.24" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="71.24" y2="71.24" class="vg"/><text x="46" y="75.24" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="44.24" y2="44.24" class="vg"/><text x="46" y="48.24" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,99.73 82.11,122.83 112.21,63.71 142.32,95.28 172.42,76.99 202.53,59.42 232.63,78.65 262.74,71.9 292.84,64.72 322.95,57.46 353.05,58.36 383.16,49.76 413.26,60.61 443.37,55.99 473.47,48.78 503.58,46.79 533.68,44.86 563.79,33.17 593.89,47.34 624.0,48.94"/><circle cx="52.0" cy="99.73" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="63.71" r="4" class="vd"/><circle cx="142.32" cy="95.28" r="4" class="vd"/><circle cx="172.42" cy="76.99" r="4" class="vd"/><circle cx="202.53" cy="59.42" r="4" class="vd"/><circle cx="232.63" cy="78.65" r="4" class="vd"/><circle cx="262.74" cy="71.9" r="4" class="vd"/><circle cx="292.84" cy="64.72" r="3.5" class="vd vw"/><circle cx="322.95" cy="57.46" r="3.5" class="vd vw"/><circle cx="353.05" cy="58.36" r="3.5" class="vd vw"/><circle cx="383.16" cy="49.76" r="3.5" class="vd vw"/><circle cx="413.26" cy="60.61" r="3.5" class="vd vw"/><circle cx="443.37" cy="55.99" r="3.5" class="vd vw"/><circle cx="473.47" cy="48.78" r="3.5" class="vd vw"/><circle cx="503.58" cy="46.79" r="3.5" class="vd vw"/><circle cx="533.68" cy="44.86" r="3.5" class="vd vw"/><circle cx="563.79" cy="33.17" r="3.5" class="vd vw"/><circle cx="593.89" cy="47.34" r="3.5" class="vd vw"/><circle cx="624.0" cy="48.94" r="3.5" class="vd vw"/><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.5945"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.5089"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.7279"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.6110"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.6787"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.7438"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.6725"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.6976"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.7241"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.7510"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.7477"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 0.7795"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.7394"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.7565"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.7832"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.7905"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.7977"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.8410"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.7885"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7826"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
@@ -114,29 +141,57 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><img src="img/squares-1.svg?v=3127fa1d" loading="lazy" alt="1 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 1</b><span>s = 1.544942</span></figcaption></figure>
-<figure id="n2"><img src="img/squares-2.svg?v=914c1086" loading="lazy" alt="2 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 2</b><span>s = 2.361320</span></figcaption></figure>
-<figure id="n3"><img src="img/squares-3.svg?v=f7371283" loading="lazy" alt="3 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 3</b><span>s = 2.418280</span></figcaption></figure>
-<figure id="n4"><img src="img/squares-4.svg?v=2d8fd21c" loading="lazy" alt="4 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 4</b><span>s = 3.047904</span></figcaption></figure>
-<figure id="n5"><img src="img/squares-5.svg?v=293fa051" loading="lazy" alt="5 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 5</b><span>s = 3.233140</span></figcaption></figure>
-<figure id="n6"><img src="img/squares-6.svg?v=395c659d" loading="lazy" alt="6 squares in a Reuleaux triangle"><figcaption><b>n = 6</b><span>s = 3.383217</span></figcaption></figure>
-<figure id="n7"><img src="img/squares-7.svg?v=5c9a593b" loading="lazy" alt="7 squares in a Reuleaux triangle"><span class="chip likely">likely</span><figcaption><b>n = 7</b><span>s = 3.842950</span></figcaption></figure>
-<figure id="n8"><img src="img/squares-8.svg?v=0a3b667e" loading="lazy" alt="8 squares in a Reuleaux triangle"><figcaption><b>n = 8</b><span>s = 4.033947</span></figcaption></figure>
-<figure id="n9"><img src="img/squares-9.svg?v=497743eb" loading="lazy" alt="9 squares in a Reuleaux triangle"><figcaption><b>n = 9</b><span>s = 4.199443</span></figcaption></figure>
-<figure id="n10"><img src="img/squares-10.svg?v=8f5041d2" loading="lazy" alt="10 squares in a Reuleaux triangle"><figcaption><b>n = 10</b><span>s = 4.346608</span></figcaption></figure>
-<figure id="n11"><img src="img/squares-11.svg?v=b90e762b" loading="lazy" alt="11 squares in a Reuleaux triangle"><figcaption><b>n = 11</b><span>s = 4.568868</span></figcaption></figure>
-<figure id="n12"><img src="img/squares-12.svg?v=edbc80bf" loading="lazy" alt="12 squares in a Reuleaux triangle"><figcaption><b>n = 12</b><span>s = 4.673580</span></figcaption></figure>
-<figure id="n13"><img src="img/squares-13.svg?v=81fb1a15" loading="lazy" alt="13 squares in a Reuleaux triangle"><figcaption><b>n = 13</b><span>s = 4.994779</span></figcaption></figure>
-<figure id="n14"><img src="img/squares-14.svg?v=2ba5ad1d" loading="lazy" alt="14 squares in a Reuleaux triangle"><figcaption><b>n = 14</b><span>s = 5.124387</span></figcaption></figure>
-<figure id="n15"><img src="img/squares-15.svg?v=90ed2e26" loading="lazy" alt="15 squares in a Reuleaux triangle"><figcaption><b>n = 15</b><span>s = 5.213124</span></figcaption></figure>
-<figure id="n16"><img src="img/squares-16.svg?v=715be3cc" loading="lazy" alt="16 squares in a Reuleaux triangle"><figcaption><b>n = 16</b><span>s = 5.358923</span></figcaption></figure>
-<figure id="n17"><img src="img/squares-17.svg?v=07e3914a" loading="lazy" alt="17 squares in a Reuleaux triangle"><figcaption><b>n = 17</b><span>s = 5.499035</span></figcaption></figure>
-<figure id="n18"><img src="img/squares-18.svg?v=42e377c5" loading="lazy" alt="18 squares in a Reuleaux triangle"><figcaption><b>n = 18</b><span>s = 5.510895</span></figcaption></figure>
-<figure id="n19"><img src="img/squares-19.svg?v=72c44894" loading="lazy" alt="19 squares in a Reuleaux triangle"><figcaption><b>n = 19</b><span>s = 5.847270</span></figcaption></figure>
-<figure id="n20"><img src="img/squares-20.svg?v=8302cbfb" loading="lazy" alt="20 squares in a Reuleaux triangle"><figcaption><b>n = 20</b><span>s = 6.021883</span></figcaption></figure>
+<figure id="n1"><div data-tip="n = 1|s = 1.544942|density 0.5945|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-1.svg?v=1c9e6924" loading="lazy" width="480" height="480" alt="1 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 1</b><span>s = 1.544942</span></figcaption></figure>
+<figure id="n2"><div data-tip="n = 2|s = 2.361320|density 0.5089|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-2.svg?v=08fc6df8" loading="lazy" width="480" height="480" alt="2 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 2</b><span>s = 2.361320</span></figcaption></figure>
+<figure id="n3"><div data-tip="n = 3|s = 2.418280|density 0.7279|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-3.svg?v=455d94dd" loading="lazy" width="480" height="480" alt="3 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 3</b><span>s = 2.418280</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|s = 3.047904|density 0.6110|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-4.svg?v=b843b756" loading="lazy" width="480" height="480" alt="4 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 4</b><span>s = 3.047904</span></figcaption></figure>
+<figure id="n5"><div data-tip="n = 5|s = 3.233140|density 0.6787|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-5.svg?v=d5808ec8" loading="lazy" width="480" height="480" alt="5 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 5</b><span>s = 3.233140</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|s = 3.383217|density 0.7438|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-6.svg?v=dde1db9c" loading="lazy" width="480" height="480" alt="6 squares in a Reuleaux triangle"></div><figcaption><b>n = 6</b><span>s = 3.383217</span></figcaption></figure>
+<figure id="n7"><div data-tip="n = 7|s = 3.842950|density 0.6725|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-7.svg?v=72a6d4e2" loading="lazy" width="480" height="480" alt="7 squares in a Reuleaux triangle"><span class="chip likely">likely</span></div><figcaption><b>n = 7</b><span>s = 3.842950</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|s = 4.033947|density 0.6976|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8.svg?v=5c5eade6" loading="lazy" width="480" height="480" alt="8 squares in a Reuleaux triangle"></div><figcaption><b>n = 8</b><span>s = 4.033947</span></figcaption></figure>
+<figure id="n9"><div data-tip="n = 9|s = 4.199443|density 0.7241|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-9.svg?v=0fc36152" loading="lazy" width="480" height="480" alt="9 squares in a Reuleaux triangle"></div><figcaption><b>n = 9</b><span>s = 4.199443</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|s = 4.346608|density 0.7510|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-10.svg?v=ec4a199c" loading="lazy" width="480" height="480" alt="10 squares in a Reuleaux triangle"></div><figcaption><b>n = 10</b><span>s = 4.346608</span></figcaption></figure>
+<figure id="n11"><div data-tip="n = 11|s = 4.568868|density 0.7477|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-11.svg?v=9d3b206d" loading="lazy" width="480" height="480" alt="11 squares in a Reuleaux triangle"></div><figcaption><b>n = 11</b><span>s = 4.568868</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|s = 4.673580|density 0.7795|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-12.svg?v=256149ee" loading="lazy" width="480" height="480" alt="12 squares in a Reuleaux triangle"></div><figcaption><b>n = 12</b><span>s = 4.673580</span></figcaption></figure>
+<figure id="n13"><div data-tip="n = 13|s = 4.994779|density 0.7394|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-13.svg?v=4ae2c13e" loading="lazy" width="480" height="480" alt="13 squares in a Reuleaux triangle"></div><figcaption><b>n = 13</b><span>s = 4.994779</span></figcaption></figure>
+<figure id="n14"><div data-tip="n = 14|s = 5.124387|density 0.7565|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-14.svg?v=5daf83fc" loading="lazy" width="480" height="480" alt="14 squares in a Reuleaux triangle"></div><figcaption><b>n = 14</b><span>s = 5.124387</span></figcaption></figure>
+<figure id="n15"><div data-tip="n = 15|s = 5.213124|density 0.7832|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-15.svg?v=106b8008" loading="lazy" width="480" height="480" alt="15 squares in a Reuleaux triangle"></div><figcaption><b>n = 15</b><span>s = 5.213124</span></figcaption></figure>
+<figure id="n16"><div data-tip="n = 16|s = 5.358923|density 0.7905|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-16.svg?v=2b5a7b46" loading="lazy" width="480" height="480" alt="16 squares in a Reuleaux triangle"></div><figcaption><b>n = 16</b><span>s = 5.358923</span></figcaption></figure>
+<figure id="n17"><div data-tip="n = 17|s = 5.499035|density 0.7977|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-17.svg?v=def60665" loading="lazy" width="480" height="480" alt="17 squares in a Reuleaux triangle"></div><figcaption><b>n = 17</b><span>s = 5.499035</span></figcaption></figure>
+<figure id="n18"><div data-tip="n = 18|s = 5.510895|density 0.8410|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-18.svg?v=a52577be" loading="lazy" width="480" height="480" alt="18 squares in a Reuleaux triangle"></div><figcaption><b>n = 18</b><span>s = 5.510895</span></figcaption></figure>
+<figure id="n19"><div data-tip="n = 19|s = 5.847270|density 0.7885|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-19.svg?v=1d3c6634" loading="lazy" width="480" height="480" alt="19 squares in a Reuleaux triangle"></div><figcaption><b>n = 19</b><span>s = 5.847270</span></figcaption></figure>
+<figure id="n20"><div data-tip="n = 20|s = 6.021883|density 0.7826|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-20.svg?v=c79252c6" loading="lazy" width="480" height="480" alt="20 squares in a Reuleaux triangle"></div><figcaption><b>n = 20</b><span>s = 6.021883</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/reuleaux/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/reuleaux">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
 
   <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
 </main>

@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://jonathangun.github.io/packing-gallery/star/triangles-6.html">
 <meta property="og:title" content="Triangles in a hexagram">
 <meta property="og:description" content="Smallest known hexagram holding n triangles of side 1.">
-<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/star/img/triangles-6-12.svg?v=5e957dc6">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/star/img/triangles-6-12.svg?v=06246040">
 <meta name="theme-color" content="#151515">
 <title>Triangles in a hexagram</title>
 <meta name="description" content="Smallest known hexagram holding n triangles of side 1.">
@@ -77,11 +77,38 @@
   .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Packing gallery</a>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-odd.html">Odd containers</a> › <a href="../g-odd.html#star">Stars</a></nav>
   <h1>Triangles in a hexagram</h1>
   <p class="lede">My smallest hexagrams holding n triangles of side 1.</p>
   <div class="viz" data-pts='[[1,["0.7500"],52.0,[85.48]],[2,["0.6667"],82.11,[102.92]],[3,["0.5715"],112.21,[122.83]],[4,["0.7500"],142.32,[85.48]],[5,["0.7407"],172.42,[87.42]],[6,["0.7812"],202.53,[78.94]],[7,["0.7716"],232.63,[80.95]],[8,["0.7451"],262.74,[86.51]],[9,["0.7551"],292.84,[84.41]],[10,["0.8333"],322.95,[68.04]],[11,["0.9167"],353.05,[50.61]],[12,["1.0000"],383.16,[33.17],1],[13,["0.8304"],413.26,[68.65]],[14,["0.7887"],443.37,[77.39]],[15,["0.7569"],473.47,[84.04]],[16,["0.8074"],503.58,[73.48]],[17,["0.7969"],533.68,[75.67]],[18,["0.7969"],563.79,[75.66]],[19,["0.7867"],593.89,[77.81]],[20,["0.7784"],624.0,[79.55]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="116.87" y2="116.87" class="vg"/><text x="46" y="120.87" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="95.94" y2="95.94" class="vg"/><text x="46" y="99.94" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="75.02" y2="75.02" class="vg"/><text x="46" y="79.02" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="54.1" y2="54.1" class="vg"/><text x="46" y="58.1" class="vk" text-anchor="end">0.9</text><line x1="52" x2="624" y1="33.17" y2="33.17" class="vg"/><text x="46" y="37.17" class="vk" text-anchor="end">1</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><line x1="52" x2="624" y1="33.17" y2="33.17" class="vr"/><text x="624" y="28.17" class="vk" text-anchor="end">full</text><polyline class="vl" points="52.0,85.48 82.11,102.92 112.21,122.83 142.32,85.48 172.42,87.42 202.53,78.94 232.63,80.95 262.74,86.51 292.84,84.41 322.95,68.04 353.05,50.61 383.16,33.17 413.26,68.65 443.37,77.39 473.47,84.04 503.58,73.48 533.68,75.67 563.79,75.66 593.89,77.81 624.0,79.55"/><circle cx="52.0" cy="85.48" r="4" class="vd"/><circle cx="82.11" cy="102.92" r="4" class="vd"/><circle cx="112.21" cy="122.83" r="4" class="vd"/><circle cx="142.32" cy="85.48" r="4" class="vd"/><circle cx="172.42" cy="87.42" r="4" class="vd"/><circle cx="202.53" cy="78.94" r="4" class="vd"/><circle cx="232.63" cy="80.95" r="4" class="vd"/><circle cx="262.74" cy="86.51" r="3.5" class="vd vw"/><circle cx="292.84" cy="84.41" r="3.5" class="vd vw"/><circle cx="322.95" cy="68.04" r="4" class="vd"/><circle cx="353.05" cy="50.61" r="4" class="vd"/><circle cx="383.16" cy="33.17" r="5.5" class="vd vo"/><circle cx="413.26" cy="68.65" r="3.5" class="vd vw"/><circle cx="443.37" cy="77.39" r="3.5" class="vd vw"/><circle cx="473.47" cy="84.04" r="3.5" class="vd vw"/><circle cx="503.58" cy="73.48" r="3.5" class="vd vw"/><circle cx="533.68" cy="75.67" r="3.5" class="vd vw"/><circle cx="563.79" cy="75.66" r="3.5" class="vd vw"/><circle cx="593.89" cy="77.81" r="3.5" class="vd vw"/><circle cx="624.0" cy="79.55" r="3.5" class="vd vw"/><circle cx="118" cy="12" r="5.5" class="vd vo"/><text x="128" y="16" class="vk">optimal</text><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.7500"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.6667"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.5715"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.7500"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.7407"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.7812"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.7716"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.7451"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.7551"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.8333"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.9167"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 1.0000, optimal"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.8304"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.7887"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.7569"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.8074"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.7969"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.7969"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.7867"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7784"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
@@ -114,29 +141,57 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><img src="img/triangles-6-1.svg?v=cbe136fa" loading="lazy" alt="1 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 1</b><span>R = √3/3 ≈ 0.577350</span></figcaption></figure>
-<figure id="n2"><img src="img/triangles-6-2.svg?v=a25d9912" loading="lazy" alt="2 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 2</b><span>R = √3/2 ≈ 0.866025</span></figcaption></figure>
-<figure id="n3"><img src="img/triangles-6-3.svg?v=91abc7db" loading="lazy" alt="3 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 3</b><span>R = 1.145563</span></figcaption></figure>
-<figure id="n4"><img src="img/triangles-6-4.svg?v=b5a581b9" loading="lazy" alt="4 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 4</b><span>R = 2√3/3 ≈ 1.154701</span></figcaption></figure>
-<figure id="n5"><img src="img/triangles-6-5.svg?v=fa0f73c1" loading="lazy" alt="5 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 5</b><span>R = 3√3/4 ≈ 1.299038</span></figcaption></figure>
-<figure id="n6"><img src="img/triangles-6-6.svg?v=982c55f1" loading="lazy" alt="6 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 6</b><span>R = 1.385642</span></figcaption></figure>
-<figure id="n7"><img src="img/triangles-6-7.svg?v=59754089" loading="lazy" alt="7 triangles in a hexagram"><figcaption><b>n = 7</b><span>R = 1.505953</span></figcaption></figure>
-<figure id="n8"><img src="img/triangles-6-8.svg?v=4e2233bb" loading="lazy" alt="8 triangles in a hexagram"><figcaption><b>n = 8</b><span>R = 1.638353</span></figcaption></figure>
-<figure id="n9"><img src="img/triangles-6-9.svg?v=f9d89674" loading="lazy" alt="9 triangles in a hexagram"><figcaption><b>n = 9</b><span>R = 1.726151</span></figcaption></figure>
-<figure id="n10"><img src="img/triangles-6-10.svg?v=5f48c501" loading="lazy" alt="10 triangles in a hexagram"><span class="chip likely">likely</span><figcaption><b>n = 10</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
-<figure id="n11"><img src="img/triangles-6-11.svg?v=fb704d0e" loading="lazy" alt="11 triangles in a hexagram"><figcaption><b>n = 11</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
-<figure id="n12"><img src="img/triangles-6-12.svg?v=5e957dc6" loading="lazy" alt="12 triangles in a hexagram"><span class="chip optimal">optimal</span><figcaption><b>n = 12</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
-<figure id="n13"><img src="img/triangles-6-13.svg?v=d58b7434" loading="lazy" alt="13 triangles in a hexagram"><figcaption><b>n = 13</b><span>R = 1.978292</span></figcaption></figure>
-<figure id="n14"><img src="img/triangles-6-14.svg?v=7699c9e6" loading="lazy" alt="14 triangles in a hexagram"><figcaption><b>n = 14</b><span>R = 2.106618</span></figcaption></figure>
-<figure id="n15"><img src="img/triangles-6-15.svg?v=dcbaeca9" loading="lazy" alt="15 triangles in a hexagram"><figcaption><b>n = 15</b><span>R = 2.225836</span></figcaption></figure>
-<figure id="n16"><img src="img/triangles-6-16.svg?v=81bc8d91" loading="lazy" alt="16 triangles in a hexagram"><figcaption><b>n = 16</b><span>R = 2.225836</span></figcaption></figure>
-<figure id="n17"><img src="img/triangles-6-17.svg?v=f39453fe" loading="lazy" alt="17 triangles in a hexagram"><figcaption><b>n = 17</b><span>R = 2.309403</span></figcaption></figure>
-<figure id="n18"><img src="img/triangles-6-18.svg?v=00178f96" loading="lazy" alt="18 triangles in a hexagram"><figcaption><b>n = 18</b><span>R = 2.376281</span></figcaption></figure>
-<figure id="n19"><img src="img/triangles-6-19.svg?v=fb54fe24" loading="lazy" alt="19 triangles in a hexagram"><figcaption><b>n = 19</b><span>R = 2.457263</span></figcaption></figure>
-<figure id="n20"><img src="img/triangles-6-20.svg?v=7295a1e2" loading="lazy" alt="20 triangles in a hexagram"><figcaption><b>n = 20</b><span>R = 2.534519</span></figcaption></figure>
+<figure id="n1"><div data-tip="n = 1|R = √3/3 ≈ 0.577350|density 0.7500|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-1.svg?v=498d8fb9" loading="lazy" width="480" height="480" alt="1 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 1</b><span>R = √3/3 ≈ 0.577350</span></figcaption></figure>
+<figure id="n2"><div data-tip="n = 2|R = √3/2 ≈ 0.866025|density 0.6667|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-2.svg?v=a4020fbe" loading="lazy" width="480" height="480" alt="2 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 2</b><span>R = √3/2 ≈ 0.866025</span></figcaption></figure>
+<figure id="n3"><div data-tip="n = 3|R = 1.145563|density 0.5715|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-3.svg?v=84cf9ce5" loading="lazy" width="480" height="480" alt="3 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 3</b><span>R = 1.145563</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|R = 2√3/3 ≈ 1.154701|density 0.7500|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-4.svg?v=6489a19d" loading="lazy" width="480" height="480" alt="4 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 4</b><span>R = 2√3/3 ≈ 1.154701</span></figcaption></figure>
+<figure id="n5"><div data-tip="n = 5|R = 3√3/4 ≈ 1.299038|density 0.7407|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-5.svg?v=f8dfa522" loading="lazy" width="480" height="480" alt="5 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 5</b><span>R = 3√3/4 ≈ 1.299038</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|R = 1.385642|density 0.7812|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-6.svg?v=f0e09bf4" loading="lazy" width="480" height="480" alt="6 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 6</b><span>R = 1.385642</span></figcaption></figure>
+<figure id="n7"><div data-tip="n = 7|R = 1.505953|density 0.7716|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-7.svg?v=adbd11e7" loading="lazy" width="480" height="480" alt="7 triangles in a hexagram"></div><figcaption><b>n = 7</b><span>R = 1.505953</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|R = 1.638353|density 0.7451|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-8.svg?v=91e1bc87" loading="lazy" width="480" height="480" alt="8 triangles in a hexagram"></div><figcaption><b>n = 8</b><span>R = 1.638353</span></figcaption></figure>
+<figure id="n9"><div data-tip="n = 9|R = 1.726151|density 0.7551|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-9.svg?v=32a8fc1e" loading="lazy" width="480" height="480" alt="9 triangles in a hexagram"></div><figcaption><b>n = 9</b><span>R = 1.726151</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|R = √3 ≈ 1.732051|density 0.8333|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-10.svg?v=707957e2" loading="lazy" width="480" height="480" alt="10 triangles in a hexagram"><span class="chip likely">likely</span></div><figcaption><b>n = 10</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
+<figure id="n11"><div data-tip="n = 11|R = √3 ≈ 1.732051|density 0.9167|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-11.svg?v=ca8835c6" loading="lazy" width="480" height="480" alt="11 triangles in a hexagram"></div><figcaption><b>n = 11</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|R = √3 ≈ 1.732051|density 1.0000|proven optimal|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-12.svg?v=06246040" loading="lazy" width="480" height="480" alt="12 triangles in a hexagram"><span class="chip optimal">optimal</span></div><figcaption><b>n = 12</b><span>R = √3 ≈ 1.732051</span></figcaption></figure>
+<figure id="n13"><div data-tip="n = 13|R = 1.978292|density 0.8304|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-13.svg?v=b4e1a519" loading="lazy" width="480" height="480" alt="13 triangles in a hexagram"></div><figcaption><b>n = 13</b><span>R = 1.978292</span></figcaption></figure>
+<figure id="n14"><div data-tip="n = 14|R = 2.106618|density 0.7887|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-14.svg?v=f1bad0aa" loading="lazy" width="480" height="480" alt="14 triangles in a hexagram"></div><figcaption><b>n = 14</b><span>R = 2.106618</span></figcaption></figure>
+<figure id="n15"><div data-tip="n = 15|R = 2.225836|density 0.7569|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-15.svg?v=4f4568b9" loading="lazy" width="480" height="480" alt="15 triangles in a hexagram"></div><figcaption><b>n = 15</b><span>R = 2.225836</span></figcaption></figure>
+<figure id="n16"><div data-tip="n = 16|R = 2.225836|density 0.8074|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-16.svg?v=f80436f0" loading="lazy" width="480" height="480" alt="16 triangles in a hexagram"></div><figcaption><b>n = 16</b><span>R = 2.225836</span></figcaption></figure>
+<figure id="n17"><div data-tip="n = 17|R = 2.309403|density 0.7969|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-17.svg?v=4a260daf" loading="lazy" width="480" height="480" alt="17 triangles in a hexagram"></div><figcaption><b>n = 17</b><span>R = 2.309403</span></figcaption></figure>
+<figure id="n18"><div data-tip="n = 18|R = 2.376281|density 0.7969|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-18.svg?v=265647bf" loading="lazy" width="480" height="480" alt="18 triangles in a hexagram"></div><figcaption><b>n = 18</b><span>R = 2.376281</span></figcaption></figure>
+<figure id="n19"><div data-tip="n = 19|R = 2.457263|density 0.7867|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-19.svg?v=c88116b2" loading="lazy" width="480" height="480" alt="19 triangles in a hexagram"></div><figcaption><b>n = 19</b><span>R = 2.457263</span></figcaption></figure>
+<figure id="n20"><div data-tip="n = 20|R = 2.534519|density 0.7784|weak: at most 1 of 8 restarts found it|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6-20.svg?v=1f193924" loading="lazy" width="480" height="480" alt="20 triangles in a hexagram"></div><figcaption><b>n = 20</b><span>R = 2.534519</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/star">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
 
   <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
 </main>

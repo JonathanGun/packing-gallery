@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://jonathangun.github.io/packing-gallery/gravity/triangles.html">
 <meta property="og:title" content="Triangles piled in a box">
 <meta property="og:description" content="Lowest known frictionless pile of n triangles of inscribed diameter 1 in an open box of width 2.5.">
-<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/gravity/img/triangles-8.svg?v=a50fd350">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/gravity/img/triangles-8.svg?v=5dc2063d">
 <meta name="theme-color" content="#151515">
 <title>Triangles piled in a box</title>
 <meta name="description" content="Lowest known frictionless pile of n triangles of inscribed diameter 1 in an open box of width 2.5.">
@@ -77,11 +77,38 @@
   .chip.optimal::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
   .chip.likely { color: rgba(255,255,255,.8); }
   .chip.likely::before { border: 1.5px solid #b5b5b2; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
 </style>
 </head>
 <body>
 <main>
-  <a class="back" href="../">← Packing gallery</a>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-gravity.html">Under gravity</a> › <a href="../g-gravity.html#gravity">Piles in a box</a></nav>
   <h1>Triangles piled in a box</h1>
   <p class="lede">My lowest piles of n triangles of inscribed diameter 1 in an open box of width 2.5, each piece balanced under gravity with no friction.</p>
   <div class="viz" data-pts='[[1,["1.500000"],52.0,[112.47]],[3,["2.732051"],156.0,[99.45]],[4,["3.133975"],208.0,[95.21]],[5,["3.818683"],260.0,[87.97]],[6,["4.719801"],312.0,[78.45]],[7,["5.380755"],364.0,[71.47]],[8,["6.118196"],416.0,[63.68]],[9,["6.696152"],468.0,[57.57]],[10,["7.401481"],520.0,[50.12]],[11,["8.716878"],572.0,[36.22]],[12,["9.005553"],624.0,[33.17]]]' data-names='["height"]'><svg viewBox="0 0 640 170" role="img" aria-label="height for each n"><text x="52" y="16" class="vt">height</text><line x1="52" x2="624" y1="128.32" y2="128.32" class="vg"/><text x="46" y="132.32" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="101.9" y2="101.9" class="vg"/><text x="46" y="105.9" class="vk" text-anchor="end">2.5</text><line x1="52" x2="624" y1="75.49" y2="75.49" class="vg"/><text x="46" y="79.49" class="vk" text-anchor="end">5</text><line x1="52" x2="624" y1="49.08" y2="49.08" class="vg"/><text x="46" y="53.08" class="vk" text-anchor="end">7.5</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vr" points="52.0,122.83 156.0,111.85 208.0,106.36 260.0,100.87 312.0,95.38 364.0,89.89 416.0,84.4 468.0,78.91 520.0,73.42 572.0,67.93 624.0,62.44"/><text x="620.0" y="76.44" class="vk" text-anchor="end">area / 2.5</text><polyline class="vl" points="52.0,112.47 156.0,99.45 208.0,95.21 260.0,87.97 312.0,78.45 364.0,71.47 416.0,63.68 468.0,57.57 520.0,50.12 572.0,36.22 624.0,33.17"/><circle cx="52.0" cy="112.47" r="4" class="vd"/><circle cx="156.0" cy="99.45" r="4" class="vd"/><circle cx="208.0" cy="95.21" r="4" class="vd"/><circle cx="260.0" cy="87.97" r="4" class="vd"/><circle cx="312.0" cy="78.45" r="4" class="vd"/><circle cx="364.0" cy="71.47" r="4" class="vd"/><circle cx="416.0" cy="63.68" r="4" class="vd"/><circle cx="468.0" cy="57.57" r="4" class="vd"/><circle cx="520.0" cy="50.12" r="4" class="vd"/><circle cx="572.0" cy="36.22" r="4" class="vd"/><circle cx="624.0" cy="33.17" r="4" class="vd"/><text x="104.0" y="146" class="vk" text-anchor="middle">2</text><text x="208.0" y="146" class="vk" text-anchor="middle">4</text><text x="312.0" y="146" class="vk" text-anchor="middle">6</text><text x="416.0" y="146" class="vk" text-anchor="middle">8</text><text x="520.0" y="146" class="vk" text-anchor="middle">10</text><text x="624.0" y="146" class="vk" text-anchor="middle">12</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, height 1.500000"><rect x="23.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n3" data-i="1" aria-label="n = 3, height 2.732051"><rect x="127.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n4" data-i="2" aria-label="n = 4, height 3.133975"><rect x="179.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n5" data-i="3" aria-label="n = 5, height 3.818683"><rect x="231.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n6" data-i="4" aria-label="n = 6, height 4.719801"><rect x="283.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n7" data-i="5" aria-label="n = 7, height 5.380755"><rect x="335.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n8" data-i="6" aria-label="n = 8, height 6.118196"><rect x="387.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n9" data-i="7" aria-label="n = 9, height 6.696152"><rect x="439.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n10" data-i="8" aria-label="n = 10, height 7.401481"><rect x="491.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n11" data-i="9" aria-label="n = 11, height 8.716878"><rect x="543.40" y="16" width="57.20" height="118" fill="transparent"/></a><a href="#n12" data-i="10" aria-label="n = 12, height 9.005553"><rect x="595.40" y="16" width="57.20" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
@@ -114,20 +141,48 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><img src="img/triangles-1.svg?v=ca9e3ce9" loading="lazy" alt="1 triangles piled in a box"><figcaption><b>n = 1</b><span>height = 3/2 ≈ 1.500000</span></figcaption></figure>
-<figure id="n3"><img src="img/triangles-3.svg?v=fa0a1a21" loading="lazy" alt="3 triangles piled in a box"><figcaption><b>n = 3</b><span>height = 1 + √3 ≈ 2.732051</span></figcaption></figure>
-<figure id="n4"><img src="img/triangles-4.svg?v=d4350146" loading="lazy" alt="4 triangles piled in a box"><figcaption><b>n = 4</b><span>height = 4 - √3/2 ≈ 3.133975</span></figcaption></figure>
-<figure id="n5"><img src="img/triangles-5.svg?v=cb8a1316" loading="lazy" alt="5 triangles piled in a box"><figcaption><b>n = 5</b><span>height = 3.818683</span></figcaption></figure>
-<figure id="n6"><img src="img/triangles-6.svg?v=3325dce5" loading="lazy" alt="6 triangles piled in a box"><figcaption><b>n = 6</b><span>height = 4.719802</span></figcaption></figure>
-<figure id="n7"><img src="img/triangles-7.svg?v=7701e0a5" loading="lazy" alt="7 triangles piled in a box"><figcaption><b>n = 7</b><span>height = 5.380756</span></figcaption></figure>
-<figure id="n8"><img src="img/triangles-8.svg?v=a50fd350" loading="lazy" alt="8 triangles piled in a box"><figcaption><b>n = 8</b><span>height = 6.118196</span></figcaption></figure>
-<figure id="n9"><img src="img/triangles-9.svg?v=866a3da7" loading="lazy" alt="9 triangles piled in a box"><figcaption><b>n = 9</b><span>height = 3/2 + 3√3 ≈ 6.696152</span></figcaption></figure>
-<figure id="n10"><img src="img/triangles-10.svg?v=235ecb0d" loading="lazy" alt="10 triangles piled in a box"><figcaption><b>n = 10</b><span>height = 7.401482</span></figcaption></figure>
-<figure id="n11"><img src="img/triangles-11.svg?v=dca1c76f" loading="lazy" alt="11 triangles piled in a box"><figcaption><b>n = 11</b><span>height = 3/2 + 25√3/6 ≈ 8.716878</span></figcaption></figure>
-<figure id="n12"><img src="img/triangles-12.svg?v=c92b76a8" loading="lazy" alt="12 triangles piled in a box"><figcaption><b>n = 12</b><span>height = 3/2 + 13√3/3 ≈ 9.005553</span></figcaption></figure>
+<figure id="n1"><div data-tip="n = 1|height = 3/2 ≈ 1.500000|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-1.svg?v=f7fbb11c" loading="lazy" width="480" height="480" alt="1 triangles piled in a box"></div><figcaption><b>n = 1</b><span>height = 3/2 ≈ 1.500000</span></figcaption></figure>
+<figure id="n3"><div data-tip="n = 3|height = 1 + √3 ≈ 2.732051|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-3.svg?v=cf4deb63" loading="lazy" width="480" height="480" alt="3 triangles piled in a box"></div><figcaption><b>n = 3</b><span>height = 1 + √3 ≈ 2.732051</span></figcaption></figure>
+<figure id="n4"><div data-tip="n = 4|height = 4 - √3/2 ≈ 3.133975|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-4.svg?v=0b24f158" loading="lazy" width="480" height="480" alt="4 triangles piled in a box"></div><figcaption><b>n = 4</b><span>height = 4 - √3/2 ≈ 3.133975</span></figcaption></figure>
+<figure id="n5"><div data-tip="n = 5|height = 3.818683|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-5.svg?v=9d823581" loading="lazy" width="480" height="480" alt="5 triangles piled in a box"></div><figcaption><b>n = 5</b><span>height = 3.818683</span></figcaption></figure>
+<figure id="n6"><div data-tip="n = 6|height = 4.719802|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-6.svg?v=27329774" loading="lazy" width="480" height="480" alt="6 triangles piled in a box"></div><figcaption><b>n = 6</b><span>height = 4.719802</span></figcaption></figure>
+<figure id="n7"><div data-tip="n = 7|height = 5.380756|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-7.svg?v=ee68420c" loading="lazy" width="480" height="480" alt="7 triangles piled in a box"></div><figcaption><b>n = 7</b><span>height = 5.380756</span></figcaption></figure>
+<figure id="n8"><div data-tip="n = 8|height = 6.118196|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-8.svg?v=5dc2063d" loading="lazy" width="480" height="480" alt="8 triangles piled in a box"></div><figcaption><b>n = 8</b><span>height = 6.118196</span></figcaption></figure>
+<figure id="n9"><div data-tip="n = 9|height = 3/2 + 3√3 ≈ 6.696152|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-9.svg?v=2ccaf974" loading="lazy" width="480" height="480" alt="9 triangles piled in a box"></div><figcaption><b>n = 9</b><span>height = 3/2 + 3√3 ≈ 6.696152</span></figcaption></figure>
+<figure id="n10"><div data-tip="n = 10|height = 7.401482|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-10.svg?v=31b4b7fc" loading="lazy" width="480" height="480" alt="10 triangles piled in a box"></div><figcaption><b>n = 10</b><span>height = 7.401482</span></figcaption></figure>
+<figure id="n11"><div data-tip="n = 11|height = 3/2 + 25√3/6 ≈ 8.716878|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-11.svg?v=35518dba" loading="lazy" width="480" height="480" alt="11 triangles piled in a box"></div><figcaption><b>n = 11</b><span>height = 3/2 + 25√3/6 ≈ 8.716878</span></figcaption></figure>
+<figure id="n12"><div data-tip="n = 12|height = 3/2 + 13√3/3 ≈ 9.005553|best known|Jonathan Yudi Gunawan, 2026-12-15" tabindex="0"><img src="img/triangles-12.svg?v=75b5965b" loading="lazy" width="480" height="480" alt="12 triangles piled in a box"></div><figcaption><b>n = 12</b><span>height = 3/2 + 13√3/3 ≈ 9.005553</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/gravity/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/gravity">The packings as JSON</a></p>
   <p>Found a lower one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const i = e.target; i.src = e.isIntersecting ? i.dataset.loop : i.dataset.still; }), { rootMargin: "80px" });
+      document.querySelectorAll("img[data-loop]").forEach((i) => { i.dataset.still = i.getAttribute("src"); io.observe(i); });
+    }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, { passive: true });
+  })();
+  </script>
 
   <footer><a href="https://jonathangun.github.io/">Jonathan Yudi Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
 </main>

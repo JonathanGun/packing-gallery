@@ -123,6 +123,14 @@ def poly(fill, T, P): return f'<polygon fill="{fill}" points="{pts(T, P)}"/>'
 def pieces_g(sw, body): return f'<g fill-opacity=".85" stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{body}</g>'
 
 
+def walls(*els):
+    """A container in two layers: its fill under the pieces, its outline over them, so a piece's white spacer stroke never
+    cuts the wall line. Each element carries its own fill and stroke attributes. Returns (under, over)."""
+    under = "".join(re.sub(r' stroke[-a-z]*="[^"]*"', "", e) for e in els if 'fill="none"' not in e)
+    over = "".join(re.sub(r' fill="[^"]*"', ' fill="none"', e) for e in els if " stroke=" in e)
+    return under, over
+
+
 def frame(px, body, defs=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px} {px}" width="{px}" height="{px}">{defs}'
             f'<rect width="100%" height="100%" fill="#fff"/>{body}</svg>')
@@ -485,9 +493,11 @@ def draw_mixed(rec, px=480):
     unit = rec.get("unit", "side")
     polys = "".join(poly(COLOR[n], T, piece(n, x, y, t, unit)) for n, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
-    box = (f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}"/>' if shape == "circle" else
-           f'<rect x="{round((half - S / 2) * s, 2)}" y="{round((half - S / 2) * s, 2)}" width="{round(S * s, 2)}" height="{round(S * s, 2)}"/>')
-    return frame(px, f'<g fill="none" stroke="#222" stroke-width="{sw:.2f}">{box}</g>' + pieces_g(sw, polys))
+    st = f'fill="none" stroke="#222" stroke-width="{sw:.2f}"'
+    box = (f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}" {st}/>' if shape == "circle" else
+           f'<rect x="{round((half - S / 2) * s, 2)}" y="{round((half - S / 2) * s, 2)}" width="{round(S * s, 2)}" height="{round(S * s, 2)}" {st}/>')
+    under, over = walls(box)
+    return frame(px, under + pieces_g(sw, polys) + over)
 
 
 def mixed_range(k):
@@ -555,7 +565,8 @@ def draw_flower(rec, px=480):
     c = round(px / 2, 2)
     hub = (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else
            f'<circle cx="{c}" cy="{c}" r="{1.6 * sw:.2f}" fill="#222"/>')
-    return frame(px, hub + pieces_g(sw, polys))
+    under, over = walls(hub)
+    return frame(px, under + pieces_g(sw, polys) + over)
 
 
 def per_k(key, pattern, num=lambda r: r["n"]):
@@ -589,9 +600,9 @@ def draw_ring(rec, px=480):
     sw = stroke(s)
     polys = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for _, x, y, t in rec["pieces"])
     c = round(px / 2, 2)
-    ring = (f'<circle cx="{c}" cy="{c}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>'
-            + (f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#fff" stroke="#222" stroke-width="{sw:.2f}"/>' if r > 0 else ""))
-    return frame(px, ring + pieces_g(sw, polys))
+    under, over = walls(f'<circle cx="{c}" cy="{c}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>',
+                        *([f'<circle cx="{c}" cy="{c}" r="{round(r * s, 2)}" fill="#fff" stroke="#222" stroke-width="{sw:.2f}"/>'] if r > 0 else []))
+    return frame(px, under + pieces_g(sw, polys) + over)
 
 
 def ring_density(r): return r["n"] * piece_area(r["k"]) / r["score"]
@@ -626,8 +637,8 @@ def draw_consecutive(rec, px=480):
     sw = stroke(s)
     polys = "".join(f'<polygon fill="{COLOR[3]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(T, tri(side, x, y, t))}"/>'
                     for side, x, y, t in rec["pieces"])
-    return frame(px, f'<polygon points="{pts(T, tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
-                     f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>')
+    return frame(px, f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>'
+                     f'<polygon points="{pts(T, tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>')
 
 
 def consec_density(r): return sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2
@@ -678,7 +689,8 @@ def draw_classic(rec, px=480):
         box = f'<polygon points="{pts(T, V)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
     if N == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, *_ in rec["pieces"])
     else: pieces = "".join(poly(COLOR[N], T, piece(N, x, y, t)) for x, y, t in rec["pieces"])
-    return frame(px, box + pieces_g(sw, pieces))
+    under, over = walls(box)
+    return frame(px, under + pieces_g(sw, pieces) + over)
 
 
 def classic_category():
@@ -730,8 +742,8 @@ def draw_shrinking(rec, px=480):
     sw = stroke(s)
     polys = "".join(f'<polygon fill="{COLOR[k]}" fill-opacity="{0.95 - 0.6 * i / max(n - 1, 1):.2f}" points="{pts(T, gon(0.9 ** i, x, y, t))}"/>'
                     for i, (_, x, y, t) in enumerate(rec["pieces"]))
-    return frame(px, f'<polygon points="{pts(T, box)}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
-                     f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>')
+    return frame(px, f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>'
+                     f'<polygon points="{pts(T, box)}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>')
 
 
 def shrinking_category():
@@ -768,7 +780,7 @@ def draw_gravity(rec, px=480):
     polys = "".join(poly(COLOR[k], T, piece(k, x, y, t, "d1")) for _, x, y, t in rec["pieces"])
     top = H if cup else H + min(0.25, (side - H) / 2 * 0.8)
     box = pts(T, (( 0, top), (0, 0), (W, 0), (W, top)))
-    return frame(px, f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>' + pieces_g(sw, polys))
+    return frame(px, pieces_g(sw, polys) + f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}" stroke-linejoin="round"/>')
 
 
 def gravity_category(cup=False):
@@ -788,7 +800,6 @@ def gravity_category(cup=False):
     return dict(cat, **{
         "title": "Gravity piles", "better": "lower",
         "chart": [("value", lambda recs: [([r["n"] * D1_AREA(r["k"]) / GRAVITY_W for r in recs], f"area / {GRAVITY_W}")])],
-        "planned": [(None, "Lowest centre of mass", "box", 5), (None, "V-shaped hopper", "V", 6)],
         "blurb": f"Equal polygons of inscribed diameter 1 in an open box of width {GRAVITY_W}, each one balanced under gravity with no friction. The lowest pile wins.",
         "desc": lambda pg: f"Lowest known frictionless pile of n {pg['shape']} of inscribed diameter 1 in an open box of width {GRAVITY_W}.",
         "lede": lambda pg: f"My lowest piles of n {pg['shape']} of inscribed diameter 1 in an open box of width {GRAVITY_W}, each piece balanced under gravity with no friction.",
@@ -837,7 +848,8 @@ def draw_curved(rec, px=480):
     sw = stroke(s)
     if k == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, _ in rec["pieces"])
     else: pieces = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for x, y, t in rec["pieces"])
-    return frame(px, f'<polygon points="{pts(T, box)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>' + pieces_g(sw, pieces))
+    under, over = walls(f'<polygon points="{pts(T, box)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+    return frame(px, under + pieces_g(sw, pieces) + over)
 
 
 def unit(shape): return "diameter 1" if shape == "disks" else "side 1"
@@ -934,8 +946,8 @@ def draw_malfatti(rec, px=480):
     sw = stroke(s)
     def one(r, c, w):
         M = T(c)
-        return (f'<polygon points="{pts(M, box)}" fill="#ecebe6" stroke="#222" stroke-width="{w:.2f}" stroke-linejoin="round"/>'
-                f'<g stroke="#fff" stroke-width="{w / 2:.2f}" stroke-linejoin="round">{malfatti_pieces(r, M)}</g>')
+        under, over = walls(f'<polygon points="{pts(M, box)}" fill="#ecebe6" stroke="#222" stroke-width="{w:.2f}" stroke-linejoin="round"/>')
+        return under + f'<g stroke="#fff" stroke-width="{w / 2:.2f}" stroke-linejoin="round">{malfatti_pieces(r, M)}</g>' + over
     out = one(rec, (1.04, 1.56, 1.0), sw)
     g = rec.get("_greedy")
     if g: out += one(g, (2.25, 0.35, 0.33), sw * 0.5) + f'<text x="{round(2.25 * s, 2)}" y="{round((side - 0.02) * s, 2)}" font-size="{round(0.1 * s, 1)}" text-anchor="middle" fill="#666" font-family="system-ui, sans-serif">greedy</text>'
@@ -1008,7 +1020,7 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
 
 
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
-NEW = bool(os.environ.get("REDESIGN"))  # the grouped site, in preview until approved
+NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
     ("torus", "On a torus", "Pieces wrap around the edges.", ["torus"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
