@@ -175,12 +175,16 @@ def grid(surface, k, path):
     return float(k)
 
 
-def run(surface, N, n, seconds, rngseed=None, path=None, quiet=False):
+def run(surface, N, n, seconds, rngseed=None, path=None, quiet=False, warm=False):
     path = path or DATA / surface / f"{N}-{n}.json"
     if N == 4 and math.isqrt(n) ** 2 == n: return grid(surface, math.isqrt(n), path)
     rng = np.random.default_rng(rngseed)
     prob = Surface(surface, N, n, math.sqrt(n * mixed.area(N)))
     t0, best, bz, tries = time.time(), math.inf, None, 0
+    if warm and path.exists():  # start the hops from the record (re-relaxed, so its own L is the bar)
+        P = np.array(json.loads(path.read_text())["config"]["poses"], float); best = existing(path)
+        z, L = prob.random(rng); z[:3 * n] = np.concatenate([P[:, 0], P[:, 1], P[:, 2]]); L = best * (1 + 1e-6)
+        bz = prob.descend(prob.lines(z, L), L, deadline=t0 + seconds)[0]
     while time.time() - t0 < seconds:
         tries += 1
         if bz is None or rng.random() < 0.3: z, L = prob.random(rng)
@@ -214,6 +218,8 @@ def selftest():
     check(json.loads((tmp / "d.json").read_text()))
     b = run("klein", 3, 2, 20, rngseed=0, path=tmp / "k.json", quiet=True)
     check(json.loads((tmp / "k.json").read_text()))
+    w = tmp / "w.json"; w.write_text((DATA / "klein" / "7-9.json").read_text())  # a warm run starts from the record: never worse
+    assert run("klein", 7, 9, 0.5, rngseed=0, path=w, quiet=True, warm=True) <= existing(DATA / "klein" / "7-9.json") + 1e-9
     b2 = run("mobius", 3, 2, 20, rngseed=0, path=tmp / "m.json", quiet=True)
     check(json.loads((tmp / "m.json").read_text()))
     print("selftest ok", b, b2)
@@ -226,7 +232,8 @@ if __name__ == "__main__":
     ap.add_argument("n", nargs="?", type=int)
     ap.add_argument("--seconds", type=float, default=60)
     ap.add_argument("--rng", type=int)
+    ap.add_argument("--warm", action="store_true", help="hop from the record instead of starting cold")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
-    run(a.surface, a.N, a.n, a.seconds, a.rng)
+    run(a.surface, a.N, a.n, a.seconds, a.rng, warm=a.warm)
