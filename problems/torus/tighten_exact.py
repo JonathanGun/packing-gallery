@@ -1,6 +1,6 @@
 # Torus records: tighten onto the active contacts (periodic copies included, L free), snap and prove; writes the exact
 # fields into the record on a pass. Uses problems/common/tighten.py (tighten, snap) and verify_exact.py (prove).
-#   uv run -q --with sympy --with mpmath --with numpy --with scipy python3 problems/torus/tighten_exact.py [--seconds N] data/torus/*.json
+#   uv run -q --with sympy --with mpmath --with numpy --with scipy python3 problems/torus/tighten_exact.py [--seconds N] [--below] data/torus/*.json
 import importlib.util, json, math, signal, sys
 from pathlib import Path
 
@@ -56,7 +56,17 @@ class Torus:
         finally: T.B = b0
 
 
-def run(path):
+def lower(d, S, exact, hexa):
+    """A closed form below the score: the record becomes the proven packing at that L (poses from the closed forms)."""
+    L = float(ve.fl(exact)); out = []
+    for i in range(len(d["config"]["poses"])):
+        u, v = (float(ve.fl(S[f"p{i}x"])) % 1, float(ve.fl(S[f"p{i}y"])) % 1)
+        out.append([(u + v / 2) * L if hexa else u * L, v * L * math.sqrt(3) / 2 if hexa else v * L, float(ve.fl(S.get(f"p{i}t", 0)))])
+    d["config"] = {**d["config"], "lattice": {**d["config"]["lattice"], "L": L}, "poses": out}
+    d["score"], d["date"] = L, __import__("datetime").date.today().isoformat()
+
+
+def run(path, below=False):
     path = Path(path); d = json.loads(path.read_text())
     if "exact" in d: return "already exact"
     M = Torus(d)
@@ -72,6 +82,7 @@ def run(path):
     if S is None: return f"L {Lt:.12f}: no closed form for {loose}"
     try: exact = ve.prove(d, "torus", S)
     except (AssertionError, ArithmeticError) as e: return f"L {Lt:.12f}: proof failed: {str(e)[:60]}"
+    if below and float(exact) < d["score"] - 1e-9 * d["score"]: lower(d, S, exact, M.hex)
     if abs(float(exact) - d["score"]) > 1e-9 * d["score"]:
         return f"exact {exact} = {float(exact):.12f} differs from the score {d['score']:.12f}: not stored"
     d.update(exact=str(exact), exact_config={k: str(v) for k, v in S.items()}, exact_floats=ve.exact_floats(d, "torus", S, exact))
@@ -83,11 +94,13 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     secs = int(args.pop(args.index("--seconds") + 1)) if "--seconds" in args else 0
     if "--seconds" in args: args.remove("--seconds")
+    below = "--below" in args  # store a closed form under the score as a new, tighter packing
+    if below: args.remove("--below")
     def timeout(*_): raise TimeoutError
     signal.signal(signal.SIGALRM, timeout)
     for f in args:
         signal.alarm(secs)
-        try: out = run(f)
+        try: out = run(f, below)
         except TimeoutError: out = f"gave up after {secs} s"
         except Exception as e: out = f"error {type(e).__name__}: {str(e)[:100]}"
         signal.alarm(0)

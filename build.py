@@ -1170,8 +1170,7 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
-    ("torus", "On a torus", "Pieces wrap around the edges.", ["torus"], []),
-    ("surfaces", "Twisted surfaces", "Pieces wrap around the edges, some come back mirrored.", ["klein", "mobius"], []),
+    ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
     ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
     ("odd", "Odd containers", "Familiar pieces, unusual containers.", ["star", "star-free", "curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
