@@ -37,7 +37,7 @@ def capacity(surface, N, L, phi, off):
                 x, y = off[0] + i * u[0] + j * v[0] + o[0], off[1] + i * u[1] + j * v[1] + o[1]
                 if 0 <= x < L and 0 <= y < L: P.append((x * GROW, y * GROW, t))
     Lg = L * GROW
-    if surface == "mobius":  # walls: drop tiles poking out
+    if surface in ("mobius", "cylinder"):  # walls: drop tiles poking out
         P = [p for p in P if all(-1e-12 <= q[1] <= Lg + 1e-12 for q in verts(N, *p))]
     polys = [Polygon(verts(N, *p)).buffer(-1e-9) for p in P]
     R = 1 / (2 * math.sin(math.pi / N))

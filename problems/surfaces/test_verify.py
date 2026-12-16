@@ -42,3 +42,18 @@ def test_finalize_marks_verified(tmp_path):
     f = tmp_path / "4-1.json"; f.write_text(json.dumps(sq("klein", 1.0, [[0.5, 0.5, Q]])))
     subprocess.run([sys.executable, str(Path(__file__).parent / "verify.py"), str(f)], check=True, capture_output=True)
     assert json.loads(f.read_text())["verified"] is True
+
+
+disks = lambda s, L, xy: {"surface": s, "N": 0, "n": len(xy), "score": L, "config": {"poses": [[x, y, 0.0] for x, y in xy]}}
+
+
+def test_disks_touching_and_overlapping():
+    check(disks("cylinder", 1.0, [[0.5, 0.5]]))  # touches both walls and its own copies
+    check(disks("klein", 1.0, [[0.3, 0.7]]))
+    with pytest.raises(AssertionError): check(disks("cylinder", 0.999, [[0.5, 0.5]]))
+    with pytest.raises(AssertionError): check(disks("klein", 2.0, [[0.5, 0.5], [1.49, 0.5]]))
+
+
+def test_cylinder_has_no_flip():
+    poses = [[0.5, 1.5, Q], [1.5, 0.5, Q]]
+    check(sq("cylinder", 2.0, poses))  # the Klein bottle rejects it (test_flip_seam_rejects_torus_only_packing)

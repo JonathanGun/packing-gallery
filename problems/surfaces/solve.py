@@ -12,7 +12,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
-from geometry import image, offsets, SURFACES
+from geometry import image, offsets, SURFACES, WALLED
 _spec = importlib.util.spec_from_file_location("mixed_solve", HERE.parents[1] / "mixed" / "solve.py")
 mixed = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(mixed)
 DATA = HERE.parents[2] / "data"
@@ -69,7 +69,7 @@ class Surface(mixed.Prob):
     def walls(self, z, L):
         """Moebius wall hinges on the vertices of the originals: value and gradient in (x, y, theta) of the n pieces."""
         n, N = self.n, self.N
-        if self.surface != "mobius": return 0.0, np.zeros(3 * n)
+        if self.surface not in WALLED: return 0.0, np.zeros(3 * n)
         t = z[2 * n:3 * n][:, None] + math.pi / 2 + 2 * math.pi * np.arange(N) / N
         R = self.rho[0]
         wy = z[n:2 * n][:, None] + R * np.sin(t)
@@ -99,7 +99,7 @@ class Surface(mixed.Prob):
         phi, cc = zm[3 * m:3 * m + q], zm[3 * m + q:]
         h = self.S * (np.cos(phi)[self.P] * wx[self.V] + np.sin(phi)[self.P] * wy[self.V] - cc[self.P]) + DELTA
         v = h.max(initial=-1)
-        if self.surface == "mobius":
+        if self.surface in WALLED:
             ow = wy[:self.n * self.N]
             v = max(v, (np.maximum(-ow, ow - L) + DELTA).max())
         return v
@@ -175,8 +175,102 @@ def grid(surface, k, path):
     return float(k)
 
 
+class Disks:
+    """n disks of diameter 1 (N = 0): a penalty on every centre pair closer than 1 (copies included) and on centres
+    closer than 1/2 to a wall, minimised by L-BFGS; L shrinks while the penalty can be driven to zero."""
+    def __init__(self, surface, n):
+        self.surface, self.n = surface, n
+
+    def setup(self, L):
+        n, surf = self.n, self.surface
+        cells = offsets(surf, 1.0, L)
+        # copy of j in cell (a, b): (sx x + ax L, sy y + by L)
+        C = [(-1.0 if surf == "klein" and b % 2 else 1.0, -1.0 if surf == "mobius" and a % 2 else 1.0,
+              a, b if surf == "klein" else (1 if surf == "mobius" and a % 2 else 0)) for a, b in cells]
+        I, J, K = zip(*[(i, j, k) for k, (a, b) in enumerate(cells) for i in range(n) for j in range(i, n) if j > i or (a, b) != (0, 0)])
+        self.I, self.J = np.array(I), np.array(J)
+        c = np.array([C[k] for k in K]); self.sx, self.sy, self.ox, self.oy = c[:, 0], c[:, 1], c[:, 2] * L, c[:, 3] * L
+
+    def fg(self, z, L):
+        n = self.n; x, y = z[:n], z[n:]
+        dx = self.sx * x[self.J] + self.ox - x[self.I]; dy = self.sy * y[self.J] + self.oy - y[self.I]
+        d = np.maximum(np.hypot(dx, dy), 1e-12); h = np.maximum(1 - d, 0)
+        gd = -2 * h / d
+        gx, gy = np.zeros(n), np.zeros(n)
+        np.add.at(gx, self.I, -gd * dx); np.add.at(gx, self.J, gd * dx * self.sx)
+        np.add.at(gy, self.I, -gd * dy); np.add.at(gy, self.J, gd * dy * self.sy)
+        f = (h * h).sum()
+        if self.surface in WALLED:
+            lo, hi = np.maximum(0.5 - y, 0), np.maximum(y - L + 0.5, 0)
+            f += (lo * lo).sum() + (hi * hi).sum(); gy += -2 * lo + 2 * hi
+        return f, np.concatenate([gx, gy])
+
+    def slack(self, z, L):
+        """The worst violation: 1 - (closest pair) or 1/2 - (closest wall distance)."""
+        n = self.n; x, y = z[:n], z[n:]
+        d = np.hypot(self.sx * x[self.J] + self.ox - x[self.I], self.sy * y[self.J] + self.oy - y[self.I])
+        v = 1 - d.min(initial=9)
+        return max(v, 0.5 - y.min(), y.max() - L + 0.5) if self.surface in WALLED else v
+
+    def wrap(self, z, L):
+        n = self.n
+        P = [wrap(self.surface, L, z[i], z[n + i], 0.0) for i in range(n)]
+        return np.array([p[0] for p in P] + [p[1] for p in P])
+
+    def repair(self, z, L):
+        from scipy.optimize import minimize
+        z = self.wrap(z, L); self.setup(L)
+        z = minimize(self.fg, z, args=(L,), jac=True, method="L-BFGS-B", options={"maxiter": 3000, "ftol": 1e-30, "gtol": 1e-14}).x
+        z = self.wrap(z, L); self.setup(L)
+        return z, self.slack(z, L) < 1e-10
+
+    def descend(self, z, L, deadline=math.inf, step=0.03, minstep=2e-8):
+        z, ok = self.repair(z, L)
+        while not ok: L *= 1.05; z, ok = self.repair(z, L)
+        while step > minstep and time.time() < deadline:
+            z2, ok = self.repair(z, L * (1 - step))
+            if ok: z, L, step = z2, L * (1 - step), min(step * 1.5, 0.05)
+            else: step /= 2
+        return z, L
+
+    def exact(self, z, L):
+        """Stretch the packing until every gap is >= 0: all distances scale with the cell."""
+        self.setup(L); n = self.n
+        x, y = z[:n], z[n:]
+        d = np.hypot(self.sx * x[self.J] + self.ox - x[self.I], self.sy * y[self.J] + self.oy - y[self.I]).min(initial=9)
+        f = 1 / min(d, 1.0)
+        if self.surface in WALLED: f = max(f, 0.5 / y.min(), 0.5 / (L - y.max()))
+        return z * f * (1 + 1e-12), L * f * (1 + 1e-12)
+
+
+def run_disks(surface, n, seconds, rngseed, path, quiet, warm):
+    rng, prob = np.random.default_rng(rngseed), Disks(surface, n)
+    t0, best, bz, tries = time.time(), math.inf, None, 0
+    L0 = math.sqrt(n * math.pi / 4 / 0.5) + 0.5
+    if warm and path.exists():
+        P = np.array(json.loads(path.read_text())["config"]["poses"], float); best = existing(path)
+        bz, best = prob.descend(np.concatenate([P[:, 0], P[:, 1]]), best * (1 + 1e-6), deadline=t0 + seconds)
+    while time.time() - t0 < seconds:
+        tries += 1
+        if bz is None or rng.random() < 0.3: z, L = rng.uniform(0, L0, 2 * n), L0
+        else:
+            z = bz.copy(); i = int(rng.integers(n)); z[i], z[n + i] = rng.uniform(0, best, 2); L = best * 1.03
+        z, L = prob.descend(z, L, deadline=t0 + seconds)
+        z, L = prob.exact(z, L)
+        if L < best - 1e-10:
+            best, bz = L, z
+            if not quiet: print(f"{time.time() - t0:7.1f}s try {tries}: {surface} disks n={n} {L:.9f}", flush=True)
+            if L < existing(path) - 1e-10:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps({"id": f"{surface}/0/{n}", "surface": surface, "N": 0, "n": n, "score": L, "holder": "Jonathan Gunawan",
+                                            "date": date.today().isoformat(), "config": {"poses": [[float(z[i]), float(z[n + i]), 0.0] for i in range(n)]}}))
+    if not quiet: print(f"done {surface} disks n={n} best {best:.9f} tries {tries} in {time.time() - t0:.0f}s", flush=True)
+    return best
+
+
 def run(surface, N, n, seconds, rngseed=None, path=None, quiet=False, warm=False):
     path = path or DATA / surface / f"{N}-{n}.json"
+    if N == 0: return run_disks(surface, n, seconds, rngseed, path, quiet, warm)
     if N == 4 and math.isqrt(n) ** 2 == n: return grid(surface, math.isqrt(n), path)
     rng = np.random.default_rng(rngseed)
     prob = Surface(surface, N, n, math.sqrt(n * mixed.area(N)))
@@ -222,6 +316,10 @@ def selftest():
     assert run("klein", 7, 9, 0.5, rngseed=0, path=w, quiet=True, warm=True) <= existing(DATA / "klein" / "7-9.json") + 1e-9
     b2 = run("mobius", 3, 2, 20, rngseed=0, path=tmp / "m.json", quiet=True)
     check(json.loads((tmp / "m.json").read_text()))
+    for surf in SURFACES:  # one disk: L = 1 everywhere; two on the Klein bottle / torus-like: sqrt 2 at worst
+        assert abs(run(surf, 0, 1, 2, rngseed=0, path=tmp / f"d1{surf}.json", quiet=True) - 1) < 1e-6, surf
+        run(surf, 0, 5, 10, rngseed=0, path=tmp / f"d5{surf}.json", quiet=True)
+        check(json.loads((tmp / f"d5{surf}.json").read_text())); check(json.loads((tmp / f"d1{surf}.json").read_text()))
     print("selftest ok", b, b2)
 
 

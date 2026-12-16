@@ -662,23 +662,24 @@ def ring_category():
 def surface_copy(surface, L, x, y, t, a, b):
     """Pose of a piece's copy in cell (a, b): problems/surfaces/geometry.py image()."""
     if surface == "klein": return (x + a * L, y + b * L, t) if b % 2 == 0 else (-x + a * L, y + b * L, -t)
+    if surface == "cylinder": return (x + a * L, y, t)
     return (x + a * L, y, t) if a % 2 == 0 else (x + a * L, L - y, -t - math.pi)
 
 
 def surface_contacts(rec):
     """How many neighbours (and Moebius walls) each piece touches, its copies across the glued edges included."""
     surf, N, L, P = rec["surface"], rec["N"], rec["score"], rec["config"]["poses"]
-    reach, count = 1 / math.sin(math.pi / N), [0] * len(P)
+    reach, count = 1.0 if N == 0 else 1 / math.sin(math.pi / N), [0] * len(P)
     cells = [(a, b) for a in (-1, 0, 1, 2) for b in ((-1, 0, 1, 2) if surf == "klein" else (0,))]  # a mirrored copy in cell a sits in [(a - 1) L, a L]
     for i, (xi, yi, ti) in enumerate(P):
-        if surf == "mobius":  # a wall is a neighbour too
-            ys = [y for _, y in piece(N, xi, yi, ti)]; count[i] += (min(ys) < TOUCH) + (max(ys) > L - TOUCH)
+        if surf != "klein":  # a wall is a neighbour too
+            ys = [yi - 0.5, yi + 0.5] if N == 0 else [y for _, y in piece(N, xi, yi, ti)]; count[i] += (min(ys) < TOUCH) + (max(ys) > L - TOUCH)
         for j in range(i, len(P)):
             for a, b in cells:
                 if i == j and (a, b) == (0, 0): continue
                 ox, oy, tj = surface_copy(surf, L, *P[j], a, b)
                 if math.hypot(ox - xi, oy - yi) > reach + TOUCH: continue
-                if poly_gap(piece(N, xi, yi, ti), piece(N, ox, oy, tj)) < TOUCH:
+                if (math.hypot(ox - xi, oy - yi) - 1 if N == 0 else poly_gap(piece(N, xi, yi, ti), piece(N, ox, oy, tj))) < TOUCH:
                     count[i] += 1
                     if i != j: count[j] += 1
     return count
@@ -693,7 +694,9 @@ def draw_surface(rec, px=480):
     sw = stroke(s)
     cells = [(a, b) for a in (-2, -1, 0, 1, 2) for b in ((-1, 0, 1) if surf == "klein" else (0,))]  # a mirrored copy in cell a sits in [(a - 1) L, a L]
     fills = [shade(COLOR[N], c) for c in surface_contacts(rec)]
-    body = "".join(poly(fills[i], T, piece(N, *surface_copy(surf, L, x, y, t, a, b))) for i, (x, y, t) in enumerate(rec["config"]["poses"]) for a, b in cells)
+    disk = lambda f, x, y: f'<circle fill="{f}" cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}"/>'
+    body = "".join(disk(fills[i], *surface_copy(surf, L, x, y, t, a, b)[:2]) if N == 0 else poly(fills[i], T, piece(N, *surface_copy(surf, L, x, y, t, a, b)))
+                   for i, (x, y, t) in enumerate(rec["config"]["poses"]) for a, b in cells)
     cell = [(0, 0), (L, 0), (L, L), (0, L)]
     dash = f'stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"'
     line = lambda p, q, st: f'<line x1="{T(*p)[0]}" y1="{T(*p)[1]}" x2="{T(*q)[0]}" y2="{T(*q)[1]}" {st}/>'
@@ -709,14 +712,16 @@ def draw_surface(rec, px=480):
 SURFACE_WORDS = {"klein": ("Packing on a Klein bottle", "Klein bottle",
                            "A square glued like a torus, except that a piece leaving through the top comes back mirrored at the bottom."),
                  "mobius": ("Packing on a Möbius strip", "Möbius strip",
-                            "A strip whose ends are glued with a flip, so a piece leaving one end comes back mirrored. Top and bottom are walls.")}
+                            "A strip whose ends are glued with a flip, so a piece leaving one end comes back mirrored. Top and bottom are walls."),
+                 "cylinder": ("Packing on a cylinder", "cylinder",
+                              "A strip whose ends are glued straight, so a piece leaving one end comes back at the other. Top and bottom are walls.")}
 
 
 def surface_category(surf):
     title, name, blurb = SURFACE_WORDS[surf]
     pages = [{"slug": f"{surf}/{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} on a {name}", "short": SHAPE[N].capitalize(),
               "shape": SHAPE[N], "records": recs, "thumb": pick(recs, lambda r: r["n"], 9)}
-             for N in range(3, 9) for recs in [records(surf, f"{N}-*.json", lambda r: r["n"])] if recs]
+             for N in (0, *range(3, 9)) for recs in [records(surf, f"{N}-*.json", lambda r: r["n"])] if recs]
     return {
         "key": surf, "problem": "surfaces", "title": title, "blurb": blurb,
         "pages": pages, "draw": draw_surface, "num": lambda r: r["n"],
@@ -724,8 +729,8 @@ def surface_category(surf):
         "density": lambda r: r["n"] * piece_area(r["N"]) / r["score"] ** 2,
         "chart": [("density", None)],
         "alt": lambda pg, r: f'{r["n"]} {pg["shape"]} on a {name}',
-        "desc": lambda pg: f"Smallest known {name} holding n {pg['shape']} of side 1.",
-        "lede": lambda pg: f"My smallest {name}s holding n {pg['shape']} of side 1. The dashed lines are glued.",
+        "desc": lambda pg: f"Smallest known {name} holding n {pg['shape']} of {'diameter' if pg['shape'] == 'disks' else 'side'} 1.",
+        "lede": lambda pg: f"My smallest {name}s holding n {pg['shape']} of {'diameter' if pg['shape'] == 'disks' else 'side'} 1. The dashed lines are glued.",
     }
 
 
@@ -1185,13 +1190,13 @@ def curved_category(reuleaux=False):
 
 CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
               consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category,
-              lambda: surface_category("klein"), lambda: surface_category("mobius"), symmetric_category]
+              lambda: surface_category("klein"), lambda: surface_category("cylinder"), lambda: surface_category("mobius"), symmetric_category]
 
 
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
-    ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "mobius"], []),
+    ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
     ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
     ("odd", "Odd containers", "Familiar pieces, unusual containers.", ["star", "star-free", "curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),

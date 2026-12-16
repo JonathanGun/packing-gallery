@@ -10,7 +10,7 @@ from multiprocessing import Pool
 from pathlib import Path
 from mpmath import iv
 sys.path.insert(0, str(Path(__file__).parent))
-from geometry import image, offsets
+from geometry import image, offsets, SURFACES, WALLED
 _t = importlib.util.spec_from_file_location("torus_verify", Path(__file__).parents[1] / "torus" / "verify.py")
 _torus = importlib.util.module_from_spec(_t); _t.loader.exec_module(_torus)
 bound, float_axis = _torus.bound, _torus.float_axis
@@ -21,14 +21,26 @@ iv.dps = 30
 def check(d):
     """Raise unless the packing is proven at the stretched cell; return the proven bound L'."""
     surf, N, n, L, poses = d["surface"], d["N"], d["n"], d["score"], d["config"]["poses"]
-    assert surf in ("klein", "mobius") and N >= 3 and len(poses) == n, (surf, N, n, len(poses))
+    assert surf in SURFACES and (N == 0 or N >= 3) and len(poses) == n, (surf, N, n, len(poses))
     for x, y, _ in poses: assert 0 <= x <= L and 0 <= y <= L, f"centre ({x}, {y}) outside the cell"
     Lp = bound(L)
     s, Li = iv.mpf(Lp) / iv.mpf(L), iv.mpf(L)
+    if N == 0:  # disks of diameter 1: centres 1 apart from every copy, 1/2 from the walls
+        for x, y, _ in poses:
+            w = s * iv.mpf(y)
+            assert surf not in WALLED or ((w - 0.5).a >= 0 and (w + 0.5).b <= iv.mpf(Lp).a), f"disk ({x}, {y}) past a wall"
+        for i in range(n):
+            for j in range(i, n):
+                for a, b in offsets(surf, 1.0, L):
+                    if i == j and (a, b) == (0, 0): continue
+                    x, y, _ = image(surf, Li, iv.mpf(poses[j][0]), iv.mpf(poses[j][1]), iv.mpf(0), a, b, pi=iv.pi)
+                    Dx, Dy = s * (x - iv.mpf(poses[i][0])), s * (y - iv.mpf(poses[i][1]))
+                    assert (Dx * Dx + Dy * Dy).a >= 1, f"disks {i}, {j} + ({a}, {b}) not proven apart"
+        return Lp
     R = 1 / (2 * iv.sin(iv.pi / N))
     vo = lambda t: [(R * iv.cos(t + iv.pi / 2 + 2 * iv.pi * k / N), R * iv.sin(t + iv.pi / 2 + 2 * iv.pi * k / N)) for k in range(N)]
     offs = [vo(iv.mpf(t)) for _, _, t in poses]
-    if surf == "mobius":
+    if surf in WALLED:
         for (x, y, _), o in zip(poses, offs):
             for _, wy in o:
                 w = s * iv.mpf(y) + wy
