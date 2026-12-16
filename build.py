@@ -665,14 +665,35 @@ def surface_copy(surface, L, x, y, t, a, b):
     return (x + a * L, y, t) if a % 2 == 0 else (x + a * L, L - y, -t - math.pi)
 
 
+def surface_contacts(rec):
+    """How many neighbours (and Moebius walls) each piece touches, its copies across the glued edges included."""
+    surf, N, L, P = rec["surface"], rec["N"], rec["score"], rec["config"]["poses"]
+    reach, count = 1 / math.sin(math.pi / N), [0] * len(P)
+    cells = [(a, b) for a in (-1, 0, 1, 2) for b in ((-1, 0, 1, 2) if surf == "klein" else (0,))]  # a mirrored copy in cell a sits in [(a - 1) L, a L]
+    for i, (xi, yi, ti) in enumerate(P):
+        if surf == "mobius":  # a wall is a neighbour too
+            ys = [y for _, y in piece(N, xi, yi, ti)]; count[i] += (min(ys) < TOUCH) + (max(ys) > L - TOUCH)
+        for j in range(i, len(P)):
+            for a, b in cells:
+                if i == j and (a, b) == (0, 0): continue
+                ox, oy, tj = surface_copy(surf, L, *P[j], a, b)
+                if math.hypot(ox - xi, oy - yi) > reach + TOUCH: continue
+                if poly_gap(piece(N, xi, yi, ti), piece(N, ox, oy, tj)) < TOUCH:
+                    count[i] += 1
+                    if i != j: count[j] += 1
+    return count
+
+
 def draw_surface(rec, px=480):
-    """SVG of one packing: the cell (dashed where it is glued, solid at the Moebius walls), the copies around it faded."""
+    """SVG of one packing: the cell (dashed where it is glued, solid at the Moebius walls), the copies around it faded;
+    darker pieces touch more (as on the torus)."""
     surf, N, L = rec["surface"], rec["N"], rec["score"]
     half = 0.7 * L
     s, T = view(half, px, L / 2, L / 2)
     sw = stroke(s)
     cells = [(a, b) for a in (-2, -1, 0, 1, 2) for b in ((-1, 0, 1) if surf == "klein" else (0,))]  # a mirrored copy in cell a sits in [(a - 1) L, a L]
-    body = "".join(poly(COLOR[N], T, piece(N, *surface_copy(surf, L, x, y, t, a, b))) for x, y, t in rec["config"]["poses"] for a, b in cells)
+    fills = [shade(COLOR[N], c) for c in surface_contacts(rec)]
+    body = "".join(poly(fills[i], T, piece(N, *surface_copy(surf, L, x, y, t, a, b))) for i, (x, y, t) in enumerate(rec["config"]["poses"]) for a, b in cells)
     cell = [(0, 0), (L, 0), (L, L), (0, L)]
     dash = f'stroke="#222" stroke-width="{sw:.2f}" stroke-dasharray="{3 * sw:.1f} {2 * sw:.1f}"'
     line = lambda p, q, st: f'<line x1="{T(*p)[0]}" y1="{T(*p)[1]}" x2="{T(*q)[0]}" y2="{T(*q)[1]}" {st}/>'
