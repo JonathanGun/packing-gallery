@@ -27,6 +27,7 @@
   h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
   .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
   figure { margin: 0; }
   figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
   figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
