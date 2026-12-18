@@ -1,1 +1,28 @@
-{"id": "mobius/0/1", "surface": "mobius", "N": 0, "n": 1, "score": 1.0000000017970956, "holder": "Jonathan Gunawan", "date": "2026-12-16", "config": {"poses": [[0.8422372509890201, 0.5000000017965941, 0.0]]}, "verified": true}
+{
+ "id": "mobius/0/1",
+ "surface": "mobius",
+ "N": 0,
+ "n": 1,
+ "score": 1.0000000017970956,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-16",
+ "config": {
+  "poses": [
+   [
+    0.8422372509890201,
+    0.5000000017965941,
+    0.0
+   ]
+  ]
+ },
+ "verified": true,
+ "exact": "1",
+ "exact_config": {
+  "L": "1",
+  "p0x": "0",
+  "p0y": "1/2"
+ },
+ "exact_floats": {
+  "score": 1.0
+ }
+}

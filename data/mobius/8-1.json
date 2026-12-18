@@ -1,1 +1,29 @@
-{"id": "mobius/8/1", "surface": "mobius", "N": 8, "n": 1, "score": 2.414213668793043, "holder": "Jonathan Gunawan", "date": "2026-12-15", "config": {"poses": [[2.162885533054266, 1.207106834396496, 3.5342917352885483]]}, "verified": true}
+{
+ "id": "mobius/8/1",
+ "surface": "mobius",
+ "N": 8,
+ "n": 1,
+ "score": 2.414213668793043,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "config": {
+  "poses": [
+   [
+    2.162885533054266,
+    1.207106834396496,
+    3.5342917352885483
+   ]
+  ]
+ },
+ "verified": true,
+ "exact": "1 + sqrt(2)",
+ "exact_config": {
+  "L": "sqrt(2*sqrt(2) + 3)",
+  "p0x": "0",
+  "p0y": "1/2 + sqrt(2)/2",
+  "p0t": "9*pi/8"
+ },
+ "exact_floats": {
+  "score": 2.414213562373095
+ }
+}

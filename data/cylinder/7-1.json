@@ -1,1 +1,29 @@
-{"id": "cylinder/7/1", "surface": "cylinder", "N": 7, "n": 1, "score": 2.2186327271614474, "holder": "Jonathan Gunawan", "date": "2026-12-16", "config": {"poses": [[0.17399120504123025, 1.1499197861414074, 4.871399857697001]]}, "verified": true}
+{
+ "id": "cylinder/7/1",
+ "surface": "cylinder",
+ "N": 7,
+ "n": 1,
+ "score": 2.2186327271614474,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-16",
+ "config": {
+  "poses": [
+   [
+    0.17399120504123025,
+    1.1499197861414074,
+    4.871399857697001
+   ]
+  ]
+ },
+ "verified": true,
+ "exact": "sqrt(42*sqrt(10) + 576)/12",
+ "exact_config": {
+  "L": "sqrt(7*sqrt(10)/24 + 4)",
+  "p0x": "0",
+  "p0y": "341168272/296688757",
+  "p0t": "-atan(153/20 - sqrt(2))"
+ },
+ "exact_floats": {
+  "score": 2.2186326834822787
+ }
+}

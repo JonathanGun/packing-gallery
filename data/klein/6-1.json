@@ -1,1 +1,30 @@
-{"id": "klein/6/1", "surface": "klein", "N": 6, "n": 1, "score": 1.7320508093009281, "holder": "Jonathan Gunawan", "date": "2026-12-16", "construction": "tiling", "config": {"poses": [[0.25000000025, 0.25000000025, 0.0]]}, "verified": true}
+{
+ "id": "klein/6/1",
+ "surface": "klein",
+ "N": 6,
+ "n": 1,
+ "score": 1.7320508093009281,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-16",
+ "construction": "tiling",
+ "config": {
+  "poses": [
+   [
+    0.25000000025,
+    0.25000000025,
+    0.0
+   ]
+  ]
+ },
+ "verified": true,
+ "exact": "sqrt(3)",
+ "exact_config": {
+  "L": "sqrt(3)",
+  "p0x": "1/4",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 1.7320508075688772
+ }
+}

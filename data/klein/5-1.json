@@ -1,1 +1,29 @@
-{"id": "klein/5/1", "surface": "klein", "N": 5, "n": 1, "score": 1.5388418960727994, "holder": "Jonathan Gunawan", "date": "2026-12-15", "config": {"poses": [[0.6578665956468558, 1.02877178571488, 5.96902604184621]]}, "verified": true}
+{
+ "id": "klein/5/1",
+ "surface": "klein",
+ "N": 5,
+ "n": 1,
+ "score": 1.5388418960727994,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "config": {
+  "poses": [
+   [
+    0.6578665956468558,
+    1.02877178571488,
+    5.96902604184621
+   ]
+  ]
+ },
+ "verified": true,
+ "exact": "sqrt(sqrt(5)/2 + 5/4)",
+ "exact_config": {
+  "L": "sqrt(sqrt(5)/2 + 5/4)",
+  "p0x": "507437391/771337828",
+  "p0y": "0",
+  "p0t": "19*pi/10"
+ },
+ "exact_floats": {
+  "score": 1.5388417685876268
+ }
+}
