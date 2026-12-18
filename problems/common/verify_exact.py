@@ -22,6 +22,8 @@ import json, math, re, sys
 from fractions import Fraction
 from pathlib import Path
 import sympy as sp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "surfaces"))
+from geometry import image, offsets, SURFACES, WALLED
 
 SNAP = float(__import__("os").environ.get("SNAP", 5e-7))  # torus records touch to ~1e-12: SNAP=2e-9 cuts chance fits
 MAXLEN = int(__import__("os").environ.get("MAXLEN", 0))  # if set, closed forms longer than this (as SymPy strings) are skipped
@@ -89,7 +91,7 @@ def cands(cat, k, v, ang):
 
 
 def cands_all(cat, k, v, ang):
-    if cat == "torus": return torus_L_snaps(v) if k == "L" else torus_angle_snaps(v) if k in ang else snaps(v)
+    if cat in ("torus", *SURFACES): return torus_L_snaps(v) if k == "L" else torus_angle_snaps(v) if k in ang else snaps(v)
     return snaps_angle(v) if k in ang else snaps(v, small=not k.startswith("p"))
 
 
@@ -280,6 +282,13 @@ def params(d, cat):
             P[f"p{i}x"], P[f"p{i}y"] = u, v
             if d["N"]: P[f"p{i}t"] = t; ang.add(f"p{i}t")
         return P, ang
+    elif cat in SURFACES:  # shift along the free direction (y on the Klein bottle, x on the strips): piece 0 to 0
+        poses = d["config"]["poses"]; P["L"] = d["score"]
+        dx, dy = (0.0, poses[0][1]) if cat == "klein" else (poses[0][0], 0.0)
+        for i, (x, y, t) in enumerate(poses):
+            P[f"p{i}x"], P[f"p{i}y"] = x - dx, y - dy
+            if d["N"]: P[f"p{i}t"] = t; ang.add(f"p{i}t")
+        return P, ang
     a = 0.0  # a round container turns freely: turn the packing so that piece 0 has angle 0 (exact_config is in that frame)
     if cat in ("flowers", "ring") or C.get("shape") == "circle": a = -d["pieces"][0][-1]
     ca, sa = math.cos(a), math.sin(a)
@@ -322,6 +331,7 @@ def hook(d, cat, S):
         r, R = S["r"], S["R"]; pieces = [regular(p[0], side_R(p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         return pieces, (lambda p: in_disc(p, (0, 0), R) and outside_disc(p, r)), [("0 <= r <= R", lambda: sign(r) >= 0 and ge(R, r))], sp.pi * (R ** 2 - r ** 2)
     if cat == "torus": return torus_hook(d, S)
+    if cat in SURFACES: return surface_hook(d, cat, S)
     if cat in ("gravity", "gravity-cup"):
         pieces = [regular(p[0], 1 / (2 * sp.cos(sp.pi / p[0])), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
         cup = cat == "gravity-cup"
@@ -360,6 +370,31 @@ def torus_hook(d, S):
                         assert apart(pieces[i], make(j, a, b)), f"pieces {i} and {j} + ({a}, {b}) overlap"
         return True
     return pieces, (lambda p: True), [("periodic images apart", images)], L
+
+
+def surface_hook(d, surf, S):
+    """Klein bottle, cylinder, Moebius strip (problems/surfaces/geometry.py): every piece apart from every glued copy of
+    every piece, and on the strips between the walls y = 0 and y = L. Far pairs (by 1e-3, in floats) are skipped."""
+    N, L = d["N"], S["L"]
+    R = side_R(N) if N else sp.Rational(1, 2)
+    def make(i, a=0, b=0):
+        x, y, t = image(surf, L, S[f"p{i}x"], S[f"p{i}y"], S.get(f"p{i}t", sp.Integer(0)), a, b, pi=sp.pi)
+        return regular(N, R, x, y, t) if N else Disk((x, y), R)
+    m = len(d["config"]["poses"]); pieces = [make(i) for i in range(m)]
+    fR, fL = fl(R), fl(L)
+    c = [(fl(S[f"p{i}x"]), fl(S[f"p{i}y"])) for i in range(m)]
+    def images():
+        for i in range(m):
+            for j in range(i, m):
+                for a, b in offsets(surf, 2 * fR + fL, fL):  # + L: centres were shifted up to L out of the cell
+                    if i == j and (a, b) == (0, 0): continue
+                    xj, yj, _ = image(surf, fL, c[j][0], c[j][1], 0.0, a, b)
+                    if (c[i][0] - xj) ** 2 + (c[i][1] - yj) ** 2 > (2 * fR + 1e-3) ** 2: continue
+                    assert apart(pieces[i], make(j, a, b)), f"pieces {i} and {j} + ({a}, {b}) overlap"
+        return True
+    H = [((0, -1), (0, 0)), ((0, 1), (0, L))]
+    inside = (lambda p: in_halfplanes(p, H)) if surf in WALLED else (lambda p: True)
+    return pieces, inside, [("glued copies apart", images)], L
 
 
 def touches_corner(p):
@@ -473,6 +508,11 @@ def selftest():
                      ("outside", dict(S, p3y=sp.Rational(6, 10)))):
         try: prove(d, "mixed", S2); print("ACCEPTED", name); sys.exit(1)
         except AssertionError as e: print("rejected", name, "-", e)
+    c = {"N": 0, "n": 1, "score": 1.0, "config": {"poses": [[0.5, 0.5, 0.0]]}}  # one disk on a cylinder of side 1
+    S, _ = snap_record(c, "cylinder")
+    assert prove(c, "cylinder", S) == 1, "one disk on a cylinder"
+    try: prove(c, "cylinder", dict(S, L=sp.Rational(99, 100))); print("ACCEPTED cylinder too small"); sys.exit(1)
+    except AssertionError as e: print("rejected cylinder too small -", e)
     print("selftest ok")
 
 

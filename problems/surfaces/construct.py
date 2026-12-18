@@ -58,10 +58,10 @@ def capacity(surface, N, L, phi, off):
     return [P[i] for i in sorted(alive)], Lg
 
 
-def search(surface, N, nmax=30):
+def search(surface, N, nmax=50):
     best = {}
     angles = {0.0, math.pi / 12, math.pi / 6, math.pi / 4} | {math.atan2(b, a) for a in range(1, 6) for b in range(0, a + 1)}
-    top = 9.0 if N == 6 else 6.2
+    top = 1.2 * math.sqrt(nmax * N / (4 * math.tan(math.pi / N))) + 1  # side of a cell holding nmax tiles, plus room
     norm = (lambda a, b: a * a + b * b) if N == 4 else (lambda a, b: a * a + a * b + b * b)
     exact = {math.sqrt(norm(a, b)) * (math.sqrt(3) if N == 6 else 1) for a in range(0, 10) for b in range(0, 10) if (a, b) != (0, 0)}
     for L in sorted({round(x, 2) for x in np.arange(1.0, top, 0.02)} | {e for e in exact if e < top} | {e * 2 / math.sqrt(3) for e in exact if e < top}):
