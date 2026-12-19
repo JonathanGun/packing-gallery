@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/symmetric/d6-squares.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/symmetric/d6-squares.html">
+<meta property="og:title" content="Squares in a circle with 6 mirror lines">
+<meta property="og:description" content="Smallest known circle holding n squares of side 1 with 6 mirror lines.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/symmetric/img/d6-squares-24.svg?v=117d044f">
+<meta name="theme-color" content="#151515">
+<title>Squares in a circle with 6 mirror lines</title>
+<meta name="description" content="Smallest known circle holding n squares of side 1 with 6 mirror lines.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-symmetric.html">Symmetric packings</a> › <a href="../g-symmetric.html#symmetric">Symmetric packings in a circle</a></nav>
+  <h1>Squares in a circle with 6 mirror lines</h1>
+  <p class="lede">My smallest circles holding n squares of side 1 with 6 mirror lines, against the best packing without it.</p>
+  <div class="viz" data-pts='[[6,["3.863704","+14.41%"],52.0,[122.83,211.34]],[12,["5.193559","+16.13%"],82.11,[111.29,200.6]],[18,["5.818626","+6.12%"],112.21,[105.86,263.03]],[24,["6.902550","+10.99%"],142.32,[96.46,232.64]],[30,["7.727407","+11.68%"],172.42,[89.3,228.36]],[36,["7.796449","+4.55%"],202.53,[88.7,272.83]],[42,["8.929342","+10.75%"],232.63,[78.87,234.13]],[48,["9.673119","+13.64%"],262.74,[72.41,216.15]],[54,["9.846772","+8.66%"],292.84,[70.91,247.2]],[60,["10.267232","+7.68%"],322.95,[67.26,253.33]],[66,["11.414645","+14.37%"],353.05,[57.3,211.59]],[72,["11.637253","+12.67%"],383.16,[55.37,222.16]],[78,["11.866179","+10.57%"],413.26,[53.38,235.3]],[84,["11.872960","+5.97%"],443.37,[53.32,263.96]],[90,["13.559538","+18.93%"],473.47,[38.69,183.17]],[96,["13.276161","+11.75%"],503.58,[41.14,227.9]],[102,["13.611836","none"],533.68,[38.23,null]],[108,["13.825120","none"],563.79,[36.38,null]],[114,["14.194831","none"],593.89,[33.17,null]],[120,["13.622004","none"],624.0,[38.14,null]]]' data-names='["d", "over the best without symmetry"]'><svg viewBox="0 0 640 320" role="img" aria-label="d and over the best without symmetry for each n"><text x="52" y="16" class="vt">d</text><line x1="52" x2="624" y1="112.97" y2="112.97" class="vg"/><text x="46" y="116.97" class="vk" text-anchor="end">5</text><line x1="52" x2="624" y1="91.27" y2="91.27" class="vg"/><text x="46" y="95.27" class="vk" text-anchor="end">7.5</text><line x1="52" x2="624" y1="69.58" y2="69.58" class="vg"/><text x="46" y="73.58" class="vk" text-anchor="end">10</text><line x1="52" x2="624" y1="47.88" y2="47.88" class="vg"/><text x="46" y="51.88" class="vk" text-anchor="end">12.5</text><line x1="52" x2="624" y1="26.19" y2="26.19" class="vg"/><text x="46" y="30.19" class="vk" text-anchor="end">15</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,122.83 82.11,111.29 112.21,105.86 142.32,96.46 172.42,89.3 202.53,88.7 232.63,78.87 262.74,72.41 292.84,70.91 322.95,67.26 353.05,57.3 383.16,55.37 413.26,53.38 443.37,53.32 473.47,38.69 503.58,41.14 533.68,38.23 563.79,36.38 593.89,33.17 624.0,38.14"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="82.11" cy="111.29" r="4" class="vd"/><circle cx="112.21" cy="105.86" r="4" class="vd"/><circle cx="142.32" cy="96.46" r="4" class="vd"/><circle cx="172.42" cy="89.3" r="4" class="vd"/><circle cx="202.53" cy="88.7" r="4" class="vd"/><circle cx="232.63" cy="78.87" r="4" class="vd"/><circle cx="262.74" cy="72.41" r="4" class="vd"/><circle cx="292.84" cy="70.91" r="4" class="vd"/><circle cx="322.95" cy="67.26" r="4" class="vd"/><circle cx="353.05" cy="57.3" r="4" class="vd"/><circle cx="383.16" cy="55.37" r="4" class="vd"/><circle cx="413.26" cy="53.38" r="4" class="vd"/><circle cx="443.37" cy="53.32" r="4" class="vd"/><circle cx="473.47" cy="38.69" r="4" class="vd"/><circle cx="503.58" cy="41.14" r="4" class="vd"/><circle cx="533.68" cy="38.23" r="4" class="vd"/><circle cx="563.79" cy="36.38" r="4" class="vd"/><circle cx="593.89" cy="33.17" r="4" class="vd"/><circle cx="624.0" cy="38.14" r="4" class="vd"/><text x="52" y="166" class="vt">over the best without symmetry</text><line x1="52" x2="624" y1="270.03" y2="270.03" class="vg"/><text x="46" y="274.03" class="vk" text-anchor="end">0.05</text><line x1="52" x2="624" y1="238.84" y2="238.84" class="vg"/><text x="46" y="242.84" class="vk" text-anchor="end">0.1</text><line x1="52" x2="624" y1="207.65" y2="207.65" class="vg"/><text x="46" y="211.65" class="vk" text-anchor="end">0.15</text><line x1="52" x2="624" y1="176.47" y2="176.47" class="vg"/><text x="46" y="180.47" class="vk" text-anchor="end">0.2</text><line x1="52" x2="624" y1="280" y2="280" class="va"/><polyline class="vl" points="52.0,211.34 82.11,200.6 112.21,263.03 142.32,232.64 172.42,228.36 202.53,272.83 232.63,234.13 262.74,216.15 292.84,247.2 322.95,253.33 353.05,211.59 383.16,222.16 413.26,235.3 443.37,263.96 473.47,183.17 503.58,227.9"/><circle cx="52.0" cy="211.34" r="4" class="vd"/><circle cx="82.11" cy="200.6" r="4" class="vd"/><circle cx="112.21" cy="263.03" r="4" class="vd"/><circle cx="142.32" cy="232.64" r="4" class="vd"/><circle cx="172.42" cy="228.36" r="4" class="vd"/><circle cx="202.53" cy="272.83" r="4" class="vd"/><circle cx="232.63" cy="234.13" r="4" class="vd"/><circle cx="262.74" cy="216.15" r="4" class="vd"/><circle cx="292.84" cy="247.2" r="4" class="vd"/><circle cx="322.95" cy="253.33" r="4" class="vd"/><circle cx="353.05" cy="211.59" r="4" class="vd"/><circle cx="383.16" cy="222.16" r="4" class="vd"/><circle cx="413.26" cy="235.3" r="4" class="vd"/><circle cx="443.37" cy="263.96" r="4" class="vd"/><circle cx="473.47" cy="183.17" r="4" class="vd"/><circle cx="503.58" cy="227.9" r="4" class="vd"/><text x="147.33" y="296" class="vk" text-anchor="middle">25</text><text x="272.77" y="296" class="vk" text-anchor="middle">50</text><text x="398.21" y="296" class="vk" text-anchor="middle">75</text><text x="523.65" y="296" class="vk" text-anchor="middle">100</text><text x="624" y="312" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="280"/><circle class="vh" r="6"/><circle class="vh" r="6"/><a href="#n6" data-i="0" aria-label="n = 6, d 3.863704, over the best without symmetry +14.41%"><rect x="36.95" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n12" data-i="1" aria-label="n = 12, d 5.193559, over the best without symmetry +16.13%"><rect x="67.06" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n18" data-i="2" aria-label="n = 18, d 5.818626, over the best without symmetry +6.12%"><rect x="97.16" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n24" data-i="3" aria-label="n = 24, d 6.902550, over the best without symmetry +10.99%"><rect x="127.27" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n30" data-i="4" aria-label="n = 30, d 7.727407, over the best without symmetry +11.68%"><rect x="157.37" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n36" data-i="5" aria-label="n = 36, d 7.796449, over the best without symmetry +4.55%"><rect x="187.48" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n42" data-i="6" aria-label="n = 42, d 8.929342, over the best without symmetry +10.75%"><rect x="217.58" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n48" data-i="7" aria-label="n = 48, d 9.673119, over the best without symmetry +13.64%"><rect x="247.69" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n54" data-i="8" aria-label="n = 54, d 9.846772, over the best without symmetry +8.66%"><rect x="277.79" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n60" data-i="9" aria-label="n = 60, d 10.267232, over the best without symmetry +7.68%"><rect x="307.90" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n66" data-i="10" aria-label="n = 66, d 11.414645, over the best without symmetry +14.37%"><rect x="338.00" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n72" data-i="11" aria-label="n = 72, d 11.637253, over the best without symmetry +12.67%"><rect x="368.11" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n78" data-i="12" aria-label="n = 78, d 11.866179, over the best without symmetry +10.57%"><rect x="398.21" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n84" data-i="13" aria-label="n = 84, d 11.872960, over the best without symmetry +5.97%"><rect x="428.32" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n90" data-i="14" aria-label="n = 90, d 13.559538, over the best without symmetry +18.93%"><rect x="458.42" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n96" data-i="15" aria-label="n = 96, d 13.276161, over the best without symmetry +11.75%"><rect x="488.53" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n102" data-i="16" aria-label="n = 102, d 13.611836, over the best without symmetry none"><rect x="518.63" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n108" data-i="17" aria-label="n = 108, d 13.825120, over the best without symmetry none"><rect x="548.74" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n114" data-i="18" aria-label="n = 114, d 14.194831, over the best without symmetry none"><rect x="578.84" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n120" data-i="19" aria-label="n = 120, d 13.622004, over the best without symmetry none"><rect x="608.95" y="16" width="30.11" height="268" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n6" data-id="d6-4-6"><div data-tip="n = 6|d = 3.863704|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-6.svg?v=ccaedefd" loading="lazy" width="480" height="480" alt="6 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 6</b><span>d = 3.863704</span><span>+14.41% over free</span></figcaption></figure>
+<figure id="n12" data-id="d6-4-12"><div data-tip="n = 12|d = 5.193560|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-12.svg?v=86d5f463" loading="lazy" width="480" height="480" alt="12 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 12</b><span>d = 5.193560</span><span>+16.13% over free</span></figcaption></figure>
+<figure id="n18" data-id="d6-4-18"><div data-tip="n = 18|d = 5.818627|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-18.svg?v=6e8998b9" loading="lazy" width="480" height="480" alt="18 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 18</b><span>d = 5.818627</span><span>+6.12% over free</span></figcaption></figure>
+<figure id="n24" data-id="d6-4-24"><div data-tip="n = 24|d = 6.902551|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-24.svg?v=117d044f" loading="lazy" width="480" height="480" alt="24 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 24</b><span>d = 6.902551</span><span>+10.99% over free</span></figcaption></figure>
+<figure id="n30" data-id="d6-4-30"><div data-tip="n = 30|d = 7.727408|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-30.svg?v=9d81642e" loading="lazy" width="480" height="480" alt="30 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 30</b><span>d = 7.727408</span><span>+11.68% over free</span></figcaption></figure>
+<figure id="n36" data-id="d6-4-36"><div data-tip="n = 36|d = 7.796450|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-36.svg?v=d79a763b" loading="lazy" width="480" height="480" alt="36 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 36</b><span>d = 7.796450</span><span>+4.55% over free</span></figcaption></figure>
+<figure id="n42" data-id="d6-4-42"><div data-tip="n = 42|d = 8.929342|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-42.svg?v=5ff6ae3a" loading="lazy" width="480" height="480" alt="42 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 42</b><span>d = 8.929342</span><span>+10.75% over free</span></figcaption></figure>
+<figure id="n48" data-id="d6-4-48"><div data-tip="n = 48|d = 9.673120|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-48.svg?v=5a592007" loading="lazy" width="480" height="480" alt="48 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 48</b><span>d = 9.673120</span><span>+13.64% over free</span></figcaption></figure>
+<figure id="n54" data-id="d6-4-54"><div data-tip="n = 54|d = 9.846772|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-54.svg?v=2e47a140" loading="lazy" width="480" height="480" alt="54 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 54</b><span>d = 9.846772</span><span>+8.66% over free</span></figcaption></figure>
+<figure id="n60" data-id="d6-4-60"><div data-tip="n = 60|d = 10.267232|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-60.svg?v=9eab57fd" loading="lazy" width="480" height="480" alt="60 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 60</b><span>d = 10.267232</span><span>+7.68% over free</span></figcaption></figure>
+<figure id="n66" data-id="d6-4-66"><div data-tip="n = 66|d = 11.414645|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-66.svg?v=532e9e0e" loading="lazy" width="480" height="480" alt="66 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 66</b><span>d = 11.414645</span><span>+14.37% over free</span></figcaption></figure>
+<figure id="n72" data-id="d6-4-72"><div data-tip="n = 72|d = 11.637254|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-72.svg?v=69e8b0bc" loading="lazy" width="480" height="480" alt="72 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 72</b><span>d = 11.637254</span><span>+12.67% over free</span></figcaption></figure>
+<figure id="n78" data-id="d6-4-78"><div data-tip="n = 78|d = 11.866180|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-78.svg?v=aeb22711" loading="lazy" width="480" height="480" alt="78 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 78</b><span>d = 11.866180</span><span>+10.57% over free</span></figcaption></figure>
+<figure id="n84" data-id="d6-4-84"><div data-tip="n = 84|d = 11.872961|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-84.svg?v=d7ca0431" loading="lazy" width="480" height="480" alt="84 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 84</b><span>d = 11.872961</span><span>+5.97% over free</span></figcaption></figure>
+<figure id="n90" data-id="d6-4-90"><div data-tip="n = 90|d = 13.559538|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-90.svg?v=1d90cab0" loading="lazy" width="480" height="480" alt="90 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 90</b><span>d = 13.559538</span><span>+18.93% over free</span></figcaption></figure>
+<figure id="n96" data-id="d6-4-96"><div data-tip="n = 96|d = 13.276162|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-96.svg?v=5b6c95cb" loading="lazy" width="480" height="480" alt="96 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 96</b><span>d = 13.276162</span><span>+11.75% over free</span></figcaption></figure>
+<figure id="n102" data-id="d6-4-102"><div data-tip="n = 102|d = 13.611837|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-102.svg?v=b61352f8" loading="lazy" width="480" height="480" alt="102 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 102</b><span>d = 13.611837</span></figcaption></figure>
+<figure id="n108" data-id="d6-4-108"><div data-tip="n = 108|d = 13.825120|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-108.svg?v=d96d1460" loading="lazy" width="480" height="480" alt="108 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 108</b><span>d = 13.825120</span></figcaption></figure>
+<figure id="n114" data-id="d6-4-114"><div data-tip="n = 114|d = 14.194831|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-114.svg?v=de789056" loading="lazy" width="480" height="480" alt="114 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 114</b><span>d = 14.194831</span></figcaption></figure>
+<figure id="n120" data-id="d6-4-120"><div data-tip="n = 120|d = 13.622004|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d6-squares-120.svg?v=04c5a759" loading="lazy" width="480" height="480" alt="120 squares in a circle with 6 mirror lines"></div><figcaption><b>n = 120</b><span>d = 13.622004</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/symmetric/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/d6-squares.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

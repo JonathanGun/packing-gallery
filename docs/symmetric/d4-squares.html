@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/symmetric/d4-squares.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/symmetric/d4-squares.html">
+<meta property="og:title" content="Squares in a circle with 4 mirror lines">
+<meta property="og:description" content="Smallest known circle holding n squares of side 1 with 4 mirror lines.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/symmetric/img/d4-squares-24.svg?v=9f9e71c3">
+<meta name="theme-color" content="#151515">
+<title>Squares in a circle with 4 mirror lines</title>
+<meta name="description" content="Smallest known circle holding n squares of side 1 with 4 mirror lines.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-symmetric.html">Symmetric packings</a> › <a href="../g-symmetric.html#symmetric">Symmetric packings in a circle</a></nav>
+  <h1>Squares in a circle with 4 mirror lines</h1>
+  <p class="lede">My smallest circles holding n squares of side 1 with 4 mirror lines, against the best packing without it.</p>
+  <div class="viz" data-pts='[[1,["1.414214","+0.00%"],52.0,[122.83,272.83]],[4,["2.828427","+0.00%"],77.24,[109.82,272.83]],[5,["3.162278","+0.00%"],85.65,[106.74,272.83]],[8,["4.123106","+4.18%"],110.88,[97.9,242.93]],[9,["4.242641","+2.10%"],119.29,[96.8,257.79]],[12,["4.472137","+0.00%"],144.53,[94.69,272.83]],[13,["5.099020","+8.00%"],152.94,[88.92,215.67]],[16,["5.656855","+7.83%"],178.18,[83.79,216.88]],[17,["5.385166","+0.59%"],186.59,[86.29,268.63]],[20,["6.196234","+7.07%"],211.82,[78.83,222.3]],[21,["6.324556","+8.47%"],220.24,[77.65,212.33]],[24,["6.324556","+1.70%"],245.47,[77.65,260.67]],[25,["7.033009","+10.77%"],253.88,[71.13,195.83]],[28,["7.115295","+6.79%"],279.12,[70.37,224.31]],[33,["7.735140","+7.43%"],321.18,[64.67,219.73]],[36,["7.984643","+7.07%"],346.41,[62.37,222.27]],[37,["8.168377","+8.30%"],354.82,[60.68,213.53]],[40,["8.246213","+4.69%"],380.06,[59.97,239.3]],[41,["8.384198","+5.10%"],388.47,[58.7,236.4]],[44,["8.684225","+5.91%"],413.71,[55.94,230.62]],[45,["8.544005","+3.17%"],422.12,[57.23,250.16]],[48,["9.196027","+8.03%"],447.35,[51.23,215.42]],[49,["9.071440","+5.90%"],455.76,[52.37,230.67]],[52,["9.580960","+7.12%"],481.0,[47.69,221.96]],[53,["9.646478","+7.51%"],489.41,[47.08,219.12]],[56,["9.985733","+8.63%"],514.65,[43.96,211.18]],[57,["10.427375","+12.55%"],523.06,[39.9,183.17]],[60,["9.861872","+3.43%"],548.29,[45.1,248.35]],[61,["10.198041","+7.50%"],556.71,[42.01,219.25]],[64,["10.770338","+10.02%"],581.94,[36.74,201.21]],[65,["10.756351","+9.21%"],590.35,[36.87,206.98]],[68,["11.008232","+8.61%"],615.59,[34.55,211.26]],[69,["11.158470","+9.58%"],624.0,[33.17,204.34]]]' data-names='["d", "over the best without symmetry"]'><svg viewBox="0 0 640 320" role="img" aria-label="d and over the best without symmetry for each n"><text x="52" y="16" class="vt">d</text><line x1="52" x2="624" y1="112.84" y2="112.84" class="vg"/><text x="46" y="116.84" class="vk" text-anchor="end">2.5</text><line x1="52" x2="624" y1="89.84" y2="89.84" class="vg"/><text x="46" y="93.84" class="vk" text-anchor="end">5</text><line x1="52" x2="624" y1="66.83" y2="66.83" class="vg"/><text x="46" y="70.83" class="vk" text-anchor="end">7.5</text><line x1="52" x2="624" y1="43.83" y2="43.83" class="vg"/><text x="46" y="47.83" class="vk" text-anchor="end">10</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,122.83 77.24,109.82 85.65,106.74 110.88,97.9 119.29,96.8 144.53,94.69 152.94,88.92 178.18,83.79 186.59,86.29 211.82,78.83 220.24,77.65 245.47,77.65 253.88,71.13 279.12,70.37 321.18,64.67 346.41,62.37 354.82,60.68 380.06,59.97 388.47,58.7 413.71,55.94 422.12,57.23 447.35,51.23 455.76,52.37 481.0,47.69 489.41,47.08 514.65,43.96 523.06,39.9 548.29,45.1 556.71,42.01 581.94,36.74 590.35,36.87 615.59,34.55 624.0,33.17"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="77.24" cy="109.82" r="4" class="vd"/><circle cx="85.65" cy="106.74" r="4" class="vd"/><circle cx="110.88" cy="97.9" r="4" class="vd"/><circle cx="119.29" cy="96.8" r="4" class="vd"/><circle cx="144.53" cy="94.69" r="4" class="vd"/><circle cx="152.94" cy="88.92" r="4" class="vd"/><circle cx="178.18" cy="83.79" r="4" class="vd"/><circle cx="186.59" cy="86.29" r="4" class="vd"/><circle cx="211.82" cy="78.83" r="4" class="vd"/><circle cx="220.24" cy="77.65" r="4" class="vd"/><circle cx="245.47" cy="77.65" r="4" class="vd"/><circle cx="253.88" cy="71.13" r="4" class="vd"/><circle cx="279.12" cy="70.37" r="4" class="vd"/><circle cx="321.18" cy="64.67" r="4" class="vd"/><circle cx="346.41" cy="62.37" r="4" class="vd"/><circle cx="354.82" cy="60.68" r="4" class="vd"/><circle cx="380.06" cy="59.97" r="4" class="vd"/><circle cx="388.47" cy="58.7" r="4" class="vd"/><circle cx="413.71" cy="55.94" r="4" class="vd"/><circle cx="422.12" cy="57.23" r="4" class="vd"/><circle cx="447.35" cy="51.23" r="4" class="vd"/><circle cx="455.76" cy="52.37" r="4" class="vd"/><circle cx="481.0" cy="47.69" r="4" class="vd"/><circle cx="489.41" cy="47.08" r="4" class="vd"/><circle cx="514.65" cy="43.96" r="4" class="vd"/><circle cx="523.06" cy="39.9" r="4" class="vd"/><circle cx="548.29" cy="45.1" r="4" class="vd"/><circle cx="556.71" cy="42.01" r="4" class="vd"/><circle cx="581.94" cy="36.74" r="4" class="vd"/><circle cx="590.35" cy="36.87" r="4" class="vd"/><circle cx="615.59" cy="34.55" r="4" class="vd"/><circle cx="624.0" cy="33.17" r="4" class="vd"/><text x="52" y="166" class="vt">over the best without symmetry</text><line x1="52" x2="624" y1="272.83" y2="272.83" class="vg"/><text x="46" y="276.83" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="254.96" y2="254.96" class="vg"/><text x="46" y="258.96000000000004" class="vk" text-anchor="end">0.025</text><line x1="52" x2="624" y1="237.09" y2="237.09" class="vg"/><text x="46" y="241.09" class="vk" text-anchor="end">0.05</text><line x1="52" x2="624" y1="219.23" y2="219.23" class="vg"/><text x="46" y="223.23" class="vk" text-anchor="end">0.075</text><line x1="52" x2="624" y1="201.36" y2="201.36" class="vg"/><text x="46" y="205.36" class="vk" text-anchor="end">0.1</text><line x1="52" x2="624" y1="183.49" y2="183.49" class="vg"/><text x="46" y="187.49" class="vk" text-anchor="end">0.125</text><line x1="52" x2="624" y1="280" y2="280" class="va"/><polyline class="vl" points="52.0,272.83 77.24,272.83 85.65,272.83 110.88,242.93 119.29,257.79 144.53,272.83 152.94,215.67 178.18,216.88 186.59,268.63 211.82,222.3 220.24,212.33 245.47,260.67 253.88,195.83 279.12,224.31 321.18,219.73 346.41,222.27 354.82,213.53 380.06,239.3 388.47,236.4 413.71,230.62 422.12,250.16 447.35,215.42 455.76,230.67 481.0,221.96 489.41,219.12 514.65,211.18 523.06,183.17 548.29,248.35 556.71,219.25 581.94,201.21 590.35,206.98 615.59,211.26 624.0,204.34"/><circle cx="52.0" cy="272.83" r="4" class="vd"/><circle cx="77.24" cy="272.83" r="4" class="vd"/><circle cx="85.65" cy="272.83" r="4" class="vd"/><circle cx="110.88" cy="242.93" r="4" class="vd"/><circle cx="119.29" cy="257.79" r="4" class="vd"/><circle cx="144.53" cy="272.83" r="4" class="vd"/><circle cx="152.94" cy="215.67" r="4" class="vd"/><circle cx="178.18" cy="216.88" r="4" class="vd"/><circle cx="186.59" cy="268.63" r="4" class="vd"/><circle cx="211.82" cy="222.3" r="4" class="vd"/><circle cx="220.24" cy="212.33" r="4" class="vd"/><circle cx="245.47" cy="260.67" r="4" class="vd"/><circle cx="253.88" cy="195.83" r="4" class="vd"/><circle cx="279.12" cy="224.31" r="4" class="vd"/><circle cx="321.18" cy="219.73" r="4" class="vd"/><circle cx="346.41" cy="222.27" r="4" class="vd"/><circle cx="354.82" cy="213.53" r="4" class="vd"/><circle cx="380.06" cy="239.3" r="4" class="vd"/><circle cx="388.47" cy="236.4" r="4" class="vd"/><circle cx="413.71" cy="230.62" r="4" class="vd"/><circle cx="422.12" cy="250.16" r="4" class="vd"/><circle cx="447.35" cy="215.42" r="4" class="vd"/><circle cx="455.76" cy="230.67" r="4" class="vd"/><circle cx="481.0" cy="221.96" r="4" class="vd"/><circle cx="489.41" cy="219.12" r="4" class="vd"/><circle cx="514.65" cy="211.18" r="4" class="vd"/><circle cx="523.06" cy="183.17" r="4" class="vd"/><circle cx="548.29" cy="248.35" r="4" class="vd"/><circle cx="556.71" cy="219.25" r="4" class="vd"/><circle cx="581.94" cy="201.21" r="4" class="vd"/><circle cx="590.35" cy="206.98" r="4" class="vd"/><circle cx="615.59" cy="211.26" r="4" class="vd"/><circle cx="624.0" cy="204.34" r="4" class="vd"/><text x="127.71" y="296" class="vk" text-anchor="middle">10</text><text x="211.82" y="296" class="vk" text-anchor="middle">20</text><text x="295.94" y="296" class="vk" text-anchor="middle">30</text><text x="380.06" y="296" class="vk" text-anchor="middle">40</text><text x="464.18" y="296" class="vk" text-anchor="middle">50</text><text x="548.29" y="296" class="vk" text-anchor="middle">60</text><text x="624" y="312" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="280"/><circle class="vh" r="6"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, d 1.414214, over the best without symmetry +0.00%"><rect x="43.06" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n4" data-i="1" aria-label="n = 4, d 2.828427, over the best without symmetry +0.00%"><rect x="68.30" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n5" data-i="2" aria-label="n = 5, d 3.162278, over the best without symmetry +0.00%"><rect x="76.71" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n8" data-i="3" aria-label="n = 8, d 4.123106, over the best without symmetry +4.18%"><rect x="101.94" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n9" data-i="4" aria-label="n = 9, d 4.242641, over the best without symmetry +2.10%"><rect x="110.35" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n12" data-i="5" aria-label="n = 12, d 4.472137, over the best without symmetry +0.00%"><rect x="135.59" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n13" data-i="6" aria-label="n = 13, d 5.099020, over the best without symmetry +8.00%"><rect x="144.00" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n16" data-i="7" aria-label="n = 16, d 5.656855, over the best without symmetry +7.83%"><rect x="169.24" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n17" data-i="8" aria-label="n = 17, d 5.385166, over the best without symmetry +0.59%"><rect x="177.65" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n20" data-i="9" aria-label="n = 20, d 6.196234, over the best without symmetry +7.07%"><rect x="202.88" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n21" data-i="10" aria-label="n = 21, d 6.324556, over the best without symmetry +8.47%"><rect x="211.30" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n24" data-i="11" aria-label="n = 24, d 6.324556, over the best without symmetry +1.70%"><rect x="236.53" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n25" data-i="12" aria-label="n = 25, d 7.033009, over the best without symmetry +10.77%"><rect x="244.94" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n28" data-i="13" aria-label="n = 28, d 7.115295, over the best without symmetry +6.79%"><rect x="270.18" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n33" data-i="14" aria-label="n = 33, d 7.735140, over the best without symmetry +7.43%"><rect x="312.24" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n36" data-i="15" aria-label="n = 36, d 7.984643, over the best without symmetry +7.07%"><rect x="337.47" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n37" data-i="16" aria-label="n = 37, d 8.168377, over the best without symmetry +8.30%"><rect x="345.88" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n40" data-i="17" aria-label="n = 40, d 8.246213, over the best without symmetry +4.69%"><rect x="371.12" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n41" data-i="18" aria-label="n = 41, d 8.384198, over the best without symmetry +5.10%"><rect x="379.53" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n44" data-i="19" aria-label="n = 44, d 8.684225, over the best without symmetry +5.91%"><rect x="404.77" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n45" data-i="20" aria-label="n = 45, d 8.544005, over the best without symmetry +3.17%"><rect x="413.18" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n48" data-i="21" aria-label="n = 48, d 9.196027, over the best without symmetry +8.03%"><rect x="438.41" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n49" data-i="22" aria-label="n = 49, d 9.071440, over the best without symmetry +5.90%"><rect x="446.82" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n52" data-i="23" aria-label="n = 52, d 9.580960, over the best without symmetry +7.12%"><rect x="472.06" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n53" data-i="24" aria-label="n = 53, d 9.646478, over the best without symmetry +7.51%"><rect x="480.47" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n56" data-i="25" aria-label="n = 56, d 9.985733, over the best without symmetry +8.63%"><rect x="505.71" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n57" data-i="26" aria-label="n = 57, d 10.427375, over the best without symmetry +12.55%"><rect x="514.12" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n60" data-i="27" aria-label="n = 60, d 9.861872, over the best without symmetry +3.43%"><rect x="539.35" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n61" data-i="28" aria-label="n = 61, d 10.198041, over the best without symmetry +7.50%"><rect x="547.77" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n64" data-i="29" aria-label="n = 64, d 10.770338, over the best without symmetry +10.02%"><rect x="573.00" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n65" data-i="30" aria-label="n = 65, d 10.756351, over the best without symmetry +9.21%"><rect x="581.41" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n68" data-i="31" aria-label="n = 68, d 11.008232, over the best without symmetry +8.61%"><rect x="606.65" y="16" width="17.88" height="268" fill="transparent"/></a><a href="#n69" data-i="32" aria-label="n = 69, d 11.158470, over the best without symmetry +9.58%"><rect x="615.06" y="16" width="17.88" height="268" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1" data-id="d4-4-1"><div data-tip="n = 1|d = 1.414214|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-1.svg?v=93ea9999" loading="lazy" width="480" height="480" alt="1 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 1</b><span>d = 1.414214</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n4" data-id="d4-4-4"><div data-tip="n = 4|d = 2.828428|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-4.svg?v=74f6c4a8" loading="lazy" width="480" height="480" alt="4 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 4</b><span>d = 2.828428</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n5" data-id="d4-4-5"><div data-tip="n = 5|d = 3.162278|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-5.svg?v=9cc4a73a" loading="lazy" width="480" height="480" alt="5 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 5</b><span>d = 3.162278</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n8" data-id="d4-4-8"><div data-tip="n = 8|d = 4.123107|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-8.svg?v=ad0903ba" loading="lazy" width="480" height="480" alt="8 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 8</b><span>d = 4.123107</span><span>+4.18% over free</span></figcaption></figure>
+<figure id="n9" data-id="d4-4-9"><div data-tip="n = 9|d = 4.242642|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-9.svg?v=9efb95c0" loading="lazy" width="480" height="480" alt="9 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 9</b><span>d = 4.242642</span><span>+2.10% over free</span></figcaption></figure>
+<figure id="n12" data-id="d4-4-12"><div data-tip="n = 12|d = 4.472137|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-12.svg?v=a4c5157b" loading="lazy" width="480" height="480" alt="12 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 12</b><span>d = 4.472137</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n13" data-id="d4-4-13"><div data-tip="n = 13|d = 5.099021|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-13.svg?v=a791c94c" loading="lazy" width="480" height="480" alt="13 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 13</b><span>d = 5.099021</span><span>+8.00% over free</span></figcaption></figure>
+<figure id="n16" data-id="d4-4-16"><div data-tip="n = 16|d = 5.656856|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-16.svg?v=ed483eeb" loading="lazy" width="480" height="480" alt="16 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 16</b><span>d = 5.656856</span><span>+7.83% over free</span></figcaption></figure>
+<figure id="n17" data-id="d4-4-17"><div data-tip="n = 17|d = 5.385166|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-17.svg?v=a2cda437" loading="lazy" width="480" height="480" alt="17 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 17</b><span>d = 5.385166</span><span>+0.59% over free</span></figcaption></figure>
+<figure id="n20" data-id="d4-4-20"><div data-tip="n = 20|d = 6.196234|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-20.svg?v=f4fd7ff3" loading="lazy" width="480" height="480" alt="20 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 20</b><span>d = 6.196234</span><span>+7.07% over free</span></figcaption></figure>
+<figure id="n21" data-id="d4-4-21"><div data-tip="n = 21|d = 6.324557|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-21.svg?v=4939b664" loading="lazy" width="480" height="480" alt="21 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 21</b><span>d = 6.324557</span><span>+8.47% over free</span></figcaption></figure>
+<figure id="n24" data-id="d4-4-24"><div data-tip="n = 24|d = 6.324557|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-24.svg?v=9f9e71c3" loading="lazy" width="480" height="480" alt="24 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 24</b><span>d = 6.324557</span><span>+1.70% over free</span></figcaption></figure>
+<figure id="n25" data-id="d4-4-25"><div data-tip="n = 25|d = 7.033009|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-25.svg?v=b1147c80" loading="lazy" width="480" height="480" alt="25 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 25</b><span>d = 7.033009</span><span>+10.77% over free</span></figcaption></figure>
+<figure id="n28" data-id="d4-4-28"><div data-tip="n = 28|d = 7.115296|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-28.svg?v=8cc46013" loading="lazy" width="480" height="480" alt="28 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 28</b><span>d = 7.115296</span><span>+6.79% over free</span></figcaption></figure>
+<figure id="n33" data-id="d4-4-33"><div data-tip="n = 33|d = 7.735140|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-33.svg?v=3744dca0" loading="lazy" width="480" height="480" alt="33 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 33</b><span>d = 7.735140</span><span>+7.43% over free</span></figcaption></figure>
+<figure id="n36" data-id="d4-4-36"><div data-tip="n = 36|d = 7.984644|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-36.svg?v=2969586d" loading="lazy" width="480" height="480" alt="36 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 36</b><span>d = 7.984644</span><span>+7.07% over free</span></figcaption></figure>
+<figure id="n37" data-id="d4-4-37"><div data-tip="n = 37|d = 8.168377|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-37.svg?v=b76f7ecc" loading="lazy" width="480" height="480" alt="37 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 37</b><span>d = 8.168377</span><span>+8.30% over free</span></figcaption></figure>
+<figure id="n40" data-id="d4-4-40"><div data-tip="n = 40|d = 8.246213|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-40.svg?v=81588760" loading="lazy" width="480" height="480" alt="40 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 40</b><span>d = 8.246213</span><span>+4.69% over free</span></figcaption></figure>
+<figure id="n41" data-id="d4-4-41"><div data-tip="n = 41|d = 8.384199|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-41.svg?v=a0607cf0" loading="lazy" width="480" height="480" alt="41 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 41</b><span>d = 8.384199</span><span>+5.10% over free</span></figcaption></figure>
+<figure id="n44" data-id="d4-4-44"><div data-tip="n = 44|d = 8.684226|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-44.svg?v=abf836c6" loading="lazy" width="480" height="480" alt="44 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 44</b><span>d = 8.684226</span><span>+5.91% over free</span></figcaption></figure>
+<figure id="n45" data-id="d4-4-45"><div data-tip="n = 45|d = 8.544006|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-45.svg?v=15a5dd28" loading="lazy" width="480" height="480" alt="45 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 45</b><span>d = 8.544006</span><span>+3.17% over free</span></figcaption></figure>
+<figure id="n48" data-id="d4-4-48"><div data-tip="n = 48|d = 9.196027|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-48.svg?v=c35c969b" loading="lazy" width="480" height="480" alt="48 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 48</b><span>d = 9.196027</span><span>+8.03% over free</span></figcaption></figure>
+<figure id="n49" data-id="d4-4-49"><div data-tip="n = 49|d = 9.071440|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-49.svg?v=a9fcc27f" loading="lazy" width="480" height="480" alt="49 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 49</b><span>d = 9.071440</span><span>+5.90% over free</span></figcaption></figure>
+<figure id="n52" data-id="d4-4-52"><div data-tip="n = 52|d = 9.580961|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-52.svg?v=86284dee" loading="lazy" width="480" height="480" alt="52 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 52</b><span>d = 9.580961</span><span>+7.12% over free</span></figcaption></figure>
+<figure id="n53" data-id="d4-4-53"><div data-tip="n = 53|d = 9.646479|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-53.svg?v=000338a9" loading="lazy" width="480" height="480" alt="53 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 53</b><span>d = 9.646479</span><span>+7.51% over free</span></figcaption></figure>
+<figure id="n56" data-id="d4-4-56"><div data-tip="n = 56|d = 9.985734|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-56.svg?v=30d2a4ea" loading="lazy" width="480" height="480" alt="56 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 56</b><span>d = 9.985734</span><span>+8.63% over free</span></figcaption></figure>
+<figure id="n57" data-id="d4-4-57"><div data-tip="n = 57|d = 10.427376|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-57.svg?v=2bf91762" loading="lazy" width="480" height="480" alt="57 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 57</b><span>d = 10.427376</span><span>+12.55% over free</span></figcaption></figure>
+<figure id="n60" data-id="d4-4-60"><div data-tip="n = 60|d = 9.861872|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-60.svg?v=7868a044" loading="lazy" width="480" height="480" alt="60 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 60</b><span>d = 9.861872</span><span>+3.43% over free</span></figcaption></figure>
+<figure id="n61" data-id="d4-4-61"><div data-tip="n = 61|d = 10.198041|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-61.svg?v=3cf21439" loading="lazy" width="480" height="480" alt="61 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 61</b><span>d = 10.198041</span><span>+7.50% over free</span></figcaption></figure>
+<figure id="n64" data-id="d4-4-64"><div data-tip="n = 64|d = 10.770339|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-64.svg?v=6b177eb8" loading="lazy" width="480" height="480" alt="64 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 64</b><span>d = 10.770339</span><span>+10.02% over free</span></figcaption></figure>
+<figure id="n65" data-id="d4-4-65"><div data-tip="n = 65|d = 10.756351|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-65.svg?v=31587c33" loading="lazy" width="480" height="480" alt="65 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 65</b><span>d = 10.756351</span><span>+9.21% over free</span></figcaption></figure>
+<figure id="n68" data-id="d4-4-68"><div data-tip="n = 68|d = 11.008232|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-68.svg?v=ccda171a" loading="lazy" width="480" height="480" alt="68 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 68</b><span>d = 11.008232</span><span>+8.61% over free</span></figcaption></figure>
+<figure id="n69" data-id="d4-4-69"><div data-tip="n = 69|d = 11.158470|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/d4-squares-69.svg?v=596a9a59" loading="lazy" width="480" height="480" alt="69 squares in a circle with 4 mirror lines"></div><figcaption><b>n = 69</b><span>d = 11.158470</span><span>+9.58% over free</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/symmetric/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/d4-squares.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

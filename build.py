@@ -772,7 +772,8 @@ def surface_category(surf):
 
 
 # ---------- symmetric: n regular N-gons of side 1 in the smallest circle, forced to have a mirror or k-fold rotation ----------
-SYM_WORDS = {"m": ("Mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"with {k}-fold rotation") for k in range(2, 7)}}
+SYM_WORDS = {"m": ("Mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"with {k}-fold rotation") for k in range(2, 7)},
+             **{f"d{k}": (f"{k} mirrors", f"with {k} mirror lines") for k in range(2, 7)}}  # dihedral: k-fold rotation and k mirrors
 
 
 def free_circle(N, n):
@@ -793,7 +794,8 @@ def draw_symmetric(rec, px=480):
     s, T = view(S * 1.04, px)
     sw = stroke(s)
     k = 1 if rec["sym"] == "m" else int(rec["sym"][1:])
-    ends = ([((0, -S), (0, S))] if rec["sym"] == "m" else
+    line = lambda a: ((-S * math.cos(a), -S * math.sin(a)), (S * math.cos(a), S * math.sin(a)))
+    ends = ([((0, -S), (0, S))] if rec["sym"] == "m" else [line(math.pi / 2 + math.pi * j / k) for j in range(k)] if rec["sym"][0] == "d" else
             [((0, 0), (S * math.cos(math.pi / 2 + 2 * math.pi * j / k), S * math.sin(math.pi / 2 + 2 * math.pi * j / k))) for j in range(k)])
     axes = "".join(f'<line x1="{T(*a)[0]}" y1="{T(*a)[1]}" x2="{T(*b)[0]}" y2="{T(*b)[1]}"/>' for a, b in ends)
     c = round(px / 2, 2)

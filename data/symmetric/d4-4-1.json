@@ -1,0 +1,1 @@
+{"problem": "d4 symmetric, 1 regular 4-gons in a circle", "sym": "d4", "N": 4, "n": 1, "pieces": [[4, 0.0, 0.0, 0.0]], "lines": [], "container": {"shape": "circle", "size": 0.7071068811865475}, "score": 1.414213762373095, "free": null, "holder": "Jonathan Gunawan", "date": "2026-12-19", "verified": true}
