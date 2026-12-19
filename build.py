@@ -812,7 +812,7 @@ def symmetric_category():
                                    "short": SHAPE[N].capitalize(), "group": group, "shape": SHAPE[N], "words": words,
                                    "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 24), -r["n"]))})  # n nearest 24: 5-fold has no 24
     return {
-        "key": "symmetric", "title": "Symmetric packings in a circle",
+        "key": "symmetric", "title": "Symmetric packings in a circle", "cover": "symmetric/c5-triangles",  # the category card shows this page's thumbnail
         "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
         "pages": pages, "draw": draw_symmetric, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "d",
@@ -1701,7 +1701,7 @@ def build():
                 page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", category_page(cat, pg, ver, dates), image=f"{cat['key']}/{thumb}", nav=nav))
             if NEW:
                 loop = loop_svg(cat, pg)
-                if cat["key"] not in info: info[cat["key"]] = [cat, groups, f"{cat['key']}/{thumb}", f"{cat['key']}/{loop}"]
+                if cat["key"] not in info or pg["slug"] == cat.get("cover"): info[cat["key"]] = [cat, groups, f"{cat['key']}/{thumb}", f"{cat['key']}/{loop}"]
                 groups.setdefault(pg.get("group", ""), []).append(page_card(cat, pg, thumb, loop, dates)); continue
             groups.setdefault(pg.get("group", ""), []).append(card(
                 f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', pg["title"], ",".join(f"{cat['key']}/{v}" for v in ver.values()),
