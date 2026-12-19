@@ -6499,8 +6499,8 @@
    {
     "page": "klein/pentagons",
     "n": 10,
-    "density": 0.823172,
-    "median": 0.86801
+    "density": 0.826532,
+    "median": 0.868693
    },
    {
     "page": "klein/pentagons",
@@ -7379,13 +7379,19 @@
     "page": "cylinder/pentagons",
     "n": 26,
     "density": 0.756517,
-    "median": 0.766835
+    "median": 0.775794
    },
    {
     "page": "cylinder/pentagons",
     "n": 29,
     "density": 0.746195,
-    "median": 0.770347
+    "median": 0.776063
+   },
+   {
+    "page": "cylinder/pentagons",
+    "n": 30,
+    "density": 0.766619,
+    "median": 0.786561
    },
    {
     "page": "cylinder/pentagons",
@@ -7523,19 +7529,13 @@
     "page": "cylinder/hexagons",
     "n": 31,
     "density": 0.792451,
-    "median": 0.810855
+    "median": 0.820546
    },
    {
     "page": "cylinder/hexagons",
     "n": 32,
     "density": 0.789955,
-    "median": 0.805885
-   },
-   {
-    "page": "cylinder/hexagons",
-    "n": 33,
-    "density": 0.793857,
-    "median": 0.805182
+    "median": 0.825561
    },
    {
     "page": "cylinder/hexagons",
@@ -7769,13 +7769,13 @@
     "page": "cylinder/octagons",
     "n": 30,
     "density": 0.743631,
-    "median": 0.751914
+    "median": 0.766762
    },
    {
     "page": "cylinder/octagons",
-    "n": 32,
-    "density": 0.732816,
-    "median": 0.756183
+    "n": 33,
+    "density": 0.754616,
+    "median": 0.765153
    },
    {
     "page": "cylinder/octagons",
@@ -8204,19 +8204,13 @@
     "page": "mobius/pentagons",
     "n": 11,
     "density": 0.773535,
-    "median": 0.803964
-   },
-   {
-    "page": "mobius/pentagons",
-    "n": 13,
-    "density": 0.787065,
-    "median": 0.802987
+    "median": 0.812914
    },
    {
     "page": "mobius/pentagons",
     "n": 15,
-    "density": 0.774579,
-    "median": 0.79199
+    "density": 0.779789,
+    "median": 0.80094
    },
    {
     "page": "mobius/pentagons",
@@ -8233,14 +8227,14 @@
    {
     "page": "mobius/pentagons",
     "n": 21,
-    "density": 0.778601,
-    "median": 0.802309
+    "density": 0.790177,
+    "median": 0.812345
    },
    {
     "page": "mobius/pentagons",
-    "n": 22,
-    "density": 0.790439,
-    "median": 0.808643
+    "n": 24,
+    "density": 0.803695,
+    "median": 0.812345
    },
    {
     "page": "mobius/pentagons",
