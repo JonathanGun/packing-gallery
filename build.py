@@ -623,6 +623,44 @@ def flowers_category():
     }
 
 
+# ---------- twin: n regular k-gons of side 1 around two touching circles of radius r, each touching one ----------
+def twin_reach(r): return max([2 * r["r"]] + [math.hypot(a, b) for _, x, y, t in r["pieces"] for a, b in piece(r["k"], x, y, t)])
+
+
+def draw_twin(rec, px=480):
+    """SVG of one packing: the two circles (a dot when r = 0) and the pieces round them."""
+    k, r = rec["k"], rec["r"]
+    s, T = view(twin_reach(rec) * 1.04, px)
+    sw = stroke(s)
+    polys = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for _, x, y, t in rec["pieces"])
+    hubs = ("".join(f'<circle cx="{T(c, 0)[0]}" cy="{T(c, 0)[1]}" r="{round(r * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>' for c in (-r, r))
+            if r > 0 else f'<circle cx="{round(px / 2, 2)}" cy="{round(px / 2, 2)}" r="{1.6 * sw:.2f}" fill="#222"/>')
+    under, over = walls(hubs)
+    return frame(px, under + pieces_g(sw, polys) + over)
+
+
+def twin_category():
+    pages = [{"slug": f"twin/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around two circles", "short": SHAPE[k].capitalize(),
+              "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], FLOWER_THUMB)} for k, recs in per_k("twin", "twin-{k}-*.json")]
+    return {
+        "key": "twin", "title": "Polygons around two circles", "draft": True,
+        "blurb": "Equal polygons of side 1, each touching one of two equal circles that touch each other. The smallest circles win.",
+        "pages": pages, "draw": draw_twin, "num": lambda r: r["n"],
+        "value": lambda r: r["score"], "vname": lambda r: "r",
+        "density": lambda r: r["n"] * piece_area(r["k"]) / (math.pi * twin_reach(r) ** 2),  # in the circle about the touching point that holds everything
+        "chart": [("value", lambda recs: [([records_flower(r) for r in recs], "one circle")]), ("density", None)],
+        "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} around two circles',
+        "desc": lambda pg: f"Smallest known pair of touching circles that n {pg['shape']} of side 1 each touch from outside.",
+        "lede": lambda pg: f"My smallest pairs of touching circles that n {pg['shape']} of side 1 each touch from outside. The dashed line is the best radius for one circle.",
+    }
+
+
+def records_flower(r):
+    """The flower record's radius for the same k and n (one circle), or the twin's own when there is none."""
+    f = ROOT / "data" / "flowers" / f"flower-{r['k']}-{r['n']}.json"
+    return json.loads(f.read_text())["score"] if f.exists() else r["score"]
+
+
 # ---------- ring: n regular k-gons of side 1 in the annulus of least area, both radii free ----------
 def draw_ring(rec, px=480):
     """SVG of one ring: the annulus shaded between its circles (a disk when r = 0) and the pieces in it."""
@@ -1190,7 +1228,7 @@ def curved_category(reuleaux=False):
 
 
 CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
-              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, ring_category, mixed_category,
+              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, twin_category, ring_category, mixed_category,
               lambda: surface_category("klein"), lambda: surface_category("cylinder"), lambda: surface_category("mobius"), symmetric_category]
 
 
@@ -1207,8 +1245,8 @@ GROUPS = [  # slug, title, one line, category keys in order, upcoming categories
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
     ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup"],
      [("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6))]),
-    ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "ring"],
-     [("Around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
+    ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "twin", "ring"],
+     [("Polygons around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
 ]
 RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup"}  # category titles on the grouped site
 LOOP_FRAMES, LOOP_PX, LOOP_KB = 8, 200, 60
