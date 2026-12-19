@@ -71,6 +71,23 @@
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -149,26 +166,26 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><div data-tip="n = 1|area = 4π(2cos(π/7) + 4cos(2π/7) + 5)²sin(π/7)²/49 ≈ 4.171989|density 0.8710|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-1.svg?v=e81bd7c2" loading="lazy" width="480" height="480" alt="1 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = 4π(2cos(π/7) + 4cos(2π/7) + 5)²sin(π/7)²/49 ≈ 4.171989</span><span>r = 0.0000, R = 1.1524</span></figcaption></figure>
-<figure id="n2"><div data-tip="n = 2|area = 15.076244|density 0.4821|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-2.svg?v=8b8d990c" loading="lazy" width="480" height="480" alt="2 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 15.076244</span><span>r = 0.0000, R = 2.1906</span></figcaption></figure>
-<figure id="n3"><div data-tip="n = 3|area = 17.049368|density 0.6394|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-3.svg?v=25cecc35" loading="lazy" width="480" height="480" alt="3 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = 17.049368</span><span>r = 0.0863, R = 2.3312</span></figcaption></figure>
-<figure id="n4"><div data-tip="n = 4|area = 21.348890|density 0.6809|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-4.svg?v=c370f1d7" loading="lazy" width="480" height="480" alt="4 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 21.348890</span><span>r = 0.3987, R = 2.6371</span></figcaption></figure>
-<figure id="n5"><div data-tip="n = 5|area = 25.556322|density 0.7110|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-5.svg?v=42a56194" loading="lazy" width="480" height="480" alt="5 heptagons in a ring"></div><figcaption><b>n = 5</b><span>area = 25.556322</span><span>r = 0.7518, R = 2.9496</span></figcaption></figure>
-<figure id="n6"><div data-tip="n = 6|area = 30.279761|density 0.7201|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-6.svg?v=c7855c8a" loading="lazy" width="480" height="480" alt="6 heptagons in a ring"></div><figcaption><b>n = 6</b><span>area = 30.279761</span><span>r = 1.0475, R = 3.2765</span></figcaption></figure>
-<figure id="n7"><div data-tip="n = 7|area = 34.204145|density 0.7437|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-7.svg?v=d84d3a12" loading="lazy" width="480" height="480" alt="7 heptagons in a ring"></div><figcaption><b>n = 7</b><span>area = 34.204145</span><span>r = 0.0000, R = 3.2996</span></figcaption></figure>
-<figure id="n8"><div data-tip="n = 8|area = 39.510270|density 0.7358|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-8.svg?v=59f0ba3a" loading="lazy" width="480" height="480" alt="8 heptagons in a ring"></div><figcaption><b>n = 8</b><span>area = 39.510270</span><span>r = 1.7181, R = 3.9406</span></figcaption></figure>
-<figure id="n9"><div data-tip="n = 9|area = 43.961399|density 0.7440|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-9.svg?v=dff3f9c5" loading="lazy" width="480" height="480" alt="9 heptagons in a ring"></div><figcaption><b>n = 9</b><span>area = 43.961399</span><span>r = 2.0415, R = 4.2616</span></figcaption></figure>
-<figure id="n10"><div data-tip="n = 10|area = 48.056328|density 0.7562|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-10.svg?v=2f5c0310" loading="lazy" width="480" height="480" alt="10 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 10</b><span>area = 48.056328</span><span>r = 2.3390, R = 4.5572</span></figcaption></figure>
-<figure id="n11"><div data-tip="n = 11|area = 52.123945|density 0.7669|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-11.svg?v=6bf36bf4" loading="lazy" width="480" height="480" alt="11 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 11</b><span>area = 52.123945</span><span>r = 2.6345, R = 4.8510</span></figcaption></figure>
-<figure id="n12"><div data-tip="n = 12|area = 56.171222|density 0.7763|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-12.svg?v=4f15b306" loading="lazy" width="480" height="480" alt="12 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 12</b><span>area = 56.171222</span><span>r = 2.9286, R = 5.1436</span></figcaption></figure>
-<figure id="n13"><div data-tip="n = 13|area = 60.202938|density 0.7847|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-13.svg?v=18a51c7e" loading="lazy" width="480" height="480" alt="13 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 13</b><span>area = 60.202938</span><span>r = 3.2215, R = 5.4352</span></figcaption></figure>
-<figure id="n14"><div data-tip="n = 14|area = 64.222476|density 0.7922|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-14.svg?v=6f337738" loading="lazy" width="480" height="480" alt="14 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 14</b><span>area = 64.222476</span><span>r = 3.5135, R = 5.7260</span></figcaption></figure>
-<figure id="n15"><div data-tip="n = 15|area = 69.222652|density 0.7874|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-15.svg?v=9fd4eead" loading="lazy" width="480" height="480" alt="15 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 15</b><span>area = 69.222652</span><span>r = 3.8768, R = 6.0880</span></figcaption></figure>
-<figure id="n16"><div data-tip="n = 16|area = 74.213016|density 0.7835|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-16.svg?v=4cd291dd" loading="lazy" width="480" height="480" alt="16 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 16</b><span>area = 74.213016</span><span>r = 4.2394, R = 6.4494</span></figcaption></figure>
-<figure id="n17"><div data-tip="n = 17|area = 79.195317|density 0.7801|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-17.svg?v=f386d81a" loading="lazy" width="480" height="480" alt="17 heptagons in a ring"></div><figcaption><b>n = 17</b><span>area = 79.195317</span><span>r = 4.6013, R = 6.8104</span></figcaption></figure>
-<figure id="n18"><div data-tip="n = 18|area = 84.170912|density 0.7771|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-18.svg?v=7caced6d" loading="lazy" width="480" height="480" alt="18 heptagons in a ring"></div><figcaption><b>n = 18</b><span>area = 84.170912</span><span>r = 4.9628, R = 7.1709</span></figcaption></figure>
-<figure id="n19"><div data-tip="n = 19|area = 86.476340|density 0.7984|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-19.svg?v=1a237747" loading="lazy" width="480" height="480" alt="19 heptagons in a ring"></div><figcaption><b>n = 19</b><span>area = 86.476340</span><span>r = 0.0000, R = 5.2465</span></figcaption></figure>
-<figure id="n20"><div data-tip="n = 20|area = 92.806393|density 0.7831|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-20.svg?v=c2f85a46" loading="lazy" width="480" height="480" alt="20 heptagons in a ring"></div><figcaption><b>n = 20</b><span>area = 92.806393</span><span>r = 0.0000, R = 5.4352</span></figcaption></figure>
+<figure id="n1" data-id="ring-7-1"><div data-tip="n = 1|area = 4π(2cos(π/7) + 4cos(2π/7) + 5)²sin(π/7)²/49 ≈ 4.171989|density 0.8710|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-1.svg?v=e81bd7c2" loading="lazy" width="480" height="480" alt="1 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = 4π(2cos(π/7) + 4cos(2π/7) + 5)²sin(π/7)²/49 ≈ 4.171989</span><span>r = 0.0000, R = 1.1524</span></figcaption></figure>
+<figure id="n2" data-id="ring-7-2"><div data-tip="n = 2|area = 15.076244|density 0.4821|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-2.svg?v=8b8d990c" loading="lazy" width="480" height="480" alt="2 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 15.076244</span><span>r = 0.0000, R = 2.1906</span></figcaption></figure>
+<figure id="n3" data-id="ring-7-3"><div data-tip="n = 3|area = 17.049368|density 0.6394|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-3.svg?v=25cecc35" loading="lazy" width="480" height="480" alt="3 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = 17.049368</span><span>r = 0.0863, R = 2.3312</span></figcaption></figure>
+<figure id="n4" data-id="ring-7-4"><div data-tip="n = 4|area = 21.348890|density 0.6809|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-4.svg?v=c370f1d7" loading="lazy" width="480" height="480" alt="4 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 21.348890</span><span>r = 0.3987, R = 2.6371</span></figcaption></figure>
+<figure id="n5" data-id="ring-7-5"><div data-tip="n = 5|area = 25.556322|density 0.7110|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-5.svg?v=42a56194" loading="lazy" width="480" height="480" alt="5 heptagons in a ring"></div><figcaption><b>n = 5</b><span>area = 25.556322</span><span>r = 0.7518, R = 2.9496</span></figcaption></figure>
+<figure id="n6" data-id="ring-7-6"><div data-tip="n = 6|area = 30.279761|density 0.7201|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-6.svg?v=c7855c8a" loading="lazy" width="480" height="480" alt="6 heptagons in a ring"></div><figcaption><b>n = 6</b><span>area = 30.279761</span><span>r = 1.0475, R = 3.2765</span></figcaption></figure>
+<figure id="n7" data-id="ring-7-7"><div data-tip="n = 7|area = 34.204145|density 0.7437|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-7.svg?v=d84d3a12" loading="lazy" width="480" height="480" alt="7 heptagons in a ring"></div><figcaption><b>n = 7</b><span>area = 34.204145</span><span>r = 0.0000, R = 3.2996</span></figcaption></figure>
+<figure id="n8" data-id="ring-7-8"><div data-tip="n = 8|area = 39.510270|density 0.7358|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-8.svg?v=59f0ba3a" loading="lazy" width="480" height="480" alt="8 heptagons in a ring"></div><figcaption><b>n = 8</b><span>area = 39.510270</span><span>r = 1.7181, R = 3.9406</span></figcaption></figure>
+<figure id="n9" data-id="ring-7-9"><div data-tip="n = 9|area = 43.961399|density 0.7440|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-9.svg?v=dff3f9c5" loading="lazy" width="480" height="480" alt="9 heptagons in a ring"></div><figcaption><b>n = 9</b><span>area = 43.961399</span><span>r = 2.0415, R = 4.2616</span></figcaption></figure>
+<figure id="n10" data-id="ring-7-10"><div data-tip="n = 10|area = 48.056328|density 0.7562|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-10.svg?v=2f5c0310" loading="lazy" width="480" height="480" alt="10 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 10</b><span>area = 48.056328</span><span>r = 2.3390, R = 4.5572</span></figcaption></figure>
+<figure id="n11" data-id="ring-7-11"><div data-tip="n = 11|area = 52.123945|density 0.7669|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-11.svg?v=6bf36bf4" loading="lazy" width="480" height="480" alt="11 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 11</b><span>area = 52.123945</span><span>r = 2.6345, R = 4.8510</span></figcaption></figure>
+<figure id="n12" data-id="ring-7-12"><div data-tip="n = 12|area = 56.171222|density 0.7763|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-12.svg?v=4f15b306" loading="lazy" width="480" height="480" alt="12 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 12</b><span>area = 56.171222</span><span>r = 2.9286, R = 5.1436</span></figcaption></figure>
+<figure id="n13" data-id="ring-7-13"><div data-tip="n = 13|area = 60.202938|density 0.7847|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-13.svg?v=18a51c7e" loading="lazy" width="480" height="480" alt="13 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 13</b><span>area = 60.202938</span><span>r = 3.2215, R = 5.4352</span></figcaption></figure>
+<figure id="n14" data-id="ring-7-14"><div data-tip="n = 14|area = 64.222476|density 0.7922|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-14.svg?v=6f337738" loading="lazy" width="480" height="480" alt="14 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 14</b><span>area = 64.222476</span><span>r = 3.5135, R = 5.7260</span></figcaption></figure>
+<figure id="n15" data-id="ring-7-15"><div data-tip="n = 15|area = 69.222652|density 0.7874|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-15.svg?v=9fd4eead" loading="lazy" width="480" height="480" alt="15 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 15</b><span>area = 69.222652</span><span>r = 3.8768, R = 6.0880</span></figcaption></figure>
+<figure id="n16" data-id="ring-7-16"><div data-tip="n = 16|area = 74.213016|density 0.7835|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-16.svg?v=4cd291dd" loading="lazy" width="480" height="480" alt="16 heptagons in a ring"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 16</b><span>area = 74.213016</span><span>r = 4.2394, R = 6.4494</span></figcaption></figure>
+<figure id="n17" data-id="ring-7-17"><div data-tip="n = 17|area = 79.195317|density 0.7801|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-17.svg?v=f386d81a" loading="lazy" width="480" height="480" alt="17 heptagons in a ring"></div><figcaption><b>n = 17</b><span>area = 79.195317</span><span>r = 4.6013, R = 6.8104</span></figcaption></figure>
+<figure id="n18" data-id="ring-7-18"><div data-tip="n = 18|area = 84.170912|density 0.7771|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-18.svg?v=7caced6d" loading="lazy" width="480" height="480" alt="18 heptagons in a ring"></div><figcaption><b>n = 18</b><span>area = 84.170912</span><span>r = 4.9628, R = 7.1709</span></figcaption></figure>
+<figure id="n19" data-id="ring-7-19"><div data-tip="n = 19|area = 86.476340|density 0.7984|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-19.svg?v=1a237747" loading="lazy" width="480" height="480" alt="19 heptagons in a ring"></div><figcaption><b>n = 19</b><span>area = 86.476340</span><span>r = 0.0000, R = 5.2465</span></figcaption></figure>
+<figure id="n20" data-id="ring-7-20"><div data-tip="n = 20|area = 92.806393|density 0.7831|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/heptagons-20.svg?v=c2f85a46" loading="lazy" width="480" height="480" alt="20 heptagons in a ring"></div><figcaption><b>n = 20</b><span>area = 92.806393</span><span>r = 0.0000, R = 5.4352</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/ring/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/ring">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
@@ -200,6 +217,59 @@
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/ring/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/ring/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/ring/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/heptagons.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
   })();
   </script>
 

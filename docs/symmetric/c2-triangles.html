@@ -71,6 +71,23 @@
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -148,31 +165,31 @@
   });
   </script>
   <div class="grid big">
-<figure id="n2"><div data-tip="n = 2|d = √3 ≈ 1.732051|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-2.svg?v=1d03d808" loading="lazy" width="480" height="480" alt="2 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 2</b><span>d = √3 ≈ 1.732051</span><span>+0.00% over free</span></figcaption></figure>
-<figure id="n4"><div data-tip="n = 4|d = 2|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-4.svg?v=0e688992" loading="lazy" width="480" height="480" alt="4 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 4</b><span>d = 2</span><span>+1.98% over free</span></figcaption></figure>
-<figure id="n6"><div data-tip="n = 6|d = 2|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-6.svg?v=d657d97b" loading="lazy" width="480" height="480" alt="6 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 6</b><span>d = 2</span><span>-0.00% over free</span></figcaption></figure>
-<figure id="n8"><div data-tip="n = 8|d = 2.783883|best known|Jonathan Gunawan, 2026-12-20" tabindex="0"><img src="img/c2-triangles-8.svg?v=14b1bc85" loading="lazy" width="480" height="480" alt="8 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 8</b><span>d = 2.783883</span><span>+10.18% over free</span></figcaption></figure>
-<figure id="n10"><div data-tip="n = 10|d = 2.783883|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-10.svg?v=345d62a7" loading="lazy" width="480" height="480" alt="10 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 10</b><span>d = 2.783883</span><span>+0.52% over free</span></figcaption></figure>
-<figure id="n12"><div data-tip="n = 12|d = 3.134109|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-12.svg?v=b40ad574" loading="lazy" width="480" height="480" alt="12 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 12</b><span>d = 3.134109</span><span>+3.98% over free</span></figcaption></figure>
-<figure id="n14"><div data-tip="n = 14|d = 3.232650|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-14.svg?v=0f863352" loading="lazy" width="480" height="480" alt="14 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 14</b><span>d = 3.232650</span><span>+0.74% over free</span></figcaption></figure>
-<figure id="n16"><div data-tip="n = 16|d = 3.404508|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-16.svg?v=eef3b4b3" loading="lazy" width="480" height="480" alt="16 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 16</b><span>d = 3.404508</span><span>+0.88% over free</span></figcaption></figure>
-<figure id="n18"><div data-tip="n = 18|d = 3.605553|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-18.svg?v=0b76c7da" loading="lazy" width="480" height="480" alt="18 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 18</b><span>d = 3.605553</span><span>+0.06% over free</span></figcaption></figure>
-<figure id="n20"><div data-tip="n = 20|d = 3.804310|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-20.svg?v=58852a55" loading="lazy" width="480" height="480" alt="20 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 20</b><span>d = 3.804310</span><span>+1.48% over free</span></figcaption></figure>
-<figure id="n22"><div data-tip="n = 22|d = 3.962073|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-22.svg?v=db6e1a15" loading="lazy" width="480" height="480" alt="22 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 22</b><span>d = 3.962073</span><span>+1.91% over free</span></figcaption></figure>
-<figure id="n24"><div data-tip="n = 24|d = 4|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-24.svg?v=868c37a3" loading="lazy" width="480" height="480" alt="24 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 24</b><span>d = 4</span><span>-0.00% over free</span></figcaption></figure>
-<figure id="n26"><div data-tip="n = 26|d = 4.520571|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-26.svg?v=8a1e7633" loading="lazy" width="480" height="480" alt="26 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 26</b><span>d = 4.520571</span><span>+7.29% over free</span></figcaption></figure>
-<figure id="n28"><div data-tip="n = 28|d = 4.615313|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-28.svg?v=1046a22a" loading="lazy" width="480" height="480" alt="28 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 28</b><span>d = 4.615313</span><span>+5.47% over free</span></figcaption></figure>
-<figure id="n30"><div data-tip="n = 30|d = 4.615313|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-30.svg?v=bd275999" loading="lazy" width="480" height="480" alt="30 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 30</b><span>d = 4.615313</span><span>+2.51% over free</span></figcaption></figure>
-<figure id="n32"><div data-tip="n = 32|d = 4.683245|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-32.svg?v=026162ec" loading="lazy" width="480" height="480" alt="32 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 32</b><span>d = 4.683245</span><span>+1.24% over free</span></figcaption></figure>
-<figure id="n34"><div data-tip="n = 34|d = 4.832777|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-34.svg?v=991d74be" loading="lazy" width="480" height="480" alt="34 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 34</b><span>d = 4.832777</span><span>+1.74% over free</span></figcaption></figure>
-<figure id="n36"><div data-tip="n = 36|d = 5.017577|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-36.svg?v=a994ace7" loading="lazy" width="480" height="480" alt="36 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 36</b><span>d = 5.017577</span><span>+2.83% over free</span></figcaption></figure>
-<figure id="n38"><div data-tip="n = 38|d = 5.063180|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-38.svg?v=bf6ca0c3" loading="lazy" width="480" height="480" alt="38 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 38</b><span>d = 5.063180</span><span>+1.67% over free</span></figcaption></figure>
-<figure id="n40"><div data-tip="n = 40|d = 5.231916|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-40.svg?v=a1c441ea" loading="lazy" width="480" height="480" alt="40 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 40</b><span>d = 5.231916</span><span>+2.32% over free</span></figcaption></figure>
-<figure id="n42"><div data-tip="n = 42|d = 5.396826|best known|Jonathan Gunawan, 2026-12-20" tabindex="0"><img src="img/c2-triangles-42.svg?v=a6a315ba" loading="lazy" width="480" height="480" alt="42 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 42</b><span>d = 5.396826</span><span>+3.34% over free</span></figcaption></figure>
-<figure id="n44"><div data-tip="n = 44|d = 5.396826|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-44.svg?v=229ee1c0" loading="lazy" width="480" height="480" alt="44 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 44</b><span>d = 5.396826</span><span>+1.21% over free</span></figcaption></figure>
-<figure id="n46"><div data-tip="n = 46|d = 5.449590|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-46.svg?v=8e6a709c" loading="lazy" width="480" height="480" alt="46 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 46</b><span>d = 5.449590</span><span>+0.01% over free</span></figcaption></figure>
-<figure id="n48"><div data-tip="n = 48|d = 5.551440|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-48.svg?v=19a7af9d" loading="lazy" width="480" height="480" alt="48 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 48</b><span>d = 5.551440</span><span>+0.05% over free</span></figcaption></figure>
-<figure id="n50"><div data-tip="n = 50|d = 5.895414|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-50.svg?v=5f646ffb" loading="lazy" width="480" height="480" alt="50 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 50</b><span>d = 5.895414</span><span>+4.26% over free</span></figcaption></figure>
+<figure id="n2" data-id="c2-3-2"><div data-tip="n = 2|d = √3 ≈ 1.732051|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-2.svg?v=1d03d808" loading="lazy" width="480" height="480" alt="2 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 2</b><span>d = √3 ≈ 1.732051</span><span>+0.00% over free</span></figcaption></figure>
+<figure id="n4" data-id="c2-3-4"><div data-tip="n = 4|d = 2|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-4.svg?v=0e688992" loading="lazy" width="480" height="480" alt="4 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 4</b><span>d = 2</span><span>+1.98% over free</span></figcaption></figure>
+<figure id="n6" data-id="c2-3-6"><div data-tip="n = 6|d = 2|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-6.svg?v=d657d97b" loading="lazy" width="480" height="480" alt="6 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 6</b><span>d = 2</span><span>-0.00% over free</span></figcaption></figure>
+<figure id="n8" data-id="c2-3-8"><div data-tip="n = 8|d = 2.783883|best known|Jonathan Gunawan, 2026-12-20" tabindex="0"><img src="img/c2-triangles-8.svg?v=14b1bc85" loading="lazy" width="480" height="480" alt="8 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 8</b><span>d = 2.783883</span><span>+10.18% over free</span></figcaption></figure>
+<figure id="n10" data-id="c2-3-10"><div data-tip="n = 10|d = 2.783883|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-10.svg?v=345d62a7" loading="lazy" width="480" height="480" alt="10 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 10</b><span>d = 2.783883</span><span>+0.52% over free</span></figcaption></figure>
+<figure id="n12" data-id="c2-3-12"><div data-tip="n = 12|d = 3.134109|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-12.svg?v=b40ad574" loading="lazy" width="480" height="480" alt="12 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 12</b><span>d = 3.134109</span><span>+3.98% over free</span></figcaption></figure>
+<figure id="n14" data-id="c2-3-14"><div data-tip="n = 14|d = 3.232650|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-14.svg?v=0f863352" loading="lazy" width="480" height="480" alt="14 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 14</b><span>d = 3.232650</span><span>+0.74% over free</span></figcaption></figure>
+<figure id="n16" data-id="c2-3-16"><div data-tip="n = 16|d = 3.404508|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-16.svg?v=eef3b4b3" loading="lazy" width="480" height="480" alt="16 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 16</b><span>d = 3.404508</span><span>+0.88% over free</span></figcaption></figure>
+<figure id="n18" data-id="c2-3-18"><div data-tip="n = 18|d = 3.605553|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-18.svg?v=0b76c7da" loading="lazy" width="480" height="480" alt="18 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 18</b><span>d = 3.605553</span><span>+0.06% over free</span></figcaption></figure>
+<figure id="n20" data-id="c2-3-20"><div data-tip="n = 20|d = 3.804310|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-20.svg?v=58852a55" loading="lazy" width="480" height="480" alt="20 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 20</b><span>d = 3.804310</span><span>+1.48% over free</span></figcaption></figure>
+<figure id="n22" data-id="c2-3-22"><div data-tip="n = 22|d = 3.962073|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-22.svg?v=db6e1a15" loading="lazy" width="480" height="480" alt="22 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 22</b><span>d = 3.962073</span><span>+1.91% over free</span></figcaption></figure>
+<figure id="n24" data-id="c2-3-24"><div data-tip="n = 24|d = 4|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-24.svg?v=868c37a3" loading="lazy" width="480" height="480" alt="24 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 24</b><span>d = 4</span><span>-0.00% over free</span></figcaption></figure>
+<figure id="n26" data-id="c2-3-26"><div data-tip="n = 26|d = 4.520571|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-26.svg?v=8a1e7633" loading="lazy" width="480" height="480" alt="26 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 26</b><span>d = 4.520571</span><span>+7.29% over free</span></figcaption></figure>
+<figure id="n28" data-id="c2-3-28"><div data-tip="n = 28|d = 4.615313|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-28.svg?v=1046a22a" loading="lazy" width="480" height="480" alt="28 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 28</b><span>d = 4.615313</span><span>+5.47% over free</span></figcaption></figure>
+<figure id="n30" data-id="c2-3-30"><div data-tip="n = 30|d = 4.615313|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c2-triangles-30.svg?v=bd275999" loading="lazy" width="480" height="480" alt="30 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 30</b><span>d = 4.615313</span><span>+2.51% over free</span></figcaption></figure>
+<figure id="n32" data-id="c2-3-32"><div data-tip="n = 32|d = 4.683245|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-32.svg?v=026162ec" loading="lazy" width="480" height="480" alt="32 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 32</b><span>d = 4.683245</span><span>+1.24% over free</span></figcaption></figure>
+<figure id="n34" data-id="c2-3-34"><div data-tip="n = 34|d = 4.832777|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-34.svg?v=991d74be" loading="lazy" width="480" height="480" alt="34 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 34</b><span>d = 4.832777</span><span>+1.74% over free</span></figcaption></figure>
+<figure id="n36" data-id="c2-3-36"><div data-tip="n = 36|d = 5.017577|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-36.svg?v=a994ace7" loading="lazy" width="480" height="480" alt="36 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 36</b><span>d = 5.017577</span><span>+2.83% over free</span></figcaption></figure>
+<figure id="n38" data-id="c2-3-38"><div data-tip="n = 38|d = 5.063180|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-38.svg?v=bf6ca0c3" loading="lazy" width="480" height="480" alt="38 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 38</b><span>d = 5.063180</span><span>+1.67% over free</span></figcaption></figure>
+<figure id="n40" data-id="c2-3-40"><div data-tip="n = 40|d = 5.231916|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-40.svg?v=a1c441ea" loading="lazy" width="480" height="480" alt="40 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 40</b><span>d = 5.231916</span><span>+2.32% over free</span></figcaption></figure>
+<figure id="n42" data-id="c2-3-42"><div data-tip="n = 42|d = 5.396826|best known|Jonathan Gunawan, 2026-12-20" tabindex="0"><img src="img/c2-triangles-42.svg?v=a6a315ba" loading="lazy" width="480" height="480" alt="42 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 42</b><span>d = 5.396826</span><span>+3.34% over free</span></figcaption></figure>
+<figure id="n44" data-id="c2-3-44"><div data-tip="n = 44|d = 5.396826|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-44.svg?v=229ee1c0" loading="lazy" width="480" height="480" alt="44 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 44</b><span>d = 5.396826</span><span>+1.21% over free</span></figcaption></figure>
+<figure id="n46" data-id="c2-3-46"><div data-tip="n = 46|d = 5.449590|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-46.svg?v=8e6a709c" loading="lazy" width="480" height="480" alt="46 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 46</b><span>d = 5.449590</span><span>+0.01% over free</span></figcaption></figure>
+<figure id="n48" data-id="c2-3-48"><div data-tip="n = 48|d = 5.551440|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-48.svg?v=19a7af9d" loading="lazy" width="480" height="480" alt="48 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 48</b><span>d = 5.551440</span><span>+0.05% over free</span></figcaption></figure>
+<figure id="n50" data-id="c2-3-50"><div data-tip="n = 50|d = 5.895414|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c2-triangles-50.svg?v=5f646ffb" loading="lazy" width="480" height="480" alt="50 triangles in a circle with 2-fold rotation"></div><figcaption><b>n = 50</b><span>d = 5.895414</span><span>+4.26% over free</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
@@ -204,6 +221,59 @@
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/symmetric/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/c2-triangles.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
   })();
   </script>
 

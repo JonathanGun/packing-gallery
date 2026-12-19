@@ -1266,6 +1266,92 @@ def last_dates():
     return out
 
 
+# Clicking a packing's picture opens a panel on the page (address #<figure id>): the picture large, its caption, links
+# (its PolyPack board when it has one, the JSON, the checker) and its history from hist/<page>.json (histories()).
+PANEL_JS = r"""  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("@DATA@" + f.dataset.id + ".json", "JSON"));
+      if ("@CHECK@") links.append(link("@CHECK@", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("@HIST@")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+"""
+
+def histories():
+    """data file (repo path) -> its score history, oldest first: [date, score, holder, remark] for each commit that changed
+    the score (remark: "proven exact = ..." once a closed form is proven). One git log, then every past version read at
+    once with git cat-file --batch."""
+    import subprocess
+    revs, subj, h = {}, {}, None
+    try: log = subprocess.run(["git", "log", "--format=%x00%H %as", "--name-only", "--", "data"], cwd=ROOT, capture_output=True, text=True).stdout
+    except OSError: return {}
+    for line in log.splitlines():
+        if line.startswith("\0"): h, date = line[1:].split(" ", 1); subj[h] = date
+        elif line.endswith(".json"): revs.setdefault(line, []).append(h)
+    keys = [(path, h) for path, hs in revs.items() for h in reversed(hs)]
+    out = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{h}:{p}\n" for p, h in keys).encode(), capture_output=True).stdout
+    hist, at = {}, 0
+    for path, h in keys:
+        end = out.index(b"\n", at); head = out[at:end].split(); at = end + 1
+        if head[-1] == b"missing": continue
+        size = int(head[2]); blob = out[at:at + size]; at += size + 1
+        try: d = json.loads(blob)
+        except ValueError: continue
+        if not isinstance(d, dict) or not isinstance(d.get("score"), (int, float)): continue
+        L, note = hist.setdefault(path, []), f'proven exact = {closed_form(d["exact"])}' if d.get("exact") else ""
+        if L and abs(L[-1][1] - d["score"]) <= 1e-12 * abs(d["score"]):  # same score: a re-proof or a reformat
+            if note and not L[-1][3]: L[-1][3] = note
+            continue
+        L.append([subj[h], d["score"], d.get("holder"), note])
+    return hist
+
+
 def loop_svg(cat, pg):
     """The page's first packings (n = 1, 2, ...) as one small SVG that shows each in turn (CSS keyframes), at most LOOP_KB."""
     recs = pg["records"][:LOOP_FRAMES]
@@ -1349,6 +1435,23 @@ CSS = """
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -1489,13 +1592,13 @@ def para(text): return f'  <p>{text}</p>\n'
 def grid(items, big=False): return f'  <div class="grid{" big" if big else ""}">\n' + "\n".join(items) + "\n  </div>\n"
 
 
-def figure(fid, img, alt, title, lines, href=None, tier=None, tip=""):
+def figure(fid, img, alt, title, lines, href=None, tier=None, tip="", data=""):
     """One picture on a category page with its caption; with href the picture and the title link out. A tier (TIER_WORDS)
     is a chip in the picture's top-right corner with its meaning as a tooltip. tip: the shared tooltip's attributes (tipattr)."""
     a, b = TIER_WORDS.get(tier, ("", ""))
     pic = f'<img src="{img}" loading="lazy" width="480" height="480" alt="{alt}">' + (f'<span class="chip {tier}"{tipattr([a, b[:1].upper() + b[1:]])}>{a.lower()}</span>' if tier else "")
     title = f'<a {href}{tip}>{pic}</a><figcaption><a class="t" {href}>{title}</a>' if href else f'<div{tip}{" tabindex=\"0\"" if tip else ""}>{pic}</div><figcaption><b>{title}</b>'
-    return f'<figure id="{fid}">{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
+    return f'<figure id="{fid}"{data}>{title}' + "".join(f"<span>{s}</span>" for s in lines) + '</figcaption></figure>'
 
 
 def card(href, img, alt, frames, ns, label, title):
@@ -1614,7 +1717,8 @@ def category_page(cat, pg, ver, dates=None):
     mk = marks(cat, pg) if NEW else [None] * len(pg["records"])
     figs = [figure(f"{label}{cat['num'](r)}", ver[name], cat["alt"](pg, r), f"{label} = {cat['num'](r)}",
                    cat.get("spans", lambda pg, r: spans(cat, pg, r))(pg, r), cat["href"](r) if "href" in cat else None,
-                   tier(cat, r), record_tip(cat, pg, r, m, dates or {}) if NEW else "")
+                   tier(cat, r), record_tip(cat, pg, r, m, dates or {}) if NEW else "",
+                   f' data-id="{r.get("_id", "")}"' if NEW else "")
             for (name, r), m in zip(zip(ver, pg["records"]), mk)]
     for g in pg.get("gaps", []):  # a value with no published coordinates: a caption, no picture
         n = g["n"]; at = next((i for i, r in enumerate(pg["records"]) if cat["num"](r) > n), len(figs))
@@ -1626,7 +1730,7 @@ def category_page(cat, pg, ver, dates=None):
     better = cat.get("better", "smaller")
     legend = tier_legend({tier(cat, r) for r in pg["records"]})
     return (header(pg["title"], cat["lede"](pg)) + (f'  <p class="legend">{legend}</p>\n' if legend else "") + chart(cat, pg) + grid(figs, big=True) + para(links)
-            + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else "") + (TIP_JS if NEW else ""))
+            + (para(f'Found a {better} one? <a href="{REPO}/issues/new">Open an issue.</a>') if better else "") + (TIP_JS + PANEL_JS.replace("@HIST@", f"hist/{Path(pg['slug']).name}.json").replace("@DATA@", f"{REPO}/blob/main/data/{cat['key']}/").replace("@CHECK@", "" if cat.get("no_checker") else f"{REPO}/blob/main/problems/{cat.get('problem', cat['key'])}/verify.py") if NEW else ""))
 
 
 def page_card(cat, pg, thumb, loop, dates):
@@ -1684,6 +1788,7 @@ def build():
     cats = [c for c in (f() for f in CATEGORIES) if c["pages"] and (os.environ.get("PREVIEW") or not c.get("draft"))]
     sections, total, status, info = [], 0, {}, {}
     dates = last_dates() if NEW else {}
+    hist = histories() if NEW else {}
     group_of = {k: x for x in GROUPS for k in x[3]}
     for cat in cats:
         groups = {}
@@ -1694,6 +1799,9 @@ def build():
             st["weak"] += marks(cat, pg).count("weak")
             st["dips"] += dips(cat, pg)
             ver = pictures(cat, pg)
+            if NEW:
+                hf = (DOCS / pg["slug"]).parent / "hist" / f"{Path(pg['slug']).name}.json"; hf.parent.mkdir(parents=True, exist_ok=True)
+                hf.write_text(json.dumps({r["_id"]: hist[k] for r in pg["records"] if (k := f"data/{cat['key']}/{r.get('_id')}.json") in hist}, separators=(",", ":")))
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
             g = group_of.get(cat["key"])
             nav = crumbs(("Packing gallery", "../"), (g[1], f"../g-{g[0]}.html"), (RENAME.get(cat["key"], cat["title"]), f"../g-{g[0]}.html#{cat['key']}")) if NEW and g else None

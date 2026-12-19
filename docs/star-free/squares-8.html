@@ -71,6 +71,23 @@
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -149,26 +166,26 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><div data-tip="n = 1|area = 4 - 2√2 ≈ 1.171573|density 0.8536|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-1.svg?v=ec57afa7" loading="lazy" width="480" height="480" alt="1 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = 4 - 2√2 ≈ 1.171573</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n2"><div data-tip="n = 2|area = 8/7 + 12√2/7 ≈ 3.567223|density 0.5607|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-2.svg?v=6981b830" loading="lazy" width="480" height="480" alt="2 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 8/7 + 12√2/7 ≈ 3.567223</span><span>r/R = 0.8582</span></figcaption></figure>
-<figure id="n3"><div data-tip="n = 3|area = 16 - 8√2 ≈ 4.686292|density 0.6402|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-3.svg?v=976bc50b" loading="lazy" width="480" height="480" alt="3 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = 16 - 8√2 ≈ 4.686292</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n4"><div data-tip="n = 4|area = 16 - 8√2 ≈ 4.686292|density 0.8536|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-4.svg?v=7527c62c" loading="lazy" width="480" height="480" alt="4 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 16 - 8√2 ≈ 4.686292</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n5"><div data-tip="n = 5|area = -18 + 18√2 ≈ 7.455844|density 0.6706|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-5.svg?v=637a1239" loading="lazy" width="480" height="480" alt="5 squares in a dented octagon"></div><figcaption><b>n = 5</b><span>area = -18 + 18√2 ≈ 7.455844</span><span>r/R = 0.9239</span></figcaption></figure>
-<figure id="n6"><div data-tip="n = 6|area = 8.772091|density 0.6840|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-6.svg?v=0acbde33" loading="lazy" width="480" height="480" alt="6 squares in a dented octagon"></div><figcaption><b>n = 6</b><span>area = 8.772091</span><span>r/R = 0.9219</span></figcaption></figure>
-<figure id="n7"><div data-tip="n = 7|area = 10.019916|density 0.6986|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-7.svg?v=3e4f6aaa" loading="lazy" width="480" height="480" alt="7 squares in a dented octagon"></div><figcaption><b>n = 7</b><span>area = 10.019916</span><span>r/R = 0.8148</span></figcaption></figure>
-<figure id="n8"><div data-tip="n = 8|area = 36 - 18√2 ≈ 10.544156|density 0.7587|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-8.svg?v=aa2d015a" loading="lazy" width="480" height="480" alt="8 squares in a dented octagon"></div><figcaption><b>n = 8</b><span>area = 36 - 18√2 ≈ 10.544156</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n9"><div data-tip="n = 9|area = 11.784705|density 0.7637|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-9.svg?v=ce1f3233" loading="lazy" width="480" height="480" alt="9 squares in a dented octagon"></div><figcaption><b>n = 9</b><span>area = 11.784705</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n10"><div data-tip="n = 10|area = 4√2 + 8 ≈ 13.656854|density 0.7322|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-10.svg?v=d4cc0a10" loading="lazy" width="480" height="480" alt="10 squares in a dented octagon"></div><figcaption><b>n = 10</b><span>area = 4√2 + 8 ≈ 13.656854</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n11"><div data-tip="n = 11|area = 14.256936|density 0.7716|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-11.svg?v=f93bfa99" loading="lazy" width="480" height="480" alt="11 squares in a dented octagon"></div><figcaption><b>n = 11</b><span>area = 14.256936</span><span>r/R = 0.8604</span></figcaption></figure>
-<figure id="n12"><div data-tip="n = 12|area = 32/7 + 48√2/7 ≈ 14.268893|density 0.8410|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-12.svg?v=b36d41bf" loading="lazy" width="480" height="480" alt="12 squares in a dented octagon"></div><figcaption><b>n = 12</b><span>area = 32/7 + 48√2/7 ≈ 14.268893</span><span>r/R = 0.8582</span></figcaption></figure>
-<figure id="n13"><div data-tip="n = 13|area = 17.585875|density 0.7392|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-13.svg?v=fb81a4cf" loading="lazy" width="480" height="480" alt="13 squares in a dented octagon"></div><figcaption><b>n = 13</b><span>area = 17.585875</span><span>r/R = 0.9085</span></figcaption></figure>
-<figure id="n14"><div data-tip="n = 14|area = 18.467221|density 0.7581|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-14.svg?v=f3f5b8a1" loading="lazy" width="480" height="480" alt="14 squares in a dented octagon"></div><figcaption><b>n = 14</b><span>area = 18.467221</span><span>r/R = 0.8027</span></figcaption></figure>
-<figure id="n15"><div data-tip="n = 15|area = 64 - 32√2 ≈ 18.745166|density 0.8002|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-15.svg?v=67885764" loading="lazy" width="480" height="480" alt="15 squares in a dented octagon"></div><figcaption><b>n = 15</b><span>area = 64 - 32√2 ≈ 18.745166</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n16"><div data-tip="n = 16|area = 20.578417|density 0.7775|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-16.svg?v=a65d53f4" loading="lazy" width="480" height="480" alt="16 squares in a dented octagon"></div><figcaption><b>n = 16</b><span>area = 20.578417</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n17"><div data-tip="n = 17|area = 21.957246|density 0.7742|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-17.svg?v=4dbcc2fb" loading="lazy" width="480" height="480" alt="17 squares in a dented octagon"></div><figcaption><b>n = 17</b><span>area = 21.957246</span><span>r/R = 0.8126</span></figcaption></figure>
-<figure id="n18"><div data-tip="n = 18|area = 22.898252|density 0.7861|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-18.svg?v=90e4b35d" loading="lazy" width="480" height="480" alt="18 squares in a dented octagon"></div><figcaption><b>n = 18</b><span>area = 22.898252</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n19"><div data-tip="n = 19|area = 24.100506|density 0.7884|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-19.svg?v=1144c292" loading="lazy" width="480" height="480" alt="19 squares in a dented octagon"></div><figcaption><b>n = 19</b><span>area = 24.100506</span><span>r/R = 0.7654</span></figcaption></figure>
-<figure id="n20"><div data-tip="n = 20|area = 25.245520|density 0.7922|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-20.svg?v=dcd415f4" loading="lazy" width="480" height="480" alt="20 squares in a dented octagon"></div><figcaption><b>n = 20</b><span>area = 25.245520</span><span>r/R = 0.8179</span></figcaption></figure>
+<figure id="n1" data-id="square-8-1"><div data-tip="n = 1|area = 4 - 2√2 ≈ 1.171573|density 0.8536|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-1.svg?v=ec57afa7" loading="lazy" width="480" height="480" alt="1 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = 4 - 2√2 ≈ 1.171573</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n2" data-id="square-8-2"><div data-tip="n = 2|area = 8/7 + 12√2/7 ≈ 3.567223|density 0.5607|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-2.svg?v=6981b830" loading="lazy" width="480" height="480" alt="2 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 8/7 + 12√2/7 ≈ 3.567223</span><span>r/R = 0.8582</span></figcaption></figure>
+<figure id="n3" data-id="square-8-3"><div data-tip="n = 3|area = 16 - 8√2 ≈ 4.686292|density 0.6402|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-3.svg?v=976bc50b" loading="lazy" width="480" height="480" alt="3 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = 16 - 8√2 ≈ 4.686292</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n4" data-id="square-8-4"><div data-tip="n = 4|area = 16 - 8√2 ≈ 4.686292|density 0.8536|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-4.svg?v=7527c62c" loading="lazy" width="480" height="480" alt="4 squares in a dented octagon"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 16 - 8√2 ≈ 4.686292</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n5" data-id="square-8-5"><div data-tip="n = 5|area = -18 + 18√2 ≈ 7.455844|density 0.6706|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-5.svg?v=637a1239" loading="lazy" width="480" height="480" alt="5 squares in a dented octagon"></div><figcaption><b>n = 5</b><span>area = -18 + 18√2 ≈ 7.455844</span><span>r/R = 0.9239</span></figcaption></figure>
+<figure id="n6" data-id="square-8-6"><div data-tip="n = 6|area = 8.772091|density 0.6840|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-6.svg?v=0acbde33" loading="lazy" width="480" height="480" alt="6 squares in a dented octagon"></div><figcaption><b>n = 6</b><span>area = 8.772091</span><span>r/R = 0.9219</span></figcaption></figure>
+<figure id="n7" data-id="square-8-7"><div data-tip="n = 7|area = 10.019916|density 0.6986|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-7.svg?v=3e4f6aaa" loading="lazy" width="480" height="480" alt="7 squares in a dented octagon"></div><figcaption><b>n = 7</b><span>area = 10.019916</span><span>r/R = 0.8148</span></figcaption></figure>
+<figure id="n8" data-id="square-8-8"><div data-tip="n = 8|area = 36 - 18√2 ≈ 10.544156|density 0.7587|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-8.svg?v=aa2d015a" loading="lazy" width="480" height="480" alt="8 squares in a dented octagon"></div><figcaption><b>n = 8</b><span>area = 36 - 18√2 ≈ 10.544156</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n9" data-id="square-8-9"><div data-tip="n = 9|area = 11.784705|density 0.7637|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-9.svg?v=ce1f3233" loading="lazy" width="480" height="480" alt="9 squares in a dented octagon"></div><figcaption><b>n = 9</b><span>area = 11.784705</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n10" data-id="square-8-10"><div data-tip="n = 10|area = 4√2 + 8 ≈ 13.656854|density 0.7322|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-10.svg?v=d4cc0a10" loading="lazy" width="480" height="480" alt="10 squares in a dented octagon"></div><figcaption><b>n = 10</b><span>area = 4√2 + 8 ≈ 13.656854</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n11" data-id="square-8-11"><div data-tip="n = 11|area = 14.256936|density 0.7716|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-11.svg?v=f93bfa99" loading="lazy" width="480" height="480" alt="11 squares in a dented octagon"></div><figcaption><b>n = 11</b><span>area = 14.256936</span><span>r/R = 0.8604</span></figcaption></figure>
+<figure id="n12" data-id="square-8-12"><div data-tip="n = 12|area = 32/7 + 48√2/7 ≈ 14.268893|density 0.8410|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-12.svg?v=b36d41bf" loading="lazy" width="480" height="480" alt="12 squares in a dented octagon"></div><figcaption><b>n = 12</b><span>area = 32/7 + 48√2/7 ≈ 14.268893</span><span>r/R = 0.8582</span></figcaption></figure>
+<figure id="n13" data-id="square-8-13"><div data-tip="n = 13|area = 17.585875|density 0.7392|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-13.svg?v=fb81a4cf" loading="lazy" width="480" height="480" alt="13 squares in a dented octagon"></div><figcaption><b>n = 13</b><span>area = 17.585875</span><span>r/R = 0.9085</span></figcaption></figure>
+<figure id="n14" data-id="square-8-14"><div data-tip="n = 14|area = 18.467221|density 0.7581|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-14.svg?v=f3f5b8a1" loading="lazy" width="480" height="480" alt="14 squares in a dented octagon"></div><figcaption><b>n = 14</b><span>area = 18.467221</span><span>r/R = 0.8027</span></figcaption></figure>
+<figure id="n15" data-id="square-8-15"><div data-tip="n = 15|area = 64 - 32√2 ≈ 18.745166|density 0.8002|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-15.svg?v=67885764" loading="lazy" width="480" height="480" alt="15 squares in a dented octagon"></div><figcaption><b>n = 15</b><span>area = 64 - 32√2 ≈ 18.745166</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n16" data-id="square-8-16"><div data-tip="n = 16|area = 20.578417|density 0.7775|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-16.svg?v=a65d53f4" loading="lazy" width="480" height="480" alt="16 squares in a dented octagon"></div><figcaption><b>n = 16</b><span>area = 20.578417</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n17" data-id="square-8-17"><div data-tip="n = 17|area = 21.957246|density 0.7742|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-17.svg?v=4dbcc2fb" loading="lazy" width="480" height="480" alt="17 squares in a dented octagon"></div><figcaption><b>n = 17</b><span>area = 21.957246</span><span>r/R = 0.8126</span></figcaption></figure>
+<figure id="n18" data-id="square-8-18"><div data-tip="n = 18|area = 22.898252|density 0.7861|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-18.svg?v=90e4b35d" loading="lazy" width="480" height="480" alt="18 squares in a dented octagon"></div><figcaption><b>n = 18</b><span>area = 22.898252</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n19" data-id="square-8-19"><div data-tip="n = 19|area = 24.100506|density 0.7884|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-19.svg?v=1144c292" loading="lazy" width="480" height="480" alt="19 squares in a dented octagon"></div><figcaption><b>n = 19</b><span>area = 24.100506</span><span>r/R = 0.7654</span></figcaption></figure>
+<figure id="n20" data-id="square-8-20"><div data-tip="n = 20|area = 25.245520|density 0.7922|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8-20.svg?v=dcd415f4" loading="lazy" width="480" height="480" alt="20 squares in a dented octagon"></div><figcaption><b>n = 20</b><span>area = 25.245520</span><span>r/R = 0.8179</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/star-free">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
@@ -200,6 +217,59 @@
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/star-free/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/star/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/squares-8.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
   })();
   </script>
 

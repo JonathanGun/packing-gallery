@@ -71,6 +71,23 @@
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -149,26 +166,26 @@
   });
   </script>
   <div class="grid big">
-<figure id="n1"><div data-tip="n = 1|area = π/2 ≈ 1.570796|density 0.6366|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-1.svg?v=f039c947" loading="lazy" width="480" height="480" alt="1 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = π/2 ≈ 1.570796</span><span>ρ/s = 0.5774</span></figcaption></figure>
-<figure id="n2"><div data-tip="n = 2|area = 3.846471|density 0.5200|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-2.svg?v=f5789dda" loading="lazy" width="480" height="480" alt="2 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 3.846471</span><span>ρ/s = 0.6758</span></figcaption></figure>
-<figure id="n3"><div data-tip="n = 3|area = -15√(24√3 + 57)/26 - 3√3√(24√3 + 57)/13 + 3√3/2 + 6√3asin(√78√(5 - 2√3)/26) + 15asin(√78√(5 - 2√3)/26) ≈ 3.935356|density 0.7623|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-3.svg?v=a28ffc69" loading="lazy" width="480" height="480" alt="3 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = -15√(24√3 + 57)/26 - 3√3√(24√3 + 57)/13 + 3√3/2 + 6√3asin(√78√(5 - 2√3)/26) + 15asin(√78√(5 - 2√3)/26) ≈ 3.935356</span><span>ρ/s = 1.1877</span></figcaption></figure>
-<figure id="n4"><div data-tip="n = 4|area = 6.269866|density 0.6380|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-4.svg?v=d569042a" loading="lazy" width="480" height="480" alt="4 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 6.269866</span><span>ρ/s = 0.6146</span></figcaption></figure>
-<figure id="n5"><div data-tip="n = 5|area = 7.296899|density 0.6852|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-5.svg?v=7f4bdd44" loading="lazy" width="480" height="480" alt="5 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 5</b><span>area = 7.296899</span><span>ρ/s = 1.1354</span></figcaption></figure>
-<figure id="n6"><div data-tip="n = 6|area = 7.367296|density 0.8144|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-6.svg?v=17c1055a" loading="lazy" width="480" height="480" alt="6 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 6</b><span>area = 7.367296</span><span>ρ/s = 1.3984</span></figcaption></figure>
-<figure id="n7"><div data-tip="n = 7|area = 9.683764|density 0.7229|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-7.svg?v=ae682501" loading="lazy" width="480" height="480" alt="7 squares in a curved triangle"></div><figcaption><b>n = 7</b><span>area = 9.683764</span><span>ρ/s = 0.6779</span></figcaption></figure>
-<figure id="n8"><div data-tip="n = 8|area = 11.465559|density 0.6977|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8.svg?v=9876706a" loading="lazy" width="480" height="480" alt="8 squares in a curved triangle"></div><figcaption><b>n = 8</b><span>area = 11.465559</span><span>ρ/s = 0.9792</span></figcaption></figure>
-<figure id="n9"><div data-tip="n = 9|area = 11.907017|density 0.7559|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-9.svg?v=5b4c1ce2" loading="lazy" width="480" height="480" alt="9 squares in a curved triangle"></div><figcaption><b>n = 9</b><span>area = 11.907017</span><span>ρ/s = 1.4428</span></figcaption></figure>
-<figure id="n10"><div data-tip="n = 10|area = 11.910126|density 0.8396|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-10.svg?v=218edcf3" loading="lazy" width="480" height="480" alt="10 squares in a curved triangle"></div><figcaption><b>n = 10</b><span>area = 11.910126</span><span>ρ/s = 1.5159</span></figcaption></figure>
-<figure id="n11"><div data-tip="n = 11|area = 14.651590|density 0.7508|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-11.svg?v=018bcda5" loading="lazy" width="480" height="480" alt="11 squares in a curved triangle"></div><figcaption><b>n = 11</b><span>area = 14.651590</span><span>ρ/s = 0.7738</span></figcaption></figure>
-<figure id="n12"><div data-tip="n = 12|area = 14.957138|density 0.8023|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-12.svg?v=6e356640" loading="lazy" width="480" height="480" alt="12 squares in a curved triangle"></div><figcaption><b>n = 12</b><span>area = 14.957138</span><span>ρ/s = 0.8535</span></figcaption></figure>
-<figure id="n13"><div data-tip="n = 13|area = 17.331938|density 0.7501|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-13.svg?v=79a3b63e" loading="lazy" width="480" height="480" alt="13 squares in a curved triangle"></div><figcaption><b>n = 13</b><span>area = 17.331938</span><span>ρ/s = 0.6564</span></figcaption></figure>
-<figure id="n14"><div data-tip="n = 14|area = 17.424325|density 0.8035|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-14.svg?v=8937c995" loading="lazy" width="480" height="480" alt="14 squares in a curved triangle"></div><figcaption><b>n = 14</b><span>area = 17.424325</span><span>ρ/s = 2.1753</span></figcaption></figure>
-<figure id="n15"><div data-tip="n = 15|area = 17.462171|density 0.8590|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-15.svg?v=999dd132" loading="lazy" width="480" height="480" alt="15 squares in a curved triangle"></div><figcaption><b>n = 15</b><span>area = 17.462171</span><span>ρ/s = 2.2131</span></figcaption></figure>
-<figure id="n16"><div data-tip="n = 16|area = 20.136650|density 0.7946|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-16.svg?v=aa42aec6" loading="lazy" width="480" height="480" alt="16 squares in a curved triangle"></div><figcaption><b>n = 16</b><span>area = 20.136650</span><span>ρ/s = 0.9289</span></figcaption></figure>
-<figure id="n17"><div data-tip="n = 17|area = 21.073622|density 0.8067|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-17.svg?v=25ce0966" loading="lazy" width="480" height="480" alt="17 squares in a curved triangle"></div><figcaption><b>n = 17</b><span>area = 21.073622</span><span>ρ/s = 0.8957</span></figcaption></figure>
-<figure id="n18"><div data-tip="n = 18|area = 21.397824|density 0.8412|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-18.svg?v=5aae9325" loading="lazy" width="480" height="480" alt="18 squares in a curved triangle"></div><figcaption><b>n = 18</b><span>area = 21.397824</span><span>ρ/s = 1.0158</span></figcaption></figure>
-<figure id="n19"><div data-tip="n = 19|area = 23.721074|density 0.8010|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-19.svg?v=4e1a494e" loading="lazy" width="480" height="480" alt="19 squares in a curved triangle"></div><figcaption><b>n = 19</b><span>area = 23.721074</span><span>ρ/s = 2.4964</span></figcaption></figure>
-<figure id="n20"><div data-tip="n = 20|area = 23.913528|density 0.8363|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-20.svg?v=de32aa04" loading="lazy" width="480" height="480" alt="20 squares in a curved triangle"></div><figcaption><b>n = 20</b><span>area = 23.913528</span><span>ρ/s = 2.3861</span></figcaption></figure>
+<figure id="n1" data-id="square-1"><div data-tip="n = 1|area = π/2 ≈ 1.570796|density 0.6366|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-1.svg?v=f039c947" loading="lazy" width="480" height="480" alt="1 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 1</b><span>area = π/2 ≈ 1.570796</span><span>ρ/s = 0.5774</span></figcaption></figure>
+<figure id="n2" data-id="square-2"><div data-tip="n = 2|area = 3.846471|density 0.5200|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-2.svg?v=f5789dda" loading="lazy" width="480" height="480" alt="2 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 2</b><span>area = 3.846471</span><span>ρ/s = 0.6758</span></figcaption></figure>
+<figure id="n3" data-id="square-3"><div data-tip="n = 3|area = -15√(24√3 + 57)/26 - 3√3√(24√3 + 57)/13 + 3√3/2 + 6√3asin(√78√(5 - 2√3)/26) + 15asin(√78√(5 - 2√3)/26) ≈ 3.935356|density 0.7623|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-3.svg?v=a28ffc69" loading="lazy" width="480" height="480" alt="3 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 3</b><span>area = -15√(24√3 + 57)/26 - 3√3√(24√3 + 57)/13 + 3√3/2 + 6√3asin(√78√(5 - 2√3)/26) + 15asin(√78√(5 - 2√3)/26) ≈ 3.935356</span><span>ρ/s = 1.1877</span></figcaption></figure>
+<figure id="n4" data-id="square-4"><div data-tip="n = 4|area = 6.269866|density 0.6380|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-4.svg?v=d569042a" loading="lazy" width="480" height="480" alt="4 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 4</b><span>area = 6.269866</span><span>ρ/s = 0.6146</span></figcaption></figure>
+<figure id="n5" data-id="square-5"><div data-tip="n = 5|area = 7.296899|density 0.6852|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-5.svg?v=7f4bdd44" loading="lazy" width="480" height="480" alt="5 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 5</b><span>area = 7.296899</span><span>ρ/s = 1.1354</span></figcaption></figure>
+<figure id="n6" data-id="square-6"><div data-tip="n = 6|area = 7.367296|density 0.8144|likely optimal (found again by 3 or more of 8 restarts)|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-6.svg?v=17c1055a" loading="lazy" width="480" height="480" alt="6 squares in a curved triangle"><span class="chip likely" data-tip="Likely optimal|3 or more of 8 independent restarts found the same value">likely optimal</span></div><figcaption><b>n = 6</b><span>area = 7.367296</span><span>ρ/s = 1.3984</span></figcaption></figure>
+<figure id="n7" data-id="square-7"><div data-tip="n = 7|area = 9.683764|density 0.7229|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-7.svg?v=ae682501" loading="lazy" width="480" height="480" alt="7 squares in a curved triangle"></div><figcaption><b>n = 7</b><span>area = 9.683764</span><span>ρ/s = 0.6779</span></figcaption></figure>
+<figure id="n8" data-id="square-8"><div data-tip="n = 8|area = 11.465559|density 0.6977|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-8.svg?v=9876706a" loading="lazy" width="480" height="480" alt="8 squares in a curved triangle"></div><figcaption><b>n = 8</b><span>area = 11.465559</span><span>ρ/s = 0.9792</span></figcaption></figure>
+<figure id="n9" data-id="square-9"><div data-tip="n = 9|area = 11.907017|density 0.7559|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-9.svg?v=5b4c1ce2" loading="lazy" width="480" height="480" alt="9 squares in a curved triangle"></div><figcaption><b>n = 9</b><span>area = 11.907017</span><span>ρ/s = 1.4428</span></figcaption></figure>
+<figure id="n10" data-id="square-10"><div data-tip="n = 10|area = 11.910126|density 0.8396|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-10.svg?v=218edcf3" loading="lazy" width="480" height="480" alt="10 squares in a curved triangle"></div><figcaption><b>n = 10</b><span>area = 11.910126</span><span>ρ/s = 1.5159</span></figcaption></figure>
+<figure id="n11" data-id="square-11"><div data-tip="n = 11|area = 14.651590|density 0.7508|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-11.svg?v=018bcda5" loading="lazy" width="480" height="480" alt="11 squares in a curved triangle"></div><figcaption><b>n = 11</b><span>area = 14.651590</span><span>ρ/s = 0.7738</span></figcaption></figure>
+<figure id="n12" data-id="square-12"><div data-tip="n = 12|area = 14.957138|density 0.8023|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-12.svg?v=6e356640" loading="lazy" width="480" height="480" alt="12 squares in a curved triangle"></div><figcaption><b>n = 12</b><span>area = 14.957138</span><span>ρ/s = 0.8535</span></figcaption></figure>
+<figure id="n13" data-id="square-13"><div data-tip="n = 13|area = 17.331938|density 0.7501|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-13.svg?v=79a3b63e" loading="lazy" width="480" height="480" alt="13 squares in a curved triangle"></div><figcaption><b>n = 13</b><span>area = 17.331938</span><span>ρ/s = 0.6564</span></figcaption></figure>
+<figure id="n14" data-id="square-14"><div data-tip="n = 14|area = 17.424325|density 0.8035|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-14.svg?v=8937c995" loading="lazy" width="480" height="480" alt="14 squares in a curved triangle"></div><figcaption><b>n = 14</b><span>area = 17.424325</span><span>ρ/s = 2.1753</span></figcaption></figure>
+<figure id="n15" data-id="square-15"><div data-tip="n = 15|area = 17.462171|density 0.8590|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-15.svg?v=999dd132" loading="lazy" width="480" height="480" alt="15 squares in a curved triangle"></div><figcaption><b>n = 15</b><span>area = 17.462171</span><span>ρ/s = 2.2131</span></figcaption></figure>
+<figure id="n16" data-id="square-16"><div data-tip="n = 16|area = 20.136650|density 0.7946|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-16.svg?v=aa42aec6" loading="lazy" width="480" height="480" alt="16 squares in a curved triangle"></div><figcaption><b>n = 16</b><span>area = 20.136650</span><span>ρ/s = 0.9289</span></figcaption></figure>
+<figure id="n17" data-id="square-17"><div data-tip="n = 17|area = 21.073622|density 0.8067|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-17.svg?v=25ce0966" loading="lazy" width="480" height="480" alt="17 squares in a curved triangle"></div><figcaption><b>n = 17</b><span>area = 21.073622</span><span>ρ/s = 0.8957</span></figcaption></figure>
+<figure id="n18" data-id="square-18"><div data-tip="n = 18|area = 21.397824|density 0.8412|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-18.svg?v=5aae9325" loading="lazy" width="480" height="480" alt="18 squares in a curved triangle"></div><figcaption><b>n = 18</b><span>area = 21.397824</span><span>ρ/s = 1.0158</span></figcaption></figure>
+<figure id="n19" data-id="square-19"><div data-tip="n = 19|area = 23.721074|density 0.8010|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-19.svg?v=4e1a494e" loading="lazy" width="480" height="480" alt="19 squares in a curved triangle"></div><figcaption><b>n = 19</b><span>area = 23.721074</span><span>ρ/s = 2.4964</span></figcaption></figure>
+<figure id="n20" data-id="square-20"><div data-tip="n = 20|area = 23.913528|density 0.8363|weak: at most 1 of 8 restarts found it|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/squares-20.svg?v=de32aa04" loading="lazy" width="480" height="480" alt="20 squares in a curved triangle"></div><figcaption><b>n = 20</b><span>area = 23.913528</span><span>ρ/s = 2.3861</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/reuleaux/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/reuleaux-free">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
@@ -200,6 +217,59 @@
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/reuleaux-free/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/reuleaux/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/reuleaux/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/squares.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
   })();
   </script>
 

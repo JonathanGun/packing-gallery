@@ -71,6 +71,23 @@
   .viz .vtr { fill: var(--muted); }
   .vtip .vot.tr { color: var(--muted); }
   .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
   .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
   .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
           border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
@@ -148,26 +165,26 @@
   });
   </script>
   <div class="grid big">
-<figure id="n6"><div data-tip="n = 6|d = 3.732052|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-6.svg?v=5744763b" loading="lazy" width="480" height="480" alt="6 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 6</b><span>d = 3.732052</span><span>+10.51% over free</span></figcaption></figure>
-<figure id="n12"><div data-tip="n = 12|d = 5.152077|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-12.svg?v=e549378c" loading="lazy" width="480" height="480" alt="12 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 12</b><span>d = 5.152077</span><span>+15.20% over free</span></figcaption></figure>
-<figure id="n18"><div data-tip="n = 18|d = 5.732934|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-18.svg?v=0efcce4c" loading="lazy" width="480" height="480" alt="18 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 18</b><span>d = 5.732934</span><span>+4.56% over free</span></figcaption></figure>
-<figure id="n24"><div data-tip="n = 24|d = 6.742949|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-24.svg?v=a5ac57bf" loading="lazy" width="480" height="480" alt="24 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 24</b><span>d = 6.742949</span><span>+8.43% over free</span></figcaption></figure>
-<figure id="n30"><div data-tip="n = 30|d = 7.432283|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-30.svg?v=335088dc" loading="lazy" width="480" height="480" alt="30 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 30</b><span>d = 7.432283</span><span>+7.41% over free</span></figcaption></figure>
-<figure id="n36"><div data-tip="n = 36|d = 7.727413|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-36.svg?v=c315a16e" loading="lazy" width="480" height="480" alt="36 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 36</b><span>d = 7.727413</span><span>+3.63% over free</span></figcaption></figure>
-<figure id="n42"><div data-tip="n = 42|d = 8.535781|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-42.svg?v=031001c1" loading="lazy" width="480" height="480" alt="42 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 42</b><span>d = 8.535781</span><span>+5.87% over free</span></figcaption></figure>
-<figure id="n48"><div data-tip="n = 48|d = 9.021950|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-48.svg?v=40a99914" loading="lazy" width="480" height="480" alt="48 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 48</b><span>d = 9.021950</span><span>+5.99% over free</span></figcaption></figure>
-<figure id="n54"><div data-tip="n = 54|d = 9.380900|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-54.svg?v=d76b4d6f" loading="lazy" width="480" height="480" alt="54 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 54</b><span>d = 9.380900</span><span>+3.52% over free</span></figcaption></figure>
-<figure id="n60"><div data-tip="n = 60|d = 9.657276|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-60.svg?v=9c295f88" loading="lazy" width="480" height="480" alt="60 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 60</b><span>d = 9.657276</span><span>+1.28% over free</span></figcaption></figure>
-<figure id="n66"><div data-tip="n = 66|d = 10.391197|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-66.svg?v=60955e7a" loading="lazy" width="480" height="480" alt="66 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 66</b><span>d = 10.391197</span><span>+4.11% over free</span></figcaption></figure>
-<figure id="n72"><div data-tip="n = 72|d = 10.775368|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-72.svg?v=a6165588" loading="lazy" width="480" height="480" alt="72 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 72</b><span>d = 10.775368</span><span>+4.33% over free</span></figcaption></figure>
-<figure id="n78"><div data-tip="n = 78|d = 11.189396|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-78.svg?v=130c9195" loading="lazy" width="480" height="480" alt="78 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 78</b><span>d = 11.189396</span><span>+4.26% over free</span></figcaption></figure>
-<figure id="n84"><div data-tip="n = 84|d = 11.525320|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-84.svg?v=47480e89" loading="lazy" width="480" height="480" alt="84 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 84</b><span>d = 11.525320</span><span>+2.87% over free</span></figcaption></figure>
-<figure id="n90"><div data-tip="n = 90|d = 11.647271|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-90.svg?v=b8a3dea5" loading="lazy" width="480" height="480" alt="90 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 90</b><span>d = 11.647271</span><span>+2.15% over free</span></figcaption></figure>
-<figure id="n96"><div data-tip="n = 96|d = 12.390604|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-96.svg?v=da881b9b" loading="lazy" width="480" height="480" alt="96 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 96</b><span>d = 12.390604</span><span>+4.30% over free</span></figcaption></figure>
-<figure id="n102"><div data-tip="n = 102|d = 12.948464|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-102.svg?v=5e3f60a4" loading="lazy" width="480" height="480" alt="102 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 102</b><span>d = 12.948464</span></figcaption></figure>
-<figure id="n108"><div data-tip="n = 108|d = 13.110869|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-108.svg?v=1fd55758" loading="lazy" width="480" height="480" alt="108 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 108</b><span>d = 13.110869</span></figcaption></figure>
-<figure id="n114"><div data-tip="n = 114|d = 13.301058|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-114.svg?v=f19a4994" loading="lazy" width="480" height="480" alt="114 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 114</b><span>d = 13.301058</span></figcaption></figure>
-<figure id="n120"><div data-tip="n = 120|d = 13.649689|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-120.svg?v=2705b6c6" loading="lazy" width="480" height="480" alt="120 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 120</b><span>d = 13.649689</span></figcaption></figure>
+<figure id="n6" data-id="c6-4-6"><div data-tip="n = 6|d = 3.732052|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-6.svg?v=5744763b" loading="lazy" width="480" height="480" alt="6 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 6</b><span>d = 3.732052</span><span>+10.51% over free</span></figcaption></figure>
+<figure id="n12" data-id="c6-4-12"><div data-tip="n = 12|d = 5.152077|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-12.svg?v=e549378c" loading="lazy" width="480" height="480" alt="12 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 12</b><span>d = 5.152077</span><span>+15.20% over free</span></figcaption></figure>
+<figure id="n18" data-id="c6-4-18"><div data-tip="n = 18|d = 5.732934|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-18.svg?v=0efcce4c" loading="lazy" width="480" height="480" alt="18 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 18</b><span>d = 5.732934</span><span>+4.56% over free</span></figcaption></figure>
+<figure id="n24" data-id="c6-4-24"><div data-tip="n = 24|d = 6.742949|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-24.svg?v=a5ac57bf" loading="lazy" width="480" height="480" alt="24 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 24</b><span>d = 6.742949</span><span>+8.43% over free</span></figcaption></figure>
+<figure id="n30" data-id="c6-4-30"><div data-tip="n = 30|d = 7.432283|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/c6-squares-30.svg?v=335088dc" loading="lazy" width="480" height="480" alt="30 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 30</b><span>d = 7.432283</span><span>+7.41% over free</span></figcaption></figure>
+<figure id="n36" data-id="c6-4-36"><div data-tip="n = 36|d = 7.727413|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-36.svg?v=c315a16e" loading="lazy" width="480" height="480" alt="36 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 36</b><span>d = 7.727413</span><span>+3.63% over free</span></figcaption></figure>
+<figure id="n42" data-id="c6-4-42"><div data-tip="n = 42|d = 8.535781|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-42.svg?v=031001c1" loading="lazy" width="480" height="480" alt="42 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 42</b><span>d = 8.535781</span><span>+5.87% over free</span></figcaption></figure>
+<figure id="n48" data-id="c6-4-48"><div data-tip="n = 48|d = 9.021950|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-48.svg?v=40a99914" loading="lazy" width="480" height="480" alt="48 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 48</b><span>d = 9.021950</span><span>+5.99% over free</span></figcaption></figure>
+<figure id="n54" data-id="c6-4-54"><div data-tip="n = 54|d = 9.380900|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-54.svg?v=d76b4d6f" loading="lazy" width="480" height="480" alt="54 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 54</b><span>d = 9.380900</span><span>+3.52% over free</span></figcaption></figure>
+<figure id="n60" data-id="c6-4-60"><div data-tip="n = 60|d = 9.657276|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-60.svg?v=9c295f88" loading="lazy" width="480" height="480" alt="60 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 60</b><span>d = 9.657276</span><span>+1.28% over free</span></figcaption></figure>
+<figure id="n66" data-id="c6-4-66"><div data-tip="n = 66|d = 10.391197|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-66.svg?v=60955e7a" loading="lazy" width="480" height="480" alt="66 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 66</b><span>d = 10.391197</span><span>+4.11% over free</span></figcaption></figure>
+<figure id="n72" data-id="c6-4-72"><div data-tip="n = 72|d = 10.775368|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-72.svg?v=a6165588" loading="lazy" width="480" height="480" alt="72 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 72</b><span>d = 10.775368</span><span>+4.33% over free</span></figcaption></figure>
+<figure id="n78" data-id="c6-4-78"><div data-tip="n = 78|d = 11.189396|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-78.svg?v=130c9195" loading="lazy" width="480" height="480" alt="78 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 78</b><span>d = 11.189396</span><span>+4.26% over free</span></figcaption></figure>
+<figure id="n84" data-id="c6-4-84"><div data-tip="n = 84|d = 11.525320|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-84.svg?v=47480e89" loading="lazy" width="480" height="480" alt="84 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 84</b><span>d = 11.525320</span><span>+2.87% over free</span></figcaption></figure>
+<figure id="n90" data-id="c6-4-90"><div data-tip="n = 90|d = 11.647271|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-90.svg?v=b8a3dea5" loading="lazy" width="480" height="480" alt="90 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 90</b><span>d = 11.647271</span><span>+2.15% over free</span></figcaption></figure>
+<figure id="n96" data-id="c6-4-96"><div data-tip="n = 96|d = 12.390604|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-96.svg?v=da881b9b" loading="lazy" width="480" height="480" alt="96 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 96</b><span>d = 12.390604</span><span>+4.30% over free</span></figcaption></figure>
+<figure id="n102" data-id="c6-4-102"><div data-tip="n = 102|d = 12.948464|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-102.svg?v=5e3f60a4" loading="lazy" width="480" height="480" alt="102 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 102</b><span>d = 12.948464</span></figcaption></figure>
+<figure id="n108" data-id="c6-4-108"><div data-tip="n = 108|d = 13.110869|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-108.svg?v=1fd55758" loading="lazy" width="480" height="480" alt="108 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 108</b><span>d = 13.110869</span></figcaption></figure>
+<figure id="n114" data-id="c6-4-114"><div data-tip="n = 114|d = 13.301058|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-114.svg?v=f19a4994" loading="lazy" width="480" height="480" alt="114 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 114</b><span>d = 13.301058</span></figcaption></figure>
+<figure id="n120" data-id="c6-4-120"><div data-tip="n = 120|d = 13.649689|best known|Jonathan Gunawan, 2026-12-19" tabindex="0"><img src="img/c6-squares-120.svg?v=2705b6c6" loading="lazy" width="480" height="480" alt="120 squares in a circle with 6-fold rotation"></div><figcaption><b>n = 120</b><span>d = 13.649689</span></figcaption></figure>
   </div>
   <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/symmetric">The packings as JSON</a></p>
   <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
@@ -199,6 +216,59 @@
     document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
     document.addEventListener("focusin", on); document.addEventListener("focusout", off);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/symmetric/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/symmetric/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/c6-squares.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
   })();
   </script>
 
