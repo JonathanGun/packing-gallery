@@ -234,8 +234,8 @@ def viz(ns, panels, marks=None):
         log, cap = pn.get("log", False), pn.get("cap", math.inf)
         f = math.log10 if log else (lambda v: v)
         refs = pn.get("refs", [])
-        vals = pn["vals"] + [w for v, _ in refs for w in (v if isinstance(v, list) else [v])]
-        over = any(v >= cap for v in pn["vals"])
+        vals = [v for v in pn["vals"] if v is not None] + [w for v, _ in refs for w in (v if isinstance(v, list) else [v])]
+        over = any(v is not None and v >= cap for v in pn["vals"])
         fin = [f(v) for v in vals if v < cap]
         lo, hi = min(fin), max(fin)
         pad = (hi - lo) * 0.08 or abs(hi) * 0.05 or 0.1
@@ -259,11 +259,11 @@ def viz(ns, panels, marks=None):
             else:
                 out.append(f'<line x1="{left}" x2="{W - right}" y1="{Y(v)}" y2="{Y(v)}" class="vr"/>'
                            f'<text x="{W - right}" y="{Y(v) - 5}" class="vk" text-anchor="end">{label}</text>')
-        pts = [(X(n), Y(v)) for n, v in zip(ns, pn["vals"])]
+        pts = [(X(n), Y(v), m) for n, v, m in zip(ns, pn["vals"], marks) if v is not None]  # None: no value at this n
         dens = pn["name"] == "density"
         dot = {None: ("4", "vd"), "proven": ("5.5", "vd vo"), "trivial": ("5", "vd vtr"), "weak": ("3.5", "vd vw")}
-        out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b in pts) + '"/>'
-                   + "".join('<circle cx="{}" cy="{}" r="{}" class="{}"/>'.format(a, b, *dot[m if dens else None]) for (a, b), m in zip(pts, marks)))
+        out.append('<polyline class="vl" points="' + " ".join(f"{a},{b}" for a, b, _ in pts) + '"/>'
+                   + "".join('<circle cx="{}" cy="{}" r="{}" class="{}"/>'.format(a, b, *dot[m if dens else None]) for a, b, m in pts))
         x = left + 66
         for m, words in MARK_WORDS.items():  # legend: each mark that occurs and its meaning, on the panel's title line
             if not dens or m not in marks: continue
@@ -276,12 +276,12 @@ def viz(ns, panels, marks=None):
     out.append(f'<text x="{W - right}" y="{bottom + 32}" class="vt" text-anchor="end">n</text>')
     out.append(f'<line class="vx" y1="20" y2="{bottom}"/>' + '<circle class="vh" r="6"/>' * len(panels))
     step = max((W - left - right) / max(len(ns) - 1, 1), 12)
-    rows = [[pn["fmt"](v) for pn in panels for v in [pn["vals"][i]]] for i in range(len(ns))]
+    rows = [["none" if v is None else pn["fmt"](v) for pn in panels for v in [pn["vals"][i]]] for i in range(len(ns))]
     for i, n in enumerate(ns):  # one column per n: the hit target spans every panel, wider than the dot
         label = ", ".join(f"{pn['name']} {t}" for pn, t in zip(panels, rows[i])) + (f", {opt[i]}" if opt[i] else "")
         out.append(f'<a href="#n{n}" data-i="{i}" aria-label="n = {n}, {html.escape(label)}">'
                    f'<rect x="{X(n) - step / 2:.2f}" y="16" width="{step:.2f}" height="{bottom - 12}" fill="transparent"/></a>')
-    data = json.dumps([[n, rows[i], X(n), [Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] + ([opt[i]] if opt[i] else []) for i, n in enumerate(ns)], separators=(",", ":"))
+    data = json.dumps([[n, rows[i], X(n), [None if pn["vals"][i] is None else Y(pn["vals"][i]) for Y, pn in zip(ys, panels)]] + ([opt[i]] if opt[i] else []) for i, n in enumerate(ns)], separators=(",", ":"))
     names = json.dumps([pn["name"] for pn in panels])
     return (f"  <div class=\"viz\" data-pts='{html.escape(data, quote=False)}' data-names='{html.escape(names, quote=False)}'>"
             f'<svg viewBox="0 0 {W} {bottom + 40}" role="img" aria-label="{" and ".join(pn["name"] for pn in panels)} for each n">'
@@ -301,7 +301,7 @@ VIZ_JS = """  <script>
     function show(i) {
       var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
       cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
-      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
       var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
       tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
@@ -777,7 +777,7 @@ def symmetric_category():
         "pages": pages, "draw": draw_symmetric, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "d",
         "gap": sym_gap, "sname": "over the best without symmetry", "sfmt": lambda v: f"{v:+.2%}",
-        "chart": lambda pg: [("gap", None)] if all(sym_gap(r) is not None for r in pg["records"]) else [],
+        "chart": lambda pg: [("value", lambda recs: [])] + ([("gap", None)] if any(sym_gap(r) is not None for r in pg["records"]) else []),
         "extra": lambda pg, r: [] if sym_gap(r) is None else [f"{sym_gap(r):+.2%} over free"],
         "alt": lambda pg, r: f'{r["n"]} {pg["shape"]} in a circle {pg["words"]}',
         "desc": lambda pg: f"Smallest known circle holding n {pg['shape']} of side 1 {pg['words']}.",
@@ -1200,12 +1200,15 @@ GROUPS = [  # slug, title, one line, category keys in order, upcoming categories
     ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
     ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
-    ("odd", "Odd containers", "Familiar pieces, unusual containers.", ["star", "star-free", "curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
-    ("sizes", "Many sizes", "Pieces of different sizes in one container.", ["mixed", "consecutive", "shrinking", "malfatti"],
+    ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], []),
+    ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
+    ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], []),
+    ("sizes", "Mixed sizes", "Pieces of different sizes in one container.", ["consecutive", "shrinking", "malfatti"],
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
     ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup"],
      [("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6))]),
-    ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "ring"], []),
+    ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "ring"],
+     [("Around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
 ]
 RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup"}  # category titles on the grouped site
 LOOP_FRAMES, LOOP_PX, LOOP_KB = 8, 200, 60
@@ -1465,7 +1468,8 @@ def card(href, img, alt, frames, ns, label, title):
 # Rough sketch for an upcoming card: the container outline and a few ghost pieces, dashed, in a 2 x 2 box about 0 (y up).
 # It only hints at the problem; the pieces need not fit. Slots: (x, y) and base radius per container kind.
 SKETCH_SLOTS = {"star": ([(0, .32), (-.3, -.12), (.3, -.12)], .17), "box": ([(-.38, -.6), (.3, -.6), (-.05, -.05)], .3),
-                "V": ([(0, -.42), (-.28, .05), (.28, .05)], .24), "dented": ([(0, .2), (-.2, -.15), (.2, -.15)], .15)}
+                "V": ([(0, -.42), (-.28, .05), (.28, .05)], .24), "dented": ([(0, .2), (-.2, -.15), (.2, -.15)], .15),
+                "twocircles": ([(0, .5), (-.62, -.5), (.62, -.5)], .2)}
 
 
 def ngon(k, r, cx=0, cy=0, t=0):
@@ -1473,7 +1477,7 @@ def ngon(k, r, cx=0, cy=0, t=0):
 
 
 def sketch(container, piece, sizes=(1, 1, 1)):
-    """container: square, triangle, pentagon, hexagon, box, V, "star n q", "reuleaux k" or "dented k"; piece: k (0 a disk)
+    """container: square, triangle, pentagon, hexagon, box, V, twocircles, "star n q", "reuleaux k" or "dented k"; piece: k (0 a disk)
     or a list of k, one per ghost; sizes scale the ghosts."""
     P = lambda V: "M" + " L".join(f"{x:.3f},{-y:.3f}" for x, y in V) + "Z"
     kind, *arg = container.split()
@@ -1487,6 +1491,7 @@ def sketch(container, piece, sizes=(1, 1, 1)):
         k = int(arg[0]); V = ngon(k, .86 if kind == "reuleaux" else .95, 0, -.06 if k == 3 else 0)
         rad = math.dist(V[0], V[k // 2]) if kind == "reuleaux" else 2.2
         out = f"M{V[0][0]:.3f},{-V[0][1]:.3f}" + "".join(f" A{rad:.3f},{rad:.3f} 0 0 {0 if kind == 'reuleaux' else 1} {x:.3f},{-y:.3f}" for x, y in V[1:] + V[:1])
+    elif kind == "twocircles": out = "".join(f"M{c - .3:.2f},0 A.3,.3 0 1 0 {c + .3:.2f},0 A.3,.3 0 1 0 {c - .3:.2f},0" for c in (-.34, .34))
     elif kind == "box": out = "M-.8,-.75 L-.8,.95 L.8,.95 L.8,-.75"
     else: out = "M-.9,-.8 L0,.9 L.9,-.8"  # V
     slots, r0 = SKETCH_SLOTS.get(kind, ([(-.33, -.28), (.33, -.28), (0, .3)], .28))

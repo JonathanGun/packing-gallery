@@ -115,7 +115,7 @@
 </head>
 <body>
 <main>
-  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-odd.html">Odd containers</a> › <a href="../g-odd.html#star">Stars</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-star.html">Star containers</a> › <a href="../g-star.html#star">Stars</a></nav>
   <h1>Squares in a octagram</h1>
   <p class="lede">My smallest octagrams holding n squares of side 1.</p>
   <p class="legend">Likely optimal: 3 or more of 8 independent restarts found the same value.</p>
@@ -131,7 +131,7 @@
     function show(i) {
       var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
       cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
-      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = 'block'; });
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
       var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
       var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
       tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));

@@ -270,7 +270,7 @@ def params(d, cat):
     C = d.get("container", {})
     if cat in ("star", "star-free"): P["R"] = C["R"]; P.update({"r": C["r"]} if C["free"] else {})
     elif cat in ("reuleaux", "reuleaux-free"): P["s"] = C["s"]; P.update({"tau": C["tau"]} if C["free"] else {})
-    elif cat in ("consecutive", "mixed", "shrinking"): P["S"] = C["size"]
+    elif cat in ("consecutive", "mixed", "shrinking", "symmetric"): P["S"] = C["size"]
     elif cat == "flowers": P["r"] = d["r"]
     elif cat == "ring": P["r"] = d["r"]; P["R"] = d["R"]
     elif cat == "gravity-cup": P["W"] = d["width"]
@@ -316,10 +316,10 @@ def hook(d, cat, S):
         a = [-sp.pi / 2 + 2 * sp.pi * j / k for j in range(k)]
         H = [((sp.cos(b), sp.sin(b)), (Sz / (2 * sp.tan(sp.pi / k)) * sp.cos(b), Sz / (2 * sp.tan(sp.pi / k)) * sp.sin(b))) for b in a]
         return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
-    if cat == "mixed":
+    if cat in ("mixed", "symmetric"):  # symmetric: side-1 pieces in a circle of radius S, scored by its diameter
         Sz, unit = S["S"], d.get("unit", "side")
         pieces = [regular(p[0], 1 if unit == "r1" else side_R(p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
-        if d["container"]["shape"] == "circle": return pieces, (lambda p: in_disc(p, (0, 0), Sz)), [], Sz
+        if d["container"]["shape"] == "circle": return pieces, (lambda p: in_disc(p, (0, 0), Sz)), [], 2 * Sz if cat == "symmetric" else Sz
         h = Sz / 2
         H = [((1, 0), (h, 0)), ((-1, 0), (-h, 0)), ((0, 1), (0, h)), ((0, -1), (0, -h))]
         return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
@@ -423,7 +423,7 @@ def prove(d, cat, S):
 def exact_floats(d, cat, S, score):
     """The record's numbers recomputed from the closed forms, for the site: score, and the container fields that hold them."""
     out, C = {"score": fl(score)}, {}
-    if "container" in d: C["size"] = fl(score)
+    if "container" in d: C["size"] = fl(score / 2 if cat == "symmetric" else score)
     if cat in ("star", "star-free"):
         n = d["container"]["n"]
         C["R"] = fl(S["R"]); C["r"] = fl(S["r"] if d["container"]["free"] else S["R"] * sp.cos(2 * sp.pi / n) / sp.cos(sp.pi / n))
