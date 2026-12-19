@@ -810,7 +810,7 @@ def symmetric_category():
             recs = records("symmetric", f"{sym}-{N}-*.json", lambda r: r["n"])
             if recs: pages.append({"slug": f"symmetric/{sym}-{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} in a circle {words}",
                                    "short": SHAPE[N].capitalize(), "group": group, "shape": SHAPE[N], "words": words,
-                                   "records": recs, "thumb": pick(recs, lambda r: r["n"], 12)})
+                                   "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 12), -r["n"]))})  # n nearest 12: 5-fold has no 12
     return {
         "key": "symmetric", "title": "Symmetric packings in a circle",
         "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
@@ -1237,9 +1237,9 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
+    ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
     ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
-    ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
     ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], []),
     ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
     ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], []),
