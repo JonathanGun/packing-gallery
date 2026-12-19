@@ -204,6 +204,10 @@ def chain(piece, n, lo, hi, minutes, out, rngseed=None, gtries=12, quiet=False):
         gf = f"{cands[0][0]:.6f}" if cands else "none"
         bb = extend(cov, rng, b, gtries) if m > 1 else None
         if bb is not None: cands.append((cov.frac(bb), bb, "m - 1 plus a piece"))
+        prev = out / f"{piece}-{n}-{m}.json"
+        if prev.exists():  # the stored record competes too (and seeds the hops), so a rerun never makes it worse
+            z0 = np.zeros(cov.nz); z0[:4 * m] = load(cov, prev)
+            cands.append((cov.frac(z0), cov.notches(cov.lines(z0)), "previous"))
         deadline = time.time() + minutes * 60
         starts = [z for _, z, _ in cands]
         while time.time() < deadline or starts or not cands:
@@ -216,7 +220,8 @@ def chain(piece, n, lo, hi, minutes, out, rngseed=None, gtries=12, quiet=False):
                 z = cov.run_lams(cov.notches(cov.lines(z)), LAMS[1:])
             if z is not None: cands.append((cov.frac(z), z, "optimiser"))
         f, b, how = max(cands, key=lambda c: c[0])
-        save(cov, b, out / f"{piece}-{n}-{m}.json", how)
+        if how == "previous": b = load(cov, prev)  # nothing better: the file stays as it is (its lines are the proven ones)
+        else: save(cov, b, out / f"{piece}-{n}-{m}.json", how)
         if not quiet: print(f"{piece}-{n}-{m}: best {f:.6f} ({how}) greedy {gf} tries {len(cands)} in {time.time() - t0:.0f}s", flush=True)
 
 

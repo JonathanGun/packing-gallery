@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUNS, TOL = 8, 1e-9
 SAME = 1e-6  # a run within this of the record (relative) lands in its basin: the solvers stop 1e-8 to 3e-8 apart there
-CATS = ["torus", "mixed", "flowers", "ring", "consecutive", "star", "star-free", "reuleaux", "reuleaux-free"]  # no gravity: being redone
+CATS = ["torus", "mixed", "flowers", "ring", "consecutive", "star", "star-free", "reuleaux", "reuleaux-free"]
+SURFACES = ("klein", "cylinder", "mobius")  # added 12-19 with symmetric and gravity: pass them by name
 ST = [0.3, 0.6, 1.2, 2.5, 5, 7, 11, 15, 20, 27]  # minutes per k of the staircase sweep
 HV = [0.5, 1.5, 5, 12, 28, 43]  # halving
 
@@ -27,6 +28,8 @@ def budget(cat, stem, d):
     if cat in ("flowers", "ring"): return 0 if d.get("trivial") else 10 + 4 * n
     if cat == "consecutive": return 12 if n <= 2 else 27 * n
     if cat.startswith(("star", "reuleaux")): return 6 + 1.8 * n
+    if cat in SURFACES or cat == "symmetric": return 60 if n <= 30 else 180  # the n <= 30 sweep, then the n 31-50+ pass
+    if cat.startswith("gravity"): return 120
     kind = d.get("set", "one")
     if kind == "staircase": return ST[n - 1] * 60
     if kind == "halving": return HV[n - 1] * 60
@@ -68,6 +71,12 @@ def run(t, path):
     if cat == "ring":
         k = int(stem.split("-")[1]); return min(v[0] for v in solver("ring").run(k, n, b, rngseed=seed, path=path, quiet=True).values())
     if cat == "consecutive": return solver("consecutive").run(n, b / 60, rngseed=seed, path=path, quiet=True)
+    if cat in SURFACES:
+        N = int(stem.split("-")[0]); return solver("surfaces").run(cat, N, n, b, rngseed=seed, path=path, quiet=True)
+    if cat == "symmetric":
+        sym, N = stem.split("-")[0], int(stem.split("-")[1]); return solver("symmetric").run(sym, N, n, b, rngseed=seed, path=path, quiet=True)
+    if cat.startswith("gravity"):
+        k = int(stem.split("-")[0]); return solver("gravity").run(k, n, b / 60, rngseed=seed, path=path, quiet=True, cup=cat == "gravity-cup")
     import numpy as np
     st = solver("star")
     piece = stem.split("-")[0]
@@ -123,7 +132,10 @@ def better(files):
                     if (r["score"] if cat == "torus" else new) < cur["score"]: shutil.copy(f, ROOT / "data" / cat / f"{stem}.json"); print(cat, stem, r["record"], "->", new)
                     log.append({"cat": cat, "id": stem, "old": r["record"], "new": new, "gain": 1 - new / r["record"], "run": r["run"], "seed": r["seed"]})
                     break
-    (ROOT / "strength" / "improved.json").write_text(json.dumps(log, indent=1) + "\n")
+    f = ROOT / "strength" / "improved.json"  # keep the other categories' entries
+    cats = set(load(files))
+    old = [x for x in json.loads(f.read_text()) if x["cat"] not in cats] if f.exists() else []
+    f.write_text(json.dumps(old + log, indent=1) + "\n")
 
 
 def tally(files):

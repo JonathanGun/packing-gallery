@@ -56,10 +56,24 @@ def save(prob, z, path):
     path.write_text(json.dumps(out, indent=1))
 
 
-def run(k, n, minutes, rngseed=None, path=None, quiet=False):
+def load(prob, d):
+    """The solver's z for a stored packing (poses and its separating lines)."""
+    m = prob.m
+    z = np.zeros(3 * m + 2 * prob.q)
+    for i, (_, x, y, t) in enumerate(d["pieces"]): z[i], z[m + i], z[2 * m + i] = x, y, t
+    idx = {pq: p for p, pq in enumerate(prob.pairs)}
+    for i, j, phi, c in d["lines"]: z[3 * m + idx[(i, j)]], z[3 * m + prob.q + idx[(i, j)]] = phi, c
+    return z
+
+
+def run(k, n, minutes, rngseed=None, path=None, quiet=False, warm=False):
     rng = np.random.default_rng(rngseed)
     prob, path = Shrink(k, n), path or OUT / f"{k}-{n}.json"
     t0, best, bz, tries = time.time(), math.inf, None, 0
+    if warm and path.exists():  # hop from the record: its own (re-relaxed) side is the bar
+        z = load(prob, json.loads(path.read_text()))
+        bz, best = prob.descend(z, existing(path) * (1 + 1e-6))
+        bz, best = (bz, best) if best < existing(path) else (z, existing(path))
     end = t0 + minutes * 60
     while time.time() < end:
         tries += 1
@@ -81,6 +95,30 @@ def run(k, n, minutes, rngseed=None, path=None, quiet=False):
             if not quiet: print(f"{time.time() - t0:7.1f}s try {tries}: k={k} n={n} {s:.9f}", flush=True)
             if s < existing(path) - 1e-10: save(prob, z, path)
     if not quiet: print(f"done k={k} n={n} best {best:.9f} tries {tries} in {time.time() - t0:.0f}s", flush=True)
+    return best
+
+
+def insert(k, n, tries=200, rngseed=0, folder=OUT, quiet=False):
+    """Monotonicity upward: the n - 1 packing plus the smallest piece dropped at random spots, then shrunk; saved when it
+    beats the n record."""
+    small, path = folder / f"{k}-{n - 1}.json", folder / f"{k}-{n}.json"
+    if not small.exists(): return math.inf
+    rng, prob = np.random.default_rng(rngseed), Shrink(k, n)
+    d = json.loads(small.read_text())
+    S0, m, best = d["score"], n, existing(path)
+    base = load(prob, d)  # the n - 1 pieces and their lines; the new piece's slots are filled below
+    for _ in range(tries):
+        z = base.copy()
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(0, S0 / prob.t2)
+        z[m - 1], z[2 * m - 1], z[3 * m - 1] = r * math.cos(a), r * math.sin(a), rng.uniform(0, 2 * math.pi)
+        z = prob.lines(z, {m - 1})
+        z, ok = prob.repair(z, S0 * (1 + 1e-7))
+        if not ok: continue
+        z, s = prob.descend(z, S0 * (1 + 1e-7))
+        if s < best - 1e-10:
+            best = s; save(prob, z, path)
+            if not quiet: print(f"{k}-{n}: {s:.9f} from {n - 1} ({S0:.9f})", flush=True)
+            break
     return best
 
 
@@ -122,8 +160,13 @@ if __name__ == "__main__":
     ap.add_argument("--rng", type=int)
     ap.add_argument("--out", type=Path, help="file to write instead of data/shrinking/<k>-<n>.json")
     ap.add_argument("--trim", action="store_true")
+    ap.add_argument("--insert", action="store_true", help="n = the n - 1 packing plus the smallest piece, for every k and n")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
     if a.trim: trim(); sys.exit()
+    if a.insert:
+        for k in (3, 4, 5, 6):
+            for n in range(2, 21): insert(k, n)
+        sys.exit()
     run(a.k, a.n, a.minutes, a.rng, a.out)
