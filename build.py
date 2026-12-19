@@ -810,7 +810,7 @@ def symmetric_category():
             recs = records("symmetric", f"{sym}-{N}-*.json", lambda r: r["n"])
             if recs: pages.append({"slug": f"symmetric/{sym}-{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} in a circle {words}",
                                    "short": SHAPE[N].capitalize(), "group": group, "shape": SHAPE[N], "words": words,
-                                   "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 12), -r["n"]))})  # n nearest 12: 5-fold has no 12
+                                   "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 24), -r["n"]))})  # n nearest 24: 5-fold has no 24
     return {
         "key": "symmetric", "title": "Symmetric packings in a circle",
         "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
