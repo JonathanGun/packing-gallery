@@ -630,11 +630,13 @@ def twin_reach(r): return max([2 * r["r"]] + [math.hypot(a, b) for _, x, y, t in
 def draw_twin(rec, px=480):
     """SVG of one packing: the two circles (a dot when r = 0) and the pieces round them."""
     k, r = rec["k"], rec["r"]
-    s, T = view(twin_reach(rec) * 1.04, px)
+    pts = [v for _, x, y, t in rec["pieces"] for v in piece(k, x, y, t)] + [(-2 * r, -r), (2 * r, r)]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    s, T = view(max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.04, px, (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
     sw = stroke(s)
     polys = "".join(poly(COLOR[k], T, piece(k, x, y, t)) for _, x, y, t in rec["pieces"])
     hubs = ("".join(f'<circle cx="{T(c, 0)[0]}" cy="{T(c, 0)[1]}" r="{round(r * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>' for c in (-r, r))
-            if r > 0 else f'<circle cx="{round(px / 2, 2)}" cy="{round(px / 2, 2)}" r="{1.6 * sw:.2f}" fill="#222"/>')
+            if r > 0 else f'<circle cx="{T(0, 0)[0]}" cy="{T(0, 0)[1]}" r="{1.6 * sw:.2f}" fill="#222"/>')
     under, over = walls(hubs)
     return frame(px, under + pieces_g(sw, polys) + over)
 

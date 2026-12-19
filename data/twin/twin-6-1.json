@@ -1,0 +1,27 @@
+{
+ "problem": "around two circles, 1 regular 6-gons",
+ "k": 6,
+ "n": 1,
+ "pieces": [
+  [
+   6,
+   1.0000000000100002,
+   0.0,
+   1.5707963267948966
+  ]
+ ],
+ "lines": [],
+ "r": 0.0,
+ "score": 0.0,
+ "trivial": true,
+ "verified": true,
+ "sides": [
+  1
+ ],
+ "circle_lines": [
+  [
+   0.0,
+   0.0
+  ]
+ ]
+}
