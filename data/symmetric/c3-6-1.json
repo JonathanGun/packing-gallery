@@ -1,1 +1,37 @@
-{"problem": "c3 symmetric, 1 regular 6-gons in a circle", "sym": "c3", "N": 6, "n": 1, "pieces": [[6, 0.0, 0.0, 0.0]], "lines": [], "container": {"shape": "circle", "size": 1.0000000000000002}, "score": 2.0000000000000004, "free": 2.0000000000000004, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}
+{
+ "problem": "c3 symmetric, 1 regular 6-gons in a circle",
+ "sym": "c3",
+ "N": 6,
+ "n": 1,
+ "pieces": [
+  [
+   6,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "lines": [],
+ "container": {
+  "shape": "circle",
+  "size": 1.0000000000000002
+ },
+ "score": 2.0000000000000004,
+ "free": 2.0000000000000004,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "verified": true,
+ "exact": "2",
+ "exact_config": {
+  "S": "1",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 2.0,
+  "container": {
+   "size": 1.0
+  }
+ }
+}

@@ -288,7 +288,7 @@ def viz(ns, panels, marks=None):
             f'{"".join(out)}</svg><div class="vtip" hidden></div></div>\n' + VIZ_JS)
 
 
-def full(ds): return [(1.0, "full")] if max(ds) > 0.999 else []  # a dashed line at density 1 only where a packing reaches it
+def full(ds): return [(1.0, "full")] if max((d for d in ds if d is not None), default=0) > 0.999 else []  # a dashed line at density 1 only where a packing reaches it
 
 VIZ_JS = """  <script>
   document.querySelectorAll('.viz').forEach(function (v) {

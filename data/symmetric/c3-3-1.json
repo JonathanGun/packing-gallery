@@ -1,1 +1,37 @@
-{"problem": "c3 symmetric, 1 regular 3-gons in a circle", "sym": "c3", "N": 3, "n": 1, "pieces": [[3, 0.0, 0.0, 0.0]], "lines": [], "container": {"shape": "circle", "size": 0.5773502691896258}, "score": 1.1547005383792517, "free": 1.1547005383792515, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}
+{
+ "problem": "c3 symmetric, 1 regular 3-gons in a circle",
+ "sym": "c3",
+ "N": 3,
+ "n": 1,
+ "pieces": [
+  [
+   3,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "lines": [],
+ "container": {
+  "shape": "circle",
+  "size": 0.5773502691896258
+ },
+ "score": 1.1547005383792517,
+ "free": 1.1547005383792515,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "verified": true,
+ "exact": "2*sqrt(3)/3",
+ "exact_config": {
+  "S": "sqrt(3)/3",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 1.1547005383792515,
+  "container": {
+   "size": 0.5773502691896257
+  }
+ }
+}

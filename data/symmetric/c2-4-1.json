@@ -1,1 +1,37 @@
-{"problem": "c2 symmetric, 1 regular 4-gons in a circle", "sym": "c2", "N": 4, "n": 1, "pieces": [[4, 0.0, 0.0, 0.0]], "lines": [], "container": {"shape": "circle", "size": 0.7071067811865476}, "score": 1.4142135623730951, "free": 1.414213562373095, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}
+{
+ "problem": "c2 symmetric, 1 regular 4-gons in a circle",
+ "sym": "c2",
+ "N": 4,
+ "n": 1,
+ "pieces": [
+  [
+   4,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "lines": [],
+ "container": {
+  "shape": "circle",
+  "size": 0.7071067811865476
+ },
+ "score": 1.4142135623730951,
+ "free": 1.414213562373095,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "verified": true,
+ "exact": "sqrt(2)",
+ "exact_config": {
+  "S": "sqrt(2)/2",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 1.4142135623730951,
+  "container": {
+   "size": 0.7071067811865476
+  }
+ }
+}

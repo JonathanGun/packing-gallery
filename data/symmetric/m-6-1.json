@@ -1,1 +1,37 @@
-{"problem": "m symmetric, 1 regular 6-gons in a circle", "sym": "m", "N": 6, "n": 1, "pieces": [[6, 0.0, 5.998809755185613e-17, 0.5235987755982988]], "lines": [], "container": {"shape": "circle", "size": 1.000000060260498}, "score": 2.000000120520996, "free": 2.0000000000000004, "holder": "Jonathan Gunawan", "date": "2026-12-15", "verified": true}
+{
+ "problem": "m symmetric, 1 regular 6-gons in a circle",
+ "sym": "m",
+ "N": 6,
+ "n": 1,
+ "pieces": [
+  [
+   6,
+   0.0,
+   5.998809755185613e-17,
+   0.5235987755982988
+  ]
+ ],
+ "lines": [],
+ "container": {
+  "shape": "circle",
+  "size": 1.000000060260498
+ },
+ "score": 2.000000120520996,
+ "free": 2.0000000000000004,
+ "holder": "Jonathan Gunawan",
+ "date": "2026-12-15",
+ "verified": true,
+ "exact": "2",
+ "exact_config": {
+  "S": "1",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "0"
+ },
+ "exact_floats": {
+  "score": 2.0,
+  "container": {
+   "size": 1.0
+  }
+ }
+}
