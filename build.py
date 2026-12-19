@@ -841,21 +841,21 @@ def classic_holder(h):
 
 
 def draw_classic(rec, px=480):
-    """SVG of one record: the container (side size, or diameter size for a circle; vertex k at phi - pi/2 + pi/M + 2 pi k/M,
+    """SVG of one record: the container (side size, or diameter size for a circle; vertex k at phi - pi/2 + pi/M + 2 pi k/M, drawn at phi = 0;
     the PolyPack convention) and the pieces (side 1, vertex k at theta + pi/2 + 2 pi k/N; circles of diameter 1)."""
     N, M, C = rec["N"], rec["M"], rec["container"]
     phi = rec.get("container_phi", 0) if M else 0  # PolyPack lets the container turn: draw in its frame, so it sits square
     c, s_ = math.cos(phi), math.sin(phi)
     turn = lambda x, y: (C["cx"] + c * (x - C["cx"]) + s_ * (y - C["cy"]), C["cy"] - s_ * (x - C["cx"]) + c * (y - C["cy"]))
-    rec = dict(rec, container_phi=0, pieces=[[*turn(p[0], p[1]), *([p[2] - phi] if len(p) > 2 else [])] for p in rec["pieces"]])
+    rec = dict(rec, pieces=[[*turn(p[0], p[1]), *([p[2] - phi] if len(p) > 2 else [])] for p in rec["pieces"]])
     R = C["size"] / 2 if M == 0 else C["size"] / (2 * math.sin(math.pi / M))
-    s, T = view(R * 1.02, px, C["cx"], C["cy"])
+    V = [(C["cx"] + R * math.cos(-math.pi / 2 + math.pi / M + 2 * math.pi * k / M), C["cy"] + R * math.sin(-math.pi / 2 + math.pi / M + 2 * math.pi * k / M))
+         for k in range(M)] if M else [(C["cx"] - R, C["cy"] - R), (C["cx"] + R, C["cy"] + R)]
+    xs, ys = [v[0] for v in V], [v[1] for v in V]  # centre the picture on the container's bounding box
+    s, T = view(max(max(xs) - min(xs), max(ys) - min(ys)) / 2 * 1.02, px, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
     sw = stroke(s)
     if M == 0: box = f'<circle cx="{T(C["cx"], C["cy"])[0]}" cy="{T(C["cx"], C["cy"])[1]}" r="{round(R * s, 2)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}"/>'
-    else:
-        phi = rec.get("container_phi", 0)
-        V = [(C["cx"] + R * math.cos(phi - math.pi / 2 + math.pi / M + 2 * math.pi * k / M), C["cy"] + R * math.sin(phi - math.pi / 2 + math.pi / M + 2 * math.pi * k / M)) for k in range(M)]
-        box = f'<polygon points="{pts(T, V)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
+    else: box = f'<polygon points="{pts(T, V)}" fill="#ecebe6" stroke="#222" stroke-width="{sw:.2f}" stroke-linejoin="round"/>'
     if N == 0: pieces = "".join(f'<circle cx="{T(x, y)[0]}" cy="{T(x, y)[1]}" r="{round(0.5 * s, 2)}" fill="{COLOR[0]}"/>' for x, y, *_ in rec["pieces"])
     else: pieces = "".join(poly(COLOR[N], T, piece(N, x, y, t)) for x, y, t in rec["pieces"])
     under, over = walls(box)
