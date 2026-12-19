@@ -544,7 +544,7 @@ CIRCLES = {"circle": [1 / r for r in (1, 0.5, 0.464101615138, 0.414213562373, 0.
 
 def mixed_category():
     pages = []
-    for unit, shape, kind in [(u, s, "one") for u in ("side", "r1") for s in ("circle", "square")] + \
+    for unit, shape, kind in [(u, s, "one") for u in ("r1", "side") for s in ("circle", "square")] + \
                              [("r1", s, kind) for kind in ("staircase", "halving") for s in ("circle", "square")]:
         stem = f"{MIXED_SETS[kind][0]}-{'r1-' if unit == 'r1' else ''}{shape}"
         recs = []
@@ -555,15 +555,15 @@ def mixed_category():
         if not recs: continue
         one = {} if kind == "one" else {r["k"]: r["score"] for p in pages if p["slug"] == f"mixed/one-each-r1-{shape}" for r in p["records"]}
         title = {"one": "One of each", "staircase": "Decreasing counts", "halving": "Halving counts"}[kind]
-        pages.append({"slug": f"mixed/{stem}", "title": f"{title} in a {shape}" + (", circumradius 1" if unit == "r1" and kind == "one" else ""),
+        pages.append({"slug": f"mixed/{stem}", "title": f"{title} in a {shape}" + (", side 1" if unit == "side" else ""),
                       "short": f"In a {shape}", "shape": shape, "unit": unit, "set": kind, "one": one,
-                      "group": "Circumradius 1" if kind == "one" and unit == "r1" else title if kind != "one" else "",
+                      "group": "Side 1" if unit == "side" else title if kind != "one" else "",  # circumradius 1 is the default
                       "records": recs, "thumb": pick(recs, lambda r: r["k"], MIXED_SETS[kind][1].get(shape))})
     size = lambda pg: "circumradius 1" if pg["unit"] == "r1" else "side 1"
     return {
         "key": "mixed", "title": "Mixed polygons",
         "planned": [("Decreasing counts", "In a hexagon", "hexagon", [3, 4, 5]), ("Halving counts", "In a hexagon", "hexagon", [3, 3, 4])],
-        "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with side 1 or circumradius 1, or more of the small ones.",
+        "blurb": "Pack regular polygons, from a triangle up, into the smallest circle or square: one of each with circumradius 1 (or side 1), or more of the small ones.",
         "pages": pages, "draw": draw_mixed, "num": lambda r: r["k"], "label": "k",
         "value": lambda r: r["score"], "vname": lambda r: "r" if r["container"]["shape"] == "circle" else "s",
         "alt": lambda pg, r: f'{mixed_range(r["k"]).capitalize()} in a {r["container"]["shape"]}',
