@@ -544,8 +544,8 @@ CIRCLES = {"circle": [1 / r for r in (1, 0.5, 0.464101615138, 0.414213562373, 0.
 
 def mixed_category():
     pages = []
-    for unit, shape, kind in [(u, s, "one") for u in ("r1", "side") for s in ("circle", "square")] + \
-                             [("r1", s, kind) for kind in ("staircase", "halving") for s in ("circle", "square")]:
+    for unit, shape, kind in [("r1", s, kind) for kind in ("one", "staircase", "halving") for s in ("circle", "square")] + \
+                             [("side", s, "one") for s in ("circle", "square")]:  # side 1 last
         stem = f"{MIXED_SETS[kind][0]}-{'r1-' if unit == 'r1' else ''}{shape}"
         recs = []
         for f in (ROOT / "data" / "mixed").glob(f"{stem}-*.json"):
