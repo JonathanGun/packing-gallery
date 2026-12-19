@@ -844,6 +844,10 @@ def draw_classic(rec, px=480):
     """SVG of one record: the container (side size, or diameter size for a circle; vertex k at phi - pi/2 + pi/M + 2 pi k/M,
     the PolyPack convention) and the pieces (side 1, vertex k at theta + pi/2 + 2 pi k/N; circles of diameter 1)."""
     N, M, C = rec["N"], rec["M"], rec["container"]
+    phi = rec.get("container_phi", 0) if M else 0  # PolyPack lets the container turn: draw in its frame, so it sits square
+    c, s_ = math.cos(phi), math.sin(phi)
+    turn = lambda x, y: (C["cx"] + c * (x - C["cx"]) + s_ * (y - C["cy"]), C["cy"] - s_ * (x - C["cx"]) + c * (y - C["cy"]))
+    rec = dict(rec, container_phi=0, pieces=[[*turn(p[0], p[1]), *([p[2] - phi] if len(p) > 2 else [])] for p in rec["pieces"]])
     R = C["size"] / 2 if M == 0 else C["size"] / (2 * math.sin(math.pi / M))
     s, T = view(R * 1.02, px, C["cx"], C["cy"])
     sw = stroke(s)
