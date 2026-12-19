@@ -15,8 +15,7 @@ ROOT = Path(__file__).parent
 DOCS = Path(os.environ.get("DOCS", ROOT / "docs"))  # GitHub Pages serves docs/; PREVIEW=1 DOCS=<dir> also builds draft categories
 SITE = "https://jonathangun.github.io/packing-gallery/"
 REPO = "https://github.com/JonathanGun/packing-gallery"
-SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons",
-         9: "nonagons", 10: "decagons", 11: "hendecagons", 12: "dodecagons"}
+SHAPE = {0: "disks", 3: "triangles", 4: "squares", 5: "pentagons", 6: "hexagons", 7: "heptagons", 8: "octagons"}
 FAMILY = {"sq": "square torus", "hex": "hexagonal torus", "free": "free torus"}
 COLOR = {0: "#3d7cc9", 3: "#d0553f", 4: "#3f9b6b", 5: "#8a5cc2", 6: "#d39a2c", 7: "#c2477e", 8: "#2f8f9d",
          9: "#7a8c2e", 10: "#b0653a", 11: "#7d7468", 12: "#5466b8"}
@@ -488,7 +487,6 @@ def torus_category():
     board = lambda r: f'href="https://polypack.fly.dev/#space={r["id"]}" target="_blank" rel="noopener"'
     cat = {
         "key": "torus", "title": "Packing on a torus", "better": None,
-        "planned": [("Square torus", "9- to 20-gons", "square", 9), ("Hexagonal torus", "9- to 20-gons", "hexagon", 9)],
         "blurb": ("Pack n pieces on the smallest flat torus: a square or hexagon whose opposite edges are glued, so a piece "
                   "leaving one side comes back on the other. The dashed line marks one period."),
         "pages": pages, "draw": draw_torus, "num": lambda r: r["P"], "href": board,
@@ -511,10 +509,9 @@ def torus_category():
 
 
 # ---------- mixed polygons: one regular n-gon of each n = 3..k+2, side 1, in a circle or square ----------
-NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon",
-        10: "decagon", 11: "hendecagon", 12: "dodecagon"}
+NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon"}
 # piece set: file stem and the k drawn on the category index per container
-MIXED_SETS = {"one": ("one-each", {"circle": 10, "square": 10}), "staircase": ("staircase", {"circle": 6, "square": 6}),
+MIXED_SETS = {"one": ("one-each", {"circle": 6, "square": 6}), "staircase": ("staircase", {"circle": 6, "square": 6}),
               "halving": ("halving", {"circle": 5, "square": 5})}
 
 
