@@ -105,7 +105,7 @@ def load(files):
     return res
 
 
-VERIFY = {"star-free": "star", "reuleaux-free": "reuleaux", "gravity-cup": "gravity"}
+VERIFY = {"star-free": "star", "reuleaux-free": "reuleaux", "gravity-cup": "gravity", "klein": "surfaces", "cylinder": "surfaces", "mobius": "surfaces"}
 
 
 def better(files):
