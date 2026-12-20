@@ -157,12 +157,15 @@ def mixed_axes(c):
 
 
 def run_mixed(k, c, seconds, rngseed=None, path=None, quiet=False):
-    """Best diameter for c k of each kind with k mirrors: fresh starts draw the on-mirror split at random, hops keep it."""
+    """Best diameter for c k of each kind with k mirrors: fresh starts draw the on-mirror split at random, hops keep it.
+    Attempts stop at 0.3% steps (a coarse descent lands within ~0.3% of the fine one in a tenth of the time at n 48-120);
+    the last quarter of the time polishes the best one only."""
     path = path or OUT / f"d{k}-mixed-{c}.json"
     rng, probs, best, bz, own, t0, tries = np.random.default_rng(rngseed), {}, math.inf, None, math.inf, time.time(), 0
     allax = mixed_axes(c)
     end = time.time() + seconds
-    while time.time() < end:
+    coarse_end = end - seconds / 4
+    while time.time() < coarse_end or bz is None:
         tries += 1
         if bz is None or rng.random() < 0.3:
             ax = allax[int(rng.integers(len(allax)))]
@@ -176,11 +179,16 @@ def run_mixed(k, c, seconds, rngseed=None, path=None, quiet=False):
             if i < prob.p: z[i], z[prob.p + i], z[2 * prob.p + i] = rng.normal(0, own / 2, 2).tolist() + [rng.uniform(0, 2 * math.pi)]
             else: z[3 * prob.p + i - prob.p] = rng.normal(0, own / 2)
             S = own * 1.03; z = prob.lines(z)
-        z, S = prob.descend(z, S, deadline=end)
+        z, S = prob.descend(z, S, minstep=3e-3, deadline=coarse_end)
         if S < own - 1e-10:
             own, bz, bt, bprob = S, z, (prob.axis_t.copy(), prob.axis_a.copy()), prob
             if 2 * S < existing(path) - 1e-10: save(prob, z, S, path)
             if not quiet: print(f"{time.time() - t0:7.1f}s try {tries}: d{k} mixed c={c} {2 * S:.9f}", flush=True)
+    bprob.axis_t, bprob.axis_a = bt
+    z, S = bprob.descend(bz, own, step=2e-3, deadline=end)
+    if S < own:
+        own = S
+        if 2 * S < existing(path) - 1e-10: save(bprob, z, S, path)
     if not quiet: print(f"done d{k} mixed c={c} best {2 * own:.9f}", flush=True)
     return 2 * own
 
