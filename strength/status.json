@@ -6510,12 +6510,6 @@
    },
    {
     "page": "klein/pentagons",
-    "n": 22,
-    "density": 0.836607,
-    "median": 0.847887
-   },
-   {
-    "page": "klein/pentagons",
     "n": 26,
     "density": 0.826966,
     "median": 0.838226
@@ -6704,13 +6698,13 @@
     "page": "klein/heptagons",
     "n": 17,
     "density": 0.81852,
-    "median": 0.82987
+    "median": 0.836577
    },
    {
     "page": "klein/heptagons",
     "n": 18,
     "density": 0.817967,
-    "median": 0.82987
+    "median": 0.839359
    },
    {
     "page": "klein/heptagons",
@@ -6758,19 +6752,19 @@
     "page": "klein/octagons",
     "n": 7,
     "density": 0.819852,
-    "median": 0.843019
+    "median": 0.84487
    },
    {
     "page": "klein/octagons",
     "n": 10,
     "density": 0.816488,
-    "median": 0.843195
+    "median": 0.845046
    },
    {
     "page": "klein/octagons",
     "n": 11,
     "density": 0.822535,
-    "median": 0.831333
+    "median": 0.833184
    },
    {
     "page": "klein/octagons",
@@ -7251,15 +7245,15 @@
    },
    {
     "page": "cylinder/pentagons",
-    "n": 22,
-    "density": 0.786396,
-    "median": 0.802213
+    "n": 21,
+    "density": 0.796729,
+    "median": 0.808639
    },
    {
     "page": "cylinder/pentagons",
-    "n": 23,
-    "density": 0.774042,
-    "median": 0.802213
+    "n": 22,
+    "density": 0.786396,
+    "median": 0.805851
    },
    {
     "page": "cylinder/pentagons",
@@ -7475,25 +7469,25 @@
     "page": "cylinder/heptagons",
     "n": 13,
     "density": 0.759134,
-    "median": 0.784518
+    "median": 0.784567
    },
    {
     "page": "cylinder/heptagons",
     "n": 14,
     "density": 0.783468,
-    "median": 0.795362
+    "median": 0.795411
    },
    {
     "page": "cylinder/heptagons",
     "n": 17,
     "density": 0.766346,
-    "median": 0.794315
+    "median": 0.794364
    },
    {
     "page": "cylinder/heptagons",
     "n": 18,
     "density": 0.779728,
-    "median": 0.820501
+    "median": 0.820553
    },
    {
     "page": "cylinder/heptagons",
@@ -8222,13 +8216,19 @@
     "page": "mobius/hexagons",
     "n": 34,
     "density": 0.820227,
-    "median": 0.873858
+    "median": 0.874294
+   },
+   {
+    "page": "mobius/hexagons",
+    "n": 35,
+    "density": 0.821653,
+    "median": 0.829999
    },
    {
     "page": "mobius/hexagons",
     "n": 37,
     "density": 0.827536,
-    "median": 0.840579
+    "median": 0.841015
    },
    {
     "page": "mobius/hexagons",
@@ -8299,7 +8299,7 @@
    {
     "page": "mobius/heptagons",
     "n": 17,
-    "density": 0.756662,
+    "density": 0.770762,
     "median": 0.798326
    },
    {
@@ -8462,7 +8462,7 @@
     "page": "mobius/octagons",
     "n": 46,
     "density": 0.779471,
-    "median": 0.806259
+    "median": 0.807723
    },
    {
     "page": "mobius/octagons",
