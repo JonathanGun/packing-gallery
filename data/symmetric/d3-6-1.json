@@ -1,0 +1,1 @@
+{"problem": "d3 symmetric, 1 regular 6-gons in a circle", "sym": "d3", "N": 6, "n": 1, "pieces": [[6, 0.0, 0.0, 0.5235987755982988]], "lines": [], "container": {"shape": "circle", "size": 1.0000001000000003}, "score": 2.0000002000000006, "free": null, "holder": "Jonathan Gunawan", "date": "2026-12-20", "verified": true}
