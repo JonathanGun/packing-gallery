@@ -40,21 +40,24 @@ def layout(sym, N, n, axis=0):
     return None
 
 
+def maps_for(sym):
+    """(M, s, t) per copy: centre -> M centre, theta -> s theta + t."""
+    if sym == "m": return [(np.eye(2), 1.0, 0.0), (np.diag([-1.0, 1.0]), -1.0, 0.0)]
+    k = int(sym[1:])
+    maps = [(np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]), 1.0, a) for a in 2 * math.pi * np.arange(k) / k]
+    if sym[0] == "d":  # the mirrors in the lines at pi/2 + pi j / k
+        maps += [(np.array([[math.cos(2 * a), math.sin(2 * a)], [math.sin(2 * a), -math.cos(2 * a)]]), -1.0, 2 * a - math.pi)
+                 for a in math.pi / 2 + math.pi * np.arange(k) / k]
+    return maps
+
+
 class Symmetric(mixed.Pruned):
     def __init__(self, sym, N, n, axis=0):
         lay = layout(sym, N, n, axis)
         assert lay, (sym, N, n, axis)
         self.sym, self.N, (self.p, self.centre, self.A) = sym, N, lay
         super().__init__([N] * n, "circle")
-        self.k = 1 if sym == "m" else int(sym[1:])
-        if sym == "m": maps = [(np.eye(2), 1.0, 0.0), (np.diag([-1.0, 1.0]), -1.0, 0.0)]
-        else:
-            k = self.k
-            maps = [(np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]), 1.0, a) for a in 2 * math.pi * np.arange(k) / k]
-            if sym[0] == "d":  # the mirrors in the lines at pi/2 + pi j / k
-                maps += [(np.array([[math.cos(2 * a), math.sin(2 * a)], [math.sin(2 * a), -math.cos(2 * a)]]), -1.0, 2 * a - math.pi)
-                         for a in math.pi / 2 + math.pi * np.arange(k) / k]
-        self.maps = maps
+        self.k, self.maps, self.Na = 1 if sym == "m" else int(sym[1:]), maps_for(sym), np.full(self.A, N)
         self.axis_t = np.zeros(self.A)
         self.axis_a = np.full(self.A, math.pi / 2)  # the line each on-mirror orbit sits on (dihedral)
         self.centre_t = 0.0
@@ -117,17 +120,69 @@ class Symmetric(mixed.Pruned):
 
     def random(self, rng):
         p, A = self.p, self.A
-        S = 0.75 * (1.4 * math.sqrt(self.m * mixed.area(self.N)) + 2 * self.rho[0]) + 2 * self.rho[0]
+        S = 0.75 * (1.4 * math.sqrt(sum(mixed.area(n, self.unit) for n in self.ns)) + 2 * self.rho.max()) + 2 * self.rho.max()
         z = np.zeros(self.nf + 2 * self.q)
         z[:2 * p] = rng.uniform(-S / 2, S / 2, 2 * p)
         z[2 * p:3 * p] = rng.uniform(0, 2 * math.pi, p)
         z[3 * p:3 * p + A] = rng.uniform(-S / 2, S / 2, A)
         if self.sym[0] == "d":
             self.axis_a = math.pi / 2 + rng.choice([0.0, math.pi / self.k] if self.k % 2 == 0 else [0.0], A)
-            self.axis_t = self.axis_a - math.pi / 2 + rng.choice([0.0, math.pi / self.N], A)
-            self.centre_t = float(rng.choice([0.0, math.pi / self.N]))
-        else: self.axis_t = rng.choice([0.0, math.pi / self.N], A)
+            self.axis_t = self.axis_a - math.pi / 2 + rng.integers(2, size=A) * math.pi / self.Na
+            if self.centre: self.centre_t = float(rng.choice([0.0, math.pi / self.N]))
+        else: self.axis_t = rng.integers(2, size=A) * math.pi / self.Na
         return self.lines(z), S
+
+
+KINDS = (3, 4, 5, 6)
+
+
+class MixedDihedral(Symmetric):
+    """c k each of triangles to hexagons, circumradius 1, with k mirror lines: per kind, 2 p + a = c (p orbits of 2k,
+    a orbits of k on the mirror lines). axes = a per kind."""
+    def __init__(self, k, c, axes):
+        free = [N for N, a in zip(KINDS, axes) for _ in range((c - a) // 2)]
+        ax = [N for N, a in zip(KINDS, axes) for _ in range(a)]
+        self.sym, self.N, self.k, self.c, self.p, self.centre, self.A = f"d{k}", None, k, c, len(free), False, len(ax)
+        self.maps = maps_for(self.sym)
+        mixed.Pruned.__init__(self, free * 2 * k + ax * k, "circle", "r1")
+        self.Na = np.array(ax, dtype=float)
+        self.axis_t, self.axis_a, self.centre_t = np.zeros(self.A), np.full(self.A, math.pi / 2), 0.0
+        self.nf = 3 * self.p + self.A
+
+
+def mixed_axes(c):
+    """Every choice of on-mirror orbits per kind: a = c mod 2, + 2, ... up to c."""
+    import itertools
+    return list(itertools.product(range(c % 2, c + 1, 2), repeat=len(KINDS)))
+
+
+def run_mixed(k, c, seconds, rngseed=None, path=None, quiet=False):
+    """Best diameter for c k of each kind with k mirrors: fresh starts draw the on-mirror split at random, hops keep it."""
+    path = path or OUT / f"d{k}-mixed-{c}.json"
+    rng, probs, best, bz, own, t0, tries = np.random.default_rng(rngseed), {}, math.inf, None, math.inf, time.time(), 0
+    allax = mixed_axes(c)
+    end = time.time() + seconds
+    while time.time() < end:
+        tries += 1
+        if bz is None or rng.random() < 0.3:
+            ax = allax[int(rng.integers(len(allax)))]
+            if ax not in probs: probs[ax] = MixedDihedral(k, c, ax)
+            prob = probs[ax]
+            z, S = prob.random(rng)
+        else:
+            prob = bprob
+            z, (prob.axis_t, prob.axis_a) = bz.copy(), (bt[0].copy(), bt[1].copy())
+            i = int(rng.integers(prob.p + prob.A))
+            if i < prob.p: z[i], z[prob.p + i], z[2 * prob.p + i] = rng.normal(0, own / 2, 2).tolist() + [rng.uniform(0, 2 * math.pi)]
+            else: z[3 * prob.p + i - prob.p] = rng.normal(0, own / 2)
+            S = own * 1.03; z = prob.lines(z)
+        z, S = prob.descend(z, S, deadline=end)
+        if S < own - 1e-10:
+            own, bz, bt, bprob = S, z, (prob.axis_t.copy(), prob.axis_a.copy()), prob
+            if 2 * S < existing(path) - 1e-10: save(prob, z, S, path)
+            if not quiet: print(f"{time.time() - t0:7.1f}s try {tries}: d{k} mixed c={c} {2 * S:.9f}", flush=True)
+    if not quiet: print(f"done d{k} mixed c={c} best {2 * own:.9f}", flush=True)
+    return 2 * own
 
 
 def free_record(N, n):
@@ -139,10 +194,13 @@ def save(prob, z, S, path):
     m = prob.m
     zm = prob.far_lines(prob.full(z))
     out = {"problem": f"{prob.sym} symmetric, {m} regular {prob.N}-gons in a circle", "sym": prob.sym, "N": prob.N, "n": m,
-           "pieces": [[prob.N, zm[i], zm[m + i], zm[2 * m + i] % (2 * math.pi)] for i in range(m)],
+           "pieces": [[prob.ns[i], zm[i], zm[m + i], zm[2 * m + i] % (2 * math.pi)] for i in range(m)],
            "lines": [[i, j, zm[3 * m + k], zm[3 * m + prob.q + k]] for k, (i, j) in enumerate(prob.pairs)],
            "container": {"shape": "circle", "size": S}, "score": 2 * S, "free": free_record(prob.N, m),
            "holder": "Jonathan Gunawan", "date": date.today().isoformat(), "verified": False}
+    if prob.N is None:  # mixed: c k of each kind, circumradius 1
+        out.update(problem=f"{prob.k} mirror lines, {prob.c * prob.k} each of triangles to hexagons, circumradius 1 in a circle",
+                   unit="r1", c=prob.c, free=None)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1))
 
@@ -218,6 +276,8 @@ if __name__ == "__main__":
     ap.add_argument("--seconds", type=float, default=60)
     ap.add_argument("--rng", type=int)
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--mixed", nargs=2, type=int, metavar=("K", "C"), help="c k each of triangles to hexagons with k mirrors")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
+    if a.mixed: run_mixed(*a.mixed, a.seconds, a.rng); sys.exit()
     run(a.sym, a.N, a.n, a.seconds, a.rng)

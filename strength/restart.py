@@ -73,6 +73,8 @@ def run(t, path):
     if cat == "consecutive": return solver("consecutive").run(n, b / 60, rngseed=seed, path=path, quiet=True)
     if cat in SURFACES:
         N = int(stem.split("-")[0]); return solver("surfaces").run(cat, N, n, b, rngseed=seed, path=path, quiet=True)
+    if cat == "symmetric" and stem.split("-")[1] == "mixed":  # d<k>-mixed-<c>: c k each of triangles to hexagons
+        return solver("symmetric").run_mixed(int(stem[1]), n, b, rngseed=seed, path=path, quiet=True)
     if cat == "symmetric":
         sym, N = stem.split("-")[0], int(stem.split("-")[1]); return solver("symmetric").run(sym, N, n, b, rngseed=seed, path=path, quiet=True)
     if cat.startswith("gravity"):

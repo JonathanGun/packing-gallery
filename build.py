@@ -783,6 +783,7 @@ def free_circle(N, n):
 
 
 def sym_gap(r):
+    if r["N"] is None: return None  # mixed sets have no free reference
     free = free_circle(r["N"], r["n"])
     return None if free is None else r["score"] / free - 1
 
@@ -800,7 +801,7 @@ def draw_symmetric(rec, px=480):
     axes = "".join(f'<line x1="{T(*a)[0]}" y1="{T(*a)[1]}" x2="{T(*b)[0]}" y2="{T(*b)[1]}"/>' for a, b in ends)
     c = round(px / 2, 2)
     under, over = walls(f'<circle cx="{c}" cy="{c}" r="{round(S * s, 2)}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>')
-    polys = "".join(poly(COLOR[n], T, piece(n, x, y, t)) for n, x, y, t in rec["pieces"])
+    polys = "".join(poly(COLOR[n], T, piece(n, x, y, t, rec.get("unit", "side"))) for n, x, y, t in rec["pieces"])
     return frame(px, under + pieces_g(sw, polys) + over
                  + f'<g stroke="#222" stroke-opacity=".7" stroke-width="{1.3 * sw:.2f}" stroke-dasharray="{4 * sw:.1f} {3 * sw:.1f}">{axes}</g>')
 
@@ -808,10 +809,12 @@ def draw_symmetric(rec, px=480):
 def symmetric_category():
     pages = []
     for sym, (group, words) in SYM_WORDS.items():
-        for N in range(3, 7):
+        for N in (3, 4, 5, 6, "mixed"):  # mixed: k, 2k, 3k, ... each of triangles to hexagons, circumradius 1 (dihedral only)
             recs = records("symmetric", f"{sym}-{N}-*.json", lambda r: r["n"])
-            if recs: pages.append({"slug": f"symmetric/{sym}-{SHAPE[N]}", "title": f"{SHAPE[N].capitalize()} in a circle {words}",
-                                   "short": SHAPE[N].capitalize(), "group": group, "shape": SHAPE[N], "words": words,
+            shape = "mixed polygons" if N == "mixed" else SHAPE[N]
+            if recs: pages.append({"slug": f"symmetric/{sym}-{'mixed' if N == 'mixed' else shape}", "title": f"{shape.capitalize()} in a circle {words}",
+                                   "short": "Mixed" if N == "mixed" else shape.capitalize(), "group": group, "shape": shape, "words": words,
+                                   "unitw": "triangles to hexagons, the same number of each, of circumradius 1" if N == "mixed" else f"{shape} of side 1",
                                    "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 24), -r["n"]))})  # n nearest 24: 5-fold has no 24
     return {
         "key": "symmetric", "title": "Symmetric packings in a circle", "cover": "symmetric/c5-triangles",  # the category card shows this page's thumbnail
@@ -822,8 +825,8 @@ def symmetric_category():
         "chart": lambda pg: [("value", lambda recs: [])] + ([("gap", None)] if any(sym_gap(r) is not None for r in pg["records"]) else []),
         "extra": lambda pg, r: [] if sym_gap(r) is None else [f"{sym_gap(r):+.2%} over free"],
         "alt": lambda pg, r: f'{r["n"]} {pg["shape"]} in a circle {pg["words"]}',
-        "desc": lambda pg: f"Smallest known circle holding n {pg['shape']} of side 1 {pg['words']}.",
-        "lede": lambda pg: f"My smallest circles holding n {pg['shape']} of side 1 {pg['words']}, against the best packing without it.",
+        "desc": lambda pg: f"Smallest known circle holding n {pg['unitw']} {pg['words']}.",
+        "lede": lambda pg: f"My smallest circles holding n {pg['unitw']} {pg['words']}" + ("." if pg["shape"] == "mixed polygons" else ", against the best packing without it."),
     }
 
 
