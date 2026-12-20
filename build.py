@@ -772,7 +772,7 @@ def surface_category(surf):
 
 
 # ---------- symmetric: n regular N-gons of side 1 in the smallest circle, forced to have a mirror or k-fold rotation ----------
-SYM_WORDS = {"m": ("Mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"with {k}-fold rotation") for k in range(2, 7)},
+SYM_WORDS = {"m": ("1 mirror", "with a mirror line"), **{f"c{k}": (f"{k}-fold", f"with {k}-fold rotation") for k in range(2, 7)},
              **{f"d{k}": (f"{k} mirrors", f"with {k} mirror lines") for k in range(2, 7)}}  # dihedral: k-fold rotation and k mirrors
 
 
@@ -813,11 +813,18 @@ def symmetric_category():
             recs = records("symmetric", f"{sym}-{N}-*.json", lambda r: r["n"])
             shape = "mixed polygons" if N == "mixed" else SHAPE[N]
             if recs: pages.append({"slug": f"symmetric/{sym}-{'mixed' if N == 'mixed' else shape}", "title": f"{shape.capitalize()} in a circle {words}",
-                                   "short": "Mixed" if N == "mixed" else shape.capitalize(), "group": group, "shape": shape, "words": words,
+                                   "short": "Mixed" if N == "mixed" else shape.capitalize(), "group": group, "part": "symmetric" if sym[0] == "c" else "mirror", "shape": shape, "words": words,
                                    "unitw": "triangles to hexagons, the same number of each, of circumradius 1" if N == "mixed" else f"{shape} of side 1",
                                    "records": recs, "thumb": min(recs, key=lambda r: (abs(r["n"] - 24), -r["n"]))})  # n nearest 24: 5-fold has no 24
     return {
-        "key": "symmetric", "title": "Symmetric packings in a circle", "cover": "symmetric/c5-triangles",  # the category card shows this page's thumbnail
+        "key": "symmetric", "title": "Symmetric packings in a circle", 
+        "planned": [(g, "Mixed", "circle", [3, 4, 5, 6], (1,) * 4) for sym, (g, _) in SYM_WORDS.items()
+                    if not any(pg["slug"] == f"symmetric/{sym}-mixed" for pg in pages)],
+        "parts": {  # shown as two categories on the grouped site; cover: the page whose thumbnail the group card shows
+            "symmetric": {"title": "In a circle", "cover": "symmetric/c5-triangles",
+                          "blurb": "Equal polygons of side 1 in the smallest circle. Each is compared with the best packing without the symmetry."},
+            "mirror": {"title": "In a circle", "cover": "symmetric/d6-mixed",
+                       "blurb": "Equal polygons of side 1 in the smallest circle. Each is compared with the best packing without the mirrors. Mixed sets have circumradius 1."}},
         "blurb": "Equal polygons of side 1 in the smallest circle, forced to have a mirror line or a rotation. Each is compared with the best packing without it.",
         "pages": pages, "draw": draw_symmetric, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "d",
@@ -1242,7 +1249,8 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
-    ("symmetric", "Symmetric packings", "Packings forced to have a mirror or a rotation.", ["symmetric"], []),
+    ("symmetric", "Rotational symmetry", "Packings that look the same after a turn.", ["symmetric"], []),
+    ("mirror", "Mirror symmetry", "Packings that look the same in a mirror.", ["mirror"], [("In polygons", "mirrors 5", 5, (1,) * 5)]),
     ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
     ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], []),
@@ -1617,7 +1625,7 @@ def card(href, img, alt, frames, ns, label, title):
 # It only hints at the problem; the pieces need not fit. Slots: (x, y) and base radius per container kind.
 SKETCH_SLOTS = {"star": ([(0, .32), (-.3, -.12), (.3, -.12)], .17), "box": ([(-.38, -.6), (.3, -.6), (-.05, -.05)], .3),
                 "V": ([(0, -.42), (-.28, .05), (.28, .05)], .24), "dented": ([(0, .2), (-.2, -.15), (.2, -.15)], .15),
-                "twocircles": ([(0, .5), (-.62, -.5), (.62, -.5)], .2)}
+                "circle": ([(0, .5), (.5, 0), (0, -.5), (-.5, 0)], .3), "twocircles": ([(0, .5), (-.62, -.5), (.62, -.5)], .2)}
 
 
 def ngon(k, r, cx=0, cy=0, t=0):
@@ -1625,13 +1633,15 @@ def ngon(k, r, cx=0, cy=0, t=0):
 
 
 def sketch(container, piece, sizes=(1, 1, 1)):
-    """container: square, triangle, pentagon, hexagon, box, V, twocircles, "star n q", "reuleaux k" or "dented k"; piece: k (0 a disk)
+    """container: circle, square, triangle, pentagon, hexagon, box, V, twocircles, "star n q", "reuleaux k", "dented k" or "mirrors k"; piece: k (0 a disk)
     or a list of k, one per ghost; sizes scale the ghosts."""
     P = lambda V: "M" + " L".join(f"{x:.3f},{-y:.3f}" for x, y in V) + "Z"
     kind, *arg = container.split()
     if kind in ("square", "triangle", "pentagon", "hexagon"):
         k = {"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}[kind]
         out = P(ngon(k, .92, 0, -.08 if k == 3 else 0, math.pi / k if k == 4 else 0))
+    elif kind == "circle": out = "M-.92,0 A.92,.92 0 1 0 .92,0 A.92,.92 0 1 0 -.92,0Z"
+    elif kind == "mirrors": out = P(ngon(int(arg[0]), .92))
     elif kind == "star":
         n, q = int(arg[0]), int(arg[1]); r = .92 * math.cos(math.pi * q / n) / math.cos(math.pi * (q - 1) / n)
         out = P([((.92 if j % 2 == 0 else r) * math.cos(math.pi / 2 + j * math.pi / n), (.92 if j % 2 == 0 else r) * math.sin(math.pi / 2 + j * math.pi / n)) for j in range(2 * n)])
@@ -1643,6 +1653,7 @@ def sketch(container, piece, sizes=(1, 1, 1)):
     elif kind == "box": out = "M-.8,-.75 L-.8,.95 L.8,.95 L.8,-.75"
     else: out = "M-.9,-.8 L0,.9 L.9,-.8"  # V
     slots, r0 = SKETCH_SLOTS.get(kind, ([(-.33, -.28), (.33, -.28), (0, .3)], .28))
+    if kind == "mirrors": slots, r0 = ngon(int(arg[0]), .5), .24  # one on each mirror line
     ks = piece if isinstance(piece, list) else [piece] * len(slots)
     ghosts = "".join(f'<circle class="gp" cx="{x:.3f}" cy="{-y:.3f}" r="{r0 * z:.3f}"/>' if k == 0 else
                      f'<path class="gp" d="{P(ngon(k, r0 * z, x, y, math.pi / k if k % 2 == 0 else 0))}"/>'
@@ -1796,10 +1807,13 @@ def build():
     hist = histories() if NEW else {}
     group_of = {k: x for x in GROUPS for k in x[3]}
     for cat in cats:
-        groups = {}
+        groups, parts = {}, {}
         for pg in cat["pages"]:
             total += len(pg["records"])
-            st = status.setdefault(cat["key"], {"trivial": 0, "proven": 0, "likely": 0, "none": 0, "weak": 0, "dips": []})
+            key = pg.get("part", cat["key"]) if NEW else cat["key"]
+            part = dict(cat, **cat.get("parts", {}).get(key, {}), pages=[q for q in cat["pages"] if q.get("part", key) == key])
+            groups = parts.setdefault(key, {})
+            st = status.setdefault(key, {"trivial": 0, "proven": 0, "likely": 0, "none": 0, "weak": 0, "dips": []})
             for r in pg["records"]: st[tier(cat, r) or "none"] += 1
             st["weak"] += marks(cat, pg).count("weak")
             st["dips"] += dips(cat, pg)
@@ -1808,20 +1822,21 @@ def build():
                 hf = (DOCS / pg["slug"]).parent / "hist" / f"{Path(pg['slug']).name}.json"; hf.parent.mkdir(parents=True, exist_ok=True)
                 hf.write_text(json.dumps({r["_id"]: hist[k] for r in pg["records"] if (k := f"data/{cat['key']}/{r.get('_id')}.json") in hist}, separators=(",", ":")))
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
-            g = group_of.get(cat["key"])
-            nav = crumbs(("Packing gallery", "../"), (g[1], f"../g-{g[0]}.html"), (RENAME.get(cat["key"], cat["title"]), f"../g-{g[0]}.html#{cat['key']}")) if NEW and g else None
+            g = group_of.get(key)
+            nav = crumbs(("Packing gallery", "../"), (g[1], f"../g-{g[0]}.html"), (RENAME.get(key, part["title"]), f"../g-{g[0]}.html#{key}")) if NEW and g else None
             (DOCS / pg["slug"]).with_suffix(".html").write_text(
                 page(pg["title"], cat["desc"](pg), pg["slug"] + ".html", category_page(cat, pg, ver, dates), image=f"{cat['key']}/{thumb}", nav=nav))
             if NEW:
                 loop = loop_svg(cat, pg)
-                if cat["key"] not in info or pg["slug"] == cat.get("cover"): info[cat["key"]] = [cat, groups, f"{cat['key']}/{thumb}", f"{cat['key']}/{loop}"]
+                if key not in info or pg["slug"] == part.get("cover"): info[key] = [part, groups, f"{cat['key']}/{thumb}", f"{cat['key']}/{loop}"]
                 groups.setdefault(pg.get("group", ""), []).append(page_card(cat, pg, thumb, loop, dates)); continue
             groups.setdefault(pg.get("group", ""), []).append(card(
                 f'{pg["slug"]}.html', f'{cat["key"]}/{thumb}', pg["title"], ",".join(f"{cat['key']}/{v}" for v in ver.values()),
                 ",".join(str(cat["num"](r)) for r in pg["records"]), cat.get("label", "n"), pg.get("short", pg["title"])))
         for g, *card_ in cat.get("planned", []):  # dimmed, not links, after the live cards of their group (default the last)
             if NEW and card_[0] in ("Shrinking polygons", "Pieces of any size"): continue  # upcoming categories of their group now
-            groups.setdefault(g if g is not None else list(groups)[-1], []).append(upcoming_card(*card_))
+            home = next((p for p in parts.values() if g in p), groups)  # the part that has this group
+            home.setdefault(g if g is not None else list(home)[-1], []).append(upcoming_card(*card_))
         sections.append(section(cat["title"], cat["blurb"], groups))
     if NEW: group_pages(info, status)
     else:

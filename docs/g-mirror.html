@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/g-mirror.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/g-mirror.html">
+<meta property="og:title" content="Mirror symmetry">
+<meta property="og:description" content="Packings that look the same in a mirror.">
+
+<meta name="theme-color" content="#151515">
+<title>Mirror symmetry</title>
+<meta name="description" content="Packings that look the same in a mirror.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="./">Packing gallery</a> › Mirror symmetry</nav>
+  <div class="ghead"><img src="symmetric/img/d6-mixed-24.svg?v=647940a7" data-loop="symmetric/img/d6-mixed-loop.svg?v=d872efee" width="480" height="480" alt="" style="view-transition-name: g-mirror-pic"><div><h1 class="g" style="view-transition-name: g-mirror-title">Mirror symmetry</h1><p class="lede">Packings that look the same in a mirror.</p></div></div>
+  <nav class="jump" aria-label="Groups"><a href="g-symmetric.html">Rotational symmetry</a><a href="g-mirror.html" aria-current="page">Mirror symmetry</a><a href="g-torus.html">Wrap-around surfaces</a><a href="g-polygons.html">Polygons in polygons</a><a href="g-star.html">Star containers</a><a href="g-curved.html">Curved containers</a><a href="g-mixed.html">Mixed polygons</a><a href="g-sizes.html">Mixed sizes</a><a href="g-gravity.html">Under gravity</a><a href="g-circle.html">Around a circle</a></nav>
+  <h2 class="c" id="mirror">In a circle</h2>
+  <p>Equal polygons of side 1 in the smallest circle. Each is compared with the best packing without the mirrors. Mixed sets have circumradius 1.</p>
+  <h3>1 mirror</h3>
+  <div class="grid">
+<a class="card" href="symmetric/m-triangles.html" data-tip="Triangles in a circle with a mirror line|Smallest known circle holding n triangles of side 1 with a mirror line.|n = 1 to 50|no tier yet|last improved 2026-12-19"><figure><img src="symmetric/img/m-triangles-24.svg?v=d814a22f" data-loop="symmetric/img/m-triangles-loop.svg?v=41e145a7" loading="lazy" width="480" height="480" alt="Triangles in a circle with a mirror line"><figcaption><b>Triangles</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/m-squares.html" data-tip="Squares in a circle with a mirror line|Smallest known circle holding n squares of side 1 with a mirror line.|n = 1 to 50|no tier yet|last improved 2026-12-19"><figure><img src="symmetric/img/m-squares-24.svg?v=5ef0f651" data-loop="symmetric/img/m-squares-loop.svg?v=f5057eb8" loading="lazy" width="480" height="480" alt="Squares in a circle with a mirror line"><figcaption><b>Squares</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/m-pentagons.html" data-tip="Pentagons in a circle with a mirror line|Smallest known circle holding n pentagons of side 1 with a mirror line.|n = 1 to 50|no tier yet|last improved 2026-12-19"><figure><img src="symmetric/img/m-pentagons-24.svg?v=11062de9" data-loop="symmetric/img/m-pentagons-loop.svg?v=757b9ad8" loading="lazy" width="480" height="480" alt="Pentagons in a circle with a mirror line"><figcaption><b>Pentagons</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/m-hexagons.html" data-tip="Hexagons in a circle with a mirror line|Smallest known circle holding n hexagons of side 1 with a mirror line.|n = 1 to 50|no tier yet|last improved 2026-12-19"><figure><img src="symmetric/img/m-hexagons-24.svg?v=eb570de3" data-loop="symmetric/img/m-hexagons-loop.svg?v=b8f46a6c" loading="lazy" width="480" height="480" alt="Hexagons in a circle with a mirror line"><figcaption><b>Hexagons</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<div class="card upcoming" aria-disabled="true"><figure><div class="ph"><svg class="sk" viewBox="-1 -1 2 2" aria-hidden="true"><path d="M-.92,0 A.92,.92 0 1 0 .92,0 A.92,.92 0 1 0 -.92,0Z"/><path class="gp" d="M0.000,-0.800 L-0.260,-0.350 L0.260,-0.350Z"/><path class="gp" d="M0.288,-0.212 L0.288,0.212 L0.712,0.212 L0.712,-0.212Z"/><path class="gp" d="M0.000,0.200 L-0.285,0.407 L-0.176,0.743 L0.176,0.743 L0.285,0.407Z"/><path class="gp" d="M-0.650,-0.260 L-0.800,-0.000 L-0.650,0.260 L-0.350,0.260 L-0.200,0.000 L-0.350,-0.260Z"/></svg></div><span class="at">upcoming</span><figcaption><b>Mixed</b></figcaption></figure></div>
+  </div>
+  <h3>2 mirrors</h3>
+  <div class="grid">
+<a class="card" href="symmetric/d2-triangles.html" data-tip="Triangles in a circle with 2 mirror lines|Smallest known circle holding n triangles of side 1 with 2 mirror lines.|n = 2 to 50|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d2-triangles-24.svg?v=fb56139e" data-loop="symmetric/img/d2-triangles-loop.svg?v=0563fe05" loading="lazy" width="480" height="480" alt="Triangles in a circle with 2 mirror lines"><figcaption><b>Triangles</b><span class="fact">n = 2–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/d2-squares.html" data-tip="Squares in a circle with 2 mirror lines|Smallest known circle holding n squares of side 1 with 2 mirror lines.|n = 1 to 50|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d2-squares-24.svg?v=8154268c" data-loop="symmetric/img/d2-squares-loop.svg?v=22322916" loading="lazy" width="480" height="480" alt="Squares in a circle with 2 mirror lines"><figcaption><b>Squares</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/d2-pentagons.html" data-tip="Pentagons in a circle with 2 mirror lines|Smallest known circle holding n pentagons of side 1 with 2 mirror lines.|n = 2 to 50|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d2-pentagons-24.svg?v=a3f2e2be" data-loop="symmetric/img/d2-pentagons-loop.svg?v=b68cfae3" loading="lazy" width="480" height="480" alt="Pentagons in a circle with 2 mirror lines"><figcaption><b>Pentagons</b><span class="fact">n = 2–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/d2-hexagons.html" data-tip="Hexagons in a circle with 2 mirror lines|Smallest known circle holding n hexagons of side 1 with 2 mirror lines.|n = 1 to 50|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d2-hexagons-24.svg?v=6ec4a05b" data-loop="symmetric/img/d2-hexagons-loop.svg?v=260f2f75" loading="lazy" width="480" height="480" alt="Hexagons in a circle with 2 mirror lines"><figcaption><b>Hexagons</b><span class="fact">n = 1–50</span></figcaption></figure></a>
+<a class="card" href="symmetric/d2-mixed.html" data-tip="Mixed polygons in a circle with 2 mirror lines|Smallest known circle holding n triangles to hexagons, the same number of each, of circumradius 1 with 2 mirror lines.|n = 8 to 48|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d2-mixed-24.svg?v=bb3c5bda" data-loop="symmetric/img/d2-mixed-loop.svg?v=9f248118" loading="lazy" width="480" height="480" alt="Mixed polygons in a circle with 2 mirror lines"><figcaption><b>Mixed</b><span class="fact">n = 8–48</span></figcaption></figure></a>
+  </div>
+  <h3>3 mirrors</h3>
+  <div class="grid">
+<a class="card" href="symmetric/d3-triangles.html" data-tip="Triangles in a circle with 3 mirror lines|Smallest known circle holding n triangles of side 1 with 3 mirror lines.|n = 1 to 60|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d3-triangles-24.svg?v=37d65a35" data-loop="symmetric/img/d3-triangles-loop.svg?v=351d4b60" loading="lazy" width="480" height="480" alt="Triangles in a circle with 3 mirror lines"><figcaption><b>Triangles</b><span class="fact">n = 1–60</span></figcaption></figure></a>
+<a class="card" href="symmetric/d3-squares.html" data-tip="Squares in a circle with 3 mirror lines|Smallest known circle holding n squares of side 1 with 3 mirror lines.|n = 3 to 60|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d3-squares-24.svg?v=1c7b9115" data-loop="symmetric/img/d3-squares-loop.svg?v=f8608a8d" loading="lazy" width="480" height="480" alt="Squares in a circle with 3 mirror lines"><figcaption><b>Squares</b><span class="fact">n = 3–60</span></figcaption></figure></a>
+<a class="card" href="symmetric/d3-pentagons.html" data-tip="Pentagons in a circle with 3 mirror lines|Smallest known circle holding n pentagons of side 1 with 3 mirror lines.|n = 3 to 60|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d3-pentagons-24.svg?v=6c278518" data-loop="symmetric/img/d3-pentagons-loop.svg?v=fddcb242" loading="lazy" width="480" height="480" alt="Pentagons in a circle with 3 mirror lines"><figcaption><b>Pentagons</b><span class="fact">n = 3–60</span></figcaption></figure></a>
+<a class="card" href="symmetric/d3-hexagons.html" data-tip="Hexagons in a circle with 3 mirror lines|Smallest known circle holding n hexagons of side 1 with 3 mirror lines.|n = 1 to 60|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d3-hexagons-24.svg?v=f2595c95" data-loop="symmetric/img/d3-hexagons-loop.svg?v=a84c683e" loading="lazy" width="480" height="480" alt="Hexagons in a circle with 3 mirror lines"><figcaption><b>Hexagons</b><span class="fact">n = 1–60</span></figcaption></figure></a>
+<a class="card" href="symmetric/d3-mixed.html" data-tip="Mixed polygons in a circle with 3 mirror lines|Smallest known circle holding n triangles to hexagons, the same number of each, of circumradius 1 with 3 mirror lines.|n = 12 to 72|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d3-mixed-24.svg?v=87cb1912" data-loop="symmetric/img/d3-mixed-loop.svg?v=09f23319" loading="lazy" width="480" height="480" alt="Mixed polygons in a circle with 3 mirror lines"><figcaption><b>Mixed</b><span class="fact">n = 12–72</span></figcaption></figure></a>
+  </div>
+  <h3>4 mirrors</h3>
+  <div class="grid">
+<a class="card" href="symmetric/d4-triangles.html" data-tip="Triangles in a circle with 4 mirror lines|Smallest known circle holding n triangles of side 1 with 4 mirror lines.|n = 4 to 80|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d4-triangles-24.svg?v=c1a31216" data-loop="symmetric/img/d4-triangles-loop.svg?v=b0985b2a" loading="lazy" width="480" height="480" alt="Triangles in a circle with 4 mirror lines"><figcaption><b>Triangles</b><span class="fact">n = 4–80</span></figcaption></figure></a>
+<a class="card" href="symmetric/d4-squares.html" data-tip="Squares in a circle with 4 mirror lines|Smallest known circle holding n squares of side 1 with 4 mirror lines.|n = 1 to 80|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d4-squares-24.svg?v=9f9e71c3" data-loop="symmetric/img/d4-squares-loop.svg?v=cdc653ef" loading="lazy" width="480" height="480" alt="Squares in a circle with 4 mirror lines"><figcaption><b>Squares</b><span class="fact">n = 1–80</span></figcaption></figure></a>
+<a class="card" href="symmetric/d4-pentagons.html" data-tip="Pentagons in a circle with 4 mirror lines|Smallest known circle holding n pentagons of side 1 with 4 mirror lines.|n = 4 to 80|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d4-pentagons-24.svg?v=97af4382" data-loop="symmetric/img/d4-pentagons-loop.svg?v=85cb2637" loading="lazy" width="480" height="480" alt="Pentagons in a circle with 4 mirror lines"><figcaption><b>Pentagons</b><span class="fact">n = 4–80</span></figcaption></figure></a>
+<a class="card" href="symmetric/d4-hexagons.html" data-tip="Hexagons in a circle with 4 mirror lines|Smallest known circle holding n hexagons of side 1 with 4 mirror lines.|n = 4 to 80|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d4-hexagons-24.svg?v=722a1032" data-loop="symmetric/img/d4-hexagons-loop.svg?v=04bded48" loading="lazy" width="480" height="480" alt="Hexagons in a circle with 4 mirror lines"><figcaption><b>Hexagons</b><span class="fact">n = 4–80</span></figcaption></figure></a>
+<a class="card" href="symmetric/d4-mixed.html" data-tip="Mixed polygons in a circle with 4 mirror lines|Smallest known circle holding n triangles to hexagons, the same number of each, of circumradius 1 with 4 mirror lines.|n = 16 to 96|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d4-mixed-32.svg?v=f015c44b" data-loop="symmetric/img/d4-mixed-loop.svg?v=1f4520a9" loading="lazy" width="480" height="480" alt="Mixed polygons in a circle with 4 mirror lines"><figcaption><b>Mixed</b><span class="fact">n = 16–96</span></figcaption></figure></a>
+  </div>
+  <h3>5 mirrors</h3>
+  <div class="grid">
+<a class="card" href="symmetric/d5-triangles.html" data-tip="Triangles in a circle with 5 mirror lines|Smallest known circle holding n triangles of side 1 with 5 mirror lines.|n = 5 to 100|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d5-triangles-25.svg?v=5424b5ac" data-loop="symmetric/img/d5-triangles-loop.svg?v=c712f8a3" loading="lazy" width="480" height="480" alt="Triangles in a circle with 5 mirror lines"><figcaption><b>Triangles</b><span class="fact">n = 5–100</span></figcaption></figure></a>
+<a class="card" href="symmetric/d5-squares.html" data-tip="Squares in a circle with 5 mirror lines|Smallest known circle holding n squares of side 1 with 5 mirror lines.|n = 5 to 100|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d5-squares-25.svg?v=91ea535e" data-loop="symmetric/img/d5-squares-loop.svg?v=35951937" loading="lazy" width="480" height="480" alt="Squares in a circle with 5 mirror lines"><figcaption><b>Squares</b><span class="fact">n = 5–100</span></figcaption></figure></a>
+<a class="card" href="symmetric/d5-pentagons.html" data-tip="Pentagons in a circle with 5 mirror lines|Smallest known circle holding n pentagons of side 1 with 5 mirror lines.|n = 1 to 100|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d5-pentagons-25.svg?v=a893c6af" data-loop="symmetric/img/d5-pentagons-loop.svg?v=04722878" loading="lazy" width="480" height="480" alt="Pentagons in a circle with 5 mirror lines"><figcaption><b>Pentagons</b><span class="fact">n = 1–100</span></figcaption></figure></a>
+<a class="card" href="symmetric/d5-hexagons.html" data-tip="Hexagons in a circle with 5 mirror lines|Smallest known circle holding n hexagons of side 1 with 5 mirror lines.|n = 5 to 100|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d5-hexagons-25.svg?v=13ee33a8" data-loop="symmetric/img/d5-hexagons-loop.svg?v=b7bcefd2" loading="lazy" width="480" height="480" alt="Hexagons in a circle with 5 mirror lines"><figcaption><b>Hexagons</b><span class="fact">n = 5–100</span></figcaption></figure></a>
+<a class="card" href="symmetric/d5-mixed.html" data-tip="Mixed polygons in a circle with 5 mirror lines|Smallest known circle holding n triangles to hexagons, the same number of each, of circumradius 1 with 5 mirror lines.|n = 20 to 120|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d5-mixed-20.svg?v=3ff5e683" data-loop="symmetric/img/d5-mixed-loop.svg?v=65b7aae2" loading="lazy" width="480" height="480" alt="Mixed polygons in a circle with 5 mirror lines"><figcaption><b>Mixed</b><span class="fact">n = 20–120</span></figcaption></figure></a>
+  </div>
+  <h3>6 mirrors</h3>
+  <div class="grid">
+<a class="card" href="symmetric/d6-triangles.html" data-tip="Triangles in a circle with 6 mirror lines|Smallest known circle holding n triangles of side 1 with 6 mirror lines.|n = 6 to 120|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d6-triangles-24.svg?v=68601c19" data-loop="symmetric/img/d6-triangles-loop.svg?v=ca4233a4" loading="lazy" width="480" height="480" alt="Triangles in a circle with 6 mirror lines"><figcaption><b>Triangles</b><span class="fact">n = 6–120</span></figcaption></figure></a>
+<a class="card" href="symmetric/d6-squares.html" data-tip="Squares in a circle with 6 mirror lines|Smallest known circle holding n squares of side 1 with 6 mirror lines.|n = 6 to 120|no tier yet|last improved 2026-12-19"><figure><img src="symmetric/img/d6-squares-24.svg?v=117d044f" data-loop="symmetric/img/d6-squares-loop.svg?v=a56e58f7" loading="lazy" width="480" height="480" alt="Squares in a circle with 6 mirror lines"><figcaption><b>Squares</b><span class="fact">n = 6–120</span></figcaption></figure></a>
+<a class="card" href="symmetric/d6-pentagons.html" data-tip="Pentagons in a circle with 6 mirror lines|Smallest known circle holding n pentagons of side 1 with 6 mirror lines.|n = 6 to 120|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d6-pentagons-24.svg?v=02a75a91" data-loop="symmetric/img/d6-pentagons-loop.svg?v=e29f696b" loading="lazy" width="480" height="480" alt="Pentagons in a circle with 6 mirror lines"><figcaption><b>Pentagons</b><span class="fact">n = 6–120</span></figcaption></figure></a>
+<a class="card" href="symmetric/d6-hexagons.html" data-tip="Hexagons in a circle with 6 mirror lines|Smallest known circle holding n hexagons of side 1 with 6 mirror lines.|n = 1 to 120|no tier yet|last improved 2026-12-20"><figure><img src="symmetric/img/d6-hexagons-24.svg?v=74bba39f" data-loop="symmetric/img/d6-hexagons-loop.svg?v=bfb7d20e" loading="lazy" width="480" height="480" alt="Hexagons in a circle with 6 mirror lines"><figcaption><b>Hexagons</b><span class="fact">n = 1–120</span></figcaption></figure></a>
+<a class="card" href="symmetric/d6-mixed.html" data-tip="Mixed polygons in a circle with 6 mirror lines|Smallest known circle holding n triangles to hexagons, the same number of each, of circumradius 1 with 6 mirror lines.|n = 24 to 120|no tier yet|last improved 2026-12-21"><figure><img src="symmetric/img/d6-mixed-24.svg?v=647940a7" data-loop="symmetric/img/d6-mixed-loop.svg?v=d872efee" loading="lazy" width="480" height="480" alt="Mixed polygons in a circle with 6 mirror lines"><figcaption><b>Mixed</b><span class="fact">n = 24–120</span></figcaption></figure></a>
+  </div>
+  <h2 class="c">Upcoming</h2>
+  <div class="grid">
+<div class="card upcoming" aria-disabled="true"><figure><div class="ph"><svg class="sk" viewBox="-1 -1 2 2" aria-hidden="true"><path d="M0.000,-0.920 L-0.875,-0.284 L-0.541,0.744 L0.541,0.744 L0.875,-0.284Z"/><path class="gp" d="M0.000,-0.740 L-0.228,-0.574 L-0.141,-0.306 L0.141,-0.306 L0.228,-0.574Z"/><path class="gp" d="M-0.476,-0.395 L-0.704,-0.229 L-0.617,0.040 L-0.334,0.040 L-0.247,-0.229Z"/><path class="gp" d="M-0.294,0.165 L-0.522,0.330 L-0.435,0.599 L-0.153,0.599 L-0.066,0.330Z"/><path class="gp" d="M0.294,0.165 L0.066,0.330 L0.153,0.599 L0.435,0.599 L0.522,0.330Z"/><path class="gp" d="M0.476,-0.395 L0.247,-0.229 L0.334,0.040 L0.617,0.040 L0.704,-0.229Z"/></svg></div><span class="at">upcoming</span><figcaption><b>In polygons</b></figcaption></figure></div>
+  </div>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>
