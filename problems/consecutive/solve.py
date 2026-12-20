@@ -1,5 +1,6 @@
 # Consecutive triangles: equilateral triangles of sides 1, 2, ..., n in the smallest equilateral triangle. Score = its side.
 #   uv run -q --with numpy --with scipy python3 problems/consecutive/solve.py 8 --minutes 3
+#   uv run -q --with numpy --with scipy python3 problems/consecutive/solve.py 12 --minutes 3 --grid grid-12.json  # start from grid.py's packing
 #   uv run -q --with numpy --with scipy python3 problems/consecutive/solve.py --selftest
 # The machinery of problems/mixed/solve.py: per piece (x, y, theta), per pair a separating line, squared hinges, L-BFGS-B
 # repairs while the container shrinks, basin hopping between tries. The container is upright with its centroid at the
@@ -32,6 +33,25 @@ class Consec(mixed.Pruned):
         return self.lines(z), 2 * SQ3 * (L / math.sqrt(2) + self.rho.max())
 
 
+    def from_grid(self, g, room=1e-6):
+        """grid.py's packing: corners on the lattice with basis (1, 0), (1/2, sqrt 3 / 2), container side N."""
+        N, m, z = g["N"], self.m, np.zeros(3 * self.m + 2 * self.q)
+        for s, up, a, b in g["pieces"]:
+            d = s / 3 if up else -s / 3
+            a, b, i = a + d, b + d, s - 1
+            z[i], z[m + i], z[2 * m + i] = a + b / 2 - N / 2, b * SQ3 / 2 - N * SQ3 / 6, 0 if up else math.pi
+        z[:2 * m] *= 1 + room  # a hair of room between touching pieces
+        ang = math.pi / 2 + z[2 * m:3 * m, None] + 2 * math.pi * np.arange(3) / 3
+        V = np.stack([z[:m, None] + self.rho[:, None] * np.cos(ang), z[m:2 * m, None] + self.rho[:, None] * np.sin(ang)])
+        phis = math.pi / 6 + np.arange(6) * math.pi / 3  # edge normals: one of them separates any two lattice triangles
+        H = np.cos(phis)[:, None, None] * V[0] + np.sin(phis)[:, None, None] * V[1]
+        for p, (i, j) in enumerate(self.pairs):
+            lo, hi = H[:, i].max(1), H[:, j].min(1); k = int(np.argmax(hi - lo))
+            assert hi[k] > lo[k], (i, j)
+            z[3 * m + p], z[3 * m + self.q + p] = phis[k], (lo[k] + hi[k]) / 2
+        return z, N * (1 + 2 * room)
+
+
 def save(prob, z, path):
     m, z = prob.m, prob.far_lines(z)
     out = {"problem": f"equilateral triangles of sides 1..{m} in an equilateral triangle", "n": m,
@@ -47,11 +67,17 @@ def existing(path):
     except (FileNotFoundError, KeyError, ValueError): return math.inf
 
 
-def run(n, minutes, rngseed=None, path=None, quiet=False):
+def run(n, minutes, rngseed=None, path=None, quiet=False, grid=None):
     rng = np.random.default_rng(rngseed)
     prob, path = Consec(n), path or OUT / f"tri-{n}.json"
     t0, best, bz, tries = time.time(), math.inf, None, 0
     end = t0 + minutes * 60
+    if grid:
+        z, S = prob.from_grid(grid, 1e-11)  # the lattice packing itself, every piece in place, so verify_exact.py can snap it
+        if S < existing(path) - 1e-10: save(prob, z, path)
+        bz, best = prob.descend(*prob.from_grid(grid), step=1e-6, minstep=1e-10, deadline=end)
+        if not quiet: print(f"grid start: n={n} {best:.9f}", flush=True)
+        if best < existing(path) - 1e-10: save(prob, bz, path)
     while time.time() < end:
         tries += 1
         if bz is None or rng.random() < 0.3: z, S = prob.random(rng)
@@ -96,8 +122,9 @@ if __name__ == "__main__":
     ap.add_argument("n", nargs="?", type=int)
     ap.add_argument("--minutes", type=float, default=3)
     ap.add_argument("--rng", type=int)
+    ap.add_argument("--grid", help="start from this packing of grid.py")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest: selftest(); sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
-    run(a.n, a.minutes, a.rng)
+    run(a.n, a.minutes, a.rng, grid=json.load(open(a.grid)) if a.grid else None)

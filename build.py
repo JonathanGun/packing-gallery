@@ -864,7 +864,7 @@ def consecutive_category():
     return {
         "key": "consecutive", "title": "Consecutive polygons",
         "planned": [(None, "Squares", "square", 4, (1, .7, .45)), (None, "Pentagons", "pentagon", 5, (1, .7, .45)),
-                    (None, "Hexagons", "hexagon", 6, (1, .7, .45)), (None, "Shrinking polygons", "triangle", 3, (1, .78, .6))],
+                    (None, "Hexagons", "hexagon", 6, (1, .7, .45)), (None, "In a circle", "circle", 3, (1.1, .85, .6, .35)), (None, "Shrinking polygons", "triangle", 3, (1, .78, .6))],
         "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "s",
@@ -1249,17 +1249,18 @@ CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambd
 # ---------- groups: the index shows one card per group; each group has a page of its categories ----------
 NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 builds the old single index
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
-    ("symmetric", "Rotational symmetry", "Packings that look the same after a turn.", ["symmetric"], []),
+    ("symmetric", "Rotational symmetry", "Packings that look the same after a turn.", ["symmetric"], [("In polygons", "turns 5", 4, (1,) * 5)]),
     ("mirror", "Mirror symmetry", "Packings that look the same in a mirror.", ["mirror"], [("In polygons", "mirrors 5", 5, (1,) * 5)]),
     ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
-    ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], []),
-    ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"], []),
-    ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], []),
+    ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], [("Plus cross", "plus", 4)]),
+    ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"],
+     [("Ellipse", "ellipse", 4), ("Pizza slice", "slice", 3)]),
+    ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], [("Two shapes", "square", [3, 3, 4])]),
     ("sizes", "Mixed sizes", "Pieces of different sizes in one container.", ["consecutive", "shrinking", "malfatti"],
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
     ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup"],
-     [("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6))]),
+     [("Piles in a bowl", "bowl", 5), ("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6)), ("Overhangs", "table", 4), ("Arches", "arch", 4, (1,) * 5)]),
     ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "twin", "ring"],
      [("Polygons around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
 ]
@@ -1625,6 +1626,9 @@ def card(href, img, alt, frames, ns, label, title):
 # It only hints at the problem; the pieces need not fit. Slots: (x, y) and base radius per container kind.
 SKETCH_SLOTS = {"star": ([(0, .32), (-.3, -.12), (.3, -.12)], .17), "box": ([(-.38, -.6), (.3, -.6), (-.05, -.05)], .3),
                 "V": ([(0, -.42), (-.28, .05), (.28, .05)], .24), "dented": ([(0, .2), (-.2, -.15), (.2, -.15)], .15),
+                "bowl": ([(-.4, -.02), (.4, -.02), (0, -.35)], .25), "table": ([(-.2, -.2), (.05, .06), (.35, .32)], .184),
+                "arch": ([(-.7, -.5), (-.5, .08), (0, .36), (.5, .08), (.7, -.5)], .24), "plus": ([(0, 0), (0, .6), (.6, 0)], .3),
+                "ellipse": ([(-.5, 0), (0, 0), (.5, 0)], .26), "slice": ([(0, -.2), (-.2, .35), (.2, .35)], .2),
                 "circle": ([(0, .5), (.5, 0), (0, -.5), (-.5, 0)], .3), "twocircles": ([(0, .5), (-.62, -.5), (.62, -.5)], .2)}
 
 
@@ -1633,15 +1637,21 @@ def ngon(k, r, cx=0, cy=0, t=0):
 
 
 def sketch(container, piece, sizes=(1, 1, 1)):
-    """container: circle, square, triangle, pentagon, hexagon, box, V, twocircles, "star n q", "reuleaux k", "dented k" or "mirrors k"; piece: k (0 a disk)
+    """container: circle, ellipse, slice, plus, bowl, table, arch, square, triangle, pentagon, hexagon, box, V, twocircles, "star n q", "reuleaux k", "dented k", "mirrors k" or "turns k"; piece: k (0 a disk)
     or a list of k, one per ghost; sizes scale the ghosts."""
     P = lambda V: "M" + " L".join(f"{x:.3f},{-y:.3f}" for x, y in V) + "Z"
     kind, *arg = container.split()
     if kind in ("square", "triangle", "pentagon", "hexagon"):
         k = {"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}[kind]
         out = P(ngon(k, .92, 0, -.08 if k == 3 else 0, math.pi / k if k == 4 else 0))
+    elif kind == "bowl": out = "M-.9,-.35 A.9,.9 0 0 0 .9,-.35"
+    elif kind == "table": out = "M-.9,.33 L.1,.33 L.1,.95"
+    elif kind == "arch": out = "M-.95,.75 L.95,.75"
+    elif kind == "plus": out = "M-.31,-.92 L.31,-.92 L.31,-.31 L.92,-.31 L.92,.31 L.31,.31 L.31,.92 L-.31,.92 L-.31,.31 L-.92,.31 L-.92,-.31 L-.31,-.31Z"
+    elif kind == "ellipse": out = "M-.92,0 A.92,.55 0 1 0 .92,0 A.92,.55 0 1 0 -.92,0Z"
+    elif kind == "slice": out = "M0,.9 L-.62,-.62 A1.65,1.65 0 0 1 .62,-.62Z"
     elif kind == "circle": out = "M-.92,0 A.92,.92 0 1 0 .92,0 A.92,.92 0 1 0 -.92,0Z"
-    elif kind == "mirrors": out = P(ngon(int(arg[0]), .92))
+    elif kind in ("mirrors", "turns"): out = P(ngon(int(arg[0]), .92))
     elif kind == "star":
         n, q = int(arg[0]), int(arg[1]); r = .92 * math.cos(math.pi * q / n) / math.cos(math.pi * (q - 1) / n)
         out = P([((.92 if j % 2 == 0 else r) * math.cos(math.pi / 2 + j * math.pi / n), (.92 if j % 2 == 0 else r) * math.sin(math.pi / 2 + j * math.pi / n)) for j in range(2 * n)])
@@ -1653,11 +1663,13 @@ def sketch(container, piece, sizes=(1, 1, 1)):
     elif kind == "box": out = "M-.8,-.75 L-.8,.95 L.8,.95 L.8,-.75"
     else: out = "M-.9,-.8 L0,.9 L.9,-.8"  # V
     slots, r0 = SKETCH_SLOTS.get(kind, ([(-.33, -.28), (.33, -.28), (0, .3)], .28))
-    if kind == "mirrors": slots, r0 = ngon(int(arg[0]), .5), .24  # one on each mirror line
+    tilt = [0] * 9
+    if kind in ("mirrors", "turns"):  # one piece towards each corner; "turns" tilts them off the mirror lines
+        slots, r0, tilt = ngon(int(arg[0]), .5), .24, [2 * math.pi * j / int(arg[0]) + (.3 if kind == "turns" else 0) for j in range(int(arg[0]))]
     ks = piece if isinstance(piece, list) else [piece] * len(slots)
     ghosts = "".join(f'<circle class="gp" cx="{x:.3f}" cy="{-y:.3f}" r="{r0 * z:.3f}"/>' if k == 0 else
-                     f'<path class="gp" d="{P(ngon(k, r0 * z, x, y, math.pi / k if k % 2 == 0 else 0))}"/>'
-                     for (x, y), k, z in zip(slots, ks, sizes))
+                     f'<path class="gp" d="{P(ngon(k, r0 * z, x, y, t + (math.pi / k if k % 2 == 0 else 0)))}"/>'
+                     for (x, y), k, z, t in zip(slots, ks, sizes, tilt))
     return f'<svg class="sk" viewBox="-1 -1 2 2" aria-hidden="true"><path d="{out}"/>{ghosts}</svg>'
 
 

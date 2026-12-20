@@ -5618,27 +5618,21 @@
    },
    {
     "page": "consecutive/triangles",
-    "n": 12,
-    "density": 0.777836,
-    "median": 0.825887
+    "n": 11,
+    "density": 0.878472,
+    "median": 0.890206
    },
    {
     "page": "consecutive/triangles",
-    "n": 13,
-    "density": 0.787578,
-    "median": 0.80647
-   },
-   {
-    "page": "consecutive/triangles",
-    "n": 17,
-    "density": 0.801279,
-    "median": 0.822492
+    "n": 15,
+    "density": 0.914491,
+    "median": 0.927026
    },
    {
     "page": "consecutive/triangles",
     "n": 20,
-    "density": 0.780081,
-    "median": 0.822492
+    "density": 0.886405,
+    "median": 0.917519
    }
   ]
  },
