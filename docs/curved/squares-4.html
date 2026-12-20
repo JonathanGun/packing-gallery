@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/curved/squares-4.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/curved/squares-4.html">
+<meta property="og:title" content="Squares in a curved square">
+<meta property="og:description" content="Least-area known curved square holding n squares of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/curved/img/squares-4-12.svg?v=cb38dbd8">
+<meta name="theme-color" content="#151515">
+<title>Squares in a curved square</title>
+<meta name="description" content="Least-area known curved square holding n squares of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-curved.html">Curved containers</a> › <a href="../g-curved.html#curved">Curved polygons</a></nav>
+  <h1>Squares in a curved square</h1>
+  <p class="lede">My least-area curved squares holding n squares of side 1, the curvature of the sides free.</p>
+  <p class="legend">Trivial: optimal for an obvious reason, like a perfect fill.</p>
+  <div class="viz" data-pts='[[1,["+0.0000","1.0000"],52.0,[121.57,183.17],"trivially optimal"],[2,["+0.7364","0.5261"],82.11,[75.54,272.83]],[3,["+0.0000","0.7500"],112.21,[121.57,230.47]],[4,["+0.0000","1.0000"],142.32,[121.57,183.17],"trivially optimal"],[5,["+0.9745","0.6015"],172.42,[60.66,258.56]],[6,["+0.9072","0.6971"],202.53,[64.87,240.47]],[7,["+0.0000","0.7778"],232.63,[121.57,225.21]],[8,["+0.0000","0.8889"],262.74,[121.57,204.19]],[9,["+0.0000","1.0000"],292.84,[121.57,183.17],"trivially optimal"],[10,["+0.0000","0.6250"],322.95,[121.57,254.11]],[11,["+0.0000","0.6875"],353.05,[121.57,242.29]],[12,["+0.0000","0.7500"],383.16,[121.57,230.47]],[13,["+0.0000","0.8125"],413.26,[121.57,218.64]],[14,["+0.0000","0.8750"],443.37,[121.57,206.82]],[15,["+0.0000","0.9375"],473.47,[121.57,195.0]],[16,["+0.0000","1.0000"],503.58,[121.57,183.17],"trivially optimal"],[17,["-0.0201","0.6813"],533.68,[122.83,243.47]],[18,["+0.0000","0.7200"],563.79,[121.57,236.14]],[19,["+0.0000","0.7600"],593.89,[121.57,228.58]],[20,["+0.0000","0.8000"],624.0,[121.57,221.01]]]' data-names='["curvature \u00d7 side", "density"]'><svg viewBox="0 0 640 320" role="img" aria-label="curvature × side and density for each n"><text x="52" y="16" class="vt">curvature × side</text><line x1="52" x2="624" y1="121.57" y2="121.57" class="vg"/><text x="46" y="125.57" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="90.32" y2="90.32" class="vg"/><text x="46" y="94.32" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="59.06" y2="59.06" class="vg"/><text x="46" y="63.06" class="vk" text-anchor="end">1</text><line x1="52" x2="624" y1="27.81" y2="27.81" class="vg"/><text x="46" y="31.81" class="vk" text-anchor="end">1.5</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><line x1="52" x2="624" y1="121.57" y2="121.57" class="vr"/><text x="624" y="116.57" class="vk" text-anchor="end">flat</text><line x1="52" x2="624" y1="33.17" y2="33.17" class="vr"/><text x="624" y="28.17" class="vk" text-anchor="end">circle</text><polyline class="vl" points="52.0,121.57 82.11,75.54 112.21,121.57 142.32,121.57 172.42,60.66 202.53,64.87 232.63,121.57 262.74,121.57 292.84,121.57 322.95,121.57 353.05,121.57 383.16,121.57 413.26,121.57 443.37,121.57 473.47,121.57 503.58,121.57 533.68,122.83 563.79,121.57 593.89,121.57 624.0,121.57"/><circle cx="52.0" cy="121.57" r="4" class="vd"/><circle cx="82.11" cy="75.54" r="4" class="vd"/><circle cx="112.21" cy="121.57" r="4" class="vd"/><circle cx="142.32" cy="121.57" r="4" class="vd"/><circle cx="172.42" cy="60.66" r="4" class="vd"/><circle cx="202.53" cy="64.87" r="4" class="vd"/><circle cx="232.63" cy="121.57" r="4" class="vd"/><circle cx="262.74" cy="121.57" r="4" class="vd"/><circle cx="292.84" cy="121.57" r="4" class="vd"/><circle cx="322.95" cy="121.57" r="4" class="vd"/><circle cx="353.05" cy="121.57" r="4" class="vd"/><circle cx="383.16" cy="121.57" r="4" class="vd"/><circle cx="413.26" cy="121.57" r="4" class="vd"/><circle cx="443.37" cy="121.57" r="4" class="vd"/><circle cx="473.47" cy="121.57" r="4" class="vd"/><circle cx="503.58" cy="121.57" r="4" class="vd"/><circle cx="533.68" cy="122.83" r="4" class="vd"/><circle cx="563.79" cy="121.57" r="4" class="vd"/><circle cx="593.89" cy="121.57" r="4" class="vd"/><circle cx="624.0" cy="121.57" r="4" class="vd"/><text x="52" y="166" class="vt">density</text><line x1="52" x2="624" y1="277.76" y2="277.76" class="vg"/><text x="46" y="281.76" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="258.84" y2="258.84" class="vg"/><text x="46" y="262.84" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="239.93" y2="239.93" class="vg"/><text x="46" y="243.93" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="221.01" y2="221.01" class="vg"/><text x="46" y="225.01" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="202.09" y2="202.09" class="vg"/><text x="46" y="206.09" class="vk" text-anchor="end">0.9</text><line x1="52" x2="624" y1="183.17" y2="183.17" class="vg"/><text x="46" y="187.17" class="vk" text-anchor="end">1</text><line x1="52" x2="624" y1="280" y2="280" class="va"/><line x1="52" x2="624" y1="183.17" y2="183.17" class="vr"/><text x="624" y="178.17" class="vk" text-anchor="end">full</text><polyline class="vl" points="52.0,183.17 82.11,272.83 112.21,230.47 142.32,183.17 172.42,258.56 202.53,240.47 232.63,225.21 262.74,204.19 292.84,183.17 322.95,254.11 353.05,242.29 383.16,230.47 413.26,218.64 443.37,206.82 473.47,195.0 503.58,183.17 533.68,243.47 563.79,236.14 593.89,228.58 624.0,221.01"/><circle cx="52.0" cy="183.17" r="5" class="vd vtr"/><circle cx="82.11" cy="272.83" r="4" class="vd"/><circle cx="112.21" cy="230.47" r="4" class="vd"/><circle cx="142.32" cy="183.17" r="5" class="vd vtr"/><circle cx="172.42" cy="258.56" r="4" class="vd"/><circle cx="202.53" cy="240.47" r="4" class="vd"/><circle cx="232.63" cy="225.21" r="4" class="vd"/><circle cx="262.74" cy="204.19" r="4" class="vd"/><circle cx="292.84" cy="183.17" r="5" class="vd vtr"/><circle cx="322.95" cy="254.11" r="4" class="vd"/><circle cx="353.05" cy="242.29" r="4" class="vd"/><circle cx="383.16" cy="230.47" r="4" class="vd"/><circle cx="413.26" cy="218.64" r="4" class="vd"/><circle cx="443.37" cy="206.82" r="4" class="vd"/><circle cx="473.47" cy="195.0" r="4" class="vd"/><circle cx="503.58" cy="183.17" r="5" class="vd vtr"/><circle cx="533.68" cy="243.47" r="4" class="vd"/><circle cx="563.79" cy="236.14" r="4" class="vd"/><circle cx="593.89" cy="228.58" r="4" class="vd"/><circle cx="624.0" cy="221.01" r="4" class="vd"/><circle cx="118" cy="162" r="5" class="vd vtr"/><text x="128" y="166" class="vk">trivially optimal</text><text x="172.42" y="296" class="vk" text-anchor="middle">5</text><text x="322.95" y="296" class="vk" text-anchor="middle">10</text><text x="473.47" y="296" class="vk" text-anchor="middle">15</text><text x="624.0" y="296" class="vk" text-anchor="middle">20</text><text x="624" y="312" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="280"/><circle class="vh" r="6"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, curvature × side +0.0000, density 1.0000, trivially optimal"><rect x="36.95" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, curvature × side +0.7364, density 0.5261"><rect x="67.06" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, curvature × side +0.0000, density 0.7500"><rect x="97.16" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, curvature × side +0.0000, density 1.0000, trivially optimal"><rect x="127.27" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, curvature × side +0.9745, density 0.6015"><rect x="157.37" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, curvature × side +0.9072, density 0.6971"><rect x="187.48" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, curvature × side +0.0000, density 0.7778"><rect x="217.58" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, curvature × side +0.0000, density 0.8889"><rect x="247.69" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, curvature × side +0.0000, density 1.0000, trivially optimal"><rect x="277.79" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, curvature × side +0.0000, density 0.6250"><rect x="307.90" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, curvature × side +0.0000, density 0.6875"><rect x="338.00" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, curvature × side +0.0000, density 0.7500"><rect x="368.11" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, curvature × side +0.0000, density 0.8125"><rect x="398.21" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, curvature × side +0.0000, density 0.8750"><rect x="428.32" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, curvature × side +0.0000, density 0.9375"><rect x="458.42" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, curvature × side +0.0000, density 1.0000, trivially optimal"><rect x="488.53" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, curvature × side -0.0201, density 0.6813"><rect x="518.63" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, curvature × side +0.0000, density 0.7200"><rect x="548.74" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, curvature × side +0.0000, density 0.7600"><rect x="578.84" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, curvature × side +0.0000, density 0.8000"><rect x="608.95" y="16" width="30.11" height="268" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1" data-id="square-4-1"><div data-tip="n = 1|area = 1.000001|density 1.0000|trivially optimal (perfect fill)|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-1.svg?v=06391a20" loading="lazy" width="480" height="480" alt="1 squares in a curved square"><span class="chip trivial" data-tip="Trivial|Optimal for an obvious reason, like a perfect fill">trivial</span></div><figcaption><b>n = 1</b><span>area = 1.000001</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n2" data-id="square-4-2"><div data-tip="n = 2|area = 3.801693|density 0.5261|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-2.svg?v=af68529c" loading="lazy" width="480" height="480" alt="2 squares in a curved square"></div><figcaption><b>n = 2</b><span>area = 3.801693</span><span>curvature × side = +0.7364</span></figcaption></figure>
+<figure id="n3" data-id="square-4-3"><div data-tip="n = 3|area = 4.000002|density 0.7500|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-3.svg?v=dd150afb" loading="lazy" width="480" height="480" alt="3 squares in a curved square"></div><figcaption><b>n = 3</b><span>area = 4.000002</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n4" data-id="square-4-4"><div data-tip="n = 4|area = 4.000002|density 1.0000|trivially optimal (perfect fill)|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-4.svg?v=705b5bdc" loading="lazy" width="480" height="480" alt="4 squares in a curved square"><span class="chip trivial" data-tip="Trivial|Optimal for an obvious reason, like a perfect fill">trivial</span></div><figcaption><b>n = 4</b><span>area = 4.000002</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n5" data-id="square-4-5"><div data-tip="n = 5|area = 8.312717|density 0.6015|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-5.svg?v=29656bdf" loading="lazy" width="480" height="480" alt="5 squares in a curved square"></div><figcaption><b>n = 5</b><span>area = 8.312717</span><span>curvature × side = +0.9745</span></figcaption></figure>
+<figure id="n6" data-id="square-4-6"><div data-tip="n = 6|area = 8.606629|density 0.6971|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-6.svg?v=94864a26" loading="lazy" width="480" height="480" alt="6 squares in a curved square"></div><figcaption><b>n = 6</b><span>area = 8.606629</span><span>curvature × side = +0.9072</span></figcaption></figure>
+<figure id="n7" data-id="square-4-7"><div data-tip="n = 7|area = 9.000003|density 0.7778|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-7.svg?v=0858595d" loading="lazy" width="480" height="480" alt="7 squares in a curved square"></div><figcaption><b>n = 7</b><span>area = 9.000003</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n8" data-id="square-4-8"><div data-tip="n = 8|area = 9.000003|density 0.8889|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-8.svg?v=201a83b9" loading="lazy" width="480" height="480" alt="8 squares in a curved square"></div><figcaption><b>n = 8</b><span>area = 9.000003</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n9" data-id="square-4-9"><div data-tip="n = 9|area = 9.000003|density 1.0000|trivially optimal (perfect fill)|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-9.svg?v=4d85d11c" loading="lazy" width="480" height="480" alt="9 squares in a curved square"><span class="chip trivial" data-tip="Trivial|Optimal for an obvious reason, like a perfect fill">trivial</span></div><figcaption><b>n = 9</b><span>area = 9.000003</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n10" data-id="square-4-10"><div data-tip="n = 10|area = 16.000005|density 0.6250|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-10.svg?v=1565bf16" loading="lazy" width="480" height="480" alt="10 squares in a curved square"></div><figcaption><b>n = 10</b><span>area = 16.000005</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n11" data-id="square-4-11"><div data-tip="n = 11|area = 16.000100|density 0.6875|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-11.svg?v=e1a57af7" loading="lazy" width="480" height="480" alt="11 squares in a curved square"></div><figcaption><b>n = 11</b><span>area = 16.000100</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n12" data-id="square-4-12"><div data-tip="n = 12|area = 16.000006|density 0.7500|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-12.svg?v=cb38dbd8" loading="lazy" width="480" height="480" alt="12 squares in a curved square"></div><figcaption><b>n = 12</b><span>area = 16.000006</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n13" data-id="square-4-13"><div data-tip="n = 13|area = 16.000005|density 0.8125|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-13.svg?v=02c216fe" loading="lazy" width="480" height="480" alt="13 squares in a curved square"></div><figcaption><b>n = 13</b><span>area = 16.000005</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n14" data-id="square-4-14"><div data-tip="n = 14|area = 16.000005|density 0.8750|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-14.svg?v=d180b99e" loading="lazy" width="480" height="480" alt="14 squares in a curved square"></div><figcaption><b>n = 14</b><span>area = 16.000005</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n15" data-id="square-4-15"><div data-tip="n = 15|area = 16.000005|density 0.9375|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-15.svg?v=93b4294e" loading="lazy" width="480" height="480" alt="15 squares in a curved square"></div><figcaption><b>n = 15</b><span>area = 16.000005</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n16" data-id="square-4-16"><div data-tip="n = 16|area = 16.000005|density 1.0000|trivially optimal (perfect fill)|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-16.svg?v=96be7d37" loading="lazy" width="480" height="480" alt="16 squares in a curved square"><span class="chip trivial" data-tip="Trivial|Optimal for an obvious reason, like a perfect fill">trivial</span></div><figcaption><b>n = 16</b><span>area = 16.000005</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n17" data-id="square-4-17"><div data-tip="n = 17|area = 24.953967|density 0.6813|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-17.svg?v=db9384c0" loading="lazy" width="480" height="480" alt="17 squares in a curved square"></div><figcaption><b>n = 17</b><span>area = 24.953967</span><span>curvature × side = -0.0201</span></figcaption></figure>
+<figure id="n18" data-id="square-4-18"><div data-tip="n = 18|area = 25.000009|density 0.7200|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-18.svg?v=210ed010" loading="lazy" width="480" height="480" alt="18 squares in a curved square"></div><figcaption><b>n = 18</b><span>area = 25.000009</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n19" data-id="square-4-19"><div data-tip="n = 19|area = 25.000180|density 0.7600|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-19.svg?v=3a013c90" loading="lazy" width="480" height="480" alt="19 squares in a curved square"></div><figcaption><b>n = 19</b><span>area = 25.000180</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n20" data-id="square-4-20"><div data-tip="n = 20|area = 25.000009|density 0.8000|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-4-20.svg?v=ca4010f4" loading="lazy" width="480" height="480" alt="20 squares in a curved square"></div><figcaption><b>n = 20</b><span>area = 25.000009</span><span>curvature × side = +0.0000</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/curved">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/curved/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/squares-4.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

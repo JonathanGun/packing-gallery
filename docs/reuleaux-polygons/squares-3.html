@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/reuleaux-polygons/squares-3.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/reuleaux-polygons/squares-3.html">
+<meta property="og:title" content="Squares in a Reuleaux triangle">
+<meta property="og:description" content="Smallest known Reuleaux triangle holding n squares of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/reuleaux-polygons/img/squares-3-12.svg?v=256149ee">
+<meta name="theme-color" content="#151515">
+<title>Squares in a Reuleaux triangle</title>
+<meta name="description" content="Smallest known Reuleaux triangle holding n squares of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-curved.html">Curved containers</a> › <a href="../g-curved.html#reuleaux-polygons">Reuleaux polygons</a></nav>
+  <h1>Squares in a Reuleaux triangle</h1>
+  <p class="lede">My smallest Reuleaux triangles holding n squares of side 1.</p>
+  <div class="viz" data-pts='[[1,["0.5945"],52.0,[99.73]],[2,["0.5089"],82.11,[122.83]],[3,["0.7279"],112.21,[63.71]],[4,["0.6110"],142.32,[95.28]],[5,["0.6787"],172.42,[76.99]],[6,["0.7438"],202.53,[59.42]],[7,["0.6725"],232.63,[78.65]],[8,["0.6976"],262.74,[71.9]],[9,["0.7241"],292.84,[64.72]],[10,["0.7510"],322.95,[57.46]],[11,["0.7477"],353.05,[58.36]],[12,["0.7795"],383.16,[49.76]],[13,["0.7394"],413.26,[60.61]],[14,["0.7565"],443.37,[55.99]],[15,["0.7832"],473.47,[48.77]],[16,["0.7905"],503.58,[46.79]],[17,["0.7977"],533.68,[44.86]],[18,["0.8410"],563.79,[33.17]],[19,["0.7923"],593.89,[46.33]],[20,["0.7826"],624.0,[48.94]]]' data-names='["density"]'><svg viewBox="0 0 640 170" role="img" aria-label="density for each n"><text x="52" y="16" class="vt">density</text><line x1="52" x2="624" y1="125.24" y2="125.24" class="vg"/><text x="46" y="129.24" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="98.24" y2="98.24" class="vg"/><text x="46" y="102.24" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="71.24" y2="71.24" class="vg"/><text x="46" y="75.24" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="44.24" y2="44.24" class="vg"/><text x="46" y="48.24" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vl" points="52.0,99.73 82.11,122.83 112.21,63.71 142.32,95.28 172.42,76.99 202.53,59.42 232.63,78.65 262.74,71.9 292.84,64.72 322.95,57.46 353.05,58.36 383.16,49.76 413.26,60.61 443.37,55.99 473.47,48.77 503.58,46.79 533.68,44.86 563.79,33.17 593.89,46.33 624.0,48.94"/><circle cx="52.0" cy="99.73" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="63.71" r="4" class="vd"/><circle cx="142.32" cy="95.28" r="4" class="vd"/><circle cx="172.42" cy="76.99" r="4" class="vd"/><circle cx="202.53" cy="59.42" r="4" class="vd"/><circle cx="232.63" cy="78.65" r="4" class="vd"/><circle cx="262.74" cy="71.9" r="4" class="vd"/><circle cx="292.84" cy="64.72" r="4" class="vd"/><circle cx="322.95" cy="57.46" r="4" class="vd"/><circle cx="353.05" cy="58.36" r="4" class="vd"/><circle cx="383.16" cy="49.76" r="4" class="vd"/><circle cx="413.26" cy="60.61" r="4" class="vd"/><circle cx="443.37" cy="55.99" r="4" class="vd"/><circle cx="473.47" cy="48.77" r="4" class="vd"/><circle cx="503.58" cy="46.79" r="4" class="vd"/><circle cx="533.68" cy="44.86" r="4" class="vd"/><circle cx="563.79" cy="33.17" r="4" class="vd"/><circle cx="593.89" cy="46.33" r="4" class="vd"/><circle cx="624.0" cy="48.94" r="4" class="vd"/><text x="172.42" y="146" class="vk" text-anchor="middle">5</text><text x="322.95" y="146" class="vk" text-anchor="middle">10</text><text x="473.47" y="146" class="vk" text-anchor="middle">15</text><text x="624.0" y="146" class="vk" text-anchor="middle">20</text><text x="624" y="162" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="130"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, density 0.5945"><rect x="36.95" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, density 0.5089"><rect x="67.06" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, density 0.7279"><rect x="97.16" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, density 0.6110"><rect x="127.27" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, density 0.6787"><rect x="157.37" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, density 0.7438"><rect x="187.48" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, density 0.6725"><rect x="217.58" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, density 0.6976"><rect x="247.69" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, density 0.7241"><rect x="277.79" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, density 0.7510"><rect x="307.90" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, density 0.7477"><rect x="338.00" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, density 0.7795"><rect x="368.11" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, density 0.7394"><rect x="398.21" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, density 0.7565"><rect x="428.32" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, density 0.7832"><rect x="458.42" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, density 0.7905"><rect x="488.53" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, density 0.7977"><rect x="518.63" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, density 0.8410"><rect x="548.74" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, density 0.7923"><rect x="578.84" y="16" width="30.11" height="118" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, density 0.7826"><rect x="608.95" y="16" width="30.11" height="118" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1" data-id="square-3-1"><div data-tip="n = 1|s = 1.544942|density 0.5945|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-1.svg?v=1c9e6924" loading="lazy" width="480" height="480" alt="1 squares in a Reuleaux triangle"></div><figcaption><b>n = 1</b><span>s = 1.544942</span></figcaption></figure>
+<figure id="n2" data-id="square-3-2"><div data-tip="n = 2|s = 2.361320|density 0.5089|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-2.svg?v=08fc6df8" loading="lazy" width="480" height="480" alt="2 squares in a Reuleaux triangle"></div><figcaption><b>n = 2</b><span>s = 2.361320</span></figcaption></figure>
+<figure id="n3" data-id="square-3-3"><div data-tip="n = 3|s = √(3√3/2 + 13/4) ≈ 2.418280|density 0.7279|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-3.svg?v=455d94dd" loading="lazy" width="480" height="480" alt="3 squares in a Reuleaux triangle"></div><figcaption><b>n = 3</b><span>s = √(3√3/2 + 13/4) ≈ 2.418280</span></figcaption></figure>
+<figure id="n4" data-id="square-3-4"><div data-tip="n = 4|s = 3.047903|density 0.6110|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-4.svg?v=b843b756" loading="lazy" width="480" height="480" alt="4 squares in a Reuleaux triangle"></div><figcaption><b>n = 4</b><span>s = 3.047903</span></figcaption></figure>
+<figure id="n5" data-id="square-3-5"><div data-tip="n = 5|s = 3.233140|density 0.6787|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-5.svg?v=d5808ec8" loading="lazy" width="480" height="480" alt="5 squares in a Reuleaux triangle"></div><figcaption><b>n = 5</b><span>s = 3.233140</span></figcaption></figure>
+<figure id="n6" data-id="square-3-6"><div data-tip="n = 6|s = 3.383217|density 0.7438|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-6.svg?v=dde1db9c" loading="lazy" width="480" height="480" alt="6 squares in a Reuleaux triangle"></div><figcaption><b>n = 6</b><span>s = 3.383217</span></figcaption></figure>
+<figure id="n7" data-id="square-3-7"><div data-tip="n = 7|s = 3.842950|density 0.6725|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-7.svg?v=72a6d4e2" loading="lazy" width="480" height="480" alt="7 squares in a Reuleaux triangle"></div><figcaption><b>n = 7</b><span>s = 3.842950</span></figcaption></figure>
+<figure id="n8" data-id="square-3-8"><div data-tip="n = 8|s = 4.033947|density 0.6976|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-8.svg?v=dbcffb08" loading="lazy" width="480" height="480" alt="8 squares in a Reuleaux triangle"></div><figcaption><b>n = 8</b><span>s = 4.033947</span></figcaption></figure>
+<figure id="n9" data-id="square-3-9"><div data-tip="n = 9|s = 4.199442|density 0.7241|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-9.svg?v=676f3ba9" loading="lazy" width="480" height="480" alt="9 squares in a Reuleaux triangle"></div><figcaption><b>n = 9</b><span>s = 4.199442</span></figcaption></figure>
+<figure id="n10" data-id="square-3-10"><div data-tip="n = 10|s = 4.346596|density 0.7510|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-10.svg?v=6287f67f" loading="lazy" width="480" height="480" alt="10 squares in a Reuleaux triangle"></div><figcaption><b>n = 10</b><span>s = 4.346596</span></figcaption></figure>
+<figure id="n11" data-id="square-3-11"><div data-tip="n = 11|s = 4.568867|density 0.7477|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-11.svg?v=3d62d5f8" loading="lazy" width="480" height="480" alt="11 squares in a Reuleaux triangle"></div><figcaption><b>n = 11</b><span>s = 4.568867</span></figcaption></figure>
+<figure id="n12" data-id="square-3-12"><div data-tip="n = 12|s = 4.673579|density 0.7795|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-12.svg?v=256149ee" loading="lazy" width="480" height="480" alt="12 squares in a Reuleaux triangle"></div><figcaption><b>n = 12</b><span>s = 4.673579</span></figcaption></figure>
+<figure id="n13" data-id="square-3-13"><div data-tip="n = 13|s = 4.994778|density 0.7394|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-13.svg?v=cef0f17d" loading="lazy" width="480" height="480" alt="13 squares in a Reuleaux triangle"></div><figcaption><b>n = 13</b><span>s = 4.994778</span></figcaption></figure>
+<figure id="n14" data-id="square-3-14"><div data-tip="n = 14|s = 5.124358|density 0.7565|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-14.svg?v=463a3973" loading="lazy" width="480" height="480" alt="14 squares in a Reuleaux triangle"></div><figcaption><b>n = 14</b><span>s = 5.124358</span></figcaption></figure>
+<figure id="n15" data-id="square-3-15"><div data-tip="n = 15|s = 5.212951|density 0.7832|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-15.svg?v=9dcc667d" loading="lazy" width="480" height="480" alt="15 squares in a Reuleaux triangle"></div><figcaption><b>n = 15</b><span>s = 5.212951</span></figcaption></figure>
+<figure id="n16" data-id="square-3-16"><div data-tip="n = 16|s = 5.358922|density 0.7905|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-16.svg?v=ab87bfae" loading="lazy" width="480" height="480" alt="16 squares in a Reuleaux triangle"></div><figcaption><b>n = 16</b><span>s = 5.358922</span></figcaption></figure>
+<figure id="n17" data-id="square-3-17"><div data-tip="n = 17|s = 5.498947|density 0.7977|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-17.svg?v=27c1bc2a" loading="lazy" width="480" height="480" alt="17 squares in a Reuleaux triangle"></div><figcaption><b>n = 17</b><span>s = 5.498947</span></figcaption></figure>
+<figure id="n18" data-id="square-3-18"><div data-tip="n = 18|s = 5.510893|density 0.8410|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-18.svg?v=faf1bb15" loading="lazy" width="480" height="480" alt="18 squares in a Reuleaux triangle"></div><figcaption><b>n = 18</b><span>s = 5.510893</span></figcaption></figure>
+<figure id="n19" data-id="square-3-19"><div data-tip="n = 19|s = 5.833383|density 0.7923|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-19.svg?v=14da7188" loading="lazy" width="480" height="480" alt="19 squares in a Reuleaux triangle"></div><figcaption><b>n = 19</b><span>s = 5.833383</span></figcaption></figure>
+<figure id="n20" data-id="square-3-20"><div data-tip="n = 20|s = 6.021768|density 0.7826|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/squares-3-20.svg?v=7c54de06" loading="lazy" width="480" height="480" alt="20 squares in a Reuleaux triangle"></div><figcaption><b>n = 20</b><span>s = 6.021768</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/reuleaux-polygons">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/reuleaux-polygons/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/squares-3.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

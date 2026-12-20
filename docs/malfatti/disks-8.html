@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/malfatti/disks-8.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/malfatti/disks-8.html">
+<meta property="og:title" content="Disks of any size in a octagram">
+<meta property="og:description" content="The most of a octagram that m disks of any size are known to cover.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/malfatti/img/disks-8-8.svg?v=57605580">
+<meta name="theme-color" content="#151515">
+<title>Disks of any size in a octagram</title>
+<meta name="description" content="The most of a octagram that m disks of any size are known to cover.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-sizes.html">Mixed sizes</a> › <a href="../g-sizes.html#malfatti">Malfatti stars</a></nav>
+  <h1>Disks of any size in a octagram</h1>
+  <p class="lede">My best coverings of a octagram with tips at radius 1 by m disks of any size, each against greedy (the largest piece that fits, one at a time), drawn small in the corner. Larger pieces are darker.</p>
+  <div class="viz" data-pts='[[1,["0.785398","+0.0000"],52.0,[122.83,228.0]],[2,["0.798062","+0.0000"],82.11,[114.37,228.0]],[3,["0.810726","+0.0000"],112.21,[105.92,228.0]],[4,["0.823390","+0.0000"],142.32,[97.46,228.0]],[5,["0.836055","+0.0000"],172.42,[89.0,228.0]],[6,["0.848719","+0.0000"],202.53,[80.55,228.0]],[7,["0.861383","+0.0000"],232.63,[72.09,228.0]],[8,["0.874047","+0.0000"],262.74,[63.64,228.0]],[9,["0.886711","+0.0000"],292.84,[55.18,228.0]],[10,["0.889708","+0.0000"],322.95,[53.18,228.0]],[11,["0.892704","+0.0000"],353.05,[51.18,228.0]],[12,["0.895701","+0.0000"],383.16,[49.18,228.0]],[13,["0.898697","+0.0000"],413.26,[47.18,228.0]],[14,["0.901694","+0.0000"],443.37,[45.18,228.0]],[15,["0.904690","+0.0000"],473.47,[43.18,228.0]],[16,["0.907687","+0.0000"],503.58,[41.18,228.0]],[17,["0.910683","+0.0000"],533.68,[39.17,228.0]],[18,["0.913680","+0.0000"],563.79,[37.17,228.0]],[19,["0.916676","+0.0000"],593.89,[35.17,228.0]],[20,["0.919673","+0.0000"],624.0,[33.17,228.0]]]' data-names='["covered", "gain over greedy"]'><svg viewBox="0 0 640 320" role="img" aria-label="covered and gain over greedy for each n"><text x="52" y="16" class="vt">covered</text><line x1="52" x2="624" y1="113.08" y2="113.08" class="vg"/><text x="46" y="117.08" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="79.69" y2="79.69" class="vg"/><text x="46" y="83.69" class="vk" text-anchor="end">0.85</text><line x1="52" x2="624" y1="46.31" y2="46.31" class="vg"/><text x="46" y="50.31" class="vk" text-anchor="end">0.9</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><polyline class="vr" points="52.0,122.83 82.11,114.37 112.21,105.92 142.32,97.46 172.42,89.0 202.53,80.55 232.63,72.09 262.74,63.64 292.84,55.18 322.95,53.18 353.05,51.18 383.16,49.18 413.26,47.18 443.37,45.18 473.47,43.18 503.58,41.18 533.68,39.17 563.79,37.17 593.89,35.17 624.0,33.17"/><text x="620.0" y="47.17" class="vk" text-anchor="end">greedy</text><polyline class="vl" points="52.0,122.83 82.11,114.37 112.21,105.92 142.32,97.46 172.42,89.0 202.53,80.55 232.63,72.09 262.74,63.64 292.84,55.18 322.95,53.18 353.05,51.18 383.16,49.18 413.26,47.18 443.37,45.18 473.47,43.18 503.58,41.18 533.68,39.17 563.79,37.17 593.89,35.17 624.0,33.17"/><circle cx="52.0" cy="122.83" r="4" class="vd"/><circle cx="82.11" cy="114.37" r="4" class="vd"/><circle cx="112.21" cy="105.92" r="4" class="vd"/><circle cx="142.32" cy="97.46" r="4" class="vd"/><circle cx="172.42" cy="89.0" r="4" class="vd"/><circle cx="202.53" cy="80.55" r="4" class="vd"/><circle cx="232.63" cy="72.09" r="4" class="vd"/><circle cx="262.74" cy="63.64" r="4" class="vd"/><circle cx="292.84" cy="55.18" r="4" class="vd"/><circle cx="322.95" cy="53.18" r="4" class="vd"/><circle cx="353.05" cy="51.18" r="4" class="vd"/><circle cx="383.16" cy="49.18" r="4" class="vd"/><circle cx="413.26" cy="47.18" r="4" class="vd"/><circle cx="443.37" cy="45.18" r="4" class="vd"/><circle cx="473.47" cy="43.18" r="4" class="vd"/><circle cx="503.58" cy="41.18" r="4" class="vd"/><circle cx="533.68" cy="39.17" r="4" class="vd"/><circle cx="563.79" cy="37.17" r="4" class="vd"/><circle cx="593.89" cy="35.17" r="4" class="vd"/><circle cx="624.0" cy="33.17" r="4" class="vd"/><text x="52" y="166" class="vt">gain over greedy</text><line x1="52" x2="624" y1="280.0" y2="280.0" class="vg"/><text x="46" y="284.0" class="vk" text-anchor="end">-0.1</text><line x1="52" x2="624" y1="254.0" y2="254.0" class="vg"/><text x="46" y="258.0" class="vk" text-anchor="end">-0.05</text><line x1="52" x2="624" y1="228.0" y2="228.0" class="vg"/><text x="46" y="232.0" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="202.0" y2="202.0" class="vg"/><text x="46" y="206.0" class="vk" text-anchor="end">0.05</text><line x1="52" x2="624" y1="176.0" y2="176.0" class="vg"/><text x="46" y="180.0" class="vk" text-anchor="end">0.1</text><line x1="52" x2="624" y1="280" y2="280" class="va"/><polyline class="vl" points="52.0,228.0 82.11,228.0 112.21,228.0 142.32,228.0 172.42,228.0 202.53,228.0 232.63,228.0 262.74,228.0 292.84,228.0 322.95,228.0 353.05,228.0 383.16,228.0 413.26,228.0 443.37,228.0 473.47,228.0 503.58,228.0 533.68,228.0 563.79,228.0 593.89,228.0 624.0,228.0"/><circle cx="52.0" cy="228.0" r="4" class="vd"/><circle cx="82.11" cy="228.0" r="4" class="vd"/><circle cx="112.21" cy="228.0" r="4" class="vd"/><circle cx="142.32" cy="228.0" r="4" class="vd"/><circle cx="172.42" cy="228.0" r="4" class="vd"/><circle cx="202.53" cy="228.0" r="4" class="vd"/><circle cx="232.63" cy="228.0" r="4" class="vd"/><circle cx="262.74" cy="228.0" r="4" class="vd"/><circle cx="292.84" cy="228.0" r="4" class="vd"/><circle cx="322.95" cy="228.0" r="4" class="vd"/><circle cx="353.05" cy="228.0" r="4" class="vd"/><circle cx="383.16" cy="228.0" r="4" class="vd"/><circle cx="413.26" cy="228.0" r="4" class="vd"/><circle cx="443.37" cy="228.0" r="4" class="vd"/><circle cx="473.47" cy="228.0" r="4" class="vd"/><circle cx="503.58" cy="228.0" r="4" class="vd"/><circle cx="533.68" cy="228.0" r="4" class="vd"/><circle cx="563.79" cy="228.0" r="4" class="vd"/><circle cx="593.89" cy="228.0" r="4" class="vd"/><circle cx="624.0" cy="228.0" r="4" class="vd"/><text x="172.42" y="296" class="vk" text-anchor="middle">5</text><text x="322.95" y="296" class="vk" text-anchor="middle">10</text><text x="473.47" y="296" class="vk" text-anchor="middle">15</text><text x="624.0" y="296" class="vk" text-anchor="middle">20</text><text x="624" y="312" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="280"/><circle class="vh" r="6"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, covered 0.785398, gain over greedy +0.0000"><rect x="36.95" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, covered 0.798062, gain over greedy +0.0000"><rect x="67.06" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, covered 0.810726, gain over greedy +0.0000"><rect x="97.16" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, covered 0.823390, gain over greedy +0.0000"><rect x="127.27" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, covered 0.836055, gain over greedy +0.0000"><rect x="157.37" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, covered 0.848719, gain over greedy +0.0000"><rect x="187.48" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, covered 0.861383, gain over greedy +0.0000"><rect x="217.58" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, covered 0.874047, gain over greedy +0.0000"><rect x="247.69" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, covered 0.886711, gain over greedy +0.0000"><rect x="277.79" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, covered 0.889708, gain over greedy +0.0000"><rect x="307.90" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, covered 0.892704, gain over greedy +0.0000"><rect x="338.00" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, covered 0.895701, gain over greedy +0.0000"><rect x="368.11" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, covered 0.898697, gain over greedy +0.0000"><rect x="398.21" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, covered 0.901694, gain over greedy +0.0000"><rect x="428.32" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, covered 0.904690, gain over greedy +0.0000"><rect x="458.42" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, covered 0.907687, gain over greedy +0.0000"><rect x="488.53" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, covered 0.910683, gain over greedy +0.0000"><rect x="518.63" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, covered 0.913680, gain over greedy +0.0000"><rect x="548.74" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, covered 0.916676, gain over greedy +0.0000"><rect x="578.84" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, covered 0.919673, gain over greedy +0.0000"><rect x="608.95" y="16" width="30.11" height="268" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="m1" data-id="disk-8-1"><div data-tip="m = 1|covered 0.785397|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-1.svg?v=2518aa2e" loading="lazy" width="480" height="480" alt="1 disks of any size in a octagram"></div><figcaption><b>m = 1</b><span>covered 0.785397</span><span>greedy 0.785397, gain +0.0000</span></figcaption></figure>
+<figure id="m2" data-id="disk-8-2"><div data-tip="m = 2|covered 0.798062|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-2.svg?v=66728a66" loading="lazy" width="480" height="480" alt="2 disks of any size in a octagram"></div><figcaption><b>m = 2</b><span>covered 0.798062</span><span>greedy 0.798062, gain +0.0000</span></figcaption></figure>
+<figure id="m3" data-id="disk-8-3"><div data-tip="m = 3|covered 0.810726|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-3.svg?v=5a670448" loading="lazy" width="480" height="480" alt="3 disks of any size in a octagram"></div><figcaption><b>m = 3</b><span>covered 0.810726</span><span>greedy 0.810726, gain +0.0000</span></figcaption></figure>
+<figure id="m4" data-id="disk-8-4"><div data-tip="m = 4|covered 0.823390|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-4.svg?v=3913981f" loading="lazy" width="480" height="480" alt="4 disks of any size in a octagram"></div><figcaption><b>m = 4</b><span>covered 0.823390</span><span>greedy 0.823390, gain +0.0000</span></figcaption></figure>
+<figure id="m5" data-id="disk-8-5"><div data-tip="m = 5|covered 0.836054|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-5.svg?v=71d481ee" loading="lazy" width="480" height="480" alt="5 disks of any size in a octagram"></div><figcaption><b>m = 5</b><span>covered 0.836054</span><span>greedy 0.836054, gain +0.0000</span></figcaption></figure>
+<figure id="m6" data-id="disk-8-6"><div data-tip="m = 6|covered 0.848718|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-6.svg?v=d11c3078" loading="lazy" width="480" height="480" alt="6 disks of any size in a octagram"></div><figcaption><b>m = 6</b><span>covered 0.848718</span><span>greedy 0.848718, gain +0.0000</span></figcaption></figure>
+<figure id="m7" data-id="disk-8-7"><div data-tip="m = 7|covered 0.861382|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-7.svg?v=b964b326" loading="lazy" width="480" height="480" alt="7 disks of any size in a octagram"></div><figcaption><b>m = 7</b><span>covered 0.861382</span><span>greedy 0.861382, gain +0.0000</span></figcaption></figure>
+<figure id="m8" data-id="disk-8-8"><div data-tip="m = 8|covered 0.874047|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-8.svg?v=57605580" loading="lazy" width="480" height="480" alt="8 disks of any size in a octagram"></div><figcaption><b>m = 8</b><span>covered 0.874047</span><span>greedy 0.874047, gain +0.0000</span></figcaption></figure>
+<figure id="m9" data-id="disk-8-9"><div data-tip="m = 9|covered 0.886711|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-9.svg?v=1fecd060" loading="lazy" width="480" height="480" alt="9 disks of any size in a octagram"></div><figcaption><b>m = 9</b><span>covered 0.886711</span><span>greedy 0.886711, gain +0.0000</span></figcaption></figure>
+<figure id="m10" data-id="disk-8-10"><div data-tip="m = 10|covered 0.889707|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-10.svg?v=465d7da0" loading="lazy" width="480" height="480" alt="10 disks of any size in a octagram"></div><figcaption><b>m = 10</b><span>covered 0.889707</span><span>greedy 0.889707, gain +0.0000</span></figcaption></figure>
+<figure id="m11" data-id="disk-8-11"><div data-tip="m = 11|covered 0.892704|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-11.svg?v=dc72299f" loading="lazy" width="480" height="480" alt="11 disks of any size in a octagram"></div><figcaption><b>m = 11</b><span>covered 0.892704</span><span>greedy 0.892704, gain +0.0000</span></figcaption></figure>
+<figure id="m12" data-id="disk-8-12"><div data-tip="m = 12|covered 0.895700|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-12.svg?v=a699742f" loading="lazy" width="480" height="480" alt="12 disks of any size in a octagram"></div><figcaption><b>m = 12</b><span>covered 0.895700</span><span>greedy 0.895700, gain +0.0000</span></figcaption></figure>
+<figure id="m13" data-id="disk-8-13"><div data-tip="m = 13|covered 0.898697|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-13.svg?v=dc7d146a" loading="lazy" width="480" height="480" alt="13 disks of any size in a octagram"></div><figcaption><b>m = 13</b><span>covered 0.898697</span><span>greedy 0.898697, gain +0.0000</span></figcaption></figure>
+<figure id="m14" data-id="disk-8-14"><div data-tip="m = 14|covered 0.901693|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-14.svg?v=09e160c1" loading="lazy" width="480" height="480" alt="14 disks of any size in a octagram"></div><figcaption><b>m = 14</b><span>covered 0.901693</span><span>greedy 0.901693, gain +0.0000</span></figcaption></figure>
+<figure id="m15" data-id="disk-8-15"><div data-tip="m = 15|covered 0.904690|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-15.svg?v=157059c6" loading="lazy" width="480" height="480" alt="15 disks of any size in a octagram"></div><figcaption><b>m = 15</b><span>covered 0.904690</span><span>greedy 0.904690, gain +0.0000</span></figcaption></figure>
+<figure id="m16" data-id="disk-8-16"><div data-tip="m = 16|covered 0.907686|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-16.svg?v=047f19bf" loading="lazy" width="480" height="480" alt="16 disks of any size in a octagram"></div><figcaption><b>m = 16</b><span>covered 0.907686</span><span>greedy 0.907686, gain +0.0000</span></figcaption></figure>
+<figure id="m17" data-id="disk-8-17"><div data-tip="m = 17|covered 0.910683|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-17.svg?v=b23c69eb" loading="lazy" width="480" height="480" alt="17 disks of any size in a octagram"></div><figcaption><b>m = 17</b><span>covered 0.910683</span><span>greedy 0.910683, gain +0.0000</span></figcaption></figure>
+<figure id="m18" data-id="disk-8-18"><div data-tip="m = 18|covered 0.913679|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-18.svg?v=0a295413" loading="lazy" width="480" height="480" alt="18 disks of any size in a octagram"></div><figcaption><b>m = 18</b><span>covered 0.913679</span><span>greedy 0.913679, gain +0.0000</span></figcaption></figure>
+<figure id="m19" data-id="disk-8-19"><div data-tip="m = 19|covered 0.916676|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-19.svg?v=8828dd75" loading="lazy" width="480" height="480" alt="19 disks of any size in a octagram"></div><figcaption><b>m = 19</b><span>covered 0.916676</span><span>greedy 0.916676, gain +0.0000</span></figcaption></figure>
+<figure id="m20" data-id="disk-8-20"><div data-tip="m = 20|covered 0.919672|best known|Jonathan Gunawan, 2026-12-15" tabindex="0"><img src="img/disks-8-20.svg?v=9c54fb58" loading="lazy" width="480" height="480" alt="20 disks of any size in a octagram"></div><figcaption><b>m = 20</b><span>covered 0.919672</span><span>greedy 0.919672, gain +0.0000</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/malfatti/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/malfatti">The packings as JSON</a></p>
+  <p>Found a better one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/malfatti/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/malfatti/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/malfatti/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/disks-8.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>

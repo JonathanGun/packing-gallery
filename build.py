@@ -645,7 +645,7 @@ def twin_category():
     pages = [{"slug": f"twin/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} around two circles", "short": SHAPE[k].capitalize(),
               "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], FLOWER_THUMB)} for k, recs in per_k("twin", "twin-{k}-*.json")]
     return {
-        "key": "twin", "title": "Polygons around two circles", "draft": True,
+        "key": "twin", "title": "Polygons around two circles",
         "blurb": "Equal polygons of side 1, each touching one of two equal circles that touch each other. The smallest circles win.",
         "pages": pages, "draw": draw_twin, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "r",
@@ -978,7 +978,7 @@ def shrinking_category():
     pages = [{"slug": f"shrinking/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} of sides 0.9ⁱ", "short": SHAPE[k].capitalize(),
               "shape": SHAPE[k], "records": recs, "thumb": pick(recs, lambda r: r["n"], 10)} for k, recs in per_k("shrinking", "{k}-*.json")]
     return {
-        "key": "shrinking", "title": "Shrinking polygons", "draft": True,
+        "key": "shrinking", "title": "Shrinking polygons",
         "blurb": "Regular polygons of sides 1, 0.9, 0.81, ... in the smallest polygon of the same kind.",
         "pages": pages, "draw": draw_shrinking, "num": lambda r: r["n"],
         "value": lambda r: r["score"], "vname": lambda r: "s", "density": dens, "chart": [("density", None)],
@@ -997,17 +997,44 @@ D1_AREA = lambda k: k * math.tan(math.pi / k) / 4  # regular k-gon of inscribed 
 def draw_gravity(rec, px=480):
     """SVG of one pile: the open box or cup (box walls drawn a little above the pile, cup walls up to its rim) and the pieces."""
     k, cup = rec["k"], rec.get("cup")
-    W = rec["width"] if cup else GRAVITY_W
-    H = W if cup else max(rec["score"], 0.5)
+    R = rec["container"]["R"] if rec.get("container", {}).get("shape") == "bowl" else None
+    W = 2 * R if R else rec["width"] if cup else GRAVITY_W
+    H = R if R else W if cup else max(rec.get("height", rec["score"]), 0.5)
     side = max(W, H) * 1.1
     s = px / side
     x0, y0 = (side - W) / 2, (side - H) / 2  # pile centred in the square picture
-    T = lambda x, y: (round((x + x0) * s, 2), round((side - y0 - y) * s, 2))
+    dx, dy = (R, R) if R else (0, 0)  # a bowl's centre is the origin
+    T = lambda x, y: (round((x + dx + x0) * s, 2), round((side - y0 - y - dy) * s, 2))
     sw = stroke(s)
     polys = "".join(poly(COLOR[k], T, piece(k, x, y, t, "d1")) for _, x, y, t in rec["pieces"])
+    if R:
+        (ax, ay), (bx, _) = T(-R, 0), T(R, 0)
+        return frame(px, pieces_g(sw, polys) + f'<path d="M{ax},{ay} A{R * s:.2f},{R * s:.2f} 0 0 0 {bx},{ay}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}"/>')
     top = H if cup else H + min(0.25, (side - H) / 2 * 0.8)
     box = pts(T, (( 0, top), (0, 0), (W, 0), (W, top)))
     return frame(px, pieces_g(sw, polys) + f'<polyline points="{box}" fill="none" stroke="#222" stroke-width="{2 * sw:.2f}" stroke-linejoin="round"/>')
+
+
+def gravity_bowl_category():
+    pages = [{"slug": f"gravity-bowl/{SHAPE[k]}", "title": f"{SHAPE[k].capitalize()} in a bowl", "short": SHAPE[k].capitalize(), "shape": SHAPE[k],
+              "records": recs, "thumb": pick(recs, lambda r: r["n"], GRAVITY_THUMB)} for k, recs in per_k("gravity-bowl", "{k}-*.json")]
+    return {"key": "gravity-bowl", "problem": "gravity", "title": "Gravity bowl", "pages": pages, "draw": draw_gravity, "num": lambda r: r["n"],
+            "value": lambda r: r["score"], "vname": lambda r: "R", "chart": [("value", lambda recs: [])],
+            "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} in a bowl',
+            "blurb": "Equal polygons of inscribed diameter 1 in a half disk, each one balanced under gravity with no friction and none above the rim. The smallest bowl wins.",
+            "desc": lambda pg: f"Smallest known bowl (a half disk) holding n {pg['shape']} of inscribed diameter 1, balanced with no friction.",
+            "lede": lambda pg: f"My smallest bowls, half disks of radius R, holding n {pg['shape']} of inscribed diameter 1, each piece balanced under gravity with no friction."}
+
+
+def gravity_tilt_category():
+    pages = [{"slug": f"gravity-tilt/{SHAPE[k]}", "title": f"Tilt-proof {SHAPE[k]}", "short": SHAPE[k].capitalize(), "shape": SHAPE[k],
+              "records": recs, "thumb": pick(recs, lambda r: r["n"], GRAVITY_THUMB)} for k, recs in per_k("gravity-tilt", "{k}-*.json")]
+    return {"key": "gravity-tilt", "problem": "gravity", "title": "Tilt-proof piles", "better": "steeper", "pages": pages, "draw": draw_gravity,
+            "num": lambda r: r["n"], "value": lambda r: r["score"], "vname": lambda r: "tilt°", "chart": [("value", lambda recs: [])],
+            "alt": lambda pg, r: f'{r["n"]} {SHAPE[r["k"]]} in a box, still balanced when tilted {r["score"]:.1f} degrees',
+            "blurb": f"Equal polygons of inscribed diameter 1 in an open box of width {GRAVITY_W}, balanced with no friction when gravity turns either way. The steepest tilt wins; 0 means it tips at once.",
+            "desc": lambda pg: f"Steepest known tilt, either way, at which a frictionless pile of n {pg['shape']} in a box of width {GRAVITY_W} stays balanced.",
+            "lede": lambda pg: f"My piles of n {pg['shape']} of inscribed diameter 1 in an open box of width {GRAVITY_W} that stay balanced, with no friction, at the steepest tilt either way."}
 
 
 def gravity_category(cup=False):
@@ -1197,7 +1224,7 @@ def malfatti_category():
                           "thumb": pick(recs, lambda r: r["count"], 8)})
     down6 = lambda v: f"{math.floor(v * 1e6) / 1e6:.6f}"  # the stored fraction is a proven lower bound: never round it up
     return {
-        "key": "malfatti", "title": "Malfatti stars", "draft": True, "better": "better", "label": "m",
+        "key": "malfatti", "title": "Malfatti stars", "better": "better", "label": "m",
         "blurb": "m pieces of any size covering as much of a regular star as they can, against placing the largest that fits, one at a time.",
         "pages": pages, "draw": draw_malfatti, "num": lambda r: r["count"],
         "value": lambda r: r["score"], "vname": lambda r: "covered", "density": lambda r: r["score"],
@@ -1224,7 +1251,7 @@ def curved_category(reuleaux=False):
                           "group": box[0].upper() + box[1:], "shape": SHAPE[k], "box": box, "n": n,
                           "records": recs, "thumb": pick(recs, lambda r: r["count"], CURVED_THUMB)})
     cat = dict(curved_metrics(not reuleaux, "s"), **{
-        "key": key, "problem": "curved", "title": "Reuleaux polygons" if reuleaux else "Curved polygons", "draft": True,
+        "key": key, "problem": "curved", "title": "Reuleaux polygons" if reuleaux else "Curved polygons",
         "blurb": ("Equal polygons of side 1, or disks of diameter 1, in the smallest Reuleaux polygon with 3, 5 or 7 corners." if reuleaux else
                   "Equal pieces in the polygon of least area whose sides are arcs of any curvature, bent in or out."),
         "pages": pages,
@@ -1241,8 +1268,8 @@ def curved_category(reuleaux=False):
     return cat
 
 
-CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: reuleaux_category(True), reuleaux_category, lambda: star_category(True), star_category,
-              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), flowers_category, twin_category, ring_category, mixed_category,
+CATEGORIES = [torus_category, classic_category, lambda: curved_category(), lambda: curved_category(True), lambda: star_category(True), star_category,
+              consecutive_category, shrinking_category, malfatti_category, gravity_category, lambda: gravity_category(True), gravity_bowl_category, gravity_tilt_category, flowers_category, twin_category, ring_category, mixed_category,
               lambda: surface_category("klein"), lambda: surface_category("cylinder"), lambda: surface_category("mobius"), symmetric_category]
 
 
@@ -1254,17 +1281,17 @@ GROUPS = [  # slug, title, one line, category keys in order, upcoming categories
     ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
     ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], [("Plus cross", "plus", 4)]),
-    ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-free", "reuleaux-polygons", "reuleaux"],
+    ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-polygons"],
      [("Ellipse", "ellipse", 4), ("Pizza slice", "slice", 3)]),
     ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], [("Two shapes", "square", [3, 3, 4])]),
     ("sizes", "Mixed sizes", "Pieces of different sizes in one container.", ["consecutive", "shrinking", "malfatti"],
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
-    ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup"],
-     [("Piles in a bowl", "bowl", 5), ("Tilt-proof", "box", 4, (1, 1, 1)), ("Towers", "box", 3, (1, .8, .6)), ("Overhangs", "table", 4), ("Arches", "arch", 4, (1,) * 5)]),
+    ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup", "gravity-bowl", "gravity-tilt"],
+     [("Towers", "box", 3, (1, .8, .6)), ("Overhangs", "table", 4), ("Arches", "arch", 4, (1,) * 5)]),
     ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "twin", "ring"],
      [("Polygons around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
 ]
-RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup"}  # category titles on the grouped site
+RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup", "gravity-bowl": "Piles in a bowl", "gravity-tilt": "Tilt-proof piles"}  # category titles on the grouped site
 LOOP_FRAMES, LOOP_PX, LOOP_KB = 8, 200, 60
 
 
@@ -1856,6 +1883,11 @@ def build():
                     '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
       (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.",
                                             "", body, back=("https://jonathangun.github.io/", "← Jonathan Gunawan")))
+    for old, new in (("reuleaux", "reuleaux-polygons"), ("reuleaux-free", "curved")):  # replaced by the n-corner pages: n = 3 lives on
+        for f in (DOCS / old).glob("*.html"):
+            to = f"../{new}/{f.stem}-3.html"
+            f.write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={to}">'
+                         f'<link rel="canonical" href="{to}"><a href="{to}">Moved here.</a>')
     (DOCS / ".nojekyll").write_text("")
     status["gravity-cup"]["known_weak"] = [{"page": "gravity-cup/pentagons", "n": 11, "note": "7.979 while n = 12 is 7.882; dropping a piece unbalances the pile"}]
     if not os.environ.get("PREVIEW") and DOCS == ROOT / "docs":  # private status of the live categories: tiers and dips, not on the site

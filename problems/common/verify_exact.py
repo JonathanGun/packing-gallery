@@ -403,7 +403,12 @@ def touches_corner(p):
 
 
 # ---------- the run ----------
-def category(path): return Path(path).resolve().parent.name
+def category(path):
+    """The folder, except that a curved or Reuleaux polygon on 3 corners is checked as the curved or Reuleaux triangle it is."""
+    cat = Path(path).resolve().parent.name
+    if cat in ("curved", "reuleaux-polygons") and json.loads(Path(path).read_text())["container"]["n"] == 3:
+        return "reuleaux-free" if cat == "curved" else "reuleaux"
+    return cat
 
 
 def prove(d, cat, S):

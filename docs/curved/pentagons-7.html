@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://jonathangun.github.io/packing-gallery/curved/pentagons-7.html">
+<meta name="author" content="Jonathan Gunawan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangun.github.io/packing-gallery/curved/pentagons-7.html">
+<meta property="og:title" content="Pentagons in a curved heptagon">
+<meta property="og:description" content="Least-area known curved heptagon holding n pentagons of side 1.">
+<meta property="og:image" content="https://jonathangun.github.io/packing-gallery/curved/img/pentagons-7-12.svg?v=13585f91">
+<meta name="theme-color" content="#151515">
+<title>Pentagons in a curved heptagon</title>
+<meta name="description" content="Least-area known curved heptagon holding n pentagons of side 1.">
+<style>
+  :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; --opt: #008a17; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; --opt: #0aac23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .back { font-size: .85rem; color: var(--muted); }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+  h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 .5rem; }
+  p { max-width: 42rem; }
+  h3 { font-size: .95rem; font-weight: 600; margin: 1.5rem 0 .25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.1rem; margin: .75rem 0; }
+  .grid.big { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+  @media (max-width: 34rem) { .grid:not(.groups) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }  /* phones: two a row */
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 8px; display: block; background: #fff; border: 1px solid var(--line); }
+  figcaption { font-size: .82rem; margin-top: .35rem; line-height: 1.35; }
+  figcaption span { color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+  a.card { text-decoration: none; }
+  .card figure { position: relative; }
+  .card .at { position: absolute; top: .4rem; right: .4rem; padding: .05rem .4rem; border-radius: 6px; font-size: .75rem; background: rgba(20, 20, 20, .72); color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .card .at:empty { display: none; }
+  .card.upcoming { opacity: .8; cursor: default; }
+  .card .ph { aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--line); }
+  .card .ph svg { width: 100%; height: 100%; display: block; }
+  .sk * { fill: none; stroke: var(--muted); stroke-width: .03; stroke-dasharray: .09 .06; stroke-linejoin: round; }
+  .sk .gp { stroke-dasharray: .05 .045; opacity: .8; }
+  a.card figcaption b, figcaption a.t { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+  a.card:hover figcaption b, figcaption a.t:hover { text-decoration-color: currentColor; }
+  figure a img { transition: opacity .15s; } figure a:hover img { opacity: .85; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  footer a { margin-right: 1rem; }
+  .viz { --series: #257de0; position: relative; max-width: 40rem; margin: 0 0 1.75rem; }
+  @media (prefers-color-scheme: dark) { .viz { --series: #338ced; } }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; font: 11px ui-sans-serif, system-ui, sans-serif; }
+  .viz .vt { fill: var(--muted); font-size: 12px; }
+  .viz .vk { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .viz .vg { stroke: var(--line); stroke-width: 1; }
+  .viz .va { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+  .viz .vr { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+  .viz .vl { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .viz .vd { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .viz .vh { fill: var(--series); stroke: var(--bg); stroke-width: 2; display: none; pointer-events: none; }
+  .viz .vx { stroke: var(--muted); stroke-width: 1; display: none; pointer-events: none; }
+  .viz a { cursor: pointer; outline: none; }
+  .vtip { position: absolute; top: 0; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+          font-size: .8rem; line-height: 1.4; color: var(--muted); pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .vtip b { color: var(--fg); font-weight: 600; }
+  .viz .vo { fill: var(--opt); }
+  .viz .vw { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+  .vtip .vot { color: var(--opt); font-weight: 600; }
+  .viz .vtr { fill: var(--muted); }
+  .vtip .vot.tr { color: var(--muted); }
+  .grid.big figure { position: relative; }
+  figure[data-id] img { cursor: zoom-in; }
+  dialog.panel { width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.25rem; border: 1px solid var(--line);
+                 border-radius: 12px; background: var(--bg); color: var(--fg); }
+  dialog.panel::backdrop { background: rgba(0,0,0,.45); }
+  .panel .x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; }
+  .panel .pb { display: grid; grid-template-columns: minmax(0, 22rem) 1fr; gap: 1.25rem; }
+  .panel .pb > img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .panel h2 { margin: 0 0 .4rem; font-size: 1.2rem; text-transform: none; }
+  .panel .ph p { margin: .15rem 0; font-size: .9rem; color: var(--muted); }
+  .panel .pl { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .8rem !important; }
+  .panel .hist { grid-column: 1 / -1; }
+  .panel h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
+  .panel table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .panel th, .panel td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .panel th { color: var(--muted); font-weight: 500; }
+  .panel .muted { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 40rem) { .panel .pb { grid-template-columns: 1fr; } }
+  .gap .nopic { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: .85rem; }
+  .chip { position: absolute; top: .4rem; right: .4rem; display: flex; align-items: center; gap: .3rem; padding: .05rem .4rem;
+          border-radius: 999px; font-size: .75rem; line-height: 1.35; color: #fff; background: rgba(20,20,20,.62);
+          -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.35); }
+  .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; box-sizing: border-box; }
+  .chip.proven { font-weight: 600; }
+  .chip.proven::before { background: #0aac23; }  /* the dark-mode green: the pill is dark in both modes */
+  .chip.likely { color: rgba(255,255,255,.8); }
+  .chip.likely::before { border: 1.5px solid #b5b5b2; }
+  .chip.trivial::before { background: #b5b5b2; }
+  .legend { color: var(--muted); font-size: .85rem; margin-top: -.4rem; }
+
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  .crumbs { font-size: .85rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  h1.g { font: 600 2.6rem/1.15 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; margin: .5rem 0 .4rem; }
+  h2.c { font-size: 1.5rem; font-weight: 700; letter-spacing: -.005em; text-transform: none; color: var(--fg); margin: 2.75rem 0 .35rem; }
+  .ghead { display: flex; gap: 1.5rem; align-items: center; margin: 1.25rem 0 .5rem; }
+  .ghead img { width: 9rem; height: 9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; flex: none; }
+  .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .5rem 0; margin: 0 0 1rem;
+          background: var(--bg); border-bottom: 1px solid var(--line); font-size: .85rem; }
+  .jump a { color: var(--muted); text-decoration: none; } .jump a[aria-current] { color: var(--fg); font-weight: 600; }
+  .grid.groups { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
+  .gcard figcaption b { font: 600 1.35rem/1.2 ui-serif, Georgia, serif; text-decoration: none !important; }
+  .gcard figcaption span { margin-top: .15rem; }
+  .fact { display: none !important; }
+  @media (hover: none) { .fact { display: block !important; } }
+  @media (max-width: 34rem) { .grid.groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; }
+    .gcard figcaption b { font-size: 1.05rem; } .gcard figcaption { font-size: .85rem; } }  /* phones: two groups a row */
+  .tip { position: absolute; z-index: 20; max-width: 19rem; padding: .45rem .65rem; border-radius: 8px; font-size: .8rem; line-height: 1.45;
+         color: #fff; background: rgba(20,20,20,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+         border: 1px solid rgba(255,255,255,.35); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+         font-variant-numeric: tabular-nums; }
+  .tip.on { opacity: 1; visibility: visible; }
+  .tip b { display: block; font-weight: 600; }
+  .tip div { color: rgba(255,255,255,.85); }
+  .tip::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 6px); bottom: -6px; border: 6px solid transparent;
+                border-bottom: 0; border-top-color: rgba(20,20,20,.72); }
+  .tip.below::after { bottom: auto; top: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: rgba(20,20,20,.72); }
+  .tip .bar { display: block; height: 5px; margin-top: .4rem; border-radius: 3px; background: linear-gradient(90deg, #0aac23 calc(var(--v) * 100%), rgba(255,255,255,.25) 0); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="../">Packing gallery</a> › <a href="../g-curved.html">Curved containers</a> › <a href="../g-curved.html#curved">Curved polygons</a></nav>
+  <h1>Pentagons in a curved heptagon</h1>
+  <p class="lede">My least-area curved heptagons holding n pentagons of side 1, the curvature of the sides free.</p>
+  <div class="viz" data-pts='[[1,["+0.8678","0.7568"],52.0,[33.17,201.33]],[2,["-0.6688","0.5086"],82.11,[122.83,272.83]],[3,["-0.4172","0.6504"],112.21,[108.15,231.99]],[4,["-0.5578","0.5090"],142.32,[116.35,272.7]],[5,["-0.5545","0.6308"],172.42,[116.15,237.63]],[6,["-0.4788","0.6964"],202.53,[111.74,218.74]],[7,["-0.4235","0.7789"],232.63,[108.51,194.98]],[8,["-0.6020","0.8199"],262.74,[118.93,183.17]],[9,["+0.1307","0.6897"],292.84,[76.18,220.67]],[10,["-0.0868","0.7228"],322.95,[88.87,211.13]],[11,["+0.0000","0.6973"],353.05,[83.8,218.47]],[12,["+0.8678","0.7200"],383.16,[33.17,211.94]],[13,["+0.8678","0.7516"],413.26,[33.17,202.83]],[14,["+0.3561","0.7322"],443.37,[63.03,208.43]],[15,["+0.2926","0.7320"],473.47,[66.73,208.5]],[16,["+0.0000","0.7370"],503.58,[83.8,207.04]],[17,["+0.0000","0.7306"],533.68,[83.8,208.89]],[18,["-0.3653","0.7410"],563.79,[105.12,205.88]],[19,["-0.1929","0.7591"],593.89,[95.06,200.68]],[20,["-0.3691","0.7710"],624.0,[105.34,197.25]]]' data-names='["curvature \u00d7 side", "density"]'><svg viewBox="0 0 640 320" role="img" aria-label="curvature × side and density for each n"><text x="52" y="16" class="vt">curvature × side</text><line x1="52" x2="624" y1="112.98" y2="112.98" class="vg"/><text x="46" y="116.98" class="vk" text-anchor="end">-0.5</text><line x1="52" x2="624" y1="83.8" y2="83.8" class="vg"/><text x="46" y="87.8" class="vk" text-anchor="end">0</text><line x1="52" x2="624" y1="54.63" y2="54.63" class="vg"/><text x="46" y="58.63" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="130" y2="130" class="va"/><line x1="52" x2="624" y1="83.8" y2="83.8" class="vr"/><text x="624" y="78.8" class="vk" text-anchor="end">flat</text><line x1="52" x2="624" y1="33.17" y2="33.17" class="vr"/><text x="624" y="28.17" class="vk" text-anchor="end">circle</text><line x1="52" x2="624" y1="57.84" y2="57.84" class="vr"/><text x="624" y="52.84" class="vk" text-anchor="end">Reuleaux</text><polyline class="vl" points="52.0,33.17 82.11,122.83 112.21,108.15 142.32,116.35 172.42,116.15 202.53,111.74 232.63,108.51 262.74,118.93 292.84,76.18 322.95,88.87 353.05,83.8 383.16,33.17 413.26,33.17 443.37,63.03 473.47,66.73 503.58,83.8 533.68,83.8 563.79,105.12 593.89,95.06 624.0,105.34"/><circle cx="52.0" cy="33.17" r="4" class="vd"/><circle cx="82.11" cy="122.83" r="4" class="vd"/><circle cx="112.21" cy="108.15" r="4" class="vd"/><circle cx="142.32" cy="116.35" r="4" class="vd"/><circle cx="172.42" cy="116.15" r="4" class="vd"/><circle cx="202.53" cy="111.74" r="4" class="vd"/><circle cx="232.63" cy="108.51" r="4" class="vd"/><circle cx="262.74" cy="118.93" r="4" class="vd"/><circle cx="292.84" cy="76.18" r="4" class="vd"/><circle cx="322.95" cy="88.87" r="4" class="vd"/><circle cx="353.05" cy="83.8" r="4" class="vd"/><circle cx="383.16" cy="33.17" r="4" class="vd"/><circle cx="413.26" cy="33.17" r="4" class="vd"/><circle cx="443.37" cy="63.03" r="4" class="vd"/><circle cx="473.47" cy="66.73" r="4" class="vd"/><circle cx="503.58" cy="83.8" r="4" class="vd"/><circle cx="533.68" cy="83.8" r="4" class="vd"/><circle cx="563.79" cy="105.12" r="4" class="vd"/><circle cx="593.89" cy="95.06" r="4" class="vd"/><circle cx="624.0" cy="105.34" r="4" class="vd"/><text x="52" y="166" class="vt">density</text><line x1="52" x2="624" y1="275.29" y2="275.29" class="vg"/><text x="46" y="279.29" class="vk" text-anchor="end">0.5</text><line x1="52" x2="624" y1="246.5" y2="246.5" class="vg"/><text x="46" y="250.5" class="vk" text-anchor="end">0.6</text><line x1="52" x2="624" y1="217.7" y2="217.7" class="vg"/><text x="46" y="221.7" class="vk" text-anchor="end">0.7</text><line x1="52" x2="624" y1="188.9" y2="188.9" class="vg"/><text x="46" y="192.9" class="vk" text-anchor="end">0.8</text><line x1="52" x2="624" y1="280" y2="280" class="va"/><polyline class="vl" points="52.0,201.33 82.11,272.83 112.21,231.99 142.32,272.7 172.42,237.63 202.53,218.74 232.63,194.98 262.74,183.17 292.84,220.67 322.95,211.13 353.05,218.47 383.16,211.94 413.26,202.83 443.37,208.43 473.47,208.5 503.58,207.04 533.68,208.89 563.79,205.88 593.89,200.68 624.0,197.25"/><circle cx="52.0" cy="201.33" r="4" class="vd"/><circle cx="82.11" cy="272.83" r="4" class="vd"/><circle cx="112.21" cy="231.99" r="4" class="vd"/><circle cx="142.32" cy="272.7" r="4" class="vd"/><circle cx="172.42" cy="237.63" r="4" class="vd"/><circle cx="202.53" cy="218.74" r="4" class="vd"/><circle cx="232.63" cy="194.98" r="4" class="vd"/><circle cx="262.74" cy="183.17" r="4" class="vd"/><circle cx="292.84" cy="220.67" r="4" class="vd"/><circle cx="322.95" cy="211.13" r="4" class="vd"/><circle cx="353.05" cy="218.47" r="4" class="vd"/><circle cx="383.16" cy="211.94" r="4" class="vd"/><circle cx="413.26" cy="202.83" r="4" class="vd"/><circle cx="443.37" cy="208.43" r="4" class="vd"/><circle cx="473.47" cy="208.5" r="4" class="vd"/><circle cx="503.58" cy="207.04" r="4" class="vd"/><circle cx="533.68" cy="208.89" r="4" class="vd"/><circle cx="563.79" cy="205.88" r="4" class="vd"/><circle cx="593.89" cy="200.68" r="4" class="vd"/><circle cx="624.0" cy="197.25" r="4" class="vd"/><text x="172.42" y="296" class="vk" text-anchor="middle">5</text><text x="322.95" y="296" class="vk" text-anchor="middle">10</text><text x="473.47" y="296" class="vk" text-anchor="middle">15</text><text x="624.0" y="296" class="vk" text-anchor="middle">20</text><text x="624" y="312" class="vt" text-anchor="end">n</text><line class="vx" y1="20" y2="280"/><circle class="vh" r="6"/><circle class="vh" r="6"/><a href="#n1" data-i="0" aria-label="n = 1, curvature × side +0.8678, density 0.7568"><rect x="36.95" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n2" data-i="1" aria-label="n = 2, curvature × side -0.6688, density 0.5086"><rect x="67.06" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n3" data-i="2" aria-label="n = 3, curvature × side -0.4172, density 0.6504"><rect x="97.16" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n4" data-i="3" aria-label="n = 4, curvature × side -0.5578, density 0.5090"><rect x="127.27" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n5" data-i="4" aria-label="n = 5, curvature × side -0.5545, density 0.6308"><rect x="157.37" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n6" data-i="5" aria-label="n = 6, curvature × side -0.4788, density 0.6964"><rect x="187.48" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n7" data-i="6" aria-label="n = 7, curvature × side -0.4235, density 0.7789"><rect x="217.58" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n8" data-i="7" aria-label="n = 8, curvature × side -0.6020, density 0.8199"><rect x="247.69" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n9" data-i="8" aria-label="n = 9, curvature × side +0.1307, density 0.6897"><rect x="277.79" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n10" data-i="9" aria-label="n = 10, curvature × side -0.0868, density 0.7228"><rect x="307.90" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n11" data-i="10" aria-label="n = 11, curvature × side +0.0000, density 0.6973"><rect x="338.00" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n12" data-i="11" aria-label="n = 12, curvature × side +0.8678, density 0.7200"><rect x="368.11" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n13" data-i="12" aria-label="n = 13, curvature × side +0.8678, density 0.7516"><rect x="398.21" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n14" data-i="13" aria-label="n = 14, curvature × side +0.3561, density 0.7322"><rect x="428.32" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n15" data-i="14" aria-label="n = 15, curvature × side +0.2926, density 0.7320"><rect x="458.42" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n16" data-i="15" aria-label="n = 16, curvature × side +0.0000, density 0.7370"><rect x="488.53" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n17" data-i="16" aria-label="n = 17, curvature × side +0.0000, density 0.7306"><rect x="518.63" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n18" data-i="17" aria-label="n = 18, curvature × side -0.3653, density 0.7410"><rect x="548.74" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n19" data-i="18" aria-label="n = 19, curvature × side -0.1929, density 0.7591"><rect x="578.84" y="16" width="30.11" height="268" fill="transparent"/></a><a href="#n20" data-i="19" aria-label="n = 20, curvature × side -0.3691, density 0.7710"><rect x="608.95" y="16" width="30.11" height="268" fill="transparent"/></a></svg><div class="vtip" hidden></div></div>
+  <script>
+  document.querySelectorAll('.viz').forEach(function (v) {
+    var d = JSON.parse(v.dataset.pts), names = JSON.parse(v.dataset.names), svg = v.querySelector('svg'), tip = v.querySelector('.vtip');
+    var cross = v.querySelector('.vx'), hi = v.querySelectorAll('.vh');
+    function row(label, value) {
+      var p = document.createElement('div'), b = document.createElement('b');
+      b.textContent = value; p.append(b, ' ' + label); return p;
+    }
+    function show(i) {
+      var p = d[i], k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      cross.setAttribute('x1', p[2]); cross.setAttribute('x2', p[2]); cross.style.display = 'block';
+      hi.forEach(function (c, j) { c.setAttribute('cx', p[2]); c.setAttribute('cy', p[3][j]); c.style.display = p[3][j] == null ? 'none' : 'block'; });
+      var n = document.createElement('div'); n.textContent = 'n = ' + p[0];
+      var o = document.createElement('div'); o.className = p[4] == 'trivially optimal' ? 'vot tr' : 'vot'; o.textContent = p[4];
+      tip.replaceChildren.apply(tip, [n].concat(names.map(function (m, j) { return row(m, p[1][j]); }), p[4] ? [o] : []));
+      tip.hidden = false;
+      var x = p[2] * k, w = tip.offsetWidth;
+      tip.style.left = (x + 12 + w > svg.clientWidth ? Math.max(x - 12 - w, 0) : x + 12) + 'px';
+    }
+    function hide() { tip.hidden = true; cross.style.display = 'none'; hi.forEach(function (c) { c.style.display = 'none'; }); }
+    v.querySelectorAll('a[data-i]').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { show(+a.dataset.i); });
+      a.addEventListener('focus', function () { show(+a.dataset.i); });
+      a.addEventListener('blur', hide);
+    });
+    svg.addEventListener('pointerleave', hide);
+  });
+  </script>
+  <div class="grid big">
+<figure id="n1" data-id="pentagon-7-1"><div data-tip="n = 1|area = 2.273279|density 0.7568|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-1.svg?v=16746bf6" loading="lazy" width="480" height="480" alt="1 pentagons in a curved heptagon"></div><figcaption><b>n = 1</b><span>area = 2.273279</span><span>curvature × side = +0.8678</span></figcaption></figure>
+<figure id="n2" data-id="pentagon-7-2"><div data-tip="n = 2|area = 6.766072|density 0.5086|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-2.svg?v=e0aa8a9c" loading="lazy" width="480" height="480" alt="2 pentagons in a curved heptagon"></div><figcaption><b>n = 2</b><span>area = 6.766072</span><span>curvature × side = -0.6688</span></figcaption></figure>
+<figure id="n3" data-id="pentagon-7-3"><div data-tip="n = 3|area = 7.936125|density 0.6504|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-3.svg?v=3ab364f4" loading="lazy" width="480" height="480" alt="3 pentagons in a curved heptagon"></div><figcaption><b>n = 3</b><span>area = 7.936125</span><span>curvature × side = -0.4172</span></figcaption></figure>
+<figure id="n4" data-id="pentagon-7-4"><div data-tip="n = 4|area = 13.520177|density 0.5090|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-4.svg?v=8425c86b" loading="lazy" width="480" height="480" alt="4 pentagons in a curved heptagon"></div><figcaption><b>n = 4</b><span>area = 13.520177</span><span>curvature × side = -0.5578</span></figcaption></figure>
+<figure id="n5" data-id="pentagon-7-5"><div data-tip="n = 5|area = 13.637424|density 0.6308|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-5.svg?v=4c33bc4d" loading="lazy" width="480" height="480" alt="5 pentagons in a curved heptagon"></div><figcaption><b>n = 5</b><span>area = 13.637424</span><span>curvature × side = -0.5545</span></figcaption></figure>
+<figure id="n6" data-id="pentagon-7-6"><div data-tip="n = 6|area = 14.823249|density 0.6964|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-6.svg?v=2888bd62" loading="lazy" width="480" height="480" alt="6 pentagons in a curved heptagon"></div><figcaption><b>n = 6</b><span>area = 14.823249</span><span>curvature × side = -0.4788</span></figcaption></figure>
+<figure id="n7" data-id="pentagon-7-7"><div data-tip="n = 7|area = 15.461906|density 0.7789|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-7.svg?v=84a9245d" loading="lazy" width="480" height="480" alt="7 pentagons in a curved heptagon"></div><figcaption><b>n = 7</b><span>area = 15.461906</span><span>curvature × side = -0.4235</span></figcaption></figure>
+<figure id="n8" data-id="pentagon-7-8"><div data-tip="n = 8|area = 16.787393|density 0.8199|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-8.svg?v=f36e94da" loading="lazy" width="480" height="480" alt="8 pentagons in a curved heptagon"></div><figcaption><b>n = 8</b><span>area = 16.787393</span><span>curvature × side = -0.6020</span></figcaption></figure>
+<figure id="n9" data-id="pentagon-7-9"><div data-tip="n = 9|area = 22.451160|density 0.6897|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-9.svg?v=c26cc8a7" loading="lazy" width="480" height="480" alt="9 pentagons in a curved heptagon"></div><figcaption><b>n = 9</b><span>area = 22.451160</span><span>curvature × side = +0.1307</span></figcaption></figure>
+<figure id="n10" data-id="pentagon-7-10"><div data-tip="n = 10|area = 23.802285|density 0.7228|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-10.svg?v=37efddf4" loading="lazy" width="480" height="480" alt="10 pentagons in a curved heptagon"></div><figcaption><b>n = 10</b><span>area = 23.802285</span><span>curvature × side = -0.0868</span></figcaption></figure>
+<figure id="n11" data-id="pentagon-7-11"><div data-tip="n = 11|area = 27.140089|density 0.6973|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-11.svg?v=188b70c8" loading="lazy" width="480" height="480" alt="11 pentagons in a curved heptagon"></div><figcaption><b>n = 11</b><span>area = 27.140089</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n12" data-id="pentagon-7-12"><div data-tip="n = 12|area = 28.674636|density 0.7200|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-12.svg?v=13585f91" loading="lazy" width="480" height="480" alt="12 pentagons in a curved heptagon"></div><figcaption><b>n = 12</b><span>area = 28.674636</span><span>curvature × side = +0.8678</span></figcaption></figure>
+<figure id="n13" data-id="pentagon-7-13"><div data-tip="n = 13|area = 29.757600|density 0.7516|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-13.svg?v=a08ba64a" loading="lazy" width="480" height="480" alt="13 pentagons in a curved heptagon"></div><figcaption><b>n = 13</b><span>area = 29.757600</span><span>curvature × side = +0.8678</span></figcaption></figure>
+<figure id="n14" data-id="pentagon-7-14"><div data-tip="n = 14|area = 32.897644|density 0.7322|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-14.svg?v=dca2560a" loading="lazy" width="480" height="480" alt="14 pentagons in a curved heptagon"></div><figcaption><b>n = 14</b><span>area = 32.897644</span><span>curvature × side = +0.3561</span></figcaption></figure>
+<figure id="n15" data-id="pentagon-7-15"><div data-tip="n = 15|area = 35.257975|density 0.7320|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-15.svg?v=4948f474" loading="lazy" width="480" height="480" alt="15 pentagons in a curved heptagon"></div><figcaption><b>n = 15</b><span>area = 35.257975</span><span>curvature × side = +0.2926</span></figcaption></figure>
+<figure id="n16" data-id="pentagon-7-16"><div data-tip="n = 16|area = 37.351305|density 0.7370|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-16.svg?v=e1cccf13" loading="lazy" width="480" height="480" alt="16 pentagons in a curved heptagon"></div><figcaption><b>n = 16</b><span>area = 37.351305</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n17" data-id="pentagon-7-17"><div data-tip="n = 17|area = 40.034507|density 0.7306|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-17.svg?v=16fb4aca" loading="lazy" width="480" height="480" alt="17 pentagons in a curved heptagon"></div><figcaption><b>n = 17</b><span>area = 40.034507</span><span>curvature × side = +0.0000</span></figcaption></figure>
+<figure id="n18" data-id="pentagon-7-18"><div data-tip="n = 18|area = 41.791129|density 0.7410|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-18.svg?v=ab286254" loading="lazy" width="480" height="480" alt="18 pentagons in a curved heptagon"></div><figcaption><b>n = 18</b><span>area = 41.791129</span><span>curvature × side = -0.3653</span></figcaption></figure>
+<figure id="n19" data-id="pentagon-7-19"><div data-tip="n = 19|area = 43.063644|density 0.7591|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-19.svg?v=f70895c1" loading="lazy" width="480" height="480" alt="19 pentagons in a curved heptagon"></div><figcaption><b>n = 19</b><span>area = 43.063644</span><span>curvature × side = -0.1929</span></figcaption></figure>
+<figure id="n20" data-id="pentagon-7-20"><div data-tip="n = 20|area = 44.630158|density 0.7710|best known|Jonathan Gunawan, 2026-12-16" tabindex="0"><img src="img/pentagons-7-20.svg?v=7eb03bbf" loading="lazy" width="480" height="480" alt="20 pentagons in a curved heptagon"></div><figcaption><b>n = 20</b><span>area = 44.630158</span><span>curvature × side = -0.3691</span></figcaption></figure>
+  </div>
+  <p><a href="https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py">My proof checker</a> · <a href="https://github.com/JonathanGun/packing-gallery/tree/main/data/curved">The packings as JSON</a></p>
+  <p>Found a smaller one? <a href="https://github.com/JonathanGun/packing-gallery/issues/new">Open an issue.</a></p>
+  <script>
+  (() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches)
+      for (const i of document.querySelectorAll("img[data-loop]")) {  // still until its own card is hovered or focused
+        const still = i.getAttribute("src"), a = i.closest("a") || i;
+        const play = () => { i.src = i.dataset.loop; }, stop = () => { i.src = still; };
+        a.addEventListener("mouseenter", play); a.addEventListener("mouseleave", stop);
+        a.addEventListener("focus", play); a.addEventListener("blur", stop);
+      }
+    if (matchMedia("(hover: none)").matches) return;
+    const tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); tip.classList.remove("on"); cur = null; };
+    const show = (el) => {
+      tip.replaceChildren(...el.dataset.tip.split("|").map((t, i) => { const d = document.createElement(i ? "div" : "b"); d.textContent = t; return d; }));
+      if (el.dataset.bar) { const b = document.createElement("i"); b.className = "bar"; b.style.setProperty("--v", el.dataset.bar); tip.append(b); }
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, below = r.top - h - 10 < 0;
+      const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      tip.classList.toggle("below", below);
+      tip.style.left = x + scrollX + "px"; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + scrollY + "px";
+      tip.style.setProperty("--ax", Math.min(Math.max(12, r.left + r.width / 2 - x), w - 12) + "px");
+      tip.classList.add("on");
+    };
+    const on = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (!el || el === cur) return; hide(); cur = el; timer = setTimeout(() => show(el), 300); };
+    const off = (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide(); };
+    document.addEventListener("mouseover", on); document.addEventListener("mouseout", off);
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  })();
+  </script>
+  <dialog class="panel" aria-label="Packing details"><button class="x" aria-label="Close">×</button><div class="pb"></div></dialog>
+  <script>
+  (() => {
+    const dlg = document.querySelector("dialog.panel"), body = dlg.querySelector(".pb");
+    let hist = null;
+    const who = (h) => !h || h === "jg-claude" ? "Jonathan Gunawan" : h;
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const link = (href, text) => { const a = el("a", text); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+    async function open(f) {
+      const img = f.querySelector("img"), cap = f.querySelector("figcaption"), board = f.querySelector("a[href]:not(.t)");
+      const pic = el("img"); pic.src = img.currentSrc || img.src; pic.alt = img.alt;
+      const head = el("div", null, "ph"), title = el("h2", cap.querySelector("b, a.t").textContent);
+      head.append(title, ...[...cap.querySelectorAll("span")].map((s) => el("p", s.textContent)));
+      const links = el("p", null, "pl");
+      if (board) links.append(link(board.href, "Open its PolyPack board"));
+      links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/data/curved/" + f.dataset.id + ".json", "JSON"));
+      if ("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py") links.append(link("https://github.com/JonathanGun/packing-gallery/blob/main/problems/curved/verify.py", "Proof checker"));
+      head.append(links);
+      const h = el("div", null, "hist"); h.append(el("h3", "History"));
+      body.replaceChildren(pic, head, h);
+      if (!dlg.open) dlg.showModal();
+      try { hist = hist || await (await fetch("hist/pentagons-7.json")).json(); } catch { hist = {}; }
+      const rows = (hist[f.dataset.id] || []).slice();
+      if (!rows.length) { h.append(el("p", "No earlier versions in the gallery's history.", "muted")); return; }
+      const t = el("table"), tr = el("tr");
+      const notes = rows.some((r) => r[3]);
+      for (const c of ["Date", "Value", "Change", "Holder"].concat(notes ? ["Remarks"] : [])) tr.append(el("th", c));
+      t.append(tr);
+      rows.forEach((r, i) => {
+        const row = el("tr"), prev = i ? rows[i - 1][1] : null;
+        row.append(el("td", r[0]), el("td", (+r[1]).toPrecision(10)), el("td", prev ? ((r[1] - prev) / prev * 100).toFixed(3) + "%" : "first"),
+                   el("td", who(r[2])));
+        if (notes) row.append(el("td", r[3]));
+        t.prepend(row);
+      });
+      t.prepend(tr);
+      h.append(t);
+      if (board) h.append(el("p", "PolyPack keeps the full submission history on the board.", "muted"));
+    }
+    const fromHash = () => { const f = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                             if (f && f.matches("figure[data-id]")) open(f); else if (dlg.open) dlg.close(); };
+    document.addEventListener("click", (e) => {
+      const f = e.target.closest("figure[data-id]");
+      if (!f || !e.target.closest("img, .chip") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); location.hash = f.id;
+    });
+    document.addEventListener("keydown", (e) => { const f = e.key === "Enter" && e.target.closest && e.target.closest("figure[data-id]"); if (f && !e.target.closest("a.t")) { e.preventDefault(); location.hash = f.id; } });
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+    addEventListener("hashchange", fromHash); fromHash();
+  })();
+  </script>
+
+  <footer><a href="https://jonathangun.github.io/">Jonathan Gunawan</a><a href="https://polypack.fly.dev">PolyPack</a><a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a><a href="https://github.com/JonathanGun/packing-gallery">Source</a></footer>
+</main>
+</body>
+</html>
