@@ -1278,18 +1278,18 @@ NEW = os.environ.get("REDESIGN", "1") != "0"  # the grouped site; REDESIGN=0 bui
 GROUPS = [  # slug, title, one line, category keys in order, upcoming categories (title, sketch container, piece, sizes)
     ("symmetric", "Rotational symmetry", "Packings that look the same after a turn.", ["symmetric"], [("In polygons", "turns 5", 4, (1,) * 5)]),
     ("mirror", "Mirror symmetry", "Packings that look the same in a mirror.", ["mirror"], [("In polygons", "mirrors 5", 5, (1,) * 5)]),
-    ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], []),
+    ("torus", "Wrap-around surfaces", "Pieces wrap around the edges; on a Klein bottle or Möbius strip some come back mirrored.", ["torus", "klein", "cylinder", "mobius"], [("Mixed polygons", "square", [3, 4, 5])]),
     ("polygons", "Polygons in polygons", "Friedman's classic problems, PolyPack's records.", ["classic"], []),
-    ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], [("Plus cross", "plus", 4)]),
+    ("star", "Star containers", "Familiar pieces in a star.", ["star", "star-free"], [("Mixed polygons", "star 5 2", [3, 4, 5]), ("Plus cross", "plus", 4)]),
     ("curved", "Curved containers", "Familiar pieces in a Reuleaux triangle and other curved shapes.", ["curved", "reuleaux-polygons"],
-     [("Ellipse", "ellipse", 4), ("Pizza slice", "slice", 3)]),
+     [("Mixed polygons", "reuleaux 3", [3, 4, 5]), ("Ellipse", "ellipse", 4), ("Pizza slice", "slice", 3)]),
     ("mixed", "Mixed polygons", "Different regular polygons in one container.", ["mixed"], [("Two shapes", "square", [3, 3, 4])]),
     ("sizes", "Mixed sizes", "Pieces of different sizes in one container.", ["consecutive", "shrinking", "malfatti"],
      [("Shrinking polygons", "triangle", 3, (1, .78, .6)), ("Malfatti stars", "star 5 2", 0, (1.5, .7, .45))]),
     ("gravity", "Under gravity", "Every piece must rest in balance; nothing is glued.", ["gravity", "gravity-cup", "gravity-bowl", "gravity-tilt"],
-     [("Towers", "box", 3, (1, .8, .6)), ("Overhangs", "table", 4), ("Arches", "arch", 4, (1,) * 5)]),
+     [("Mixed piles", "box", [3, 4, 6]), ("Towers", "box", 3, (1, .8, .6)), ("Overhangs", "table", 4), ("Arches", "arch", 4, (1,) * 5)]),
     ("circle", "Around a circle", "Polygons around a circle, and polygons in a ring.", ["flowers", "twin", "ring"],
-     [("Polygons around two circles", "twocircles", [3, 4, 5], (1, 1, 1))]),
+     [("Mixed flowers", "circle", [3, 4, 5, 6], (1,) * 4)]),
 ]
 RENAME = {"gravity": "Piles in a box", "gravity-cup": "Piles in a cup", "gravity-bowl": "Piles in a bowl", "gravity-tilt": "Tilt-proof piles"}  # category titles on the grouped site
 LOOP_FRAMES, LOOP_PX, LOOP_KB = 8, 200, 60
