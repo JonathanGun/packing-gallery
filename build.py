@@ -8,7 +8,7 @@
 #   metrics, read by both the captions and the charts: value (the score) with vname, density, and shape with sname and sfmt;
 #   spans (caption lines, default the value, the shape, then extra), chart ([(metric, refs)] panels above the pictures).
 # Every page links to problems/<problem>/verify.py and data/<key>/. Add a category by adding one function.
-import re, hashlib, html, json, math, os, sys
+import re, hashlib, html, json, math, os, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -1834,9 +1834,40 @@ def group_pages(info, status):
         (DOCS / f"g-{slug}.html").write_text(page(title, line, f"g-{slug}.html", body + TIP_JS, nav=crumbs(("Packing gallery", "./"), (title, None))))
     body = (header("Packing gallery", 'Best known packings, one page per shape, like '
                    '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.')
-            + '  <div class="grid groups">\n' + "\n".join(gcards) + "\n  </div>\n" + TIP_JS)
+            + '  <div class="grid groups">\n' + "\n".join(gcards) + "\n  </div>\n" + para('<a href="recent.html">Recent improvements</a>') + TIP_JS)
     (DOCS / "index.html").write_text(page("Packing gallery", "Best known packings, one page per shape.", "", body,
                                           back=("https://jonathangun.github.io/", "← Jonathan Gunawan")))
+
+
+RECENT = 10  # entries on the recent page
+RECENT_SKIP = {("2026-12-21", "curved"), ("2026-12-21", "reuleaux-polygons")}  # the old triangle pages' packings moved in, nothing new
+
+
+def recent_page(moves, group_of):
+    """One entry per category and day an improvement was published, newest first: how many records got better, and the
+    picture of the biggest gain."""
+    days = {}
+    for key, cat, pg, r, img, h in moves:
+        up = cat.get("better") in ("better", "steeper")  # bigger is better
+        for (_, a, *_), (day, b, *_) in zip(h, h[1:]):
+            g = (b / a - 1 if up else 1 - b / a) if a else 0
+            if g > 1e-9 and (day, key) not in RECENT_SKIP:
+                e = days.setdefault((day, key), {"cat": cat, "key": key, "n": set(), "best": None})
+                e["n"].add(id(r))
+                if not e["best"] or g > e["best"][0]: e["best"] = (g, pg, r, img, a, b)
+    f = lambda v: f"{v:.6f}".rstrip("0").rstrip(".")
+    figs = []
+    for (day, key), e in sorted(days.items(), key=lambda x: (x[0][0], len(x[1]["n"])), reverse=True)[:RECENT]:
+        g, pg, r, img, a, b = e["best"]; cat = e["cat"]; n = cat["num"](r); label = cat.get("label", "n")
+        grp = group_of.get(key)
+        title = RENAME.get(key) or (grp[1] if cat.get("parts") and grp else cat["title"])  # the symmetric parts are both "In a circle"
+        date = time.strftime("%-d %b", time.strptime(day, "%Y-%m-%d"))
+        figs.append(figure(f"{day}-{key}", img, html.escape(pg["title"]), f"{date} · {html.escape(title)}",
+                           [f'{len(e["n"])} better, up to {100 * g:.1f}%', f'{html.escape(pg.get("short", pg["title"]))}, {label} = {n}: {f(a)} → {f(b)}'],
+                           href=f'href="{pg["slug"]}.html#{label}{n}"'))
+    body = header("Recent improvements", "The latest days a category got better, one entry per category and day.") + grid(figs) + TIP_JS
+    (DOCS / "recent.html").write_text(page("Recent improvements", "The latest improvements in the packing gallery.", "recent.html", body,
+                                           nav=crumbs(("Packing gallery", "./"), ("Recent improvements", None))))
 
 
 def build():
@@ -1845,6 +1876,7 @@ def build():
     dates = last_dates() if NEW else {}
     hist = histories() if NEW else {}
     group_of = {k: x for x in GROUPS for k in x[3]}
+    moves = []  # (part key, category, page, record, picture, score history) for the recent page
     for cat in cats:
         groups, parts = {}, {}
         for pg in cat["pages"]:
@@ -1858,6 +1890,8 @@ def build():
             st["dips"] += dips(cat, pg)
             ver = pictures(cat, pg)
             if NEW:
+                for r, v in zip(pg["records"], ver.values()):
+                    if (h := hist.get(f"data/{cat['key']}/{r.get('_id')}.json")): moves.append((key, part, pg, r, f"{cat['key']}/{v}", h))
                 hf = (DOCS / pg["slug"]).parent / "hist" / f"{Path(pg['slug']).name}.json"; hf.parent.mkdir(parents=True, exist_ok=True)
                 hf.write_text(json.dumps({r["_id"]: hist[k] for r in pg["records"] if (k := f"data/{cat['key']}/{r.get('_id')}.json") in hist}, separators=(",", ":")))
             thumb = ver[f"img/{Path(pg['slug']).name}-{cat['num'](pg['thumb'])}.svg"]
@@ -1877,7 +1911,7 @@ def build():
             home = next((p for p in parts.values() if g in p), groups)  # the part that has this group
             home.setdefault(g if g is not None else list(home)[-1], []).append(upcoming_card(*card_))
         sections.append(section(cat["title"], cat["blurb"], groups))
-    if NEW: group_pages(info, status)
+    if NEW: group_pages(info, status); recent_page(moves, group_of)
     else:
       body = header("Packing gallery", 'Best known packings, one page per shape, like '
                     '<a href="https://erich-friedman.github.io/packing/">Erich Friedman\'s Packing Center</a>.') + "".join(sections) + GROW
