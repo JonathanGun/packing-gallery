@@ -1,0 +1,20 @@
+{
+ "problem": "regular 6-gons of sides 1..1 in the smallest circle",
+ "n": 1,
+ "k": 6,
+ "pieces": [
+  [
+   1,
+   -5.085528982836858e-17,
+   2.172823453995997e-18,
+   4.91058979621193
+  ]
+ ],
+ "container": {
+  "shape": "circle",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}

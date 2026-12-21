@@ -1,0 +1,20 @@
+{
+ "problem": "regular 4-gons of sides 1..1 in the smallest circle",
+ "n": 1,
+ "k": 4,
+ "pieces": [
+  [
+   1,
+   -1.6551748921474358e-16,
+   -4.330267592658045e-17,
+   2.2974380988689598
+  ]
+ ],
+ "container": {
+  "shape": "circle",
+  "size": 0.707106782
+ },
+ "lines": [],
+ "score": 0.707106782,
+ "verified": true
+}

@@ -1,0 +1,20 @@
+{
+ "problem": "regular 5-gons of sides 1..1 in the smallest circle",
+ "n": 1,
+ "k": 5,
+ "pieces": [
+  [
+   1,
+   5.044765052964151e-17,
+   9.036457609988936e-17,
+   4.3287938390236125
+  ]
+ ],
+ "container": {
+  "shape": "circle",
+  "size": 0.850650809
+ },
+ "lines": [],
+ "score": 0.850650809,
+ "verified": true
+}

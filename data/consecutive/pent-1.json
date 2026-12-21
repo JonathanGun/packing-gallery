@@ -1,0 +1,20 @@
+{
+ "problem": "regular 5-gons of sides 1..1 in the smallest pentagon",
+ "n": 1,
+ "k": 5,
+ "pieces": [
+  [
+   1,
+   -9.259718134831214e-17,
+   -6.361471892983988e-17,
+   3.7699111843077517
+  ]
+ ],
+ "container": {
+  "shape": "pentagon",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}

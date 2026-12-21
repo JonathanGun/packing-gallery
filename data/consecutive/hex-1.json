@@ -1,0 +1,20 @@
+{
+ "problem": "regular 6-gons of sides 1..1 in the smallest hexagon",
+ "n": 1,
+ "k": 6,
+ "pieces": [
+  [
+   1,
+   -3.616570064782404e-17,
+   -3.817085633953137e-17,
+   3.665191429188092
+  ]
+ ],
+ "container": {
+  "shape": "hexagon",
+  "size": 1.000000001
+ },
+ "lines": [],
+ "score": 1.000000001,
+ "verified": true
+}
