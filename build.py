@@ -841,37 +841,61 @@ def symmetric_category():
 CONSEC_THUMB = 10  # n drawn on the category index
 
 
+CONSEC_KINDS = [("tri", 3, "Triangles"), ("sq", 4, "Squares"), ("pent", 5, "Pentagons"), ("hex", 6, "Hexagons")]
+CONSEC_BOX = {"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}
+
+
+def consec_box(rec):
+    """The container's outline: a regular polygon of side S with a flat base, centred at the origin; None for a circle."""
+    S, shape = rec["container"]["size"], rec["container"]["shape"]
+    if shape == "circle": return None
+    m = CONSEC_BOX[shape]; R = S / (2 * math.sin(math.pi / m))
+    return [(R * math.cos(-math.pi / 2 + math.pi / m + 2 * math.pi * j / m), R * math.sin(-math.pi / 2 + math.pi / m + 2 * math.pi * j / m)) for j in range(m)]
+
+
 def draw_consecutive(rec, px=480):
-    """SVG of one packing: the container triangle and the pieces, larger pieces more opaque."""
-    S, n = rec["container"]["size"], rec["n"]
-    s, mid = px / (1.08 * S), S / (4 * math.sqrt(3))  # mid: halfway between the container's base and apex
-    T = lambda x, y: (round(px / 2 + x * s, 2), round(px / 2 - (y - mid) * s, 2))
-    tri = lambda side, x, y, t: [(x + side * (a - x), y + side * (b - y)) for a, b in piece(3, x, y, t)]  # piece() has side 1; scale about the centroid
+    """SVG of one packing: the container and the pieces, larger pieces more opaque."""
+    S, n, k = rec["container"]["size"], rec["n"], rec.get("k", 3)
+    box = consec_box(rec)
+    xs, ys = zip(*box) if box else ((-S, S), (-S, S))
+    s, cx, cy = px / (1.08 * max(max(xs) - min(xs), max(ys) - min(ys))), (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    T = lambda x, y: (round(px / 2 + (x - cx) * s, 2), round(px / 2 - (y - cy) * s, 2))
+    big = lambda side, x, y, t: [(x + side * (a - x), y + side * (b - y)) for a, b in piece(k, x, y, t)]  # piece() has side 1; scale about the centre
     sw = stroke(s)
-    polys = "".join(f'<polygon fill="{COLOR[3]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(T, tri(side, x, y, t))}"/>'
+    polys = "".join(f'<polygon fill="{COLOR[k]}" fill-opacity="{0.35 + 0.6 * (side - 1) / max(n - 1, 1):.2f}" points="{pts(T, big(side, x, y, t))}"/>'
                     for side, x, y, t in rec["pieces"])
-    return frame(px, f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>'
-                     f'<polygon points="{pts(T, tri(S, 0, 0, 0))}" fill="none" stroke="#222" stroke-width="{sw:.2f}"/>')
+    edge = (f'<polygon points="{pts(T, box)}"' if box else f'<circle cx="{px / 2 - cx * s:.2f}" cy="{px / 2 + cy * s:.2f}" r="{S * s:.2f}"') + f' fill="none" stroke="#222" stroke-width="{sw:.2f}"/>'
+    return frame(px, f'<g stroke="#fff" stroke-width="{sw:.2f}" stroke-linejoin="round">{polys}</g>' + edge)
 
 
-def consec_density(r): return sum(k * k for k in range(1, r["n"] + 1)) / r["container"]["size"] ** 2
+def consec_density(r):
+    S, k = r["container"]["size"], r.get("k", 3)
+    box = math.pi * S * S if r["container"]["shape"] == "circle" else piece_area(CONSEC_BOX[r["container"]["shape"]]) * S * S
+    return piece_area(k) * sum(i * i for i in range(1, r["n"] + 1)) / box
 
 
 def consecutive_category():
-    recs = records("consecutive", "tri-*.json", lambda r: r["n"])
-    pages = [{"slug": "consecutive/triangles", "title": "Triangles of sides 1 to n", "short": "Triangles",
-              "records": recs, "thumb": pick(recs, lambda r: r["n"], CONSEC_THUMB)}] if recs else []
+    pages = []
+    for circle in (False, True):
+        for pre, k, name in CONSEC_KINDS:
+            recs = [r for r in records("consecutive", f"{pre}-*.json", lambda r: r["n"]) if (r["container"]["shape"] == "circle") == circle]
+            if recs: pages.append({"slug": f"consecutive/{name.lower()}{'-circle' if circle else ''}", "title": f"{name} of sides 1 to n{' in a circle' if circle else ''}",
+                                   "short": f"{name} in a circle" if circle else name, "name": name.lower(), "circle": circle,
+                                   "records": recs, "thumb": pick(recs, lambda r: r["n"], CONSEC_THUMB)})
+    live = {pg["short"] for pg in pages}
+    box = lambda pg: "circle" if pg["circle"] else "polygon of the same kind"
     return {
         "key": "consecutive", "title": "Consecutive polygons",
-        "planned": [(None, "Squares", "square", 4, (1, .7, .45)), (None, "Pentagons", "pentagon", 5, (1, .7, .45)),
-                    (None, "Hexagons", "hexagon", 6, (1, .7, .45)), (None, "In a circle", "circle", 3, (1.1, .85, .6, .35)), (None, "Shrinking polygons", "triangle", 3, (1, .78, .6))],
-        "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind.",
+        "planned": [x for x in [(None, "Squares", "square", 4, (1, .7, .45)), (None, "Pentagons", "pentagon", 5, (1, .7, .45)),
+                                (None, "Hexagons", "hexagon", 6, (1, .7, .45)), (None, "In a circle", "circle", 3, (1.1, .85, .6, .35))]
+                    if x[1] not in live and not (x[1] == "In a circle" and any(pg["circle"] for pg in pages))],
+        "blurb": "Regular polygons of sides 1, 2, ..., n in the smallest polygon of the same kind, or the smallest circle.",
         "pages": pages, "draw": draw_consecutive, "num": lambda r: r["n"],
-        "value": lambda r: r["score"], "vname": lambda r: "s",
+        "value": lambda r: r["score"], "vname": lambda r: "r" if r["container"]["shape"] == "circle" else "s",
         "density": consec_density, "chart": [("density", None)],
-        "alt": lambda pg, r: f'Triangles of sides 1 to {r["n"]} in a triangle',
-        "desc": lambda pg: "Smallest known equilateral triangle holding equilateral triangles of sides 1 to n.",
-        "lede": lambda pg: "My smallest equilateral triangles holding equilateral triangles of sides 1 to <i>n</i>.",
+        "alt": lambda pg, r: f'{pg["name"].capitalize()} of sides 1 to {r["n"]} in a {"circle" if pg["circle"] else pg["name"][:-1]}',
+        "desc": lambda pg: f"Smallest known {box(pg)} holding {pg['name']} of sides 1 to n.",
+        "lede": lambda pg: f"My smallest {'circles' if pg['circle'] else pg['name']} holding {pg['name']} of sides 1 to <i>n</i>" + (", with the radius as the size." if pg["circle"] else "."),
     }
 
 

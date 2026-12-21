@@ -1,10 +1,11 @@
-# Prove a stored packing of equilateral triangles of sides 1..n in an equilateral triangle, with interval arithmetic.
+# Prove a stored packing of regular k-gons of sides 1..n (k from the file, 3 if absent) in a regular polygon or a circle,
+# with interval arithmetic.
 #   uv run -q --with mpmath python3 problems/consecutive/verify.py data/consecutive/*.json          # check, then set score + verified
 #   uv run -q --with mpmath python3 problems/consecutive/verify.py --check data/consecutive/*.json  # check only, change nothing
 #   uv run -q --with mpmath python3 problems/consecutive/verify.py --selftest <file>                 # broken copies of <file> must fail
-# Piece [s, x, y, t]: side s, centroid (x, y), vertices at angles t + pi/2 + 2 pi k / 3, circumradius s / sqrt 3.
-# The container is upright with side S and centroid at the origin: its outward normals u point at -90, 30 and 150 degrees and
-# it holds w exactly when u.w <= S / (2 sqrt 3) for all three. Pieces are convex, so it is enough that each pair's line
+# Piece [s, x, y, t]: side s, centre (x, y), vertices at angles t + pi/2 + 2 pi j / k, circumradius s / (2 sin(pi/k)).
+# A polygon container (m corners) has side S and its centre at the origin: its outward normals u point at -90 + 360 j / m
+# degrees and it holds w exactly when u.w <= S / (2 tan(pi/m)) for all m. A circle container of radius S holds w when |w| <= S. Pieces are convex, so it is enough that each pair's line
 # (phi, c) has every vertex of i at u.w <= c and of j at u.w >= c, and every vertex is in the container.
 # All JSON numbers are binary floats, read exactly; sin, cos, sqrt and pi are enclosed by mpmath.iv at 30 digits.
 import copy, json, sys
@@ -12,13 +13,16 @@ from pathlib import Path
 from mpmath import iv, mpf, ceil
 
 iv.dps = 30
-NORMALS = [(iv.cos(a), iv.sin(a)) for a in (-iv.pi / 2, iv.pi / 6, 5 * iv.pi / 6)]
+CORNERS = {"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}
 
 
-def vertices(s, x, y, t):
-    rho = iv.mpf(s) / iv.sqrt(3)
-    return [(iv.mpf(x) + rho * iv.cos(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * k / 3),
-             iv.mpf(y) + rho * iv.sin(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * k / 3)) for k in range(3)]
+def normals(m): return [(iv.cos(-iv.pi / 2 + 2 * iv.pi * j / m), iv.sin(-iv.pi / 2 + 2 * iv.pi * j / m)) for j in range(m)]
+
+
+def vertices(s, x, y, t, k=3):
+    rho = iv.mpf(s) / (2 * iv.sin(iv.pi / k))
+    return [(iv.mpf(x) + rho * iv.cos(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * j / k),
+             iv.mpf(y) + rho * iv.sin(iv.mpf(t) + iv.pi / 2 + 2 * iv.pi * j / k)) for j in range(k)]
 
 
 def check(d, contain=True):
@@ -26,8 +30,10 @@ def check(d, contain=True):
     n = d["n"]
     assert isinstance(n, int) and n >= 1, n
     assert [p[0] for p in d["pieces"]] == list(range(1, n + 1)), f"pieces must have sides 1..{n}: {[p[0] for p in d['pieces']]}"
-    assert d["container"]["shape"] == "triangle", d["container"]["shape"]
-    W = [vertices(*p) for p in d["pieces"]]
+    shape, k = d["container"]["shape"], d.get("k", 3)
+    assert shape == "circle" or shape in CORNERS, shape
+    assert k in (3, 4, 5, 6), k
+    W = [vertices(*p, k) for p in d["pieces"]]
     seen = set()
     for i, j, phi, c in d["lines"]:
         ux, uy, c = iv.cos(iv.mpf(phi)), iv.sin(iv.mpf(phi)), iv.mpf(c)
@@ -37,12 +43,13 @@ def check(d, contain=True):
     assert seen == {(i, j) for i in range(n) for j in range(i + 1, n)}, "a pair has no separating line"
     S = iv.mpf(d["container"]["size"])
     ub = mpf(0)
+    reach = (lambda wx, wy: [iv.sqrt(wx * wx + wy * wy)]) if shape == "circle" else (
+        lambda wx, wy, N=normals(CORNERS[shape]), t=2 * iv.tan(iv.pi / CORNERS[shape]): [(ux * wx + uy * wy) * t for ux, uy in N])
     for P in W:
         for wx, wy in P:
-            for ux, uy in NORMALS:
-                h = ux * wx + uy * wy
-                assert not contain or (h * 2 * iv.sqrt(3) - S).b <= 0, "vertex outside the container"
-                ub = max(ub, mpf((h * 2 * iv.sqrt(3)).b))
+            for r in reach(wx, wy):  # the container size this vertex needs
+                assert not contain or (r - S).b <= 0, "vertex outside the container"
+                ub = max(ub, mpf(r.b))
     return ub
 
 
@@ -72,7 +79,8 @@ def selftest(path):
     e = copy.deepcopy(d); e["container"]["size"] *= 0.999; bad["shrunk container"] = e
     e = copy.deepcopy(d); e["pieces"][1][1:3] = e["pieces"][2][1:3]; bad["overlap"] = e
     e = copy.deepcopy(d); e["lines"].pop(); bad["missing line"] = e
-    e = copy.deepcopy(d); e["container"]["shape"] = "square"; bad["wrong container"] = e
+    e = copy.deepcopy(d); e["container"]["shape"] = "ellipse"; bad["wrong container"] = e
+    e = copy.deepcopy(d); e["k"] = d.get("k", 3) + 1; bad["wrong piece"] = e
     e = copy.deepcopy(d); e["pieces"][-1][3] += 0.3; bad["largest turned"] = e
     for name, e in bad.items():
         try: check(e); print("ACCEPTED", name); sys.exit(1)

@@ -70,7 +70,9 @@ def run(t, path):
         k = int(stem.split("-")[1]); return solver("flowers").run(k, n, b, rngseed=seed, path=path, quiet=True)[0]
     if cat == "ring":
         k = int(stem.split("-")[1]); return min(v[0] for v in solver("ring").run(k, n, b, rngseed=seed, path=path, quiet=True).values())
-    if cat == "consecutive": return solver("consecutive").run(n, b / 60, rngseed=seed, path=path, quiet=True)
+    if cat == "consecutive":  # tri-12, sq-12, pent-12, hex-12; tri-circle-12, ...
+        c = solver("consecutive"); k = {v: k for k, v in c.PREFIX.items()}[stem.split("-")[0]]
+        return c.run(n, b / 60, rngseed=seed, path=path, quiet=True, k=k, box="circle" if "-circle-" in stem else None)
     if cat in SURFACES:
         N = int(stem.split("-")[0]); return solver("surfaces").run(cat, N, n, b, rngseed=seed, path=path, quiet=True)
     if cat == "symmetric" and stem.split("-")[1] == "mixed":  # d<k>-mixed-<c>: c k each of triangles to hexagons

@@ -1,0 +1,33 @@
+{
+ "problem": "regular 4-gons of sides 1..1 in the smallest square",
+ "n": 1,
+ "k": 4,
+ "pieces": [
+  [
+   1,
+   0.0,
+   0.0,
+   0.7853981633974483
+  ]
+ ],
+ "container": {
+  "shape": "square",
+  "size": 1
+ },
+ "lines": [],
+ "score": 1,
+ "verified": true,
+ "exact": "1",
+ "exact_config": {
+  "S": "1",
+  "p0x": "0",
+  "p0y": "0",
+  "p0t": "pi/4"
+ },
+ "exact_floats": {
+  "score": 1.0,
+  "container": {
+   "size": 1.0
+  }
+ }
+}

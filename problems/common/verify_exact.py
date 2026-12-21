@@ -301,21 +301,26 @@ def params(d, cat):
     return P, ang
 
 
+def flat_polygon(m, Sz):
+    """Half-planes (outward normal, point on the edge) of the regular m-gon of side Sz, flat base, centred at the origin."""
+    h = Sz / (2 * sp.tan(sp.pi / m))
+    return [((sp.cos(b), sp.sin(b)), (h * sp.cos(b), h * sp.sin(b))) for b in (-sp.pi / 2 + 2 * sp.pi * j / m for j in range(m))]
+
+
 def hook(d, cat, S):
     """(pieces, inside, extra checks, exact score) for the snapped parameters S."""
     if cat in ("star", "star-free"): return (curved_pieces(d, S),) + star_hook(d, S)
     if cat in ("reuleaux", "reuleaux-free"): return (curved_pieces(d, S),) + reuleaux_hook(d, S)
-    if cat == "consecutive":
-        Sz = S["S"]
-        pieces = [regular(3, p[0] * side_R(3), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
-        H = normals(regular(3, Sz * side_R(3), 0, 0, 0))
+    if cat == "consecutive":  # k-gons of sides 1..n in a polygon of side S (flat base, centred) or a circle of radius S
+        Sz, k, shape = S["S"], d.get("k", 3), d["container"]["shape"]
+        pieces = [regular(k, p[0] * side_R(k), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
+        if shape == "circle": return pieces, (lambda p: in_disc(p, (0, 0), Sz)), [], Sz
+        H = flat_polygon({"triangle": 3, "square": 4, "pentagon": 5, "hexagon": 6}[shape], Sz)
         return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
     if cat == "shrinking":  # k-gons of sides (9/10)^i in a k-gon of side S with a flat base, centred at the origin
         Sz, k = S["S"], d["k"]
         pieces = [regular(k, sp.Rational(9, 10) ** i * side_R(k), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i in range(len(d["pieces"]))]
-        a = [-sp.pi / 2 + 2 * sp.pi * j / k for j in range(k)]
-        H = [((sp.cos(b), sp.sin(b)), (Sz / (2 * sp.tan(sp.pi / k)) * sp.cos(b), Sz / (2 * sp.tan(sp.pi / k)) * sp.sin(b))) for b in a]
-        return pieces, (lambda p: in_halfplanes(p, H)), [], Sz
+        return pieces, (lambda p: in_halfplanes(p, flat_polygon(k, Sz))), [], Sz
     if cat in ("mixed", "symmetric"):  # symmetric: side-1 pieces in a circle of radius S, scored by its diameter
         Sz, unit = S["S"], d.get("unit", "side")
         pieces = [regular(p[0], 1 if unit == "r1" else side_R(p[0]), S[f"p{i}x"], S[f"p{i}y"], S[f"p{i}t"]) for i, p in enumerate(d["pieces"])]
