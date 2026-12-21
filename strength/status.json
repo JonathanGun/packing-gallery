@@ -6972,10 +6972,10 @@
   ]
  },
  "consecutive": {
-  "trivial": 1,
+  "trivial": 4,
   "proven": 0,
   "likely": 7,
-  "none": 12,
+  "none": 101,
   "weak": 11,
   "dips": [
    {
@@ -7013,6 +7013,210 @@
     "n": 20,
     "density": 0.886405,
     "median": 0.917519
+   },
+   {
+    "page": "consecutive/squares",
+    "n": 2,
+    "density": 0.555556,
+    "median": 0.612245
+   },
+   {
+    "page": "consecutive/squares",
+    "n": 3,
+    "density": 0.56,
+    "median": 0.645629
+   },
+   {
+    "page": "consecutive/squares",
+    "n": 4,
+    "density": 0.612245,
+    "median": 0.619506
+   },
+   {
+    "page": "consecutive/squares",
+    "n": 10,
+    "density": 0.873016,
+    "median": 0.885631
+   },
+   {
+    "page": "consecutive/squares",
+    "n": 18,
+    "density": 0.954731,
+    "median": 0.983894
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 2,
+    "density": 0.555556,
+    "median": 0.612245
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 3,
+    "density": 0.56,
+    "median": 0.645629
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 4,
+    "density": 0.612245,
+    "median": 0.619506
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 8,
+    "density": 0.779211,
+    "median": 0.787835
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 10,
+    "density": 0.772378,
+    "median": 0.800882
+   },
+   {
+    "page": "consecutive/pentagons",
+    "n": 11,
+    "density": 0.794248,
+    "median": 0.807515
+   },
+   {
+    "page": "consecutive/hexagons",
+    "n": 2,
+    "density": 0.555556,
+    "median": 0.612245
+   },
+   {
+    "page": "consecutive/hexagons",
+    "n": 3,
+    "density": 0.56,
+    "median": 0.645629
+   },
+   {
+    "page": "consecutive/hexagons",
+    "n": 4,
+    "density": 0.612245,
+    "median": 0.619506
+   },
+   {
+    "page": "consecutive/hexagons",
+    "n": 9,
+    "density": 0.789474,
+    "median": 0.814859
+   },
+   {
+    "page": "consecutive/hexagons",
+    "n": 12,
+    "density": 0.765605,
+    "median": 0.814859
+   },
+   {
+    "page": "consecutive/triangles-circle",
+    "n": 2,
+    "density": 0.408392,
+    "median": 0.413497
+   },
+   {
+    "page": "consecutive/triangles-circle",
+    "n": 3,
+    "density": 0.411659,
+    "median": 0.431067
+   },
+   {
+    "page": "consecutive/triangles-circle",
+    "n": 8,
+    "density": 0.614662,
+    "median": 0.625908
+   },
+   {
+    "page": "consecutive/triangles-circle",
+    "n": 12,
+    "density": 0.706455,
+    "median": 0.718632
+   },
+   {
+    "page": "consecutive/squares-circle",
+    "n": 2,
+    "density": 0.55059,
+    "median": 0.606713
+   },
+   {
+    "page": "consecutive/squares-circle",
+    "n": 3,
+    "density": 0.564764,
+    "median": 0.621666
+   },
+   {
+    "page": "consecutive/squares-circle",
+    "n": 9,
+    "density": 0.704934,
+    "median": 0.713938
+   },
+   {
+    "page": "consecutive/squares-circle",
+    "n": 10,
+    "density": 0.689212,
+    "median": 0.721029
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 2,
+    "density": 0.513924,
+    "median": 0.566365
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 3,
+    "density": 0.518035,
+    "median": 0.596667
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 4,
+    "density": 0.566365,
+    "median": 0.572502
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 9,
+    "density": 0.73775,
+    "median": 0.749672
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 10,
+    "density": 0.734537,
+    "median": 0.747968
+   },
+   {
+    "page": "consecutive/pentagons-circle",
+    "n": 12,
+    "density": 0.731877,
+    "median": 0.746362
+   },
+   {
+    "page": "consecutive/hexagons-circle",
+    "n": 2,
+    "density": 0.560278,
+    "median": 0.622108
+   },
+   {
+    "page": "consecutive/hexagons-circle",
+    "n": 3,
+    "density": 0.568096,
+    "median": 0.651773
+   },
+   {
+    "page": "consecutive/hexagons-circle",
+    "n": 8,
+    "density": 0.75085,
+    "median": 0.762408
+   },
+   {
+    "page": "consecutive/hexagons-circle",
+    "n": 11,
+    "density": 0.74211,
+    "median": 0.76411
    }
   ]
  },

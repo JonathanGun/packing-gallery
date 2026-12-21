@@ -1,8 +1,8 @@
 # Squares of sides 2..n in an N x N square on the integer lattice by CP-SAT (the 1-square always fits: N^2 > sum i^2 leaves
-#   uv run -q --with ortools python3 problems/consecutive/squares.py 20 54 no2d 1 600 0 99  (n=19 side 50 and n=20 side 54 in 0 s;
-#   the cells model, like grid.py, gave UNKNOWN after 1200 s). Feed its pieces to solve.py --grid.
 # a free cell). model no2d: NoOverlap2D + cumulative on both axes; cells: one bool a placement, cover cells once.
 # The biggest square has x <= y <= (N - n) / 2 (symmetry); BMIN..BMAX cut that y range to split the search.
+#   uv run -q --with ortools python3 problems/consecutive/squares.py 20 54 no2d 1 600 0 99  (n=19 side 50 and n=20 side 54 in 0 s;
+#   the cells model, like grid.py, gave UNKNOWN after 1200 s). Feed its pieces to solve.py --grid.
 #   python3 sq.py n N model seed secs bmin bmax [workers]  -> one JSON line {n, N, status, pieces?}
 import sys, json, time
 from ortools.sat.python import cp_model
